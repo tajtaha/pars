@@ -216,8 +216,8 @@ export default function QuizPage({ language }) {
                 <article className={`quiz-topic-card quiz-topic-${topic.id}`} key={topic.id}>
                   <div className="quiz-topic-card-top"><span>{localizedNumber(index + 1, language)}</span><i aria-hidden="true">✦</i></div>
                   <h3>{topic.title[language]}</h3>
-                  <p>{topic.questions.length} {words.questionCount}</p>
-                  <p>{words.best}: {progress.best[topic.id] ?? "—"} / {topic.questions.length}</p>
+                  <p>{localizedNumber(topic.questions.length, language)} {words.questionCount}</p>
+                  <p>{words.best}: <bdi dir="ltr">{Number.isFinite(progress.best[topic.id]) ? localizedNumber(progress.best[topic.id], language) : "—"} / {localizedNumber(topic.questions.length, language)}</bdi></p>
                   {progress.completedTopics.includes(topic.id) && <span className="quiz-completed">{words.completed}</span>}
                   <button type="button" className="quiz-primary" onClick={() => startTopic(topic.id)}>{words.start}</button>
                 </article>
@@ -229,7 +229,7 @@ export default function QuizPage({ language }) {
           <section className={`quiz-question-card quiz-topic-${selectedTopic.id}`} aria-labelledby="quiz-question-title">
             <div className="quiz-question-meta">
               <span className="quiz-question-topic"><i aria-hidden="true">✦</i>{selectedTopic.title[language]}</span>
-              <span>{words.question} {localizedNumber(questionIndex + 1, language)} / {localizedNumber(selectedTopic.questions.length, language)}</span>
+              <span>{words.question} <bdi dir="ltr">{localizedNumber(questionIndex + 1, language)} / {localizedNumber(selectedTopic.questions.length, language)}</bdi></span>
             </div>
             <div className="quiz-progress-track" role="progressbar" aria-label={`${words.question} ${questionIndex + 1}`} aria-valuemin={0} aria-valuemax={selectedTopic.questions.length} aria-valuenow={questionIndex + 1}>
               <span style={{ width: `${((questionIndex + 1) / selectedTopic.questions.length) * 100}%` }} />
@@ -265,10 +265,10 @@ export default function QuizPage({ language }) {
         {selectedTopic && finished && (
           <section className={`quiz-result quiz-topic-${selectedTopic.id}`} aria-live="polite">
             <div className="quiz-score-seal" style={{ "--score-progress": `${(score / selectedTopic.questions.length) * 100}%` }} aria-hidden="true">
-              <span dir={isEnglish ? "ltr" : "rtl"}>{localizedNumber(score, language)}<small>/{localizedNumber(selectedTopic.questions.length, language)}</small></span>
+              <span><bdi dir="ltr">{localizedNumber(score, language)}<small>/{localizedNumber(selectedTopic.questions.length, language)}</small></bdi></span>
             </div>
             <p className="section-kicker">{selectedTopic.title[language]}</p>
-            <h2>{words.score}: {localizedNumber(score, language)} / {localizedNumber(selectedTopic.questions.length, language)}</h2>
+            <h2>{words.score}: <bdi dir="ltr">{localizedNumber(score, language)} / {localizedNumber(selectedTopic.questions.length, language)}</bdi></h2>
             <p>{score === selectedTopic.questions.length ? words.perfectMessage : score >= 3 ? words.goodMessage : words.retryMessage}</p>
             <div className="quiz-result-actions">
               <button className="quiz-primary" type="button" onClick={() => startTopic(topicId)}>{words.retry}</button>

@@ -1,0 +1,37 @@
+.today-history { width: min(1120px, calc(100% - 48px)); margin: 0 auto; padding: 48px clamp(18px, 3vw, 28px); background: var(--surface); border-block: 1px solid var(--line); }
+.today-history.is-compact { margin-block: 20px; }
+.today-history-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.today-history-head h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
+.today-history-description { margin: 7px 0 0; color: var(--ink-soft); font-size: .86rem; }
+.today-date-controls { display: flex; align-items: flex-end; gap: 7px; }
+.today-date-controls button { width: 38px; height: 38px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; font-size: 1.15rem; cursor: pointer; }
+.today-date-controls button:hover { border-color: var(--gold); color: var(--gold-ink); }
+.today-date-controls label { display: grid; gap: 4px; color: var(--ink-soft); font-size: .68rem; }
+.today-date-controls input { min-height: 38px; padding: 5px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: .75rem; }
+.today-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 20px 0 16px; }
+.today-dates p { display: grid; gap: 3px; margin: 0; padding: 10px 12px; background: var(--paper); border-inline-start: 2px solid var(--turquoise); }
+.today-dates p > span { color: var(--ink-soft); font-size: .7rem; }
+.today-dates time { font-size: .94rem; font-weight: 600; }
+.today-entry { padding: clamp(16px, 2.5vw, 22px); background: var(--paper); border-inline-start: 3px solid var(--gold); }
+.today-entry.is-placeholder { border-inline-start-style: dashed; }
+.today-entry-kicker { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--gold-ink); font-size: .73rem; font-weight: 600; }
+.today-entry-copy { margin: 12px 0; font-size: 1rem; line-height: 1.9; }
+.today-entry-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.today-entry-meta > div { min-width: 0; padding: 8px 10px; border-top: 1px solid var(--line); }
+.today-entry-meta dt { margin-bottom: 3px; color: var(--ink-soft); font-size: .68rem; }
+.today-entry-meta dd { margin: 0; overflow-wrap: anywhere; font-size: .76rem; }
+.today-verify-note { margin: 12px 0 0; color: var(--ink-soft); font-size: .76rem; }
+.today-fallback > a { display: inline-block; margin-top: 5px; color: var(--gold-ink); font-size: .77rem; text-decoration: underline; text-underline-offset: 3px; }
+.today-more-link { display: inline-block; margin-top: 15px; color: var(--gold-ink); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 650px) {
+  .today-history { width: calc(100% - 28px); padding: 22px 14px; }
+  .today-history-head { align-items: flex-start; flex-direction: column; }
+  .today-date-controls { width: 100%; justify-content: space-between; }
+  .today-date-controls label { flex: 1; }
+  .today-date-controls input { width: 100%; }
+  .today-dates { grid-template-columns: 1fr; gap: 7px; margin-top: 14px; }
+  .today-entry-meta { grid-template-columns: 1fr; gap: 0; }
+}
+@media print {
+  .today-date-controls, .today-more-link { display: none !important; }
+}

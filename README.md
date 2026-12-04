@@ -21,7 +21,9 @@ static web server.
 
 - `src/` — React app, shared components, page components, and page registry
 - `css/` — shared design system and page-specific styles
-- `js/data/` — site, culture, quiz, news, Haft-Sin, and Shahnameh story content
+- `js/data/` — site, culture, quizzes, news, Haft-Sin, Shahnameh, recipes,
+  instruments, ceremonies, alphabet, and Today-in-History content
+- `src/assets/haftsin/` — locally bundled CC0 FBX models for the Haft-Sin scene
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
@@ -53,11 +55,16 @@ prefix in `PARS_SITE_URL` and verify the host's fallback to `404.html`.
 - **Heritage and history:** scroll-led timeline, bilingual local heritage
   records, Leaflet/OpenStreetMap map, filters, search, and accessible place list
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
-  pattern studio, and interactive Haft-Sin table
+  pattern studio, interactive 3D Haft-Sin table, Persian alphabet, and
+  instrument explorer
+- **Daily history:** Jalali/Gregorian date navigation, twelve clearly marked
+  event placeholders, and reference-linked fallback facts
 - **Storytelling and access:** branching Shahnameh retellings with labeled
-  what-if paths, plus read-aloud controls using voices available on the device
+  what-if paths, keyboard-friendly controls, and a seasonal theme selector
 - **Learning:** four-topic quiz, local progress, and a clearly non-official
-  participation certificate
+  participation certificate; a weighted, for-fun poet quiz
+- **Food and calendar:** sample recipes with scalable ingredients and a
+  regional map; ceremony countdowns with downloadable all-day calendar entries
 - **Publishing:** sample news posts, RSS 2.0 feed, and culture topic pages
 - **Information and access:** About, Contact, FAQ, guided site tour, privacy,
   credits, sitemap, 404 page, theme/language/text-size controls, and local page
@@ -77,8 +84,22 @@ prefix in `PARS_SITE_URL` and verify the host's fallback to `404.html`.
   meanings, and all Hafez text and references before educational use.
 - Verify the Shahnameh retellings against their Ganjoor references; their
   alternate paths are explicitly fictional and all story claims are flagged.
-- Test read-aloud voice availability, sentence highlighting, pause/resume, and
-  stop behavior on devices with and without Persian speech voices.
+- Replace all twelve Today-in-History placeholders with verified events, dates,
+  categories, and sources; review the sourced fallback facts too.
+- Verify Persian letter forms, sounds, example-word meanings, transliterations,
+  and the dot-count markers; pronunciation appears only when a Persian device
+  voice is available.
+- Verify recipe regions, history notes, quantities, units, and steps; replace
+  the placeholder references before publication.
+- Verify instrument descriptions and add licensed audio only when available;
+  the guessing game currently uses written clues, not generated audio.
+- Verify ceremony dates and traditions. Add verified annual UTC astronomical
+  moments for Nowruz and Yalda in `js/data/ceremonies.js` before publishing
+  exact-time countdowns; the current countdown uses calendar dates.
+- Review the poet quiz's result descriptions, work titles, and scoring weights.
+- Confirm each Haft-Sin model is an appropriate illustration. The bundled
+  Kenney Food Kit assets are CC0; some are stylized substitutes, not exact
+  depictions of the traditional items.
 - Replace the five sample news posts with reviewed material and update their
   dates, author, source links, image descriptions, and image licenses.
 - Review every photograph's Commons source, author, and license; replace
@@ -94,12 +115,14 @@ prefix in `PARS_SITE_URL` and verify the host's fallback to `404.html`.
 
 Build and preview the production output, then open Chrome DevTools → Lighthouse.
 Run Accessibility, Best Practices, SEO, and Performance audits on the home,
-map, quiz, and one culture detail page at both desktop and mobile sizes. Check
+map, quiz, cuisine, and one culture detail page at both desktop and mobile sizes. Check
 map requests separately: Leaflet tiles need an internet connection.
 
 The self-hosted Vazirmatn variable font is distributed under the SIL Open Font
 License; its license is in `public/fonts/OFL.txt`. Site photographs are
 converted to WebP for display; their original JPEG sources remain in `img/`.
+Run `npm test` to check the poet-quiz scoring and Jalali calendar conversion.
+The optional seasonal override is stored only in local storage on this device.
 
 ---
 
@@ -124,7 +147,9 @@ npm run dev
 
 - `src/` — برنامه و اجزای React، صفحه‌ها و فهرست مسیرها
 - `css/` — نظام طراحی مشترک و سبک‌های اختصاصی صفحه‌ها
-- `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون، تازه‌ها، هفت‌سین و داستان‌های شاهنامه
+- `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون‌ها، تازه‌ها، هفت‌سین، دستورها،
+  سازها، آیین‌ها، الفبا و داستان‌های شاهنامه
+- `src/assets/haftsin/` — مدل‌های FBX محلی با مجوز CC0 برای سفرهٔ هفت‌سین
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
@@ -155,11 +180,16 @@ npm run build
 
 - **میراث و تاریخ:** خط زمانی پیمایشی، رکوردهای دوزبانه، نقشهٔ Leaflet با داده‌های
   محلی، فیلتر و جست‌وجو و فهرست دسترس‌پذیر مکان‌ها
-- **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی و سفرهٔ تعاملی
-  هفت‌سین
-- **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر» و
-  دکمهٔ خواندن متن با صداهای موجود در دستگاه
+- **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی، سفرهٔ سه‌بعدی
+  هفت‌سین، کاوشگر الفبا و کاوشگر سازها
+- **تاریخ روزانه:** پیمایش تاریخ شمسی و میلادی، دوازده جای‌نگهدار رویداد و واقعیت‌های
+  نمونهٔ دارای ارجاع برای تاریخ‌های بدون مدخل
+- **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر»،
+  کنترل‌های صفحه‌کلیدی و انتخاب پوستهٔ فصلی
 - **یادگیری:** آزمون چهارموضوعی، ذخیرهٔ محلی پیشرفت و گواهی مشارکتِ غیررسمی
+- **خوراک و گاه‌شمار:** دستورهای نمونه با اندازهٔ قابل تغییر و نقشهٔ منطقه‌ای؛
+  شمارش آیین‌ها و دریافت رویداد تقویمی
+- **سرگرمی:** آزمون شاعر فارسی با امتیازدهی وزنی و نتیجهٔ قابل بارگیری
 - **انتشار:** نوشته‌های نمونه، خوراک RSS 2.0 و صفحه‌های موضوعی فرهنگ
 - **اطلاعات و دسترس‌پذیری:** درباره، تماس، پرسش‌های متداول، تور راهنما، حریم خصوصی،
   منابع، نقشهٔ سایت، صفحهٔ 404، تنظیمات پوسته/زبان/اندازهٔ متن و بازخورد محلی
@@ -177,8 +207,20 @@ npm run build
   ارجاع‌های حافظ را پیش از استفادهٔ آموزشی بررسی کنید.
 - بازگویی داستان‌های شاهنامه را با ارجاع‌های گنجور بررسی کنید؛ شاخه‌های جایگزین
   داستانی و خیالی‌اند و ادعاهای داستانی پرچم بررسی دارند.
-- دسترس‌پذیری صدای فارسی، برجسته‌شدن جمله، مکث/ادامه و توقف را روی دستگاه‌های
-  دارای صدا و فاقد صدای فارسی بیازمایید.
+- دوازده جای‌نگهدار «امروز در تاریخ» را با رویداد، تاریخ، دسته‌بندی و منبع
+  راستی‌آزمایی‌شده جایگزین کنید؛ واقعیت‌های جایگزین را نیز بررسی کنید.
+- شکل حروف فارسی، آواها، معنی واژه‌های نمونه، آوانویسی‌ها و نشانگرهای نقطه را
+  بررسی کنید؛ تلفظ فقط با صدای فارسی دستگاه در دسترس است.
+- منطقه، یادداشت تاریخی، اندازه‌ها، واحدها و مراحل هر دستور را بررسی و منابع
+  جای‌نگهدار را پیش از انتشار جایگزین کنید.
+- شرح سازها را بررسی کنید و فقط در صورت دسترسی به فایل مجاز، صدا اضافه کنید؛ بازی
+  فعلی از سرنخ متنی استفاده می‌کند و صدای ساختگی ندارد.
+- تاریخ‌ها و رسم‌های آیین‌ها را بررسی کنید. پیش از نمایش زمان دقیق نوروز و یلدا،
+  لحظهٔ نجومی سالانهٔ تأییدشده را در `js/data/ceremonies.js` وارد کنید؛ شمارش فعلی
+  بر پایهٔ تاریخ تقویمی است.
+- شرح نتیجه‌ها، عنوان آثار و وزن‌های آزمون شاعر را بازبینی کنید.
+- مناسب‌بودن مدل‌های سفره را بررسی کنید. مدل‌های Kenney Food Kit با مجوز CC0
+  هستند؛ برخی تصویرسازی‌ها جایگزین سبک‌پردازی‌شده‌اند، نه بازنمایی دقیق اقلام.
 - پنج نوشتهٔ نمونهٔ تازه‌ها را با محتوای بازبینی‌شده جایگزین و تاریخ، نویسنده،
   منبع، شرح تصویر و مجوز را اصلاح کنید.
 - منبع، نویسنده و مجوز هر عکس را بررسی کنید؛ تصویرهای نمونهٔ نامتناسب در گالری
@@ -188,6 +230,8 @@ npm run build
 - اگر ابزار آمار، سرویس بیرونی یا گردآوری داده اضافه شد، متن حریم خصوصی را اصلاح
   کنید.
 - پیمایش فقط با صفحه‌کلید، صفحه‌خوان و بزرگ‌نمایی ۲۰۰٪ را بررسی کنید.
+- برای آزمون امتیازدهی شاعر و تبدیل تقویم جلالی، `npm test` را اجرا کنید.
+- انتخاب فصل فقط در حافظهٔ محلی همین دستگاه ذخیره می‌شود.
 
 ## Lighthouse
 

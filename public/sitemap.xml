@@ -11,11 +11,16 @@
   <url><loc>https://pars.example/pages/festivals.html</loc></url>
   <url><loc>https://pars.example/pages/crafts.html</loc></url>
   <url><loc>https://pars.example/pages/hafez.html</loc></url>
+  <url><loc>https://pars.example/pages/instruments.html</loc></url>
+  <url><loc>https://pars.example/pages/ceremonies.html</loc></url>
   <url><loc>https://pars.example/pages/name.html</loc></url>
+  <url><loc>https://pars.example/pages/alphabet.html</loc></url>
   <url><loc>https://pars.example/pages/pattern.html</loc></url>
   <url><loc>https://pars.example/pages/haftsin.html</loc></url>
   <url><loc>https://pars.example/pages/quiz.html</loc></url>
+  <url><loc>https://pars.example/pages/poet-quiz.html</loc></url>
   <url><loc>https://pars.example/pages/news.html</loc></url>
+  <url><loc>https://pars.example/pages/today.html</loc></url>
   <url><loc>https://pars.example/pages/about.html</loc></url>
   <url><loc>https://pars.example/pages/contact.html</loc></url>
   <url><loc>https://pars.example/pages/faq.html</loc></url>
@@ -23,6 +28,14 @@
   <url><loc>https://pars.example/pages/sitemap.html</loc></url>
   <url><loc>https://pars.example/pages/credits.html</loc></url>
   <url><loc>https://pars.example/pages/privacy.html</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=fesenjan</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=ghormeh-sabzi</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=tahdig</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=ash-reshteh</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=mirza-ghasemi</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=sholeh-zard</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=gaz</loc></url>
+  <url><loc>https://pars.example/pages/recipe.html?id=dizi</loc></url>
   <url><loc>https://pars.example/pages/news-article.html?id=nowruz-sample</loc></url>
   <url><loc>https://pars.example/pages/news-article.html?id=yalda-sample</loc></url>
   <url><loc>https://pars.example/pages/news-article.html?id=ferdowsi-day-sample</loc></url>

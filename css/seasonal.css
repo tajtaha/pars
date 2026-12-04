@@ -1,0 +1,20 @@
+:root { --season-accent: #327d78; }
+body[data-season="spring"] { --season-accent: #327d78; }
+body[data-season="summer"] { --season-accent: #a86e26; }
+body[data-season="autumn"] { --season-accent: #9c573a; }
+body[data-season="winter"] { --season-accent: #426d91; }
+body[data-season="nowruz"] { --season-accent: #287c54; }
+body[data-season="yalda"] { --season-accent: #8d3f52; }
+.seasonal-greeting { width: min(1120px, calc(100% - 48px)); display: flex; align-items: center; gap: 11px; margin: 0 auto; padding: 12px 0; color: var(--ink); border-bottom: 1px solid var(--line); }
+.seasonal-greeting-mark { color: var(--season-accent); font-size: 1.15rem; }
+.seasonal-greeting p { margin: 0; font-size: .84rem; }
+.seasonal-greeting::after { width: 42px; height: 2px; margin-inline-start: auto; background: var(--season-accent); content: ""; opacity: .7; }
+body[data-season="nowruz"] .seasonal-greeting-mark { transform: rotate(45deg); }
+body[data-season="yalda"] .seasonal-greeting-mark { text-shadow: 0 0 12px rgba(141,63,82,.35); }
+@media (max-width: 760px) {
+  .seasonal-greeting { width: min(100% - 36px, 600px); padding-block: 9px; }
+  .footer-bottom { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-greeting-mark { transform: none !important; }
+}

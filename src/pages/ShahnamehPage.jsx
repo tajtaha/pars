@@ -39,6 +39,142 @@ function localizedNumber(value, language) {
   return new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(value);
 }
 
+function SceneIllustration({ sceneId }) {
+  const sceneKind = {
+    meeting: "gate",
+    token: "relic",
+    growing: "traveler",
+    march: "armies",
+    duel: "duel",
+    recognition: "relic",
+    "what-if-departure": "road",
+    "what-if-token": "relic",
+    "what-if-names": "traveler",
+    "what-if-truce": "shields",
+    rise: "palace",
+    hardship: "forge",
+    protest: "apron",
+    banner: "banner",
+    alliance: "companions",
+    ending: "mountain",
+    "what-if-gathering": "town",
+    "what-if-alone": "forge",
+    "what-if-wait": "road"
+  }[sceneId] || "mountain";
+
+  let motif;
+  if (sceneKind === "gate") motif = <>
+    <path d="M206 236V143a114 114 0 0 1 228 0v93" className="art-gold-outline" />
+    <path d="M244 236v-83a76 76 0 0 1 152 0v83" className="art-arch-inner" />
+    <path d="M182 237h276M280 237l54-60 54 60" className="art-road" />
+    <circle cx="334" cy="118" r="8" className="art-star" />
+  </>;
+  else if (sceneKind === "relic") motif = <>
+    <path d="M204 224c40-47 221-47 261 0l-28 35H232z" className="art-cloth" />
+    <ellipse cx="334" cy="174" rx="50" ry="66" className="art-relic" />
+    <ellipse cx="334" cy="174" rx="31" ry="45" className="art-relic-hole" />
+    <path d="M334 107v-25m0 184v-22m-80-48h25m112 0h25" className="art-gold-outline" />
+  </>;
+  else if (sceneKind === "traveler" || sceneKind === "companions") motif = <>
+    <path d="m105 238 122-111 72 69 84-100 151 142z" className="art-mountain-back" />
+    <path d="m308 238 99-92 128 92z" className="art-mountain-front" />
+    <path d="M132 250c91-45 147-7 214-24 47-12 81-47 161-25" className="art-road" />
+    {[sceneKind === "companions" ? 279 : 333, ...(sceneKind === "companions" ? [365, 407] : [])].map((x, index) => (
+      <g className="art-figure" key={x} transform={`translate(${x} ${index === 0 ? 0 : 4})`}>
+        <circle cx="0" cy="170" r="12" /><path d="M-14 186q14-12 28 0v43h-28z" />
+      </g>
+    ))}
+  </>;
+  else if (sceneKind === "armies" || sceneKind === "shields") motif = <>
+    <path d="M105 235h458" className="art-road" />
+    {[0, 1, 2, 3].map((index) => (
+      <g key={`left-${index}`} transform={`translate(${150 + index * 36} ${170 + (index % 2) * 28})`}>
+        <path d="M0-27q25-4 30 3v23q-2 23-15 30Q1 20 0-1z" className="art-shield-left" />
+        <path d="M15-20v40" className="art-shield-line" />
+      </g>
+    ))}
+    {[0, 1, 2, 3].map((index) => (
+      <g key={`right-${index}`} transform={`translate(${389 + index * 36} ${170 + (index % 2) * 28})`}>
+        <path d="M0-27q25-4 30 3v23q-2 23-15 30Q1 20 0-1z" className="art-shield-right" />
+        <path d="M15-20v40" className="art-shield-line" />
+      </g>
+    ))}
+    {sceneKind === "shields" && <path d="M220 125 452 245M452 125 220 245" className="art-sword" />}
+  </>;
+  else if (sceneKind === "duel") motif = <>
+    <path d="M205 102 456 237M456 102 205 237" className="art-sword" />
+    <path d="m260 179 36-26 34 27-4 50q-28 28-61 0zM338 179l36-26 34 27-4 50q-28 28-61 0z" className="art-duel-shield" />
+    <circle cx="335" cy="164" r="9" className="art-star" />
+  </>;
+  else if (sceneKind === "road") motif = <>
+    <path d="M334 251 277 151 214 85M334 251l48-101 82-66" className="art-road art-road-glow" />
+    <path d="M334 251 317 146l17-68" className="art-road" />
+    <circle cx="215" cy="84" r="7" className="art-star" />
+    <circle cx="445" cy="85" r="7" className="art-star" />
+    <circle cx="334" cy="77" r="7" className="art-star" />
+  </>;
+  else if (sceneKind === "palace") motif = <>
+    <path d="M170 230V135l164-82 164 82v95z" className="art-palace" />
+    <path d="M195 137h278M215 228V148m54 80V148m54 80V148m54 80V148m54 80V148" className="art-column" />
+    <path d="M218 135h236l-120-61z" className="art-roof" />
+    <path d="M303 230v-49a31 31 0 0 1 62 0v49" className="art-door" />
+    <path d="M234 101c-15-20 1-30 10-38 2 15 16 24 0 38m180 0c-15-20 1-30 10-38 2 15 16 24 0 38" className="art-serpent" />
+  </>;
+  else if (sceneKind === "forge") motif = <>
+    <path d="M224 220h222l-25 26H251z" className="art-anvil" />
+    <path d="M256 218v-29h158v29" className="art-anvil-top" />
+    <path d="m284 117 45 45m-9-53 28 8-11 27" className="art-hammer" />
+    <path d="M335 167v22m-23-18 9 14m39-11-9 13" className="art-spark" />
+  </>;
+  else if (sceneKind === "apron") motif = <>
+    <path d="M286 104h96l-11 36 51 24-19 83H265l-19-83 51-24z" className="art-apron" />
+    <path d="M286 105c-2-29 94-29 96 0m-48 38v96m-54-65h108" className="art-gold-outline" />
+    <path d="m217 224 26-40m-23 27 44 14" className="art-hammer" />
+  </>;
+  else if (sceneKind === "banner") motif = <>
+    <path d="M251 239V73" className="art-banner-pole" />
+    <path d="M253 79h159l-30 36 30 36H253z" className="art-banner-cloth" />
+    <path d="M279 98h90m-90 18h63m-63 18h80" className="art-gold-outline" />
+    <path d="M218 241h70" className="art-road" />
+  </>;
+  else if (sceneKind === "town") motif = <>
+    <path d="M125 231V160l61-45 61 45v71zm215 0v-85l75-54 75 54v85z" className="art-town" />
+    <path d="M152 230v-45h25v45m155 0v-53h33v53m66 0v-47h30v47" className="art-door" />
+    {[230, 279, 386, 443].map((x, index) => <circle key={x} cx={x} cy={index % 2 ? 193 : 201} r="8" className="art-figure-head" />)}
+    <path d="M110 240h418" className="art-road" />
+  </>;
+  else motif = <>
+    <path d="m80 244 145-116 74 68 89-99 174 147z" className="art-mountain-back" />
+    <path d="m271 245 95-95 122 95z" className="art-mountain-front" />
+    <circle cx="461" cy="91" r="35" className="art-sun" />
+    <path d="M117 245h410" className="art-road" />
+  </>;
+
+  return (
+    <svg className="shahnameh-artwork" viewBox="0 0 640 300" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="story-sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#0d3437" />
+          <stop offset=".58" stopColor="#234d5a" />
+          <stop offset="1" stopColor="#182c49" />
+        </linearGradient>
+        <radialGradient id="story-glow" cx=".5" cy="1" r=".8">
+          <stop offset="0" stopColor="#dba85a" stopOpacity=".36" />
+          <stop offset="1" stopColor="#dba85a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="640" height="300" fill="url(#story-sky)" />
+      <rect width="640" height="300" fill="url(#story-glow)" />
+      <path d="M45 47h550M45 253h550" className="art-frame" />
+      <path d="m58 47 16 16m492-16-16 16m-492 190 16-16m492 16-16-16" className="art-frame" />
+      <g className={`art-motif art-${sceneKind}`}>{motif}</g>
+      <g className="art-stars" aria-hidden="true">
+        <path d="M110 90v10m-5-5h10M528 93v10m-5-5h10" />
+      </g>
+    </svg>
+  );
+}
+
 export default function ShahnamehPage({ language }) {
   const text = words[language];
   const [storedProgress, setStoredProgress] = useState(() => readShahnamehProgress(shahnamehStories));
@@ -110,7 +246,7 @@ export default function ShahnamehPage({ language }) {
                 const hasSaved = Boolean(storedProgress.records[item.id]);
                 return (
                   <article className="shahnameh-story-card" key={item.id}>
-                    <span className="shahnameh-card-mark" aria-hidden="true">پ</span>
+                    <span className="shahnameh-card-mark" aria-hidden="true">✦</span>
                     <p className="section-kicker">{text.verify}</p>
                     <h3>{item.title[language]}</h3>
                     <p>{item.intro[language]}</p>
@@ -141,7 +277,7 @@ export default function ShahnamehPage({ language }) {
             <section className="shahnameh-progress-card" aria-label={text.progress}>
               <div className="shahnameh-progress-label">
                 <span>{text.progress}</span>
-                <output>{localizedNumber(visitedSet.size, language)} / {localizedNumber(story.scenes.length, language)}</output>
+                <output dir="ltr">{localizedNumber(visitedSet.size, language)} / {localizedNumber(story.scenes.length, language)}</output>
               </div>
               <progress max={story.scenes.length} value={visitedSet.size} aria-label={text.progress}>
                 {Math.round((visitedSet.size / story.scenes.length) * 100)}%
@@ -154,9 +290,9 @@ export default function ShahnamehPage({ language }) {
                   <span>{scene.whatIf ? text.whatIf : text.traditional}</span>
                   <span>{text.verify}</span>
                 </div>
-                <figure className="shahnameh-illustration">
-                  <div className="shahnameh-illustration-art" aria-hidden="true">
-                    <span>✦</span><i /><b />
+                <figure className="shahnameh-illustration" key={scene.id}>
+                  <div className={`shahnameh-illustration-art${scene.whatIf ? " is-what-if" : ""}`}>
+                    <SceneIllustration sceneId={scene.id} />
                   </div>
                   <figcaption>{scene.illustration[language]}</figcaption>
                 </figure>
@@ -205,16 +341,17 @@ export default function ShahnamehPage({ language }) {
                 <h3 id="shahnameh-map-heading">{text.map}</h3>
                 <ol>
                   {story.scenes.map((item, index) => (
-                    <li className={`${visitedSet.has(item.id) ? "is-visited" : ""}${item.id === scene.id ? " is-current" : ""}`} key={item.id}>
+                    <li className={`${visitedSet.has(item.id) ? "is-visited" : ""}${item.id === scene.id ? " is-current" : ""}${item.whatIf ? " is-what-if" : ""}`} key={item.id}>
                       <button
                         type="button"
                         disabled={!visitedSet.has(item.id)}
-                        aria-label={`${item.title[language]} — ${visitedSet.has(item.id) ? text.visited : text.notVisited}`}
+                        aria-label={`${item.title[language]}${item.whatIf ? ` — ${text.whatIf}` : ""} — ${visitedSet.has(item.id) ? text.visited : text.notVisited}`}
                         aria-current={item.id === scene.id ? "step" : undefined}
                         onClick={() => visitScene(item.id)}
                       >
                         <span>{localizedNumber(index + 1, language)}</span>
                         <span>{item.title[language]}</span>
+                        {item.whatIf && <span className="shahnameh-node-tag">{text.whatIf}</span>}
                       </button>
                     </li>
                   ))}

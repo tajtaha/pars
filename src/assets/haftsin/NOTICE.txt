@@ -1,0 +1,8 @@
+The FBX models in this folder are from Kenney's Food Kit:
+https://kenney.nl/assets/food-kit
+
+The pack is released under CC0 1.0:
+https://creativecommons.org/publicdomain/zero/1.0/
+
+These are stylized food models used as illustrations, not exact depictions of
+every traditional Haft-Sin item.

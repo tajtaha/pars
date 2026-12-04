@@ -1,0 +1,115 @@
+import React, { useMemo, useState } from "react";
+import PageHero from "../components/PageHero.jsx";
+import { instruments } from "../../js/data/instruments.js";
+import "../../css/instruments.css";
+
+const words = {
+  fa: {
+    title: "کاوشگر سازهای ایرانی", intro: "سازها را بر پایهٔ خانواده مقایسه کن و با سرنخ‌های نوشتاری حدس بزن.",
+    family: "خانواده", all: "همه", families: { string: "زهی", wind: "بادی", percussion: "کوبه‌ای" },
+    play: "شیوهٔ نواختن", description: "دربارهٔ ساز", compare: "مقایسهٔ دو ساز", first: "ساز نخست", second: "ساز دوم",
+    game: "حدس بزن", start: "شروع بازی", guess: "کدام ساز با این سرنخ جور است؟", check: "بررسی پاسخ",
+    right: "درست حدس زدی!", wrong: "این بار نه؛ نام ساز را در کارت‌ها ببین.", next: "سرنخ بعدی",
+    noAudio: "فایل صوتی دارای مجوز اضافه نشده است؛ بازی با سرنخ نوشتاری انجام می‌شود.",
+    verification: "شرح‌ها نمونه‌اند و نیازمند راستی‌آزمایی هستند.",
+    diagram: "طرح نمایشی", missingAudio: "فایل صوتی در دسترس نیست."
+  },
+  en: {
+    title: "Iranian Instrument Explorer", intro: "Filter by family, compare instruments, and guess from written clues.",
+    family: "Family", all: "All", families: { string: "String", wind: "Wind", percussion: "Percussion" },
+    play: "How it is played", description: "About the instrument", compare: "Compare two instruments", first: "First instrument", second: "Second instrument",
+    game: "Guess the instrument", start: "Start game", guess: "Which instrument matches this clue?", check: "Check answer",
+    right: "That is right!", wrong: "Not this time; review the instrument cards.", next: "Next clue",
+    noAudio: "No licensed audio files have been added; the game uses written clues.",
+    verification: "Descriptions are samples and need verification.",
+    diagram: "Diagram", missingAudio: "No audio file is available."
+  }
+};
+
+function InstrumentDiagram({ instrument, label, language = "en" }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 4, strokeLinecap: "round", strokeLinejoin: "round" };
+  let shape;
+  if (instrument.diagram === "trapezoid") shape = <><path d="M22 30 88 30 104 66 8 66Z" {...common} /><path d="M18 37h78M16 45h84M13 54h89" {...common} /><path d="m31 25 8-8m37 8 8-8" {...common} /></>;
+  else if (instrument.diagram === "frame-drum") shape = <><circle cx="56" cy="48" r="34" {...common} /><circle cx="56" cy="48" r="26" {...common} /><path d="m36 24 6 6m14-14v8m17-2-5 8M28 48h8m48 0h8M37 69l6-6m26 7-5-7" {...common} /></>;
+  else if (instrument.diagram === "goblet-drum") shape = <><path d="M40 16h32c-1 16-6 21-7 27 0 7 11 15 16 28H31c5-13 16-21 16-28-1-6-6-11-7-27Z" {...common} /><ellipse cx="56" cy="17" rx="16" ry="5" {...common} /></>;
+  else if (instrument.diagram === "flute") shape = <><path d="M19 54 94 24" {...common} /><path d="m22 48 9 23m5-31 9 23m5-30 9 23m5-30 9 23m5-30 9 23m5-30 9 23" {...common} /></>;
+  else if (instrument.diagram === "bowed") shape = <><path d="M45 25c-18 4-24 34-4 43 23 10 34-10 19-23-9-8-15-6-15-20Zm15 20 24 12M37 21l38 58" {...common} /><circle cx="46" cy="47" r="2" fill="currentColor" /></>;
+  else shape = <><path d="M56 12v72M52 17h8M52 30h8M52 43h8M52 56h8M52 69h8" {...common} /><path d="M36 81h40" {...common} />{instrument.id === "tar" && <><path d="M43 69c-15-11-14-31 0-35 7-2 12 3 13 10 1-7 6-12 13-10 14 4 15 24 0 35-8 7-18 7-26 0Z" {...common} /><path d="M56 14v68" {...common} /></>}</>;
+  return <svg className="instrument-diagram" viewBox="0 0 112 96" role="img" aria-label={`${label}: ${instrument.name[language]}`} focusable="false">{shape}</svg>;
+}
+
+export default function InstrumentsPage({ language }) {
+  const text = words[language];
+  const [family, setFamily] = useState("all");
+  const [compareIds, setCompareIds] = useState(["tar", "ney"]);
+  const [gameInstrument, setGameInstrument] = useState(null);
+  const [guess, setGuess] = useState("");
+  const [feedback, setFeedback] = useState("");
+  const filtered = instruments.filter((item) => family === "all" || item.family === family);
+  const compareItems = compareIds.map((id) => instruments.find((item) => item.id === id)).filter(Boolean);
+  const gameOptions = useMemo(() => instruments, []);
+
+  function startGame() {
+    const next = instruments[Math.floor(Math.random() * instruments.length)];
+    setGameInstrument(next);
+    setGuess("");
+    setFeedback("");
+  }
+
+  return (
+    <>
+      <PageHero language={language} pageId="instruments" title={text.title} description={text.intro} />
+      <div className="instruments-main">
+        <p className="instrument-note" role="note">{text.verification}</p>
+        <section className="instrument-filter" aria-label={text.family}>
+          <label htmlFor="instrument-family">{text.family}</label>
+          <select id="instrument-family" value={family} onChange={(event) => setFamily(event.target.value)}>
+            <option value="all">{text.all}</option>
+            {Object.entries(text.families).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+          </select>
+        </section>
+        <div className="instrument-grid">
+          {filtered.map((instrument) => (
+            <article className="instrument-card" key={instrument.id}>
+              <InstrumentDiagram instrument={instrument} label={text.diagram} language={language} />
+              <p className="instrument-family">{text.families[instrument.family]}</p>
+              <h2>{instrument.name[language]}</h2>
+              <h3>{text.play}</h3><p>{instrument.howPlayed[language]}</p>
+              <h3>{text.description}</h3><p>{instrument.description[language]}</p>
+              {instrument.audioPath
+                ? <audio controls src={instrument.audioPath}>{text.missingAudio}</audio>
+                : <p className="instrument-audio-note">{text.noAudio}</p>}
+              <small>{instrument.credits.image}</small>
+            </article>
+          ))}
+        </div>
+        <section className="instrument-compare" aria-labelledby="instrument-compare-title">
+          <h2 id="instrument-compare-title">{text.compare}</h2>
+          {[0, 1].map((index) => (
+            <label key={index}>{index === 0 ? text.first : text.second}
+              <select value={compareIds[index]} onChange={(event) => setCompareIds((current) => current.map((id, i) => i === index ? event.target.value : id))}>
+                {instruments.map((instrument) => <option key={instrument.id} value={instrument.id}>{instrument.name[language]}</option>)}
+              </select>
+            </label>
+          ))}
+          <div className="instrument-comparison">
+            {compareItems.map((instrument) => <article key={instrument.id}><h3>{instrument.name[language]}</h3><p>{text.families[instrument.family]}</p><p>{instrument.howPlayed[language]}</p><p>{instrument.description[language]}</p></article>)}
+          </div>
+        </section>
+        <section className="instrument-game" aria-labelledby="instrument-game-title">
+          <div className="instrument-game-heading"><h2 id="instrument-game-title">{text.game}</h2><button type="button" onClick={startGame}>{text.start}</button></div>
+          {gameInstrument && <>
+            <p>{text.guess}</p>
+            <InstrumentDiagram instrument={gameInstrument} label={text.diagram} language={language} />
+            <p className="instrument-clue">{gameInstrument.description[language]} {gameInstrument.howPlayed[language]}</p>
+            <div className="instrument-guess-options">
+              {gameOptions.map((item) => <button key={item.id} type="button" aria-pressed={guess === item.id} onClick={() => { setGuess(item.id); setFeedback(item.id === gameInstrument.id ? "right" : "wrong"); }}>{item.name[language]}</button>)}
+            </div>
+            {feedback && <p role="status" aria-live="polite" className={feedback === "right" ? "is-correct" : "is-wrong"}>{text[feedback]}</p>}
+            {feedback && <button type="button" onClick={startGame}>{text.next}</button>}
+          </>}
+        </section>
+      </div>
+    </>
+  );
+}

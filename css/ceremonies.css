@@ -1,0 +1,23 @@
+.ceremonies-main { width: min(1050px, calc(100% - 44px)); margin: 0 auto; padding: 26px 0 80px; }
+.ceremonies-verify { margin: 0 0 18px; padding: 11px 14px; color: var(--gold-ink); background: var(--surface); border-inline-start: 3px solid var(--gold); font-size: .82rem; }
+.ceremony-countdown { padding: clamp(20px, 5vw, 42px); color: #fffefa; background: linear-gradient(130deg, #0d4847, #276f6a); }
+.ceremony-countdown .section-kicker { color: #efc477; }
+.ceremony-countdown h2 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.4rem); }
+.ceremony-countdown > p:not(.section-kicker) { color: rgba(255,255,255,.82); }
+.ceremony-clock { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.ceremony-clock span { min-width: 90px; display: grid; justify-items: center; padding: 9px 13px; color: #fffefa; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); }
+.ceremony-clock bdi { font-size: 1.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ceremony-today { margin: 18px 0 0; padding: 9px 12px; color: #143b3c !important; background: #efc477; font-weight: 700; }
+.ceremonies-list-title { margin: 26px 0 12px; }
+.ceremony-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ceremony-card { min-width: 0; padding: 17px; background: var(--surface); border: 1px solid var(--line); }
+.ceremony-card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.ceremony-card h3 { margin: 0; font-size: 1.1rem; }
+.ceremony-card time { color: var(--ink-soft); font-size: .75rem; }
+.ceremony-card-heading button { min-height: 38px; padding: 5px 9px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; font-size: .72rem; cursor: pointer; }
+.ceremony-card > p { color: var(--ink-soft); font-size: .83rem; }
+.ceremony-card h4 { margin: 12px 0 4px; font-size: .82rem; }
+.ceremony-card ul { margin: 0 0 10px; padding-inline-start: 20px; color: var(--ink-soft); font-size: .8rem; }
+.ceremony-verify-tag { display: inline-block; margin-inline-end: 8px; padding: 2px 6px; color: var(--gold-ink); background: rgba(215,166,76,.14); font-size: .68rem; }
+.ceremony-source { color: var(--gold-ink); font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 680px) { .ceremonies-main { width: min(100% - 28px, 560px); } .ceremony-list { grid-template-columns: 1fr; } }

@@ -28,13 +28,46 @@
 .shahnameh-scene-top span:last-child { color: #f2d394; }
 .shahnameh-scene.is-what-if .shahnameh-scene-top { background: linear-gradient(100deg, #55382f, #714b3e); }
 .shahnameh-illustration { margin: 0; }
-.shahnameh-illustration-art { position: relative; min-height: clamp(150px, 25vw, 250px); display: grid; place-items: center; overflow: hidden; color: rgba(239,196,119,.92); background: radial-gradient(ellipse at 50% 110%, rgba(19,79,86,.74), transparent 58%), linear-gradient(145deg, #123d3b, #182f4b); }
-.shahnameh-illustration-art::before, .shahnameh-illustration-art::after { content: ""; position: absolute; width: min(38vw, 250px); aspect-ratio: 1; border: 1px solid rgba(239,196,119,.28); transform: rotate(45deg); }
-.shahnameh-illustration-art::after { width: min(26vw, 170px); transform: rotate(22.5deg); }
-.shahnameh-illustration-art span { position: relative; z-index: 1; font-size: 2.4rem; }
-.shahnameh-illustration-art i, .shahnameh-illustration-art b { position: absolute; bottom: 17%; width: 18%; height: 26%; border: 1px solid rgba(239,196,119,.5); border-bottom: 0; border-radius: 50% 50% 0 0; }
-.shahnameh-illustration-art i { inset-inline-start: 33%; transform: scale(.8); }
-.shahnameh-illustration-art b { inset-inline-end: 33%; }
+.shahnameh-illustration-art { min-height: clamp(150px, 25vw, 250px); overflow: hidden; background: #123d3b; }
+.shahnameh-illustration-art.is-what-if { background: #51392f; }
+.shahnameh-artwork { width: 100%; height: auto; max-height: 300px; display: block; }
+.art-frame, .art-gold-outline { fill: none; stroke: #e6c27a; stroke-width: 2; opacity: .7; }
+.art-road { fill: none; stroke: #e4bb70; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.art-road-glow { stroke: #ffe3a2; stroke-width: 8; stroke-dasharray: 14 12; animation: shahnameh-road-glow 2.5s ease-in-out infinite; }
+.art-star, .art-sun { fill: #f0c873; filter: drop-shadow(0 0 8px rgba(245,198,103,.6)); }
+.art-stars { fill: none; stroke: #f5d992; stroke-width: 2; opacity: .8; animation: shahnameh-twinkle 2.8s ease-in-out infinite alternate; }
+.art-arch-inner { fill: rgba(12,31,43,.62); stroke: #b99256; stroke-width: 2; }
+.art-cloth { fill: #71513c; stroke: #d7b673; stroke-width: 2; }
+.art-relic { fill: #d5ad59; stroke: #f5dda0; stroke-width: 8; filter: drop-shadow(0 7px 5px rgba(0,0,0,.35)); }
+.art-relic-hole { fill: #203d46; stroke: #9c743b; stroke-width: 3; }
+.art-mountain-back { fill: #49716c; stroke: #d8b979; stroke-width: 2; }
+.art-mountain-front { fill: #244e54; stroke: #e0c17f; stroke-width: 2; }
+.art-figure { fill: #e5bf74; stroke: #734f37; stroke-width: 2; }
+.art-shield-left { fill: #bd8054; stroke: #e7c77f; stroke-width: 3; }
+.art-shield-right { fill: #276d70; stroke: #e7c77f; stroke-width: 3; }
+.art-shield-line { fill: none; stroke: #f2d594; stroke-width: 2; }
+.art-sword { fill: none; stroke: #f1d99c; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 5px 4px rgba(0,0,0,.38)); }
+.art-duel-shield { fill: #9b623e; stroke: #f1d99c; stroke-width: 4; }
+.art-palace { fill: #152f3d; stroke: #e2bd76; stroke-width: 3; }
+.art-column { fill: none; stroke: #d6b270; stroke-width: 7; }
+.art-roof { fill: #255159; stroke: #e2bd76; stroke-width: 3; }
+.art-door { fill: #101f2a; stroke: #dcba74; stroke-width: 3; }
+.art-serpent { fill: none; stroke: #c58a51; stroke-width: 8; stroke-linecap: round; }
+.art-anvil { fill: #465461; stroke: #d9b976; stroke-width: 3; }
+.art-anvil-top { fill: #748086; stroke: #e2c47d; stroke-width: 3; }
+.art-hammer { fill: none; stroke: #eac97c; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.art-spark { fill: none; stroke: #f4d57c; stroke-width: 4; stroke-linecap: round; animation: shahnameh-spark 1.8s ease-in-out infinite alternate; }
+.art-apron { fill: #9f533c; stroke: #efca7b; stroke-width: 4; }
+.art-banner-pole { stroke: #e5cb91; stroke-width: 9; stroke-linecap: round; }
+.art-banner-cloth { fill: #a74238; stroke: #f1d88e; stroke-width: 3; transform-box: fill-box; transform-origin: left center; animation: shahnameh-banner 3s ease-in-out infinite; }
+.art-town { fill: #284f57; stroke: #e1bb74; stroke-width: 3; }
+.art-figure-head { fill: #e6c077; stroke: #785638; stroke-width: 2; }
+.shahnameh-node-tag { margin-inline-start: auto; padding: 2px 6px; color: var(--gold-ink); background: rgba(215,166,76,.12); border-radius: 3px; font-size: .62rem; white-space: nowrap; }
+.shahnameh-story-map li.is-what-if button { border-inline-start: 2px dashed rgba(215,166,76,.55); }
+@keyframes shahnameh-road-glow { 50% { opacity: .45; stroke-dashoffset: 22; } }
+@keyframes shahnameh-twinkle { to { opacity: .32; } }
+@keyframes shahnameh-spark { to { opacity: .35; transform: scale(.78); } }
+@keyframes shahnameh-banner { 50% { transform: skewY(2deg) scaleX(.97); } }
 .shahnameh-illustration figcaption { padding: 9px 16px; color: var(--ink-soft); background: var(--paper-2); font-size: .75rem; }
 .shahnameh-scene-copy { padding: clamp(17px, 3vw, 28px); }
 .shahnameh-scene-copy > h3 { margin: 0 0 9px; font-size: clamp(1.3rem, 3vw, 1.8rem); }
@@ -85,4 +118,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .shahnameh-choice { transition: none; }
+  .art-road-glow, .art-stars, .art-spark, .art-banner-cloth { animation: none; }
 }

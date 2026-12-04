@@ -1,0 +1,35 @@
+.instruments-main { width: min(1180px, calc(100% - 44px)); margin: 0 auto; padding: 26px 0 80px; }
+.instrument-note, .instrument-audio-note { padding: 10px 12px; color: var(--gold-ink); background: var(--surface); border-inline-start: 3px solid var(--gold); font-size: .8rem; }
+.instrument-filter { display: flex; align-items: center; gap: 10px; margin: 18px 0; }
+.instrument-filter label { font-size: .82rem; font-weight: 600; }
+.instrument-filter select, .instrument-compare select { min-height: 40px; padding: 6px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); font: inherit; }
+.instrument-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.instrument-card { min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); }
+.instrument-diagram { width: 112px; height: 96px; display: block; margin: 0 auto 10px; color: var(--turquoise); }
+.instrument-family { margin: 0; color: var(--gold-ink); font-size: .75rem; }
+.instrument-card h2 { margin: 0 0 10px; }
+.instrument-card h3 { margin: 13px 0 3px; font-size: .8rem; }
+.instrument-card p { margin: 4px 0; color: var(--ink-soft); font-size: .82rem; }
+.instrument-card small { color: var(--ink-soft); font-size: .68rem; }
+.instrument-audio-note { margin: 12px 0; padding: 7px; border-inline-start-width: 2px; font-size: .72rem; }
+.instrument-compare, .instrument-game { margin-top: 20px; padding: 18px; background: var(--surface); border: 1px solid var(--line); }
+.instrument-compare h2, .instrument-game h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.instrument-compare > label { display: inline-grid; gap: 4px; margin-inline-end: 12px; font-size: .78rem; }
+.instrument-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.instrument-comparison article { padding: 12px; background: var(--paper); }
+.instrument-comparison h3 { margin-top: 0; }
+.instrument-comparison p { color: var(--ink-soft); font-size: .82rem; }
+.instrument-game-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.instrument-game button { min-height: 40px; padding: 6px 11px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; cursor: pointer; }
+.instrument-game-heading button { color: #fff; background: var(--deep-2); }
+.instrument-clue { max-width: 680px; color: var(--ink-soft); }
+.instrument-guess-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.instrument-guess-options button[aria-pressed="true"] { border-color: var(--gold); background: var(--paper-2); }
+.instrument-game .is-correct { color: #287c49; }
+.instrument-game .is-wrong { color: #a53d32; }
+@media (max-width: 900px) { .instrument-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .instruments-main { width: min(100% - 28px, 560px); }
+  .instrument-grid, .instrument-comparison { grid-template-columns: 1fr; }
+  .instrument-card { padding: 14px; }
+}

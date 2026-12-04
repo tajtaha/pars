@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 
-export default function SiteFooter({ language, pageId }) {
+const seasonLabels = {
+  fa: { label: "فصل", auto: "خودکار", spring: "بهار", summer: "تابستان", autumn: "پاییز", winter: "زمستان", nowruz: "نوروز", yalda: "یلدا", error: "ذخیرهٔ انتخاب فصل ممکن نیست." },
+  en: { label: "Season", auto: "Automatic", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter", nowruz: "Nowruz", yalda: "Yalda", error: "The season preference could not be saved." }
+};
+
+export default function SiteFooter({ language, pageId, seasonOverride, onSeasonChange, seasonSaveError }) {
   const [showTop, setShowTop] = useState(false);
   const isEnglish = language === "en";
+  const seasonText = seasonLabels[language];
   const popular = pages.slice(0, 6);
   const project = pages.slice(6);
 
@@ -46,6 +52,13 @@ export default function SiteFooter({ language, pageId }) {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Pars</span>
           <span>{isEnglish ? "Student web design project · Historical descriptions need verification" : "پروژهٔ دانشجویی طراحی وب · توضیحات تاریخی نیازمند راستی‌آزمایی‌اند"}</span>
+          <label className="footer-season-control" htmlFor="season-override">
+            {seasonText.label}
+            <select id="season-override" value={seasonOverride} onChange={(event) => onSeasonChange(event.target.value)}>
+              {["auto", "spring", "summer", "autumn", "winter", "nowruz", "yalda"].map((season) => <option value={season} key={season}>{seasonText[season]}</option>)}
+            </select>
+          </label>
+          {seasonSaveError && <span className="footer-season-error" role="status">{seasonText.error}</span>}
         </div>
       </footer>
       <button

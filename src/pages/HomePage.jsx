@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { pages, pageHref, pageTitle } from "../data/pages.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import { LatestNews } from "./NewsPage.jsx";
+import TodayInHistory from "../components/TodayInHistory.jsx";
+import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
+import { todayFallbackFacts } from "../../js/data/today.js";
 
 const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
@@ -86,7 +89,7 @@ const photoCreditUrl = "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,
 
 export const eraPhotoCredits = eraData;
 
-export default function HomePage({ language }) {
+export default function HomePage({ language, season = "spring" }) {
   const [activeEra, setActiveEra] = useState(0);
   const isEnglish = language === "en";
   const era = eraData[activeEra];
@@ -115,12 +118,13 @@ export default function HomePage({ language }) {
   const intro = isEnglish
     ? "The past lives beyond books: in a tile's pattern, a familiar melody, and traditions carried across generations."
     : "اینجا گذشته فقط در کتاب‌ها نیست؛ در نقش یک کاشی، در نغمه‌ای آشنا و در رسم‌هایی که نسل به نسل مانده‌اند، جاری است.";
-  const featureIds = ["map", "hafez", "name", "pattern", "haftsin", "quiz"];
+  const featureIds = ["map", "hafez", "name", "alphabet", "pattern", "haftsin", "quiz"];
   const featureCopy = isEnglish
     ? [
       ["Explore the heritage map", "Discover places across Iran"],
       ["Open a Hafez reading", "A sourced couplet and reflection"],
       ["Write your name", "Explore Persian lettering"],
+      ["Explore the alphabet", "Learn all 32 Persian letters"],
       ["Design a pattern", "Create geometric tile-inspired art"],
       ["Arrange Haft-Sin", "Build a Nowruz table"],
       ["Test your knowledge", "Try sample culture quizzes"]
@@ -129,6 +133,7 @@ export default function HomePage({ language }) {
       ["نقشهٔ میراث را ببین", "مکان‌هایی در گوشه‌وکنار ایران"],
       ["فال حافظ را باز کن", "بیتی مستند و برداشتی کوتاه"],
       ["نامت را بنویس", "با نوشتار فارسی آشنا شو"],
+      ["الفبای فارسی را بیاموز", "با ۳۲ حرف فارسی آشنا شو"],
       ["نقشی طراحی کن", "نقش‌های هندسی الهام‌گرفته از کاشی"],
       ["هفت‌سین را بچین", "سفره‌ای برای نوروز بساز"],
       ["دانسته‌هایت را بیازما", "آزمون‌های نمونهٔ فرهنگ"]
@@ -154,6 +159,7 @@ export default function HomePage({ language }) {
         <span>{isEnglish ? "Tachara Palace, Persepolis" : "کاخ تَچَرَه، تخت‌جمشید"}</span>
         <a href={photoCreditUrl} target="_blank" rel="noreferrer">Laurens R. Krol · CC BY 4.0</a>
       </div>
+      <SeasonalGreeting language={language} season={season} />
       <section className="intro section-wrap">
         <div className="section-kicker">{isEnglish ? "Pars, a window to Iran" : "پارس، پنجره‌ای به ایران"}</div>
         <h2>{isEnglish ? <>Stories that <em>live on</em></> : <>روایت‌هایی که <em>زنده‌اند</em></>}</h2>
@@ -163,7 +169,7 @@ export default function HomePage({ language }) {
             const page = pages.find((item) => item.id === id);
             return (
               <a key={id} href={pageHref(page, "home")}>
-                <span className="feature-icon" aria-hidden="true">{["⌖", "❧", "ا", "◇", "✿", "✦"][index]}</span>
+                <span className="feature-icon" aria-hidden="true">{["⌖", "❧", "ا", "ب", "◇", "✿", "✦"][index]}</span>
                 <strong>{featureCopy[index][0]}</strong><span>{featureCopy[index][1]}</span>
               </a>
             );
@@ -214,6 +220,7 @@ export default function HomePage({ language }) {
           {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en} aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
         </div>
       </section>
+      <TodayInHistory language={language} compact />
       <LatestNews language={language} />
       <section className="fact-strip section-wrap" aria-labelledby="fact-strip-title">
         <div className="fact-strip-heading">
@@ -222,23 +229,7 @@ export default function HomePage({ language }) {
           <p>{isEnglish ? "Reference-linked fact placeholders — verify wording before publication." : "واقعیت‌های نمونه با ارجاع؛ پیش از انتشار، عبارت‌ها را بررسی کن."}</p>
         </div>
         <div className="fact-strip-grid">
-          {[
-            {
-              fa: "تخت‌جمشید در فهرست میراث جهانی یونسکو ثبت شده است.",
-              en: "Persepolis is inscribed on UNESCO's World Heritage List.",
-              source: "https://whc.unesco.org/en/list/114/"
-            },
-            {
-              fa: "نوروز در فهرست میراث ناملموس یونسکو جای دارد.",
-              en: "Nowruz is included on UNESCO's Intangible Cultural Heritage list.",
-              source: "https://ich.unesco.org/en/RL/nowruz-00395"
-            },
-            {
-              fa: "حافظ از چهره‌های شناخته‌شدهٔ غزل فارسی است.",
-              en: "Hafez is widely known for his Persian ghazals.",
-              source: "https://iranicaonline.org/articles/hafez/"
-            }
-          ].map((fact, index) => (
+          {todayFallbackFacts.map((fact, index) => (
             <article className="fact-card" key={fact.source}>
               <span aria-hidden="true">0{index + 1}</span>
               <p>{isEnglish ? fact.en : fact.fa}</p>

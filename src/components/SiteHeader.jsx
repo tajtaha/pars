@@ -23,7 +23,10 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     ? pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`.toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language))).slice(0, 6)
     : [];
   const now = new Date();
-  const date = new Intl.DateTimeFormat(isEnglish ? "en-US" : "fa-IR-u-ca-persian", {
+  const jalaliDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+    year: "numeric", month: "long", day: "numeric"
+  }).format(now);
+  const gregorianDate = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {
     year: "numeric", month: "short", day: "numeric"
   }).format(now);
 
@@ -141,7 +144,11 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             </div>
           ))}
         </nav>
-        <time className="nav-date" dateTime={now.toISOString().slice(0, 10)}>{date}</time>
+        <time className="nav-date" lang="fa" dir="rtl" dateTime={now.toISOString().slice(0, 10)} aria-label={`${jalaliDate}، برابر با ${gregorianDate}`}>
+          <span className="nav-date-jalali">{jalaliDate}</span>
+          <span className="nav-date-divider" aria-hidden="true">·</span>
+          <span className="nav-date-gregorian">{gregorianDate}</span>
+        </time>
       </div>
     </header>
   );

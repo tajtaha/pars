@@ -1,0 +1,24 @@
+.poet-quiz-main { width: min(820px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 80px; }
+.poet-quiz-note { margin: 0 0 22px; padding: 11px 14px; color: var(--gold-ink); background: var(--surface); border-inline-start: 3px solid var(--gold); font-size: .86rem; }
+.poet-quiz-progress { display: grid; gap: 8px; margin-bottom: 20px; color: var(--ink-soft); font-size: .8rem; }
+.poet-quiz-track { height: 8px; overflow: hidden; background: var(--paper-2); border-radius: 99px; }
+.poet-quiz-track span { height: 100%; display: block; background: var(--turquoise); transition: width .2s ease; }
+.poet-question, .poet-result { padding: clamp(18px, 4vw, 32px); background: var(--surface); border: 1px solid var(--line); }
+.poet-question h2, .poet-result h2 { margin: 0 0 10px; font-size: clamp(1.25rem, 3vw, 1.8rem); }
+.poet-question > p, .poet-result > p { color: var(--ink-soft); }
+.poet-options { display: grid; gap: 9px; margin: 20px 0; }
+.poet-options button { min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; text-align: start; cursor: pointer; }
+.poet-options button:hover, .poet-options button[aria-pressed="true"] { border-color: var(--gold); background: var(--paper-2); }
+.poet-options button > span { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; color: var(--deep); background: var(--gold-light); border-radius: 50%; font-size: .8rem; font-weight: 700; }
+.poet-quiz-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 20px; }
+.poet-quiz-actions button, .poet-result input { min-height: 42px; padding: 8px 13px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; cursor: pointer; }
+.poet-quiz-actions button:disabled { opacity: .48; cursor: not-allowed; }
+.poet-quiz-actions .poet-primary { color: #fff; background: var(--deep-2); border-color: var(--deep-2); }
+.poet-quiz-actions a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.poet-result { border-top: 4px solid var(--gold); }
+.poet-result .section-kicker { color: var(--gold-ink); }
+.poet-result-why { padding: 12px 14px; background: var(--paper); }
+.poet-result label { display: block; margin-top: 20px; font-size: .83rem; font-weight: 600; }
+.poet-result input { width: 100%; margin-top: 5px; cursor: text; }
+.poet-error { color: #a53d32; }
+@media (prefers-reduced-motion: reduce) { .poet-quiz-track span { transition: none; } }

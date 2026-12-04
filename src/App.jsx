@@ -2,8 +2,10 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
-import ReadAloudControls from "./components/ReadAloudControls.jsx";
 import { notFoundPage, pages } from "./data/pages.js";
+import { getSeasonForDate, readSeasonOverride, saveSeasonOverride } from "../js/seasonal.js";
+import { recipes } from "../js/data/recipes.js";
+import "../css/seasonal.css";
 
 const GenericPage = lazy(() => import("./pages/GenericPage.jsx"));
 const HomePage = lazy(() => import("./pages/HomePage.jsx"));
@@ -16,6 +18,13 @@ const QuizPage = lazy(() => import("./pages/QuizPage.jsx"));
 const NewsPage = lazy(() => import("./pages/NewsPage.jsx"));
 const CulturePage = lazy(() => import("./pages/CulturePage.jsx"));
 const ShahnamehPage = lazy(() => import("./pages/ShahnamehPage.jsx"));
+const AlphabetPage = lazy(() => import("./pages/AlphabetPage.jsx"));
+const TodayPage = lazy(() => import("./pages/TodayPage.jsx"));
+const PoetQuizPage = lazy(() => import("./pages/PoetQuizPage.jsx"));
+const CuisinePage = lazy(() => import("./pages/CuisinePage.jsx"));
+const RecipePage = lazy(() => import("./pages/RecipePage.jsx"));
+const InstrumentsPage = lazy(() => import("./pages/InstrumentsPage.jsx"));
+const CeremoniesPage = lazy(() => import("./pages/CeremoniesPage.jsx"));
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars.example";
@@ -45,9 +54,14 @@ export default function App({ pageId: initialPageId }) {
     const stored = Number(readPreference("pars-font-size", "16"));
     return Number.isInteger(stored) && stored >= 16 && stored <= 20 ? stored : 16;
   });
+  const [seasonOverride, setSeasonOverride] = useState(readSeasonOverride);
+  const [seasonSaveError, setSeasonSaveError] = useState(false);
+  const [currentDate, setCurrentDate] = useState(() => new Date());
   const isEnglish = language === "en";
+  const activeSeason = seasonOverride === "auto" ? getSeasonForDate(currentDate) : seasonOverride;
   const page = pages.find((item) => item.id === pageId);
-  const resolvedPageId = page || ["home", "news-article"].includes(pageId) ? pageId : "not-found";
+  const recipe = pageId === "recipe" ? recipes.find((item) => item.id === new URLSearchParams(window.location.search).get("id")) : null;
+  const resolvedPageId = page || ["home", "news-article"].includes(pageId) || recipe ? pageId : "not-found";
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -55,11 +69,17 @@ export default function App({ pageId: initialPageId }) {
     document.body.lang = language;
     document.body.dir = isEnglish ? "ltr" : "rtl";
     document.body.classList.toggle("dark-mode", theme === "dark");
+    document.body.dataset.season = activeSeason;
     document.documentElement.style.setProperty("--site-font-size", `${fontSize}px`);
     writePreference("pars-language", language);
     writePreference("pars-theme", theme);
     writePreference("pars-font-size", String(fontSize));
-  }, [language, theme, isEnglish, fontSize]);
+  }, [language, theme, isEnglish, fontSize, activeSeason]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCurrentDate(new Date()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const titleMeta = document.querySelector('meta[property="og:title"]');
@@ -68,8 +88,8 @@ export default function App({ pageId: initialPageId }) {
     const canonical = document.querySelector('link[rel="canonical"]');
     const socialUrl = document.querySelector('meta[property="og:url"]');
     const socialLocale = document.querySelector('meta[property="og:locale"]');
-    const articleId = pageId === "news-article" ? new URLSearchParams(window.location.search).get("id") : null;
-    const canonicalUrl = `${canonicalBase}${window.location.pathname}${articleId ? `?id=${encodeURIComponent(articleId)}` : ""}`;
+    const queryId = ["news-article", "recipe"].includes(pageId) ? new URLSearchParams(window.location.search).get("id") : null;
+    const canonicalUrl = `${canonicalBase}${window.location.pathname}${queryId ? `?id=${encodeURIComponent(queryId)}` : ""}`;
     if (canonical) {
       canonical.href = canonicalUrl;
     }
@@ -79,7 +99,10 @@ export default function App({ pageId: initialPageId }) {
     const pageData = page || (pageId === "home" ? null : notFoundPage);
     let title;
     let summary;
-    if (pageId === "home") {
+    if (pageId === "recipe" && recipe) {
+      title = `${recipe.name[language]} | Pars`;
+      summary = recipe.historyNote[language];
+    } else if (pageId === "home") {
       title = isEnglish ? "Pars | Iran, a land of a thousand stories" : "پارس | ایران، سرزمین هزار و یک روایت";
       summary = isEnglish
         ? "Stories of Iran, a bridge to the world; explore Iranian culture and history with Pars."
@@ -92,23 +115,35 @@ export default function App({ pageId: initialPageId }) {
     if (description) description.content = summary;
     if (titleMeta) titleMeta.content = title;
     if (descriptionMeta) descriptionMeta.content = summary;
-  }, [isEnglish, page, pageId]);
+  }, [isEnglish, page, pageId, recipe]);
 
   function toggleTheme() {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
 
+  function changeSeason(value) {
+    setSeasonOverride(value);
+    setSeasonSaveError(!saveSeasonOverride(value));
+  }
+
   let content;
-  if (pageId === "home") content = <HomePage language={language} />;
+  if (pageId === "home") content = <HomePage language={language} season={activeSeason} />;
   else if (pageId === "map") content = <MapPage language={language} />;
   else if (pageId === "hafez") content = <HafezPage language={language} />;
   else if (pageId === "name") content = <NamePage language={language} />;
   else if (pageId === "pattern") content = <PatternPage language={language} />;
   else if (pageId === "haftsin") content = <HaftsinPage language={language} />;
   else if (pageId === "quiz") content = <QuizPage language={language} />;
+  else if (pageId === "poet-quiz") content = <PoetQuizPage language={language} />;
+  else if (pageId === "cuisine") content = <CuisinePage language={language} />;
+  else if (pageId === "recipe") content = <RecipePage language={language} recipeId={new URLSearchParams(window.location.search).get("id")} />;
+  else if (pageId === "instruments") content = <InstrumentsPage language={language} />;
+  else if (pageId === "ceremonies") content = <CeremoniesPage language={language} />;
   else if (pageId === "shahnameh") content = <ShahnamehPage language={language} />;
+  else if (pageId === "alphabet") content = <AlphabetPage language={language} />;
+  else if (pageId === "today") content = <TodayPage language={language} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
-  else if (pageId === "culture" || ["poetry", "music", "cuisine", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
+  else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={notFoundPage} language={language} pageId="not-found" />;
 
@@ -117,11 +152,10 @@ export default function App({ pageId: initialPageId }) {
       <a className="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "رفتن به محتوای اصلی"}</a>
       <SiteHeader language={language} setLanguage={setLanguage} theme={theme} toggleTheme={toggleTheme} fontSize={fontSize} setFontSize={setFontSize} pageId={resolvedPageId} />
       <main id="main-content">
-        <ReadAloudControls language={language} pageId={resolvedPageId} />
         <Suspense fallback={<p className="route-loading" role="status">{isEnglish ? "Loading page…" : "در حال بارگذاری صفحه…"}</p>}>{content}</Suspense>
         <PageFeedback language={language} pageId={resolvedPageId} />
       </main>
-      <SiteFooter language={language} pageId={resolvedPageId} />
+      <SiteFooter language={language} pageId={resolvedPageId} seasonOverride={seasonOverride} onSeasonChange={changeSeason} seasonSaveError={seasonSaveError} />
     </>
   );
 }
