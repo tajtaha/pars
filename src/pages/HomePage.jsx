@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { pages, pageHref, pageTitle } from "../data/pages.js";
+import { LatestNews } from "./NewsPage.jsx";
 
 const localImages = import.meta.glob("../../img/*.jpg", {
   eager: true,
@@ -177,7 +178,6 @@ export default function HomePage({ language }) {
             <div className="era-progress" aria-label={isEnglish ? "Journey through time" : "سفر در زمان"}>
               <span className="progress-label">{isEnglish ? "Journey through time" : "سفر در زمان"}</span>
               <div className="progress-track"><span style={{ width: `${((activeEra + 1) / eraData.length) * 100}%` }} /></div>
-              <span>{Math.round(((activeEra + 1) / eraData.length) * 100)}%</span>
             </div>
           </div>
         </div>
@@ -185,6 +185,7 @@ export default function HomePage({ language }) {
           {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en}><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
         </div>
       </section>
+      <LatestNews language={language} />
       <section className="closing section-wrap">
         <p className="section-kicker">{isEnglish ? "The story continues" : "روایت ادامه دارد"}</p>
         <h2>{isEnglish ? <>Which path will <em>you choose?</em></> : <>کدام مسیر را <em>انتخاب می‌کنی؟</em></>}</h2>

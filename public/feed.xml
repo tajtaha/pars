@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Pars — News &amp; Stories</title>
+  <link>http://localhost:5173/pages/news.html</link>
+  <description>Sample cultural and heritage posts from Pars. Replace sample posts with verified content.</description>
+  <language>en</language>
+  <lastBuildDate>Fri, 04 Dec 2026 09:21:57 GMT</lastBuildDate>
+  <item>
+    <title>Nowruz: A season of renewal and reunion</title>
+    <link>http://localhost:5173/pages/news-article.html?id=nowruz-sample</link>
+    <guid isPermaLink="false">pars-news-nowruz-sample</guid>
+    <pubDate>Thu, 20 Mar 2025 09:00:00 GMT</pubDate>
+    <description>SAMPLE — replace with real content. A sample introduction to Nowruz and the many ways families and communities mark the season.</description>
+    <category>traditions</category>
+  </item>
+  <item>
+    <title>Yalda Night: Gathering on the winter solstice</title>
+    <link>http://localhost:5173/pages/news-article.html?id=yalda-sample</link>
+    <guid isPermaLink="false">pars-news-yalda-sample</guid>
+    <pubDate>Sat, 21 Dec 2024 09:00:00 GMT</pubDate>
+    <description>SAMPLE — replace with real content. A sample note on Yalda gatherings and their links to family and oral traditions.</description>
+    <category>traditions</category>
+  </item>
+  <item>
+    <title>Ferdowsi and the Shahnameh: A sample note</title>
+    <link>http://localhost:5173/pages/news-article.html?id=ferdowsi-day-sample</link>
+    <guid isPermaLink="false">pars-news-ferdowsi-day-sample</guid>
+    <pubDate>Thu, 15 May 2025 09:00:00 GMT</pubDate>
+    <description>SAMPLE — replace with real content. A sample post for the news section about Ferdowsi and the Shahnameh in Persian literature.</description>
+    <category>literature</category>
+  </item>
+  <item>
+    <title>Reading Hafez on an autumn day</title>
+    <link>http://localhost:5173/pages/news-article.html?id=hafez-day-sample</link>
+    <guid isPermaLink="false">pars-news-hafez-day-sample</guid>
+    <pubDate>Sun, 12 Oct 2025 09:00:00 GMT</pubDate>
+    <description>SAMPLE — replace with real content. A sample article about reading Hafez&apos;s ghazals and poetry at cultural gatherings.</description>
+    <category>literature</category>
+  </item>
+  <item>
+    <title>Cultural heritage: care and understanding</title>
+    <link>http://localhost:5173/pages/news-article.html?id=heritage-sample</link>
+    <guid isPermaLink="false">pars-news-heritage-sample</guid>
+    <pubDate>Sat, 27 Sep 2025 09:00:00 GMT</pubDate>
+    <description>SAMPLE — replace with real content. A sample note on presenting historic places carefully and linking information to sources.</description>
+    <category>heritage</category>
+  </item>
+</channel>
+</rss>

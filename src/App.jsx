@@ -9,6 +9,9 @@ import HafezPage from "./pages/HafezPage.jsx";
 import NamePage from "./pages/NamePage.jsx";
 import PatternPage from "./pages/PatternPage.jsx";
 import HaftsinPage from "./pages/HaftsinPage.jsx";
+import QuizPage from "./pages/QuizPage.jsx";
+import NewsPage from "./pages/NewsPage.jsx";
+import CulturePage from "./pages/CulturePage.jsx";
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 
@@ -73,6 +76,9 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "name") content = <NamePage language={language} />;
   else if (pageId === "pattern") content = <PatternPage language={language} />;
   else if (pageId === "haftsin") content = <HaftsinPage language={language} />;
+  else if (pageId === "quiz") content = <QuizPage language={language} />;
+  else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
+  else if (pageId === "culture" || ["poetry", "music", "cuisine", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={pages.find((item) => item.id === "sitemap")} language={language} pageId="sitemap" />;
 

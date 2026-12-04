@@ -1,0 +1,137 @@
+import React, { useEffect, useRef, useState } from "react";
+import { cultureTopics } from "../../js/data/culture.js";
+import PageHero from "../components/PageHero.jsx";
+import "../../css/culture.css";
+
+const localImages = import.meta.glob("../../img/*.{jpg,svg}", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
+const labels = {
+  fa: {
+    title: "فرهنگ و هنر", intro: "از شعر و موسیقی تا معماری، خوراک، جشن‌ها و هنرهای دستی را کاوش کن.",
+    introHeading: "روایت‌هایی از زندگی فرهنگی", sections: "بخش‌ها",
+    gallery: "گالری نمونه", imageNote: "نمونه تصویر؛ شرح و ارتباط آن را بررسی کنید.",
+    didYouKnow: "آیا می‌دانستی؟", miniQuiz: "آزمون کوتاه این موضوع",
+    references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی"
+  },
+  en: {
+    title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
+    introHeading: "Stories of cultural life", sections: "Explore a topic",
+    gallery: "Sample gallery", imageNote: "Sample image; verify its caption and relevance.",
+    didYouKnow: "Did you know?", miniQuiz: "Take a short quiz on this topic",
+    references: "References", close: "Close image", previous: "Previous image", next: "Next image"
+  }
+};
+
+function imageUrl(file) {
+  return localImages[`../../img/${file}`] || `../img/${file}`;
+}
+
+export default function CulturePage({ language, pageId }) {
+  const isEnglish = language === "en";
+  const text = labels[language];
+  const topic = cultureTopics.find((item) => item.id === pageId);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const dialogRef = useRef(null);
+  const lastTrigger = useRef(null);
+  const hub = pageId === "culture" || !topic;
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    dialogRef.current?.focus();
+    function handleKey(event) {
+      if (event.key === "Escape") setLightboxIndex(null);
+      if (event.key === "ArrowRight") setLightboxIndex((index) => (index + 1) % topic.gallery.length);
+      if (event.key === "ArrowLeft") setLightboxIndex((index) => (index - 1 + topic.gallery.length) % topic.gallery.length);
+      if (event.key === "Tab") {
+        const controls = dialogRef.current?.querySelectorAll("button:not([disabled])");
+        if (!controls?.length) return;
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+    document.addEventListener("keydown", handleKey);
+    return () => document.removeEventListener("keydown", handleKey);
+  }, [lightboxIndex, topic]);
+
+  useEffect(() => {
+    if (lightboxIndex === null) lastTrigger.current?.focus();
+  }, [lightboxIndex]);
+
+  const title = hub ? text.title : topic.title[language];
+  const description = hub ? text.intro : topic.intro[language];
+
+  return (
+    <>
+      <PageHero language={language} pageId={pageId} title={title} description={description} />
+      {hub
+        ? <section className="culture-hub">
+          <div className="culture-hub-intro"><p className="section-kicker">{isEnglish ? "A living heritage" : "میراثی زنده"}</p><h2>{text.introHeading}</h2><p>{text.intro}</p></div>
+          <div className="culture-topic-grid">
+            {cultureTopics.map((item, index) => (
+              <a className="culture-topic-card" key={item.id} href={`./${item.id}.html`}>
+                <span className="culture-topic-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{item.title[language]}</h3>
+                <p>{item.intro[language]}</p>
+                <span className="culture-topic-link">{isEnglish ? "Explore topic" : "کاوش این موضوع"} ↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+        : <article className="culture-article">
+          <section aria-labelledby="culture-sections-title">
+            <h2 id="culture-sections-title">{text.sections}</h2>
+            <div className="culture-sections">
+              {topic.sections.map((section) => <section key={section.title.en}><h3>{section.title[language]}</h3><p>{section.text[language]}</p></section>)}
+            </div>
+          </section>
+          <section className="culture-gallery" aria-labelledby="culture-gallery-title">
+            <h2 id="culture-gallery-title">{text.gallery}</h2>
+            <p className="culture-image-note">{text.imageNote}</p>
+            <div className="culture-gallery-grid">
+              {topic.gallery.map((image, index) => (
+                <figure key={image.image + image.source}>
+                  <button type="button" className="culture-gallery-trigger" aria-label={`${isEnglish ? "Enlarge" : "بزرگ‌نمایی"}: ${image.alt[language]}`} onClick={(event) => {
+                    lastTrigger.current = event.currentTarget;
+                    setLightboxIndex(index);
+                  }}>
+                    <img src={imageUrl(image.image)} alt={image.alt[language]} loading="lazy" />
+                  </button>
+                  <figcaption>{image.caption[language]} <a href={image.source} target="_blank" rel="noreferrer">{image.credit}</a></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+          <aside className="culture-fact"><h2>{text.didYouKnow}</h2><p>{topic.didYouKnow[language]}</p></aside>
+          <a className="culture-quiz-link" href={`./quiz.html?topic=${encodeURIComponent(topic.quizTopic)}`}>{text.miniQuiz} ↗</a>
+          <section className="culture-references" aria-labelledby="culture-references-title">
+            <h2 id="culture-references-title">{text.references}</h2>
+            <ol>{topic.references.map((reference, index) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">[{index + 1}] {reference.label} ↗</a></li>)}</ol>
+          </section>
+          {lightboxIndex !== null && (
+            <div className="culture-lightbox" role="dialog" aria-modal="true" aria-label={text.gallery} tabIndex={-1} ref={dialogRef} onClick={(event) => {
+              if (event.target === event.currentTarget) setLightboxIndex(null);
+            }}>
+              <button className="culture-lightbox-close" type="button" onClick={() => setLightboxIndex(null)} aria-label={text.close}>×</button>
+              <button className="culture-lightbox-previous" type="button" onClick={() => setLightboxIndex((index) => (index - 1 + topic.gallery.length) % topic.gallery.length)} aria-label={text.previous}>‹</button>
+              <figure>
+                <img src={imageUrl(topic.gallery[lightboxIndex].image)} alt={topic.gallery[lightboxIndex].alt[language]} />
+                <figcaption>{topic.gallery[lightboxIndex].caption[language]} · {topic.gallery[lightboxIndex].credit}</figcaption>
+              </figure>
+              <button className="culture-lightbox-next" type="button" onClick={() => setLightboxIndex((index) => (index + 1) % topic.gallery.length)} aria-label={text.next}>›</button>
+            </div>
+          )}
+        </article>}
+    </>
+  );
+}

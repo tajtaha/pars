@@ -4,19 +4,27 @@ import PageHero from "../components/PageHero.jsx";
 const fonts = ["Noto Nastaliq Urdu", "Aref Ruqaa", "Reem Kufi", "Lalezar", "Amiri"];
 const letters = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئ".split("");
 const persianLetters = /[\u0621-\u063A\u0641-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
+const latinLetters = /[a-z]/i;
+const transliteration = {
+  kh: "خ", sh: "ش", ch: "چ", zh: "ژ", gh: "غ", ph: "ف", th: "ث",
+  aa: "ا", ee: "ی", oo: "و", ou: "و", a: "ا", b: "ب", d: "د", e: "ی",
+  f: "ف", g: "گ", h: "ه", i: "ی", j: "ج", k: "ک", l: "ل", m: "م",
+  n: "ن", o: "و", p: "پ", q: "ق", r: "ر", s: "س", t: "ت", u: "و",
+  v: "و", w: "و", x: "کس", y: "ی", z: "ز"
+};
 const textColors = ["#143b3c", "#092d2d", "#805711", "#3a8986", "#174f66"];
 const backgroundColors = ["#f7f5ef", "#efc477", "#123d3b", "#174f66", "#fffefa"];
 
 const copy = {
   fa: {
     title: "نامت به فارسی", intro: "نامت را بنویس و آن را در چند سبک خوش‌نویسی ببین.",
-    help: "نام را با صفحه‌کلید فارسی دستگاه وارد کن؛ اگر این صفحه‌کلید در دسترس نیست، نویسه‌ها را از صفحه‌کلید فارسی زیر انتخاب کن.",
-    field: "نام فارسی", placeholder: "نامت را اینجا بنویس", keyboard: "صفحه‌کلید فارسی درون سایت",
+    help: "نام را به فارسی یا انگلیسی بنویس. تبدیل انگلیسی به فارسی تقریبی است؛ می‌توانی نویسه‌های خروجی را با صفحه‌کلید زیر اصلاح کنی.",
+    field: "نام فارسی یا انگلیسی", placeholder: "نامت را اینجا بنویس", keyboard: "صفحه‌کلید فارسی برای اصلاح نام",
     backspace: "پاک‌کردن نویسهٔ پیشین", space: "فاصله", clear: "پاک‌کردن همه",
     font: "سبک نوشتار", textColor: "رنگ نوشته", background: "رنگ پس‌زمینه", size: "اندازه نوشته",
     border: "افزودن حاشیه هندسی", preview: "پیش‌نمایش خوش‌نویسی", download: "دریافت تصویر PNG",
-    empty: "نام فارسی‌ات را وارد کن تا نقش خوش‌نویسی ساخته شود.",
-    invalid: "لطفاً دست‌کم یک حرف فارسی وارد کن؛ می‌توانی از صفحه‌کلید فارسی درون سایت استفاده کنی.",
+    empty: "نامت را به فارسی یا انگلیسی وارد کن تا نقش خوش‌نویسی ساخته شود.",
+    invalid: "لطفاً دست‌کم یک حرف فارسی یا انگلیسی وارد کن.",
     updated: "پیش‌نمایش به‌روز شد.", downloadReady: "تصویر PNG آماده شد؛ دریافت باید آغاز شود.",
     downloadError: "ساخت تصویر ممکن نشد؛ دوباره تلاش کن.", visualNote: "این بوم یک تفسیر گرافیکی است، نه نمونهٔ خطاطی حرفه‌ای.",
     palette: ["سبز فیروزه‌ای", "سبز تیره", "طلایی زعفرانی", "فیروزه‌ای روشن", "لاجوردی"],
@@ -24,13 +32,13 @@ const copy = {
   },
   en: {
     title: "Write Your Name in Persian", intro: "Enter your name and preview it in calligraphic styles.",
-    help: "Use a Persian keyboard on your device, or choose letters from the on-screen Persian keyboard below.",
-    field: "Persian name", placeholder: "Write your name here", keyboard: "On-screen Persian keyboard",
+    help: "Enter your name in Persian or English. English-to-Persian spelling is approximate; use the on-screen keyboard to refine it.",
+    field: "Your name in Persian or English", placeholder: "Write your name here", keyboard: "Persian keyboard for editing the result",
     backspace: "Delete previous character", space: "Space", clear: "Clear all",
     font: "Calligraphic style", textColor: "Text color", background: "Background color", size: "Text size",
     border: "Add geometric border", preview: "Calligraphy preview", download: "Download PNG",
-    empty: "Enter your Persian name to create a calligraphic design.",
-    invalid: "Please include at least one Persian letter, or use the on-screen Persian keyboard.",
+    empty: "Enter your name in Persian or English to create a lettering design.",
+    invalid: "Please include at least one Persian or English letter.",
     updated: "Preview updated.", downloadReady: "PNG is ready; your download should begin.",
     downloadError: "Could not create the image. Please try again.", visualNote: "This is a graphic interpretation, not professional calligraphy.",
     palette: ["Teal", "Deep green", "Saffron gold", "Turquoise", "Lapis blue"],
@@ -49,6 +57,28 @@ function starPath(context, cx, cy, outer, inner, points) {
     else context.lineTo(x, y);
   }
   context.closePath();
+}
+
+function transliterateToPersian(value) {
+  return value.replace(/[a-z]+/gi, (word) => {
+    let result = "";
+    for (let index = 0; index < word.length;) {
+      const pair = word.slice(index, index + 2).toLowerCase();
+      if (transliteration[pair]) {
+        result += transliteration[pair];
+        index += 2;
+        continue;
+      }
+      const letter = word[index].toLowerCase();
+      if (letter === "c") {
+        result += /[eiy]/i.test(word[index + 1] || "") ? "س" : "ک";
+      } else {
+        result += transliteration[letter] || letter;
+      }
+      index += 1;
+    }
+    return result;
+  });
 }
 
 function drawNameCard(canvas, name, settings, words) {
@@ -133,7 +163,7 @@ function drawNameCard(canvas, name, settings, words) {
   context.globalAlpha = 1;
 
   context.fillStyle = ornament;
-  context.direction = "rtl";
+  context.direction = persianLetters.test(name) ? "rtl" : "ltr";
   context.textAlign = "center";
   context.textBaseline = "middle";
   let size = settings.size;
@@ -166,7 +196,8 @@ export default function NamePage({ language }) {
   const [status, setStatus] = useState("");
   const inputRef = useRef(null);
   const canvasRef = useRef(null);
-  const valid = persianLetters.test(name.trim());
+  const valid = persianLetters.test(name.trim()) || latinLetters.test(name.trim());
+  const renderedName = persianLetters.test(name) ? name.trim() : transliterateToPersian(name.trim());
   const settings = { font, textColor, background, size, border };
   const words = {
     empty: text.empty,
@@ -179,24 +210,24 @@ export default function NamePage({ language }) {
       const currentName = name.trim();
       if (currentName && valid) {
         try {
-          await document.fonts.load(`${size}px "${font}"`, currentName);
+          await document.fonts.load(`${size}px "${font}"`, renderedName);
           await document.fonts.ready;
         } catch (error) {
           console.error(`Could not load the ${font} font.`, error);
         }
       }
       if (cancelled || !canvasRef.current) return;
-      const drawn = drawNameCard(canvasRef.current, valid ? currentName : "", settings, words);
+      const drawn = drawNameCard(canvasRef.current, valid ? renderedName : "", settings, words);
       if (!drawn) {
         setStatus(text.downloadError);
         return;
       }
-      canvasRef.current.setAttribute("aria-label", valid ? `${text.preview}: ${currentName}, ${font}` : text.empty);
+      canvasRef.current.setAttribute("aria-label", valid ? `${text.preview}: ${renderedName}, ${font}` : text.empty);
       setStatus(valid ? text.updated : currentName ? text.invalid : "");
     }
     draw();
     return () => { cancelled = true; };
-  }, [name, font, textColor, background, size, border, language, valid, text]);
+  }, [name, renderedName, font, textColor, background, size, border, language, valid, text]);
 
   function insertText(value) {
     const input = inputRef.current;
@@ -230,10 +261,10 @@ export default function NamePage({ language }) {
   async function downloadImage() {
     if (!valid) return;
     try {
-      await document.fonts.load(`${size}px "${font}"`, name.trim());
+      await document.fonts.load(`${size}px "${font}"`, renderedName);
       await document.fonts.ready;
       const canvas = document.createElement("canvas");
-      const created = drawNameCard(canvas, name.trim(), settings, words);
+      const created = drawNameCard(canvas, renderedName, settings, words);
       if (!created) throw new Error("Canvas rendering is unavailable.");
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (!blob) throw new Error("Canvas PNG export returned no image.");
@@ -264,7 +295,7 @@ export default function NamePage({ language }) {
           <section className="name-preview" aria-labelledby="preview-heading">
             <h3 id="preview-heading">{text.preview}</h3>
             <div className="name-canvas-wrap"><canvas className="name-canvas" id="name-canvas" ref={canvasRef} width="1600" height="900" role="img" aria-label={text.empty} /></div>
-            <p className="name-preview-caption">{valid ? name.trim() : text.visualNote}</p>
+            <p className="name-preview-caption">{valid ? renderedName : text.visualNote}</p>
             <p className="name-status" role="status" aria-live="polite">{status}</p>
             <button className="name-download" type="button" onClick={downloadImage} disabled={!valid}>{text.download}</button>
             <p className="name-preview-note">{text.visualNote} · {font}</p>
@@ -272,7 +303,7 @@ export default function NamePage({ language }) {
           <section className="name-controls" aria-label={text.field}>
             <div className="name-field">
               <label htmlFor="name-input">{text.field}</label>
-              <input ref={inputRef} className="name-input" id="name-input" type="text" maxLength={20} autoComplete="off" spellCheck="false" dir="rtl" lang="fa" aria-invalid={Boolean(name.trim()) && !valid} aria-describedby="name-error" placeholder={text.placeholder} value={name} onChange={(event) => setName(event.target.value)} />
+              <input ref={inputRef} className="name-input" id="name-input" type="text" maxLength={20} autoComplete="off" spellCheck="false" dir="auto" aria-invalid={Boolean(name.trim()) && !valid} aria-describedby="name-error" placeholder={text.placeholder} value={name} onChange={(event) => setName(event.target.value)} />
             </div>
             <p className="name-error" id="name-error" role="alert">{name.trim() && !valid ? text.invalid : ""}</p>
             <fieldset className="name-keyboard-field">

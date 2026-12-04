@@ -18,11 +18,15 @@ const translations = {
     allEras: "همه دوره‌ها", allCategories: "همه دسته‌ها", reset: "بازنشانی نمای نقشه", count: "مکان",
     list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
     mapError: "نقشه بارگذاری نشد. اتصال اینترنت و دسترسی به سرویس نقشه را بررسی کن.",
-    details: "جزئیات مکان", description: "درباره مکان", gallery: "مقایسه دو تصویر واقعی از مکان",
-    first: "نمای اول", second: "نمای دوم", slider: "نمایش بخشی از تصویر اول",
-    photoCredit: "اعتبار تصویر", sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+    details: "جزئیات مکان", description: "درباره مکان", gallery: "تصاویر مکان",
+    photoCredit: "اعتبار تصویر",     sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+    loadMore: "بارگذاری مکان‌های تکمیلی از ویکی‌داده",     loadingMore: "در حال دریافت مکان‌ها از منابع عمومی…",
+    loadedMore: (count) => `${new Intl.NumberFormat("fa-IR").format(count)} مکان تکمیلی بارگذاری شد.`,
+    partialMore: (count) => `${new Intl.NumberFormat("fa-IR").format(count)} مکان بارگذاری شد؛ برخی دسته‌ها در دسترس نبودند.`,
+    moreError: "دریافت مکان‌های تکمیلی ممکن نشد. داده‌های ویکی‌داده فعلاً در دسترس نیستند.",
+    noPhotos: "برای این رکورد عکس دارای منبع در دسترس نیست.", unknownEra: "نامشخص",
     categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
-    eras: { achaemenid: "هخامنشی", elamite: "ایلامی", sasanian: "ساسانی", islamic: "دوره اسلامی", safavid: "صفوی", qajar: "قاجار" }
+    eras: { achaemenid: "هخامنشی", elamite: "ایلامی", sasanian: "ساسانی", islamic: "دوره اسلامی", safavid: "صفوی", qajar: "قاجار", unknown: "نامشخص" }
   },
   en: {
     title: "Iran's Heritage Map", intro: "Explore historic places. Filter by era or category, or search for a place by name.",
@@ -31,11 +35,15 @@ const translations = {
     allEras: "All eras", allCategories: "All categories", reset: "Reset map view", count: "sites",
     list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
     mapError: "The map could not load. Check your internet connection and access to the map service.",
-    details: "Place details", description: "About this place", gallery: "Compare two site photographs",
-    first: "View one", second: "View two", slider: "Reveal the first site photograph",
-    photoCredit: "Photo credit", sources: "Sources", zoom: "Zoom to site", close: "Close details",
+    details: "Place details", description: "About this place", gallery: "Site photographs",
+    photoCredit: "Photo credit",     sources: "Sources", zoom: "Zoom to site", close: "Close details",
+    loadMore: "Load more places from Wikidata", loadingMore: "Loading public place data…",
+    loadedMore: (count) => `${count} additional places loaded.`,
+    partialMore: (count) => `${count} places loaded; some Wikidata categories were unavailable.`,
+    moreError: "Additional locations could not be loaded. Wikidata is unavailable right now.",
+    noPhotos: "No sourced photograph is available for this record.", unknownEra: "Unspecified",
     categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
-    eras: { achaemenid: "Achaemenid", elamite: "Elamite", sasanian: "Sasanian", islamic: "Islamic era", safavid: "Safavid", qajar: "Qajar" }
+    eras: { achaemenid: "Achaemenid", elamite: "Elamite", sasanian: "Sasanian", islamic: "Islamic era", safavid: "Safavid", qajar: "Qajar", unknown: "Unspecified" }
   }
 };
 
@@ -44,8 +52,18 @@ const categoryColors = { palace: "#b9822d", tomb: "#3e6cb1", city: "#27847d", mo
 const sourceLabelsFa = {
   "UNESCO World Heritage Centre": "مرکز میراث جهانی یونسکو",
   "Encyclopaedia Iranica — Hafez": "دانشنامهٔ ایرانیکا — حافظ",
-  "Encyclopaedia Iranica — Ferdowsi": "دانشنامهٔ ایرانیکا — فردوسی"
+  "Encyclopaedia Iranica — Ferdowsi": "دانشنامهٔ ایرانیکا — فردوسی",
+  Wikidata: "ویکی‌داده"
 };
+const wikidataTypes = ["Q839954", "Q9259", "Q684740", "Q33506", "Q16560"];
+
+function wikidataQuery(typeId) {
+  return `SELECT DISTINCT ?item ?itemLabel ?coord ?type WHERE {
+    ?item wdt:P17 wd:Q794; wdt:P625 ?coord; wdt:P31 wd:${typeId}.
+    BIND(wd:${typeId} AS ?type)
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "fa,en". }
+  } LIMIT 100`;
+}
 
 export default function MapPage({ language }) {
   const text = translations[language];
@@ -60,17 +78,21 @@ export default function MapPage({ language }) {
   const [selectedId, setSelectedId] = useState(null);
   const [mapError, setMapError] = useState(false);
   const [mapReady, setMapReady] = useState(false);
+  const [communityPlaces, setCommunityPlaces] = useState([]);
+  const [communityState, setCommunityState] = useState("idle");
+  const communityRequestStarted = useRef(false);
+  const allSites = useMemo(() => [...sites, ...communityPlaces], [communityPlaces]);
 
   const filteredSites = useMemo(() => {
     const query = search.trim().toLocaleLowerCase(language);
-    return sites.filter((site) => {
+    return allSites.filter((site) => {
       const byEra = era === "all" || site.era === era;
       const byCategory = category === "all" || site.category === category;
       const byName = !query || `${site.name.fa} ${site.name.en}`.toLocaleLowerCase(language).includes(query);
       return byEra && byCategory && byName;
     });
-  }, [category, era, language, search]);
-  const selectedSite = sites.find((site) => site.id === selectedId && filteredSites.some((visible) => visible.id === site.id));
+  }, [allSites, category, era, language, search]);
+  const selectedSite = allSites.find((site) => site.id === selectedId && filteredSites.some((visible) => visible.id === site.id));
   const photoUrl = (path) => localImages[`../../img/${path.split("/").pop()}`] || path;
 
   useEffect(() => {
@@ -154,6 +176,84 @@ export default function MapPage({ language }) {
     if (mapRef.current) mapRef.current.setView(defaultView.center, defaultView.zoom);
   }
 
+  async function loadCommunityPlaces() {
+    if (communityRequestStarted.current || communityPlaces.length) return;
+    communityRequestStarted.current = true;
+    setCommunityState("loading");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 90000);
+    try {
+      const responses = [];
+      for (const typeId of wikidataTypes) {
+        try {
+          const query = encodeURIComponent(wikidataQuery(typeId));
+          const response = await fetch(`https://query.wikidata.org/sparql?query=${query}&format=json`, {
+            headers: { Accept: "application/sparql-results+json" },
+            signal: controller.signal
+          });
+          if (!response.ok) throw new Error(`Wikidata query for ${typeId} failed: ${response.status}`);
+          const data = await response.json();
+          if (!Array.isArray(data.results?.bindings)) throw new Error(`Wikidata returned no results for ${typeId}.`);
+          responses.push({ status: "fulfilled", value: data.results.bindings });
+        } catch (reason) {
+          responses.push({ status: "rejected", reason });
+        }
+        if (controller.signal.aborted) break;
+        if (typeId !== wikidataTypes[wikidataTypes.length - 1]) {
+          await new Promise((resolve) => window.setTimeout(resolve, 900));
+        }
+      }
+      const failedRequests = responses.filter((result) => result.status === "rejected");
+      failedRequests.forEach((result) => console.warn("A Wikidata heritage category could not be loaded.", result.reason));
+      const bindings = responses
+        .filter((result) => result.status === "fulfilled")
+        .flatMap((result) => result.value);
+      if (bindings.length === 0) throw new Error("Wikidata returned no heritage-place records.");
+      const curatedCoordinates = sites.map((site) => site.coordinates);
+      const loaded = bindings.flatMap((binding) => {
+        const entityUrl = binding.item?.value;
+        const point = binding.coord?.value?.match(/^Point\(([-\d.]+)\s+([-\d.]+)\)$/);
+        const label = binding.itemLabel?.value;
+        if (!entityUrl || !point || !label) return [];
+        const longitude = Number(point[1]);
+        const latitude = Number(point[2]);
+        if (latitude < 25 || latitude > 40.5 || longitude < 44 || longitude > 63.5) return [];
+        if (curatedCoordinates.some(([lat, lon]) => Math.abs(lat - latitude) < .004 && Math.abs(lon - longitude) < .004)) return [];
+        const qid = entityUrl.split("/").pop();
+        const typeId = binding.type?.value?.split("/").pop();
+        const category = typeId === "Q684740" ? "palace" : "monument";
+        return [{
+          id: `wikidata-${qid}`,
+          name: { fa: label, en: label },
+          coordinates: [latitude, longitude],
+          era: "unknown",
+          category,
+          description: {
+            fa: "این رکورد مکان از ویکی‌داده آمده و توضیح تحریریه‌ای برای آن افزوده نشده است. برای بررسی نام و جزئیات، صفحه منبع را ببینید.",
+            en: "This place record comes from Wikidata and has no editorial description. Check its source page to verify the name and details."
+          },
+          images: [],
+          sources: [{ label: "Wikidata", url: entityUrl }],
+          needsVerification: true
+        }];
+      });
+      const unique = [...new Map(loaded.map((place) => [place.id, place])).values()];
+      setCommunityPlaces(unique);
+      setCommunityState(unique.length ? failedRequests.length ? "partial" : "loaded" : "empty");
+      communityRequestStarted.current = unique.length > 0;
+    } catch (error) {
+      console.warn("Could not load additional heritage locations from Wikidata.", error);
+      setCommunityState("error");
+      communityRequestStarted.current = false;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
+  useEffect(() => {
+    loadCommunityPlaces();
+  }, []);
+
   function zoomToSite(site) {
     if (mapRef.current) mapRef.current.flyTo(site.coordinates, 10, { duration: .6 });
   }
@@ -173,25 +273,25 @@ export default function MapPage({ language }) {
               {selectedSite && (
                 <>
                   <div className="detail-heading-row">
-                    <div><p className="detail-eyebrow">{text.eras[selectedSite.era]} · {text.categories[selectedSite.category]}</p><h2 id="detail-heading">{selectedSite.name[language]}</h2></div>
+                    <div>                    <p className="detail-eyebrow">{text.eras[selectedSite.era] || text.unknownEra} · {text.categories[selectedSite.category]}</p><h2 id="detail-heading">{selectedSite.name[language]}</h2></div>
                     <button className="detail-close" type="button" onClick={() => setSelectedId(null)} aria-label={text.close}>×</button>
                   </div>
                   <h3>{text.description}</h3>
                   <p className="site-description">{selectedSite.description[language]}</p>
                   <p className="verify-flag">{text.verify}</p>
-                  <fieldset className="site-comparison">
-                    <legend>{text.gallery}</legend>
-                    <div className="compare-frame" style={{ "--split": "50%" }}>
-                      <img className="compare-after" src={photoUrl(selectedSite.images[1].src)} alt={selectedSite.images[1].alt[language]} loading="lazy" />
-                      <img className="compare-before" src={photoUrl(selectedSite.images[0].src)} alt={selectedSite.images[0].alt[language]} loading="lazy" />
-                    </div>
-                    <div className="compare-controls">
-                      <span>{text.first}</span>
-                      <input className="compare-slider" type="range" min="0" max="100" defaultValue="50" aria-label={text.slider} onInput={(event) => event.currentTarget.closest("fieldset").querySelector(".compare-frame").style.setProperty("--split", `${event.currentTarget.value}%`)} />
-                      <span>{text.second}</span>
-                    </div>
-                  </fieldset>
-                  <div className="site-photo-credits"><strong>{text.photoCredit}:</strong>{selectedSite.images.map((image) => <a key={image.source} href={image.source} target="_blank" rel="noreferrer">{image.credit}</a>)}</div>
+                  {selectedSite.images.length
+                    ? <section className="site-gallery" aria-label={text.gallery}>
+                      <h3>{text.gallery}</h3>
+                      <div className="site-gallery-grid">
+                        {selectedSite.images.map((image) => (
+                          <figure key={image.source}>
+                            <img src={photoUrl(image.src)} alt={image.alt[language]} loading="lazy" />
+                            <figcaption><span>{text.photoCredit}:</span> <a href={image.source} target="_blank" rel="noreferrer">{image.credit}</a></figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </section>
+                    : <p className="map-no-photos">{text.noPhotos}</p>}
                   <div className="site-sources"><strong>{text.sources}:</strong>{selectedSite.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label : sourceLabelsFa[source.label] || source.label}</a>)}</div>
                   <button className="zoom-site" type="button" onClick={() => zoomToSite(selectedSite)} disabled={!mapRef.current}>{text.zoom}</button>
                 </>
@@ -202,6 +302,11 @@ export default function MapPage({ language }) {
               <input id="map-search" type="search" placeholder={text.placeholder} autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />
               <div className="map-filter-row"><label htmlFor="era-filter">{text.era}</label><select id="era-filter" value={era} onChange={(event) => setEra(event.target.value)}><option value="all">{text.allEras}</option>{Object.entries(text.eras).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></div>
               <div className="map-filter-row"><label htmlFor="category-filter">{text.category}</label><select id="category-filter" value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">{text.allCategories}</option>{Object.entries(text.categories).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></div>
+              <button className="map-reset map-load-community" type="button" onClick={loadCommunityPlaces} disabled={communityState === "loading" || communityPlaces.length > 0}>{communityState === "loading" ? text.loadingMore : text.loadMore}</button>
+              {communityState === "loaded" && <p className="map-community-status" role="status">{text.loadedMore(communityPlaces.length)}</p>}
+              {communityState === "partial" && <p className="map-community-error" role="alert">{text.partialMore(communityPlaces.length)}</p>}
+              {communityState === "empty" && <p className="map-community-error" role="status">{text.moreError}</p>}
+              {communityState === "error" && <p className="map-community-error" role="alert">{text.moreError}</p>}
               <button className="map-reset" type="button" onClick={resetView}>{text.reset}</button>
             </form>
             <div className="site-list-header"><h2>{text.list}</h2><output aria-live="polite">{isEnglish ? `${filteredSites.length} ${filteredSites.length === 1 ? "site" : "sites"}` : `${new Intl.NumberFormat("fa-IR").format(filteredSites.length)} ${text.count}`}</output></div>

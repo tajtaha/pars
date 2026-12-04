@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { haftsinItems } from "../../js/data/haftsin.js";
+import HaftsinObject from "../components/HaftsinObject.jsx";
 import PageHero from "../components/PageHero.jsx";
 
 const words = {
@@ -28,11 +29,6 @@ const words = {
 };
 
 const positions = Array.from({ length: 9 }, (_, index) => `slot-${index + 1}`);
-const icons = {
-  sabzeh: "🌱", samanu: "🥣", senjed: "🫒", sir: "🧄", sib: "🍎", somaq: "🫙", serkeh: "🍶",
-  mirror: "🪞", candles: "🕯️", eggs: "🥚", goldfish: "🐠", coins: "🪙", hyacinth: "🪻", poetry: "📖"
-};
-
 export default function HaftsinPage({ language }) {
   const text = words[language];
   const isEnglish = language === "en";
@@ -123,7 +119,7 @@ export default function HaftsinPage({ language }) {
                       {item ? (
                         <div className="haftsin-placed">
                           <button className="haftsin-placed-item" type="button" onClick={() => setDetailItem(item)} aria-label={`${itemName(item)} — ${text.meaning}`}>
-                            <span className="haftsin-item-icon" aria-hidden="true">{icons[item.id]}</span><span>{itemName(item)}</span>
+                            <HaftsinObject id={item.id} /><span>{itemName(item)}</span>
                           </button>
                           <button className="haftsin-remove" type="button" onClick={() => removeFrom(position)} aria-label={`${isEnglish ? "Remove" : "برداشتن"} ${itemName(item)}`}>×</button>
                         </div>
@@ -164,7 +160,7 @@ export default function HaftsinPage({ language }) {
                       setSelectedId(item.id);
                     }}
                   >
-                    <span className="haftsin-item-icon" aria-hidden="true">{icons[item.id]}</span><span>{itemName(item)}</span>{item.isS && <span className="haftsin-s-badge" aria-label={isEnglish ? "One of the seven S items" : "یکی از هفت‌سین"}>S</span>}
+                    <HaftsinObject id={item.id} /><span>{itemName(item)}</span>{item.isS && <span className="haftsin-s-badge" aria-label={isEnglish ? "One of the seven S items" : "یکی از هفت‌سین"}>S</span>}
                   </button>
                 ))}
               </div>
@@ -173,7 +169,7 @@ export default function HaftsinPage({ language }) {
               <h2>{text.meaning}</h2>
               {detailItem
                 ? <>
-                  <h3><span aria-hidden="true">{icons[detailItem.id]}</span> {itemName(detailItem)}</h3>
+                  <h3><HaftsinObject id={detailItem.id} /> {itemName(detailItem)}</h3>
                   <p>{detailItem.meaning[language]}</p>
                   {detailItem.needsVerification && <span className="haftsin-verify">{text.verify}</span>}
                   <a href={detailItem.source} target="_blank" rel="noreferrer">{text.source}: {isEnglish ? "Encyclopaedia Iranica" : "دانشنامهٔ ایرانیکا"} ↗</a>
