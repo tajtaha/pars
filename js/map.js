@@ -9,8 +9,8 @@
       allEras: "همه دوره‌ها", allCategories: "همه دسته‌ها", reset: "بازنشانی نمای نقشه", count: "مکان", listTitle: "فهرست مکان‌ها",
       empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران", mapError: "نقشه بارگذاری نشد. اتصال اینترنت و دسترسی به سرویس نقشه را بررسی کن.",
       details: "جزئیات مکان", choose: "برای دیدن جزئیات، یک مکان را از نقشه یا فهرست انتخاب کن.",
-      description: "درباره مکان", gallery: "مقایسه پیش و پس — جای‌نگهدار تصویر", before: "پیش از مرمت · جای‌نگهدار", after: "پس از مرمت · جای‌نگهدار",
-      slider: "مقایسه تصویر پیش و پس", placeholder: "جای‌نگهدار تصویر · عکس واقعی افزوده نشده", sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+      description: "درباره مکان", gallery: "مقایسه دو تصویر واقعی از مکان", viewOne: "نمای اول", viewTwo: "نمای دوم",
+      slider: "نمایش بخشی از تصویر اول", photoCredit: "اعتبار تصویر", sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
       verify: "نیازمند راستی‌آزمایی", categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
       eras: { achaemenid: "هخامنشی", elamite: "ایلامی", sasanian: "ساسانی", islamic: "دوره اسلامی", safavid: "صفوی", qajar: "قاجار" }
     },
@@ -20,8 +20,8 @@
       allEras: "All eras", allCategories: "All categories", reset: "Reset map view", count: "sites", listTitle: "Places",
       empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage", mapError: "The map could not load. Check your internet connection and access to the map service.",
       details: "Place details", choose: "Select a place on the map or in the list to see its details.",
-      description: "About this place", gallery: "Before / after comparison — image placeholders", before: "Before image · placeholder", after: "After image · placeholder",
-      slider: "Compare before and after images", placeholder: "Image placeholder · no photograph supplied", sources: "Sources", zoom: "Zoom to site", close: "Close details",
+      description: "About this place", gallery: "Compare two site photographs", viewOne: "View one", viewTwo: "View two",
+      slider: "Reveal the first site photograph", photoCredit: "Photo credit", sources: "Sources", zoom: "Zoom to site", close: "Close details",
       verify: "Needs verification", categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
       eras: { achaemenid: "Achaemenid", elamite: "Elamite", sasanian: "Sasanian", islamic: "Islamic era", safavid: "Safavid", qajar: "Qajar" }
     }
@@ -60,9 +60,9 @@
             <div class="map-frame">
               <div id="heritage-map" role="application" aria-label="${text.mapLabel}"></div>
             </div>
-            <section id="site-detail" class="site-detail" tabindex="-1" aria-live="polite" aria-labelledby="detail-heading" hidden></section>
           </section>
           <aside class="map-sidebar" aria-label="${text.listTitle}">
+            <section id="site-detail" class="site-detail" tabindex="-1" aria-live="polite" aria-labelledby="detail-heading" hidden></section>
             <form class="map-filters" id="map-filters">
               <label class="map-search-label" for="map-search">${text.search}</label>
               <input id="map-search" type="search" placeholder="${text.searchPlaceholder}" autocomplete="off">
@@ -147,16 +147,16 @@
       <fieldset class="site-comparison">
         <legend>${text.gallery}</legend>
         <div class="compare-frame" style="--split: 50%">
-          <div class="compare-placeholder compare-after"><span>${text.after}</span></div>
-          <div class="compare-placeholder compare-before"><span>${text.before}</span></div>
-          <input class="compare-slider" type="range" min="0" max="100" value="50" aria-label="${text.slider}">
+          ${site.images.length > 1 ? `<img class="compare-after" src="${escapeHtml(site.images[1].src)}" alt="${escapeHtml(site.images[1].alt[state.language])}" loading="lazy">` : ""}
+          <img class="compare-before" src="${escapeHtml(site.images[0].src)}" alt="${escapeHtml(site.images[0].alt[state.language])}" loading="lazy">
         </div>
-        <p class="placeholder-caption">${text.placeholder}</p>
+        ${site.images.length > 1 ? `<div class="compare-controls"><span>${text.viewOne}</span><input class="compare-slider" type="range" min="0" max="100" value="50" aria-label="${text.slider}"><span>${text.viewTwo}</span></div>` : ""}
       </fieldset>
+      <div class="site-photo-credits"><strong>${text.photoCredit}:</strong>${site.images.map((image) => `<a href="${escapeHtml(image.source)}" target="_blank" rel="noreferrer">${escapeHtml(image.credit)}</a>`).join("")}</div>
       <div class="site-sources"><strong>${text.sources}:</strong> ${site.sources.map((source) => `<a href="${escapeHtml(source.url)}" target="_blank" rel="noreferrer">${escapeHtml(source.label)}</a>`).join("، ")}</div>
       <button class="zoom-site" type="button" data-zoom-site="${site.id}"${map ? "" : " disabled"}>${text.zoom}</button>`;
     const slider = panel.querySelector(".compare-slider");
-    slider.addEventListener("input", () => panel.querySelector(".compare-frame").style.setProperty("--split", `${slider.value}%`));
+    if (slider) slider.addEventListener("input", () => panel.querySelector(".compare-frame").style.setProperty("--split", `${slider.value}%`));
   }
 
   function updateMapAndList() {
@@ -176,7 +176,7 @@
       const marker = L.marker(site.coordinates, {
         icon, title: name, alt: name, keyboard: true, riseOnHover: true
       });
-      marker.on("click", () => selectSite(site.id, false));
+      marker.on("click", () => selectSite(site.id));
       marker.addTo(markerLayer);
     });
     if (state.selectedId && !filtered.some((site) => site.id === state.selectedId)) {
@@ -185,13 +185,13 @@
     }
   }
 
-  function selectSite(id, fromList) {
+  function selectSite(id) {
     state.selectedId = id;
     updateMapAndList();
     const panel = document.getElementById("site-detail");
     if (!panel.hidden) {
       panel.focus({ preventScroll: true });
-      if (window.matchMedia("(max-width: 760px)").matches || fromList) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (window.matchMedia("(max-width: 760px)").matches) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
   }
 
@@ -211,7 +211,7 @@
       return;
     }
     try {
-      map = L.map("heritage-map", { scrollWheelZoom: false, zoomControl: true }).setView(view.center, view.zoom);
+      map = L.map("heritage-map", { scrollWheelZoom: true, zoomControl: true }).setView(view.center, view.zoom);
       markerLayer = L.layerGroup().addTo(map);
       tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
@@ -255,7 +255,7 @@
     });
     app.addEventListener("click", (event) => {
       const listItem = event.target.closest("[data-site-id]");
-      if (listItem) { selectSite(listItem.dataset.siteId, true); return; }
+      if (listItem) { selectSite(listItem.dataset.siteId); return; }
       if (event.target.closest("[data-close-detail]")) {
         state.selectedId = null;
         updateMapAndList();

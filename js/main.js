@@ -4,6 +4,7 @@
     { id: "map", fa: "نقشه ایران", en: "Map of Iran", group: "تاریخ ایران", href: "pages/map.html", desc: "نگاهی به جغرافیا، شهرها و مسیرهای تاریخی ایران.", descEn: "An introduction to Iran's geography, cities, and historic routes." },
     { id: "culture", fa: "فرهنگ و هنر", en: "Culture & Arts", group: "فرهنگ و هنر", href: "pages/culture.html", desc: "آشنایی با هنرها، آیین‌ها و زندگی فرهنگی ایران.", descEn: "Discover Iranian arts, traditions, and cultural life." },
     { id: "hafez", fa: "حافظ", en: "Hafez", group: "فرهنگ و هنر", href: "pages/hafez.html", desc: "درنگی بر جهان شعر و غزل حافظ.", descEn: "An introduction to the poetry and world of Hafez." },
+    { id: "name", fa: "نامت به فارسی", en: "Write Your Name in Persian", group: "فرهنگ و هنر", href: "pages/name.html", desc: "نامت را به خط فارسی بنویس و سبک‌های گوناگون را امتحان کن.", descEn: "Write your name in Persian and explore different calligraphic styles." },
     { id: "pattern-studio", fa: "استودیو نقش", en: "Pattern Studio", group: "فرهنگ و هنر", href: "pages/pattern-studio.html", desc: "کشف هندسه و نقش‌مایه‌های هنر ایرانی.", descEn: "Explore geometry and motifs in Iranian art." },
     { id: "haft-sin", fa: "هفت‌سین", en: "Haft-sin", group: "فرهنگ و هنر", href: "pages/haft-sin.html", desc: "روایت نمادها و رسم‌های سفره نوروز.", descEn: "Explore the symbols and traditions of the Nowruz table." },
     { id: "quiz", fa: "آزمون دانستنی‌ها", en: "Quiz", group: "یاد بگیر و بیازما", href: "pages/quiz.html", desc: "بخش معرفی آزمون‌های دانستنی‌های ایران.", descEn: "An introduction to future quizzes about Iran." },
@@ -127,6 +128,8 @@
     document.querySelector('[data-action="language"]').addEventListener("click", () => {
       language = language === "fa" ? "en" : "fa";
       savePreference("pars-language", language);
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
       body.lang = language;
       body.dir = language === "fa" ? "rtl" : "ltr";
       renderPage();
@@ -234,6 +237,12 @@
       document.querySelector('meta[name="description"]').content = language === "fa" ? pages[0].desc : pages[0].descEn;
       return;
     }
+    if (pageId === "hafez" || pageId === "name") {
+      const item = pages.find((candidate) => candidate.id === pageId);
+      document.title = `${pageName(item)} | Pars`;
+      document.querySelector('meta[name="description"]').content = language === "fa" ? item.desc : item.descEn;
+      return;
+    }
     const item = pages.find((candidate) => candidate.id === pageId);
     if (isHome) {
       const heroTitle = document.getElementById("hero-title");
@@ -300,11 +309,15 @@
     document.querySelector('meta[name="description"]').content = description;
     const container = document.getElementById("page-content");
     if (!container) return;
+    const mapImageCredits = (window.parsSites || []).flatMap((site) => site.images.map((image) => ({
+      fa: `${site.name.fa} · ${image.alt.fa}`, en: `${site.name.en} · ${image.alt.en}`, credit: image.credit, url: image.source
+    })));
+    const allImageCredits = [...imageCredits, ...mapImageCredits.filter((image) => !imageCredits.some((existing) => existing.url === image.url))];
     const photoCredits = pageId === "credits" ? `
       <section class="page-card photo-credits">
         <h2>${language === "fa" ? "اعتبار تصاویر واقعی" : "Photo credits"}</h2>
         <p>${language === "fa" ? "تصاویر از ویکی‌مدیا کامنز دریافت و برای نمایش اندازه‌گذاری یا برش داده شده‌اند. برای جزئیات و شرایط هر مجوز، صفحه منبع را ببینید." : "Photographs are from Wikimedia Commons and have been resized or cropped for display. See each source page for full license terms."}</p>
-        <ul>${imageCredits.map((image) => `<li><a href="${image.url}" target="_blank" rel="noreferrer">${language === "fa" ? image.fa : image.en}</a><span>${image.credit}</span></li>`).join("")}</ul>
+        <ul>${allImageCredits.map((image) => `<li><a href="${image.url}" target="_blank" rel="noreferrer">${language === "fa" ? image.fa : image.en}</a><span>${image.credit}</span></li>`).join("")}</ul>
       </section>` : "";
     container.innerHTML = `
       <section class="page-hero">
@@ -384,7 +397,7 @@
 
   function setupFooterAndUtilities() {
     const text = ui[language];
-    const popular = pages.slice(0, 5);
+    const popular = pages.slice(0, 6);
     document.getElementById("site-footer").innerHTML = `
       <footer class="site-footer">
         <div class="footer-main">
@@ -397,7 +410,10 @@
       <button class="back-to-top" type="button" aria-label="${text.top}" title="${text.top}">⌃</button>`;
     const updateTop = () => {
       const topButton = document.querySelector(".back-to-top");
-      if (topButton) topButton.classList.toggle("is-visible", window.scrollY > 420);
+      if (!topButton) return;
+      const timeline = document.getElementById("journey");
+      const insideTimeline = timeline && window.scrollY >= timeline.offsetTop && window.scrollY < timeline.offsetTop + timeline.offsetHeight;
+      topButton.classList.toggle("is-visible", window.scrollY > 420 && !insideTimeline);
     };
     if (!utilitiesBound) {
       window.addEventListener("scroll", updateTop, { passive: true });
@@ -409,6 +425,8 @@
     updateTop();
   }
 
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
   body.lang = language;
   body.dir = language === "fa" ? "rtl" : "ltr";
   renderPage();

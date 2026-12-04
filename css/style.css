@@ -120,8 +120,11 @@ body[lang="en"] .brand-copy, body[lang="en"] .search-wrap { direction: ltr; }
 .journey-copy { grid-column: 2; }
 .journey-visual { grid-column: 3; grid-row: 1 / span 2; min-width: 0; margin: 0; }
 .journey-visual img { width: 100%; aspect-ratio: 4 / 5; display: block; object-fit: cover; border: 1px solid rgba(255,255,255,.25); border-radius: 3px; box-shadow: 0 16px 42px rgba(0,0,0,.24); }
-.journey-visual figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; margin-top: 9px; color: rgba(255,255,255,.75); font-size: .7rem; }
+.journey-visual figcaption { display: grid; justify-items: stretch; gap: 2px; margin-top: 9px; color: rgba(255,255,255,.75); font-size: .7rem; }
 .journey-visual figcaption a { color: var(--era-accent); }
+.journey-visual figcaption a { direction: ltr; }
+body[dir="rtl"] .journey-visual figcaption a { text-align: right; }
+body[dir="ltr"] .journey-visual figcaption a { text-align: left; }
 .era-highlight { display: grid; gap: 1px; margin: 0 0 22px; padding-inline-start: 13px; border-inline-start: 2px solid var(--era-accent); color: rgba(255,255,255,.65); font-size: .75rem; }
 .era-highlight strong { color: #fff; font-size: .9rem; font-weight: 500; }
 .journey-meta { display: flex; justify-content: space-between; align-items: start; padding-top: 9px; }
@@ -137,7 +140,7 @@ body[lang="en"] .brand-copy, body[lang="en"] .search-wrap { direction: ltr; }
 .era-progress { grid-column: 2; display: flex; align-items: center; gap: 14px; margin-top: 42px; color: rgba(255,255,255,.8); font-size: .78rem; }
 .progress-track { height: 3px; flex: 1; overflow: hidden; background: rgba(255,255,255,.24); }
 .progress-track span { display: block; width: 14.3%; height: 100%; background: var(--era-accent); transition: width .5s ease; }
-.era-steps { position: absolute; inset: 0; pointer-events: none; }
+.era-steps { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .era-step { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .era-step.is-active { opacity: 1; }
 .closing { padding-block: 105px 118px; text-align: center; }
