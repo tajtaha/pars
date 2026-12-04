@@ -6,7 +6,7 @@ const groupNames = {
   en: { history: "Iranian History", culture: "Culture & Arts", learn: "Learn & Explore", more: "More" }
 };
 
-export default function SiteHeader({ language, setLanguage, theme, toggleTheme, pageId }) {
+export default function SiteHeader({ language, setLanguage, theme, toggleTheme, fontSize, setFontSize, pageId }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
@@ -18,6 +18,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const searchText = isEnglish ? "Search Pars" : "در پارس جست‌وجو کن...";
   const resultsLabel = isEnglish ? "Search results" : "نتایج جست‌وجو";
   const emptyLabel = isEnglish ? "No matching pages found." : "نتیجه‌ای پیدا نشد.";
+  const textSizeLabel = isEnglish ? "Text size" : "اندازهٔ متن";
   const matches = query.trim()
     ? pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`.toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language))).slice(0, 6)
     : [];
@@ -60,7 +61,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   return (
     <header className="site-header">
       <div className="header-top">
-        <a className="brand" href={pageId === "home" ? "#main-content" : "../index.html"} aria-label={`${isEnglish ? "Pars" : "پارس"} — ${isEnglish ? "Home" : "خانه"}`}>
+        <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"} aria-label={`${isEnglish ? "Pars" : "پارس"} — ${isEnglish ? "Home" : "خانه"}`}>
           <span className="brand-copy">
             <span className="brand-name">{isEnglish ? "Pars" : "پارس"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>
@@ -92,6 +93,15 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             {theme === "dark" ? "☾" : "☼"}
           </button>
           <span className="tool-divider" aria-hidden="true" />
+          <details className="font-size-tool">
+            <summary className="tool-button" data-tour="text-size" aria-label={textSizeLabel} title={textSizeLabel}>Aa</summary>
+            <div className="font-size-popover">
+              <label htmlFor="font-size-control">{textSizeLabel}</label>
+              <input id="font-size-control" type="range" min="16" max="20" step="1" value={fontSize} onChange={(event) => setFontSize(Number(event.target.value))} aria-label={textSizeLabel} />
+              <output htmlFor="font-size-control">{fontSize}px</output>
+            </div>
+          </details>
+          <span className="tool-divider" aria-hidden="true" />
           <button className="tool-button" type="button" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
             {isEnglish ? "فا" : "EN"}
           </button>
@@ -102,7 +112,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
           <span aria-hidden="true">☰</span><span>{isEnglish ? "Menu" : "فهرست"}</span>
         </button>
         <nav className={`primary-nav${menuOpen ? " is-open" : ""}`} id="primary-nav" aria-label={isEnglish ? "Main navigation" : "پیمایش اصلی"} ref={navRef}>
-          <a className="nav-link" href={pageId === "home" ? "#main-content" : "../index.html"} aria-current={pageId === "home" ? "page" : undefined} onClick={chooseLink}>
+          <a className="nav-link" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"} aria-current={pageId === "home" ? "page" : undefined} onClick={chooseLink}>
             {isEnglish ? "Home" : "خانه"}
           </a>
           {Object.entries(groups).map(([groupId, groupName]) => (

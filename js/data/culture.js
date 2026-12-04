@@ -13,8 +13,8 @@ export const cultureTopics = [
     didYouKnow: { fa: "شاهنامه و گلستان از آثار متفاوتی در سنت ادبی فارسی‌اند: یکی منظومه‌ای حماسی و دیگری اثری آمیخته از نثر و شعر است [1][3].", en: "The Shahnameh and Golestan are different kinds of Persian literary works: an epic poem and a work combining prose and verse [1][3]." },
     quizTopic: "poetry",
     gallery: [
-      { image: "map-hafez.jpg", alt: { fa: "آرامگاه حافظ در شیراز؛ عکس نمونه برای صفحه شعر", en: "Tomb of Hafez in Shiraz; sample image for poetry" }, caption: { fa: "نمونه تصویر؛ شرح و پیوند آن را پیش از انتشار بررسی کنید.", en: "Sample image; verify its caption and link before publication." }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_08-10_PAN.jpg" },
-      { image: "map-ferdowsi.jpg", alt: { fa: "آرامگاه فردوسی در توس؛ عکس نمونه برای صفحه شعر", en: "Tomb of Ferdowsi in Tus; sample image for poetry" }, caption: { fa: "نمونه تصویر؛ جایگزین یا بازبینی شود.", en: "Sample image; replace or verify before publication." }, credit: "AR VLD · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi,_Tus,_Mashhad,_Iran_(154).jpg" }
+      { image: "map-hafez.webp", alt: { fa: "آرامگاه حافظ در شیراز؛ عکس نمونه برای صفحه شعر", en: "Tomb of Hafez in Shiraz; sample image for poetry" }, caption: { fa: "نمونه تصویر؛ شرح و پیوند آن را پیش از انتشار بررسی کنید.", en: "Sample image; verify its caption and link before publication." }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_08-10_PAN.jpg" },
+      { image: "map-ferdowsi.webp", alt: { fa: "آرامگاه فردوسی در توس؛ عکس نمونه برای صفحه شعر", en: "Tomb of Ferdowsi in Tus; sample image for poetry" }, caption: { fa: "نمونه تصویر؛ جایگزین یا بازبینی شود.", en: "Sample image; replace or verify before publication." }, credit: "AR VLD · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi,_Tus,_Mashhad,_Iran_(154).jpg" }
     ],
     references: [
       { label: "Encyclopaedia Iranica · Ferdowsi", url: "https://iranicaonline.org/articles/ferdowsi/" },
@@ -37,7 +37,7 @@ export const cultureTopics = [
     quizTopic: "history",
     gallery: [
       { image: "pars-geometric-pattern.svg", alt: { fa: "نقش هندسی نمونه؛ تصویر جای‌نگهدار برای گالری موسیقی", en: "Sample geometric pattern; placeholder artwork for the music gallery" }, caption: { fa: "تصویر گرافیکی جای‌نگهدار؛ عکس مرتبط و دارای مجوز افزوده شود.", en: "Graphic placeholder; replace with a relevant, licensed photograph." }, credit: "Pars procedural pattern", source: "../img/pars-geometric-pattern.svg" },
-      { image: "persepolis.jpg", alt: { fa: "تخت‌جمشید؛ عکس نمونه و نامرتبط با اجرای موسیقی", en: "Persepolis; sample image, not a music performance" }, caption: { fa: "عکس نمونه، نه تصویر اجرای موسیقی؛ با عکس مرتبط جایگزین شود.", en: "Sample, not a music performance; replace with a relevant photograph." }, credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" }
+      { image: "persepolis.webp", alt: { fa: "تخت‌جمشید؛ عکس نمونه و نامرتبط با اجرای موسیقی", en: "Persepolis; sample image, not a music performance" }, caption: { fa: "عکس نمونه، نه تصویر اجرای موسیقی؛ با عکس مرتبط جایگزین شود.", en: "Sample, not a music performance; replace with a relevant photograph." }, credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" }
     ],
     references: [
       { label: "UNESCO · Radif of Iranian music", url: "https://ich.unesco.org/en/RL/radif-of-iranian-music-00253" }
@@ -57,7 +57,7 @@ export const cultureTopics = [
     didYouKnow: { fa: "یک نام خوراک ممکن است در شهرها و خانواده‌های مختلف به دستورهای متفاوتی اشاره کند؛ منبع محلی به فهم این تفاوت کمک می‌کند [1].", en: "A dish name can refer to different recipes across cities and families; local references help explain that variation [1]." },
     quizTopic: "nowruz",
     gallery: [
-      { image: "naqsh-e-jahan.jpg", alt: { fa: "میدان نقش جهان؛ عکس نمونه و نه تصویر خوراک", en: "Naqsh-e Jahan Square; sample image, not a food photograph" }, caption: { fa: "عکس نمونه، نه تصویر غذا؛ با عکس خوراک دارای مجوز جایگزین شود.", en: "Sample, not a food photograph; replace with licensed food imagery." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" },
+      { image: "naqsh-e-jahan.webp", alt: { fa: "میدان نقش جهان؛ عکس نمونه و نه تصویر خوراک", en: "Naqsh-e Jahan Square; sample image, not a food photograph" }, caption: { fa: "عکس نمونه، نه تصویر غذا؛ با عکس خوراک دارای مجوز جایگزین شود.", en: "Sample, not a food photograph; replace with licensed food imagery." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" },
       { image: "pars-geometric-pattern.svg", alt: { fa: "نقش هندسی جای‌نگهدار برای گالری خوراک", en: "Geometric placeholder artwork for the cuisine gallery" }, caption: { fa: "تصویر گرافیکی جای‌نگهدار؛ عکس مرتبط و دارای مجوز افزوده شود.", en: "Graphic placeholder; replace with relevant, licensed photography." }, credit: "Pars procedural pattern", source: "../img/pars-geometric-pattern.svg" }
     ],
     references: [
@@ -78,8 +78,8 @@ export const cultureTopics = [
     didYouKnow: { fa: "مسجد جامع اصفهان به‌دلیل معماری و لایه‌های تاریخی‌اش در فهرست میراث جهانی ثبت شده است [1].", en: "The Jameh Mosque of Isfahan is inscribed on the World Heritage List for its architecture and historical layers [1]." },
     quizTopic: "heritage",
     gallery: [
-      { image: "jameh-mosque.jpg", alt: { fa: "ایوان مسجد جامع اصفهان؛ عکس نمونه", en: "Iwan of the Jameh Mosque of Isfahan; sample image" }, caption: { fa: "تصویر نمونه از معماری؛ اعتبار و شرح بازبینی شود.", en: "Sample architecture image; verify its credit and caption." }, credit: "Amir Pashaei · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg" },
-      { image: "naqsh-e-jahan.jpg", alt: { fa: "میدان نقش جهان در اصفهان؛ عکس نمونه", en: "Naqsh-e Jahan Square in Isfahan; sample image" }, caption: { fa: "تصویر نمونه از بافت تاریخی اصفهان.", en: "Sample image of Isfahan's historic fabric." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" }
+      { image: "jameh-mosque.webp", alt: { fa: "ایوان مسجد جامع اصفهان؛ عکس نمونه", en: "Iwan of the Jameh Mosque of Isfahan; sample image" }, caption: { fa: "تصویر نمونه از معماری؛ اعتبار و شرح بازبینی شود.", en: "Sample architecture image; verify its credit and caption." }, credit: "Amir Pashaei · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg" },
+      { image: "naqsh-e-jahan.webp", alt: { fa: "میدان نقش جهان در اصفهان؛ عکس نمونه", en: "Naqsh-e Jahan Square in Isfahan; sample image" }, caption: { fa: "تصویر نمونه از بافت تاریخی اصفهان.", en: "Sample image of Isfahan's historic fabric." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" }
     ],
     references: [
       { label: "UNESCO · Masjed-e Jāme' of Isfahan", url: "https://whc.unesco.org/en/list/1397/" }
@@ -99,7 +99,7 @@ export const cultureTopics = [
     didYouKnow: { fa: "پرونده نوروز در یونسکو چندین کشور و جامعه را دربر می‌گیرد و به یک کشور محدود نیست [1].", en: "UNESCO's Nowruz file is multinational and is not limited to one country [1]." },
     quizTopic: "nowruz",
     gallery: [
-      { image: "golestan-palace.jpg", alt: { fa: "کاخ گلستان؛ تصویر نمونه برای صفحه آیین‌ها", en: "Golestan Palace; sample image for traditions" }, caption: { fa: "عکس نمونه، نه سندی برای یک آیین؛ جایگزین شود.", en: "Sample image, not documentation of a tradition; replace it." }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg" },
+      { image: "golestan-palace.webp", alt: { fa: "کاخ گلستان؛ تصویر نمونه برای صفحه آیین‌ها", en: "Golestan Palace; sample image for traditions" }, caption: { fa: "عکس نمونه، نه سندی برای یک آیین؛ جایگزین شود.", en: "Sample image, not documentation of a tradition; replace it." }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg" },
       { image: "pars-geometric-pattern.svg", alt: { fa: "نقش هندسی جای‌نگهدار برای گالری آیین‌ها", en: "Geometric placeholder artwork for the traditions gallery" }, caption: { fa: "تصویر گرافیکی جای‌نگهدار؛ عکس مرتبط و دارای مجوز افزوده شود.", en: "Graphic placeholder; replace with a relevant, licensed photograph." }, credit: "Pars procedural pattern", source: "../img/pars-geometric-pattern.svg" }
     ],
     references: [
@@ -122,7 +122,7 @@ export const cultureTopics = [
     quizTopic: "heritage",
     gallery: [
       { image: "pars-geometric-pattern.svg", alt: { fa: "نقش هندسی نمونه برای گالری هنرهای دستی", en: "Procedural geometric sample for the crafts gallery" }, caption: { fa: "نقش تولیدشده در پارس، نه طرح قالی تاریخی؛ تصویر قالی دارای مجوز افزوده شود.", en: "Generated Pars pattern, not a historic carpet design; add a licensed carpet image." }, credit: "Pars procedural pattern", source: "../img/pars-geometric-pattern.svg" },
-      { image: "naqsh-e-jahan.jpg", alt: { fa: "میدان نقش جهان؛ عکس نمونه برای گالری هنرهای دستی", en: "Naqsh-e Jahan Square; sample image for crafts" }, caption: { fa: "عکس نمونه، نه تصویر یک هنر دستی؛ جایگزین شود.", en: "Sample image, not a craft photograph; replace it." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" }
+      { image: "naqsh-e-jahan.webp", alt: { fa: "میدان نقش جهان؛ عکس نمونه برای گالری هنرهای دستی", en: "Naqsh-e Jahan Square; sample image for crafts" }, caption: { fa: "عکس نمونه، نه تصویر یک هنر دستی؛ جایگزین شود.", en: "Sample image, not a craft photograph; replace it." }, credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" }
     ],
     references: [
       { label: "UNESCO · Traditional skills of carpet weaving in Fars", url: "https://ich.unesco.org/en/RL/traditional-skills-of-carpet-weaving-in-fars-00382" },

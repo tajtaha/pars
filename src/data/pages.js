@@ -18,13 +18,22 @@ export const pages = [
   { id: "faq", route: "faq.html", group: "more", fa: "پرسش‌های متداول", en: "FAQ", descFa: "پاسخ به پرسش‌های رایج درباره محتوای سایت.", descEn: "Answers to common questions about this site." },
   { id: "guide", route: "guide.html", group: "more", fa: "راهنمای سایت", en: "Site Guide", descFa: "راهنمای نقشه، ابزارها و شیوه استفاده از پارس.", descEn: "A guide to Pars pages and interactive tools." },
   { id: "sitemap", route: "sitemap.html", group: "more", fa: "نقشه سایت", en: "Sitemap", descFa: "فهرست صفحه‌ها و مسیرهای وب‌سایت.", descEn: "A directory of the site's pages." },
-  { id: "credits", route: "credits.html", group: "more", fa: "منابع و سپاسگزاری", en: "Credits & References", descFa: "منابع متنی، عکس‌ها و ارجاع‌های پروژه.", descEn: "Sources, photographs, and references used by the project." }
+  { id: "credits", route: "credits.html", group: "more", fa: "منابع و سپاسگزاری", en: "Credits & References", descFa: "منابع متنی، عکس‌ها و ارجاع‌های پروژه.", descEn: "Sources, photographs, and references used by the project." },
+  { id: "privacy", route: "privacy.html", group: "more", fa: "حریم خصوصی", en: "Privacy", descFa: "آنچه پارس در مرورگر ذخیره می‌کند و شیوهٔ استفاده از داده‌ها.", descEn: "What Pars stores in your browser and how the site handles data." }
 ];
+
+export const notFoundPage = {
+  id: "not-found",
+  fa: "صفحه پیدا نشد",
+  en: "Page not found",
+  descFa: "نشانی درخواستی در دسترس نیست.",
+  descEn: "The requested page is not available."
+};
 
 export function pageTitle(page, language) {
   return language === "fa" ? page.fa : page.en;
 }
 
 export function pageHref(page, currentPage) {
-  return currentPage === "home" ? `pages/${page.route}` : `./${page.route}`;
+  return currentPage === "home" || currentPage === "not-found" ? `pages/${page.route}` : `./${page.route}`;
 }

@@ -97,6 +97,11 @@ export default function HafezPage({ language }) {
 
   useEffect(() => {
     const controller = new AbortController();
+    let timedOut = false;
+    const timeoutId = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 18000);
     async function loadCatalog() {
       setLoadingCatalog(true);
       setCatalogError(false);
@@ -119,16 +124,19 @@ export default function HafezPage({ language }) {
         if (allPoems.length === 0) throw new Error("Ganjoor returned an empty Divan catalog.");
         setCatalog(allPoems);
       } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Could not load the Ganjoor ghazal catalog.", error);
+        if (error.name !== "AbortError" || timedOut) {
           setCatalogError(true);
         }
       } finally {
-        if (!controller.signal.aborted) setLoadingCatalog(false);
+        window.clearTimeout(timeoutId);
+        if (!controller.signal.aborted || timedOut) setLoadingCatalog(false);
       }
     }
     loadCatalog();
-    return () => controller.abort();
+    return () => {
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   const visiblePoems = useMemo(() => {
@@ -147,11 +155,14 @@ export default function HafezPage({ language }) {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       await new Promise((resolve) => window.setTimeout(resolve, 420));
     }
+    setOpening(false);
     setLoadingPoem(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 18000);
     try {
       let data = cache.current.get(chosen.id);
       if (!data) {
-        const response = await fetch(poemUrl(chosen.apiPath));
+        const response = await fetch(poemUrl(chosen.apiPath), { signal: controller.signal });
         if (!response.ok) throw new Error(`Ganjoor poem request failed: ${response.status}`);
         data = await response.json();
         if (typeof data.plainText !== "string" || !data.plainText.trim()) {
@@ -162,9 +173,9 @@ export default function HafezPage({ language }) {
       setEntry(data);
       setPreviousId(chosen.id);
     } catch (error) {
-      console.error("Could not load the selected Hafez ghazal.", error);
       setPoemError(true);
     } finally {
+      window.clearTimeout(timeoutId);
       setLoadingPoem(false);
       setOpening(false);
     }
@@ -257,14 +268,14 @@ export default function HafezPage({ language }) {
         </div>
         <div className="hafez-ritual">
           <p className="hafez-instruction">{loadingCatalog ? text.loadingCatalog : catalogError ? text.catalogError : entry ? text.attribution : text.statusEmpty}</p>
-          <button className={`hafez-book${opening ? " is-opening" : ""}${entry ? " is-open" : ""}`} type="button" onClick={() => reveal()} disabled={loadingCatalog || catalogError || loadingPoem || opening} aria-label={text.draw} aria-expanded={Boolean(entry)}>
+          <button className={`hafez-book${opening ? " is-opening" : ""}`} type="button" onClick={() => reveal()} disabled={loadingCatalog || catalogError || loadingPoem || opening} aria-label={text.draw} aria-expanded={Boolean(entry)} aria-controls={entry ? "fal-content" : undefined}>
             <span className="hafez-book-cover"><strong>{text.book}</strong><span>{text.bookHint}</span></span>
           </button>
           {catalogError && <button className="hafez-retry" type="button" onClick={() => window.location.reload()}>{text.retry}</button>}
           {loadingPoem && <p className="hafez-loading" role="status">{text.loadingPoem}</p>}
           {poemError && <p className="hafez-error" role="alert">{text.poemError}</p>}
           {entry && (
-            <section className="hafez-result" aria-live="polite" aria-labelledby="fal-title">
+            <section className="hafez-result" id="fal-content" aria-live="polite">
               <header className="hafez-result-heading">
                 <p>{entry.fullTitle}</p>
                 <a href={`https://ganjoor.net${entry.fullUrl}`} target="_blank" rel="noreferrer">{text.source} ↗</a>

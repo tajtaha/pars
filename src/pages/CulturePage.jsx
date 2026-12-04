@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import { cultureTopics } from "../../js/data/culture.js";
 import PageHero from "../components/PageHero.jsx";
+import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
 
-const localImages = import.meta.glob("../../img/*.{jpg,svg}", {
+const localImages = import.meta.glob("../../img/*.{webp,svg}", {
   eager: true,
   import: "default",
   query: "?url"
@@ -105,7 +106,7 @@ export default function CulturePage({ language, pageId }) {
                     lastTrigger.current = event.currentTarget;
                     setLightboxIndex(index);
                   }}>
-                    <img src={imageUrl(image.image)} alt={image.alt[language]} loading="lazy" />
+                    <img {...getImageDimensions(image.image)} src={imageUrl(image.image)} alt={image.alt[language]} loading="lazy" decoding="async" />
                   </button>
                   <figcaption>{image.caption[language]} <a href={image.source} target="_blank" rel="noreferrer">{image.credit}</a></figcaption>
                 </figure>
@@ -125,7 +126,7 @@ export default function CulturePage({ language, pageId }) {
               <button className="culture-lightbox-close" type="button" onClick={() => setLightboxIndex(null)} aria-label={text.close}>×</button>
               <button className="culture-lightbox-previous" type="button" onClick={() => setLightboxIndex((index) => (index - 1 + topic.gallery.length) % topic.gallery.length)} aria-label={text.previous}>‹</button>
               <figure>
-                <img src={imageUrl(topic.gallery[lightboxIndex].image)} alt={topic.gallery[lightboxIndex].alt[language]} />
+                <img {...getImageDimensions(topic.gallery[lightboxIndex].image)} src={imageUrl(topic.gallery[lightboxIndex].image)} alt={topic.gallery[lightboxIndex].alt[language]} loading="lazy" decoding="async" />
                 <figcaption>{topic.gallery[lightboxIndex].caption[language]} · {topic.gallery[lightboxIndex].credit}</figcaption>
               </figure>
               <button className="culture-lightbox-next" type="button" onClick={() => setLightboxIndex((index) => (index + 1) % topic.gallery.length)} aria-label={text.next}>›</button>

@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "generate:rss": "node tools/generate-rss.js",
-    "prebuild": "node tools/generate-rss.js",
+    "refresh:map-data": "node tools/download-map-places.js",
+    "prebuild": "node tools/generate-rss.js && node tools/generate-sitemap.js",
     "build": "vite build",
     "preview": "vite preview"
   },

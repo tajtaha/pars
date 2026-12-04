@@ -73,6 +73,8 @@ export default function QuizPage({ language }) {
   const words = isEnglish ? {
     title: "Iran: Quick Quiz", intro: "Choose a topic and explore sample questions about Iranian history and culture.",
     notice: "Sample questions only — all answers and explanations need independent verification.",
+    fieldNote: "A field guide to culture & history",
+    chapters: "Four chapters · 20 sample questions",
     choose: "Choose a topic", start: "Start quiz", best: "Best score", completed: "Completed",
     question: "Question", next: "Next question", finish: "See my score", correct: "Correct answer.",
     incorrect: "Not quite. The correct answer is shown above.", explanation: "Why", verify: "Needs verification",
@@ -89,6 +91,8 @@ export default function QuizPage({ language }) {
   } : {
     title: "آزمون دانستنی‌های ایران", intro: "موضوعی را برگزین و چند پرسش نمونه درباره تاریخ و فرهنگ ایران را بیازما.",
     notice: "پرسش‌ها نمونه‌اند؛ پاسخ‌ها و توضیحات نیازمند راستی‌آزمایی مستقل هستند.",
+    fieldNote: "راهنمایی برای کاوش فرهنگ و تاریخ",
+    chapters: "چهار فصل · ۲۰ پرسش نمونه",
     choose: "انتخاب موضوع", start: "آغاز آزمون", best: "بهترین امتیاز", completed: "تکمیل‌شده",
     question: "پرسش", next: "پرسش بعد", finish: "دیدن امتیاز", correct: "پاسخ درست است.",
     incorrect: "این پاسخ درست نیست؛ پاسخ درست در بالا مشخص شده است.", explanation: "چرا؟", verify: "نیازمند راستی‌آزمایی",
@@ -120,6 +124,7 @@ export default function QuizPage({ language }) {
   const currentQuestion = selectedTopic?.questions[questionIndex];
   const allTopicsCompleted = quizTopics.every((topic) => progress.completedTopics.includes(topic.id));
   const isPerfect = Object.keys(progress.best).some((id) => progress.best[id] === 5);
+  const topicIndex = quizTopics.findIndex((topic) => topic.id === topicId);
 
   function startTopic(id) {
     setTopicId(id);
@@ -192,12 +197,24 @@ export default function QuizPage({ language }) {
       <section className="quiz-main">
         <p className="quiz-notice" role="note">{words.notice}</p>
         {storageError && <p className="quiz-storage-error" role="alert">{words.storageError}</p>}
+        <section className="quiz-opening" aria-label={words.fieldNote}>
+          <div className="quiz-opening-seal" aria-hidden="true"><span>پ</span><i>✦</i></div>
+          <div className="quiz-opening-copy">
+            <p className="section-kicker">{words.fieldNote}</p>
+            <h2>{selectedTopic ? selectedTopic.title[language] : words.choose}</h2>
+            <p>{words.chapters}</p>
+          </div>
+          <div className="quiz-chapter-stamps" aria-hidden="true">
+            {quizTopics.map((topic, index) => <span className={index === topicIndex ? "is-current" : ""} key={topic.id}>{localizedNumber(index + 1, language)}</span>)}
+          </div>
+        </section>
         {!selectedTopic && (
           <section aria-labelledby="quiz-topics-title">
             <h2 id="quiz-topics-title">{words.choose}</h2>
             <div className="quiz-topic-grid">
-              {quizTopics.map((topic) => (
-                <article className="quiz-topic-card" key={topic.id}>
+              {quizTopics.map((topic, index) => (
+                <article className={`quiz-topic-card quiz-topic-${topic.id}`} key={topic.id}>
+                  <div className="quiz-topic-card-top"><span>{localizedNumber(index + 1, language)}</span><i aria-hidden="true">✦</i></div>
                   <h3>{topic.title[language]}</h3>
                   <p>{topic.questions.length} {words.questionCount}</p>
                   <p>{words.best}: {progress.best[topic.id] ?? "—"} / {topic.questions.length}</p>
@@ -209,9 +226,9 @@ export default function QuizPage({ language }) {
           </section>
         )}
         {selectedTopic && !finished && currentQuestion && (
-          <section className="quiz-question-card" aria-labelledby="quiz-question-title">
+          <section className={`quiz-question-card quiz-topic-${selectedTopic.id}`} aria-labelledby="quiz-question-title">
             <div className="quiz-question-meta">
-              <span>{selectedTopic.title[language]}</span>
+              <span className="quiz-question-topic"><i aria-hidden="true">✦</i>{selectedTopic.title[language]}</span>
               <span>{words.question} {localizedNumber(questionIndex + 1, language)} / {localizedNumber(selectedTopic.questions.length, language)}</span>
             </div>
             <div className="quiz-progress-track" role="progressbar" aria-label={`${words.question} ${questionIndex + 1}`} aria-valuemin={0} aria-valuemax={selectedTopic.questions.length} aria-valuenow={questionIndex + 1}>
@@ -231,13 +248,13 @@ export default function QuizPage({ language }) {
                     onClick={() => chooseAnswer(index)}
                     disabled={selected !== null}
                     aria-pressed={isSelected}
-                  >{option}</button>
+                  ><span className="quiz-option-letter" aria-hidden="true">{String.fromCharCode(65 + index)}</span><span>{option}</span></button>
                 );
               })}
             </div>
             <div className="quiz-feedback" role="status" aria-live="polite">
               {selected !== null && <>
-                <strong>{selected === currentQuestion.correct ? words.correct : words.incorrect}</strong>
+                <strong><span aria-hidden="true">{selected === currentQuestion.correct ? "✦" : "↗"}</span>{selected === currentQuestion.correct ? words.correct : words.incorrect}</strong>
                 <h3>{words.explanation}</h3>
                 <p>{currentQuestion.explanation[language]}</p>
               </>}
@@ -246,7 +263,10 @@ export default function QuizPage({ language }) {
           </section>
         )}
         {selectedTopic && finished && (
-          <section className="quiz-result" aria-live="polite">
+          <section className={`quiz-result quiz-topic-${selectedTopic.id}`} aria-live="polite">
+            <div className="quiz-score-seal" style={{ "--score-progress": `${(score / selectedTopic.questions.length) * 100}%` }} aria-hidden="true">
+              <span>{localizedNumber(score, language)}<small>/{selectedTopic.questions.length}</small></span>
+            </div>
             <p className="section-kicker">{selectedTopic.title[language]}</p>
             <h2>{words.score}: {localizedNumber(score, language)} / {selectedTopic.questions.length}</h2>
             <p>{score === selectedTopic.questions.length ? words.perfectMessage : score >= 3 ? words.goodMessage : words.retryMessage}</p>

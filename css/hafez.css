@@ -15,7 +15,6 @@
 .hafez-book-cover > span { color: rgba(248,237,207,.75); font-size: .78rem; }
 .hafez-book:hover { transform: translateY(-3px); box-shadow: 7px 11px 0 #b88a3c, 14px 18px 28px rgba(0,0,0,.2); }
 .hafez-book.is-opening { transform: perspective(700px) rotateY(-17deg) scale(1.03); box-shadow: 13px 10px 0 #b88a3c, 18px 20px 28px rgba(0,0,0,.24); }
-.hafez-book.is-open { transform: perspective(700px) rotateY(-7deg); }
 .hafez-book:disabled { cursor: wait; }
 .hafez-retry { min-height: 40px; padding: 7px 14px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; font: inherit; cursor: pointer; }
 .hafez-loading { color: var(--gold-ink); }

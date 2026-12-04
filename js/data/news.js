@@ -19,7 +19,7 @@ export const newsPosts = [
       ]
     },
     author: { fa: "تحریریه پارس · نمونه", en: "Pars editorial · sample" },
-    image: "naqsh-e-jahan.jpg",
+    image: "naqsh-e-jahan.webp",
     imageAlt: { fa: "میدان نقش جهان در اصفهان؛ تصویر نمونه", en: "Naqsh-e Jahan Square in Isfahan; sample image" },
     imageCredit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg",
@@ -46,7 +46,7 @@ export const newsPosts = [
       ]
     },
     author: { fa: "تحریریه پارس · نمونه", en: "Pars editorial · sample" },
-    image: "golestan-palace.jpg",
+    image: "golestan-palace.webp",
     imageAlt: { fa: "جزئیات کاخ گلستان؛ تصویر نمونه برای جای‌نگهدار", en: "Detail of Golestan Palace; sample placeholder image" },
     imageCredit: "Diego Delso · CC BY-SA 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg",
@@ -73,7 +73,7 @@ export const newsPosts = [
       ]
     },
     author: { fa: "تحریریه پارس · نمونه", en: "Pars editorial · sample" },
-    image: "map-ferdowsi.jpg",
+    image: "map-ferdowsi.webp",
     imageAlt: { fa: "آرامگاه فردوسی در توس؛ تصویر نمونه", en: "Tomb of Ferdowsi in Tus; sample image" },
     imageCredit: "AR VLD · CC BY-SA 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi,_Tus,_Mashhad,_Iran_(154).jpg",
@@ -100,7 +100,7 @@ export const newsPosts = [
       ]
     },
     author: { fa: "تحریریه پارس · نمونه", en: "Pars editorial · sample" },
-    image: "map-hafez.jpg",
+    image: "map-hafez.webp",
     imageAlt: { fa: "آرامگاه حافظ در شیراز؛ تصویر نمونه", en: "Tomb of Hafez in Shiraz; sample image" },
     imageCredit: "Diego Delso · CC BY-SA 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:Mausoleo_de_Hafez,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_08-10_PAN.jpg",
@@ -127,7 +127,7 @@ export const newsPosts = [
       ]
     },
     author: { fa: "تحریریه پارس · نمونه", en: "Pars editorial · sample" },
-    image: "persepolis.jpg",
+    image: "persepolis.webp",
     imageAlt: { fa: "ستون‌های تخت‌جمشید؛ تصویر نمونه", en: "Columns at Persepolis; sample image" },
     imageCredit: "Laurens R. Krol · CC BY 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",

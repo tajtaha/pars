@@ -38,8 +38,12 @@ export default function HaftsinPage({ language }) {
   const [status, setStatus] = useState("");
   const placedIds = useMemo(() => new Set(Object.values(placed)), [placed]);
   const availableItems = haftsinItems.filter((item) => !placedIds.has(item.id));
-  const sevenCount = haftsinItems.filter((item) => item.isS && placedIds.has(item.id)).length;
+  const sevenItems = haftsinItems.filter((item) => item.isS);
+  const sevenCount = sevenItems.filter((item) => placedIds.has(item.id)).length;
   const percent = Math.round((sevenCount / 7) * 100);
+  const progressText = isEnglish
+    ? `${sevenCount} of 7 essential S items placed`
+    : `${new Intl.NumberFormat("fa-IR").format(sevenCount)} مورد از ۷ قلم اصلی چیده شده`;
   const itemName = (item) => item.name[language];
 
   function placeAt(positionId, itemId = selectedId) {
@@ -105,7 +109,10 @@ export default function HaftsinPage({ language }) {
       <section className="haftsin-main">
         <div className="haftsin-progress-card">
           <div className="haftsin-progress-heading"><h2>{text.progress}</h2><output>{isEnglish ? `${sevenCount} / 7` : `${new Intl.NumberFormat("fa-IR").format(sevenCount)} / ۷`}</output></div>
-          <div className="haftsin-progress-track" role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={7} aria-valuenow={sevenCount}><span style={{ width: `${percent}%` }} /></div>
+          <div className="haftsin-progress-track" role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={7} aria-valuenow={sevenCount} aria-valuetext={progressText}><span style={{ width: `${percent}%` }} /></div>
+          <div className="haftsin-progress-items" aria-hidden="true">
+            {sevenItems.map((item, index) => <span className={placedIds.has(item.id) ? "is-placed" : ""} key={item.id}>{new Intl.NumberFormat(isEnglish ? "en-US" : "fa-IR").format(index + 1)}</span>)}
+          </div>
         </div>
         <div className="haftsin-layout">
           <section className="haftsin-scene-card" aria-labelledby="haftsin-scene-heading">

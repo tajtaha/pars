@@ -31,7 +31,7 @@ export default function SiteFooter({ language, pageId }) {
       <footer className="site-footer">
         <div className="footer-main">
           <div>
-            <a className="footer-brand" href={pageId === "home" ? "#main-content" : "../index.html"}>{isEnglish ? "Pars" : "پارس"} <span aria-hidden="true">✺</span></a>
+            <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>{isEnglish ? "Pars" : "پارس"} <span aria-hidden="true">✺</span></a>
             <p>{isEnglish ? "Stories of Iran, a bridge to the world." : "روایتی از ایران، پلی به جهان."}</p>
           </div>
           <div className="footer-column">

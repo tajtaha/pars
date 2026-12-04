@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { pages, pageHref, pageTitle } from "../data/pages.js";
+import { getImageDimensions } from "../data/imageDimensions.js";
 import { LatestNews } from "./NewsPage.jsx";
 
-const localImages = import.meta.glob("../../img/*.jpg", {
+const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
   import: "default",
   query: "?url"
@@ -15,7 +16,7 @@ const eraData = [
     textEn: "Persepolis and Pasargadae are among the era's notable sites. Their architecture and reliefs offer a tangible link to Iran's past.",
     highlightFa: "تخت‌جمشید و پاسارگاد", highlightEn: "Persepolis & Pasargadae",
     captionFa: "کاخ تَچَرَه، تخت‌جمشید", captionEn: "Tachara Palace, Persepolis",
-    image: "persepolis.jpg", altFa: "کاخ تَچَرَه در تخت‌جمشید", altEn: "Tachara Palace at Persepolis",
+    image: "persepolis.webp", altFa: "کاخ تَچَرَه در تخت‌جمشید", altEn: "Tachara Palace at Persepolis",
     credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",
     color: "#0e4544", accent: "#e5bd70"
   },
@@ -25,7 +26,7 @@ const eraData = [
     textEn: "The Parthian period is an important chapter of ancient Iranian history. The statue known as the Parthian Man is held by the National Museum of Iran.",
     highlightFa: "پیکره مرد پارتی", highlightEn: "Parthian Man statue",
     captionFa: "پیکره مرد پارتی، موزه ملی ایران", captionEn: "Parthian Man statue, National Museum of Iran",
-    image: "parthian-statue.jpg", altFa: "پیکره مرد پارتی", altEn: "Statue of a Parthian man",
+    image: "parthian-statue.webp", altFa: "پیکره مرد پارتی", altEn: "Statue of a Parthian man",
     credit: "Arashk rp2 · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Parthian_Man_Statue.jpg",
     color: "#593b32", accent: "#e6b96b"
   },
@@ -35,7 +36,7 @@ const eraData = [
     textEn: "Taq Kasra, a monumental iwan at Ctesiphon, is a well-known Sasanian structure. The historic site is in present-day Iraq.",
     highlightFa: "طاق کسری در تیسفون", highlightEn: "Taq Kasra at Ctesiphon",
     captionFa: "طاق کسری، تیسفون", captionEn: "Taq Kasra, Ctesiphon",
-    image: "taq-kasra.jpg", altFa: "طاق کسری در تیسفون", altEn: "Taq Kasra at Ctesiphon",
+    image: "taq-kasra.webp", altFa: "طاق کسری در تیسفون", altEn: "Taq Kasra at Ctesiphon",
     credit: "Safa Daneshvar · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg",
     color: "#543b52", accent: "#e6b8c2"
   },
@@ -45,7 +46,7 @@ const eraData = [
     textEn: "The Jameh Mosque of Isfahan reflects multiple layers of Iranian and Islamic architecture. The image shows its eastern iwan.",
     highlightFa: "مسجد جامع اصفهان", highlightEn: "Jameh Mosque of Isfahan",
     captionFa: "ایوان شرقی مسجد جامع اصفهان", captionEn: "Eastern iwan, Jameh Mosque of Isfahan",
-    image: "jameh-mosque.jpg", altFa: "ایوان شرقی مسجد جامع اصفهان", altEn: "Eastern iwan of Isfahan's Jameh Mosque",
+    image: "jameh-mosque.webp", altFa: "ایوان شرقی مسجد جامع اصفهان", altEn: "Eastern iwan of Isfahan's Jameh Mosque",
     credit: "Amir Pashaei · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg",
     color: "#28554c", accent: "#d5c77d"
   },
@@ -55,7 +56,7 @@ const eraData = [
     textEn: "Naqsh-e Jahan Square lies in the historic center of Isfahan. Its surrounding buildings showcase Safavid-era urban architecture.",
     highlightFa: "میدان نقش جهان", highlightEn: "Naqsh-e Jahan Square",
     captionFa: "میدان نقش جهان، اصفهان", captionEn: "Naqsh-e Jahan Square, Isfahan",
-    image: "naqsh-e-jahan.jpg", altFa: "نمای میدان نقش جهان اصفهان", altEn: "View across Naqsh-e Jahan Square in Isfahan",
+    image: "naqsh-e-jahan.webp", altFa: "نمای میدان نقش جهان اصفهان", altEn: "View across Naqsh-e Jahan Square in Isfahan",
     credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg",
     color: "#174f66", accent: "#edc66d"
   },
@@ -65,7 +66,7 @@ const eraData = [
     textEn: "Golestan Palace in Tehran is a historic complex associated with the Qajar era. Its Mirror Hall and tilework are among the complex's best-known features.",
     highlightFa: "کاخ گلستان تهران", highlightEn: "Golestan Palace, Tehran",
     captionFa: "تالار آینه، کاخ گلستان", captionEn: "Mirror Hall, Golestan Palace",
-    image: "golestan-palace.jpg", altFa: "تالار آینه در کاخ گلستان", altEn: "Mirror Hall inside Golestan Palace",
+    image: "golestan-palace.webp", altFa: "تالار آینه در کاخ گلستان", altEn: "Mirror Hall inside Golestan Palace",
     credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg",
     color: "#68434b", accent: "#e3b18d"
   },
@@ -75,7 +76,7 @@ const eraData = [
     textEn: "Azadi Tower is a well-known landmark in Tehran. Its design combines modern forms with references to Iranian architecture.",
     highlightFa: "برج آزادی تهران", highlightEn: "Azadi Tower, Tehran",
     captionFa: "برج آزادی در تهران", captionEn: "Azadi Tower in Tehran",
-    image: "azadi-tower.jpg", altFa: "برج آزادی در تهران", altEn: "Azadi Tower in Tehran",
+    image: "azadi-tower.webp", altFa: "برج آزادی در تهران", altEn: "Azadi Tower in Tehran",
     credit: "Bahador Hayzadeh · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Azadi_Tower_in_the_spring.jpg",
     color: "#174b4d", accent: "#e5bd70"
   }
@@ -111,10 +112,24 @@ export default function HomePage({ language }) {
   const intro = isEnglish
     ? "The past lives beyond books: in a tile's pattern, a familiar melody, and traditions carried across generations."
     : "اینجا گذشته فقط در کتاب‌ها نیست؛ در نقش یک کاشی، در نغمه‌ای آشنا و در رسم‌هایی که نسل به نسل مانده‌اند، جاری است.";
-  const featureIds = ["map", "pattern", "hafez"];
+  const featureIds = ["map", "hafez", "name", "pattern", "haftsin", "quiz"];
   const featureCopy = isEnglish
-    ? [["Explore Iran on the map", "Geography, cities, and routes"], ["Discover the patterns", "Procedural pattern studio"], ["Pause with poetry", "Hafez and the world of ghazal"]]
-    : [["ایران را روی نقشه ببین", "جغرافیا، شهرها و مسیرها"], ["با نقش‌ها آشنا شو", "استودیو نقش و هندسه"], ["در شعر مکث کن", "حافظ و جهان غزل"]];
+    ? [
+      ["Explore the heritage map", "Discover places across Iran"],
+      ["Open a Hafez reading", "A sourced couplet and reflection"],
+      ["Write your name", "Explore Persian lettering"],
+      ["Design a pattern", "Create geometric tile-inspired art"],
+      ["Arrange Haft-Sin", "Build a Nowruz table"],
+      ["Test your knowledge", "Try sample culture quizzes"]
+    ]
+    : [
+      ["نقشهٔ میراث را ببین", "مکان‌هایی در گوشه‌وکنار ایران"],
+      ["فال حافظ را باز کن", "بیتی مستند و برداشتی کوتاه"],
+      ["نامت را بنویس", "با نوشتار فارسی آشنا شو"],
+      ["نقشی طراحی کن", "نقش‌های هندسی الهام‌گرفته از کاشی"],
+      ["هفت‌سین را بچین", "سفره‌ای برای نوروز بساز"],
+      ["دانسته‌هایت را بیازما", "آزمون‌های نمونهٔ فرهنگ"]
+    ];
 
   return (
     <>
@@ -145,12 +160,17 @@ export default function HomePage({ language }) {
             const page = pages.find((item) => item.id === id);
             return (
               <a key={id} href={pageHref(page, "home")}>
-                <span className="feature-icon" aria-hidden="true">{["⌖", "◇", "❧"][index]}</span>
+                <span className="feature-icon" aria-hidden="true">{["⌖", "❧", "ا", "◇", "✿", "✦"][index]}</span>
                 <strong>{featureCopy[index][0]}</strong><span>{featureCopy[index][1]}</span>
               </a>
             );
           })}
         </div>
+        <a className="home-about-teaser" href={pageHref(pages.find((page) => page.id === "about"), "home")}>
+          <span className="section-kicker">{isEnglish ? "About Pars" : "دربارهٔ پارس"}</span>
+          <strong>{isEnglish ? "A student project for thoughtful, bilingual exploration." : "پروژه‌ای دانشجویی برای کاوشی سنجیده و دوزبانه."}</strong>
+          <span aria-hidden="true">↗</span>
+        </a>
       </section>
       <section className="journey" id="journey" aria-labelledby="journey-title">
         <div className="journey-sticky" id="journey-stage" style={{ "--era-color": era.color, "--era-accent": era.accent, "--era-image": `url("${asset(era.image)}")` }}>
@@ -169,7 +189,7 @@ export default function HomePage({ language }) {
               <a className="text-link" href={pageHref(pages.find((page) => page.id === "map"), "home")}>{isEnglish ? "Explore this era" : "بیشتر درباره این دوره"} <span aria-hidden="true">←</span></a>
             </div>
             <figure className="journey-visual">
-              <img src={asset(era.image)} alt={isEnglish ? era.altEn : era.altFa} />
+              <img {...getImageDimensions(era.image)} src={asset(era.image)} alt={isEnglish ? era.altEn : era.altFa} loading="lazy" decoding="async" />
               <figcaption>
                 <span>{isEnglish ? era.captionEn : era.captionFa}</span>
                 <a href={era.source} target="_blank" rel="noreferrer">{era.credit}</a>
@@ -186,6 +206,38 @@ export default function HomePage({ language }) {
         </div>
       </section>
       <LatestNews language={language} />
+      <section className="fact-strip section-wrap" aria-labelledby="fact-strip-title">
+        <div className="fact-strip-heading">
+          <p className="section-kicker">{isEnglish ? "Small notes, long stories" : "یادداشت‌هایی کوتاه، روایت‌هایی بلند"}</p>
+          <h2 id="fact-strip-title">{isEnglish ? "Did you know?" : "می‌دانستی؟"}</h2>
+          <p>{isEnglish ? "Reference-linked fact placeholders — verify wording before publication." : "واقعیت‌های نمونه با ارجاع؛ پیش از انتشار، عبارت‌ها را بررسی کن."}</p>
+        </div>
+        <div className="fact-strip-grid">
+          {[
+            {
+              fa: "تخت‌جمشید در فهرست میراث جهانی یونسکو ثبت شده است.",
+              en: "Persepolis is inscribed on UNESCO's World Heritage List.",
+              source: "https://whc.unesco.org/en/list/114/"
+            },
+            {
+              fa: "نوروز در فهرست میراث ناملموس یونسکو جای دارد.",
+              en: "Nowruz is included on UNESCO's Intangible Cultural Heritage list.",
+              source: "https://ich.unesco.org/en/RL/nowruz-00395"
+            },
+            {
+              fa: "حافظ از چهره‌های شناخته‌شدهٔ غزل فارسی است.",
+              en: "Hafez is widely known for his Persian ghazals.",
+              source: "https://iranicaonline.org/articles/hafez/"
+            }
+          ].map((fact, index) => (
+            <article className="fact-card" key={fact.source}>
+              <span aria-hidden="true">0{index + 1}</span>
+              <p>{isEnglish ? fact.en : fact.fa}</p>
+              <a href={fact.source} target="_blank" rel="noreferrer">{isEnglish ? "Verify with source" : "بررسی منبع"} ↗</a>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="closing section-wrap">
         <p className="section-kicker">{isEnglish ? "The story continues" : "روایت ادامه دارد"}</p>
         <h2>{isEnglish ? <>Which path will <em>you choose?</em></> : <>کدام مسیر را <em>انتخاب می‌کنی؟</em></>}</h2>

@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
+import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/news.css";
 
-const localImages = import.meta.glob("../../img/*.jpg", {
+const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
   import: "default",
   query: "?url"
@@ -60,7 +61,7 @@ export function LatestNews({ language, pageId = "home" }) {
         {newsPosts.slice(0, 3).map((post) => (
           <article className="news-card" key={post.id}>
             <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
-              <img src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" />
+              <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
               <span>{text.sample}</span>
             </a>
             <div className="news-card-copy">
@@ -97,7 +98,12 @@ export default function NewsPage({ language, pageId }) {
     const title = article ? article.title[language] : text.title;
     document.title = `${title} | Pars`;
     const description = document.querySelector('meta[name="description"]');
-    if (description) description.content = article ? article.summary[language] : text.missing;
+    const socialTitle = document.querySelector('meta[property="og:title"]');
+    const socialDescription = document.querySelector('meta[property="og:description"]');
+    const summary = article ? article.summary[language] : text.missing;
+    if (description) description.content = summary;
+    if (socialTitle) socialTitle.content = `${title} | Pars`;
+    if (socialDescription) socialDescription.content = summary;
   }, [article, isArticle, language, text]);
 
   if (isArticle) {
@@ -121,7 +127,7 @@ export default function NewsPage({ language, pageId }) {
             <span>{text.categories[article.category]}</span>
           </div>
           <figure className="news-article-figure">
-            <img src={postImage(article)} alt={article.imageAlt[language]} />
+            <img {...getImageDimensions(article.image)} src={postImage(article)} alt={article.imageAlt[language]} loading="lazy" decoding="async" />
             <figcaption>{text.imageNote} · <a href={article.imageSource} target="_blank" rel="noreferrer">{article.imageCredit}</a></figcaption>
           </figure>
           <div className="news-article-body" lang={language} dir={isEnglish ? "ltr" : "rtl"}>
@@ -158,7 +164,7 @@ export default function NewsPage({ language, pageId }) {
             {filtered.map((post) => (
               <article className="news-card" key={post.id}>
                 <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
-                  <img src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" />
+                  <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
                   <span>{text.sample}</span>
                 </a>
                 <div className="news-card-copy">
