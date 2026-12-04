@@ -1,4 +1,4 @@
-window.parsSites = [
+export const sites = [
   {
     id: "persepolis",
     name: { fa: "تخت‌جمشید", en: "Persepolis" },

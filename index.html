@@ -12,86 +12,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-page="home">
-  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
-  <div id="site-header"></div>
-  <main id="main-content">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"></div>
-      <div class="hero-pattern" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-star">✧</span> سفری به ریشه‌ها، نگاهی به فردا</p>
-        <h1 id="hero-title">ایران، سرزمین<br><span>هزار و یک روایت</span></h1>
-        <p class="hero-copy">از شکوه تخت جمشید تا طنین شعر حافظ، از رنگ کاشی‌های اصفهان تا گرمای آیین‌ها؛ با پارس، ایران را دوباره کشف کن.</p>
-        <div class="hero-actions">
-          <a class="button button-gold" href="#journey">سفر را آغاز کن <span aria-hidden="true">←</span></a>
-          <a class="button button-glass" href="pages/culture.html"><span aria-hidden="true">▷</span> دریچه‌ای به فرهنگ ایران</a>
-        </div>
-      </div>
-      <div class="hero-caption"><span class="caption-pin" aria-hidden="true">⌖</span> هنر و معماری، میراثی فراتر از مرزها <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" target="_blank" rel="noreferrer">عکس: Laurens R. Krol / Wikimedia Commons · CC BY 4.0</a></div>
-      <a class="hero-scroll" href="#journey" aria-label="پیمایش به بخش سفر در تاریخ"><span></span></a>
-    </section>
-
-    <section class="intro section-wrap">
-      <div class="section-kicker">پارس، پنجره‌ای به ایران</div>
-      <h2>روایت‌هایی که <em>زنده‌اند</em></h2>
-      <p>اینجا گذشته فقط در کتاب‌ها نیست؛ در نقش یک کاشی، در نغمه‌ای آشنا و در رسم‌هایی که نسل به نسل مانده‌اند، جاری است.</p>
-      <p class="home-sample-note" role="note">متن‌های تاریخی این نسخه نمونه‌اند و باید با منابع معتبر بازبینی شوند.</p>
-      <div class="feature-links">
-        <a href="pages/map.html"><span class="feature-icon">⌖</span><strong>ایران را روی نقشه ببین</strong><span>جغرافیا، شهرها و مسیرها</span></a>
-        <a href="pages/pattern-studio.html"><span class="feature-icon">◇</span><strong>با نقش‌ها آشنا شو</strong><span>استودیو نقش و هندسه</span></a>
-        <a href="pages/hafez.html"><span class="feature-icon">❧</span><strong>در شعر مکث کن</strong><span>حافظ و جهان غزل</span></a>
-      </div>
-    </section>
-
-    <section class="journey" id="journey" aria-labelledby="journey-title">
-      <div class="journey-sticky" id="journey-stage">
-        <div class="journey-ornament" aria-hidden="true"></div>
-        <div class="journey-inner">
-          <div class="journey-meta">
-            <p class="section-kicker">خط زمان پارس</p>
-            <p class="journey-count"><span id="era-current">۰۱</span><span class="count-divider">/</span><span>۰۷</span></p>
-          </div>
-          <div class="journey-copy" aria-live="polite">
-            <p class="era-date" id="era-date">۵۵۰ پیش از میلاد</p>
-            <h2 id="journey-title">سفر در ۲۵۰۰ سال</h2>
-            <h3 id="era-title">هخامنشیان</h3>
-            <p id="era-description">آغاز روایتی بزرگ؛ از پاسارگاد تا تخت جمشید، امپراتوری‌ای که میراثش هنوز در جهان طنین دارد.</p>
-            <p class="era-highlight"><span id="era-highlight-label">ردپایی برای کشف</span><strong id="era-highlight">تخت جمشید و پاسارگاد</strong></p>
-            <a class="text-link" id="era-link" href="pages/map.html">بیشتر درباره این دوره <span aria-hidden="true">←</span></a>
-          </div>
-          <figure class="journey-visual">
-            <img id="era-image" src="img/persepolis.jpg" alt="کاخ تَچَرَه در تخت جمشید">
-            <figcaption><span id="era-image-caption">تخت جمشید، استان فارس</span><a id="era-credit" href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" target="_blank" rel="noreferrer">Laurens R. Krol · CC BY 4.0</a></figcaption>
-          </figure>
-          <div class="era-progress" aria-label="پیشرفت در خط زمان">
-            <span class="progress-label">سفر در زمان</span>
-            <div class="progress-track"><span id="journey-progress"></span></div>
-            <span id="progress-value">۱۴٪</span>
-          </div>
-        </div>
-      </div>
-      <div class="era-steps" aria-label="دوره‌های تاریخی">
-        <article class="era-step is-active" data-era="0"><span>۰۱</span><h3>هخامنشیان</h3></article>
-        <article class="era-step" data-era="1"><span>۰۲</span><h3>اشکانیان</h3></article>
-        <article class="era-step" data-era="2"><span>۰۳</span><h3>ساسانیان</h3></article>
-        <article class="era-step" data-era="3"><span>۰۴</span><h3>عصر طلایی اسلام</h3></article>
-        <article class="era-step" data-era="4"><span>۰۵</span><h3>صفویان</h3></article>
-        <article class="era-step" data-era="5"><span>۰۶</span><h3>قاجار</h3></article>
-        <article class="era-step" data-era="6"><span>۰۷</span><h3>ایران معاصر</h3></article>
-      </div>
-    </section>
-
-    <section class="closing section-wrap">
-      <p class="section-kicker">روایت ادامه دارد</p>
-      <h2>کدام مسیر را <em>انتخاب می‌کنی؟</em></h2>
-      <div class="closing-links">
-        <a href="pages/haft-sin.html">آیین‌های نوروز <span>↗</span></a>
-        <a href="pages/culture.html">فرهنگ و هنر <span>↗</span></a>
-        <a href="pages/news.html">تازه‌های پارس <span>↗</span></a>
-      </div>
-    </section>
-  </main>
-  <div id="site-footer"></div>
-  <script src="js/main.js" defer></script>
+  <div id="root"></div>
+  <noscript>برای نمایش محتوای پارس، جاوااسکریپت را فعال کنید.</noscript>
+  <script type="module" src="./src/main.jsx"></script>
 </body>
 </html>

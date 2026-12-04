@@ -13,7 +13,10 @@
 .name-input { font-size: 1.15rem; }
 .name-error { min-height: 1.45em; margin: -11px 0 13px; color: #a53d32; font-size: .78rem; }
 .name-error:empty { min-height: 0; }
+.name-keyboard-field { min-width: 0; margin: 0 0 18px; padding: 11px; border: 1px solid var(--line); border-radius: 5px; }
+.name-keyboard-field legend { padding-inline: 5px; color: var(--ink); font-size: .83rem; font-weight: 600; }
 .persian-keyboard { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; margin: 9px 0 18px; }
+.name-keyboard-field .persian-keyboard { margin: 0; }
 .persian-keyboard button { min-width: 0; min-height: 40px; padding: 3px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; font: 500 1rem/1.2 "Vazirmatn", sans-serif; cursor: pointer; }
 .persian-keyboard button:hover { color: var(--deep); background: var(--gold-light); }
 .persian-keyboard button.key-wide { grid-column: span 2; font-size: .76rem; }
@@ -22,9 +25,9 @@
 .name-border-option input { width: 18px; height: 18px; accent-color: var(--gold-ink); }
 .name-preview { display: grid; gap: 12px; }
 .name-preview h3 { margin: 0; font-size: 1rem; }
-.name-canvas-wrap { overflow: hidden; background: var(--paper-2); border: 1px solid var(--line); border-radius: 5px; }
+.name-canvas-wrap { overflow: hidden; background: var(--paper-2); border: 1px solid var(--line); border-radius: 5px; box-shadow: inset 0 0 0 6px var(--surface); }
 .name-canvas { width: 100%; height: auto; display: block; }
-.name-preview-caption { margin: 0; color: var(--ink-soft); font-size: .77rem; text-align: center; }
+.name-preview-caption { min-height: 1.6em; margin: 0; color: var(--ink); font-size: .88rem; font-weight: 600; text-align: center; }
 .name-status { min-height: 1.5em; margin: 0; color: var(--ink-soft); font-size: .78rem; }
 .name-download { min-height: 44px; padding: 9px 16px; color: var(--deep); background: var(--gold-light); border: 0; border-radius: 4px; font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
 .name-download:hover:not(:disabled) { background: #f3d28d; }
@@ -41,5 +44,6 @@ body.dark-mode .name-sample-note { color: #f2d394 !important; background: rgba(2
   .name-options { grid-template-columns: 1fr; }
   .persian-keyboard { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
   .persian-keyboard button { min-height: 42px; }
+  .name-keyboard-field { padding: 8px; }
   .name-controls, .name-preview { padding: 16px; }
 }

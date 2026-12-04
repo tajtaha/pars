@@ -1,0 +1,45 @@
+.pattern-main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 84px; }
+.pattern-explanation { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 20px; padding: 14px 18px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 5px; }
+.pattern-explanation p { margin: 0; }
+.pattern-explanation span { flex: 0 0 auto; color: var(--gold-ink); font-size: .78rem; font-weight: 600; }
+.pattern-workbench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .75fr); align-items: start; gap: 20px; }
+.pattern-preview-card, .pattern-controls { min-width: 0; padding: clamp(17px, 3vw, 26px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
+.pattern-preview-card h2 { margin: 0 0 14px; font-size: 1.15rem; }
+.pattern-preview { width: min(100%, 600px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; }
+.pattern-artwork { width: 100%; height: 100%; display: block; }
+.pattern-status { min-height: 1.6em; margin: 10px 0; color: var(--ink-soft); font-size: .8rem; }
+.pattern-downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pattern-downloads button, .pattern-random, .pattern-reset { min-height: 44px; padding: 9px 12px; color: var(--deep); background: var(--gold-light); border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.pattern-downloads button:hover, .pattern-random:hover { background: #f3d28d; }
+.pattern-controls { display: grid; gap: 14px; }
+.pattern-field { display: grid; gap: 5px; }
+.pattern-field label, .pattern-colors legend, .pattern-color-options legend { color: var(--ink); font-size: .84rem; font-weight: 600; }
+.pattern-field select, .pattern-color-row select { width: 100%; min-height: 42px; padding: 7px 10px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; }
+.pattern-field input[type="range"] { width: 100%; accent-color: var(--gold-ink); }
+.pattern-field output { color: var(--gold-ink); }
+.pattern-color-options, .pattern-colors { min-width: 0; display: grid; gap: 9px; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 5px; }
+.pattern-color-options { grid-template-columns: 1fr 1fr; }
+.pattern-color-options legend, .pattern-colors legend { grid-column: 1 / -1; }
+.pattern-color-options label { display: flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: .83rem; }
+.pattern-color-options input { accent-color: var(--gold-ink); }
+.pattern-color-row { display: grid; grid-template-columns: minmax(75px, .7fr) minmax(0, 1fr) 44px; align-items: center; gap: 8px; }
+.pattern-color-row label { font-size: .78rem; }
+.pattern-color-row input[type="color"] { width: 44px; height: 42px; padding: 3px; background: var(--paper); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.pattern-toggle { display: flex; align-items: start; gap: 9px; color: var(--ink-soft); font-size: .83rem; }
+.pattern-toggle input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--gold-ink); }
+.pattern-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pattern-reset { color: var(--ink); background: var(--paper-2); border-color: var(--line); }
+.pattern-reset:hover { background: var(--paper); }
+body.dark-mode .pattern-downloads button, body.dark-mode .pattern-random { color: #172d2c; }
+@media (max-width: 850px) {
+  .pattern-workbench { grid-template-columns: 1fr; }
+  .pattern-preview-card { grid-row: 1; }
+  .pattern-preview { width: min(100%, 520px); }
+}
+@media (max-width: 560px) {
+  .pattern-main { width: min(100% - 28px, 520px); padding-block: 20px 56px; }
+  .pattern-explanation { display: block; }
+  .pattern-explanation span { display: inline-block; margin-top: 8px; }
+  .pattern-downloads { grid-template-columns: 1fr; }
+  .pattern-color-row { grid-template-columns: 75px minmax(0, 1fr) 42px; }
+}

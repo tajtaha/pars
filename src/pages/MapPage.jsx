@@ -1,0 +1,221 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { sites } from "../../js/data/sites.js";
+import PageHero from "../components/PageHero.jsx";
+
+const localImages = import.meta.glob("../../img/*.jpg", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
+const translations = {
+  fa: {
+    title: "نقشه میراث ایران", intro: "مکان‌های تاریخی را با فیلتر دوره و دسته‌بندی یا جست‌وجوی نام کاوش کن.",
+    notice: "توضیحات کوتاه‌اند و برای انتشار نهایی نیازمند راستی‌آزمایی هستند.", verify: "نیازمند راستی‌آزمایی",
+    search: "جست‌وجو در نام مکان‌ها", placeholder: "نام فارسی یا انگلیسی را بنویس…", era: "دوره تاریخی", category: "دسته‌بندی",
+    allEras: "همه دوره‌ها", allCategories: "همه دسته‌ها", reset: "بازنشانی نمای نقشه", count: "مکان",
+    list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
+    mapError: "نقشه بارگذاری نشد. اتصال اینترنت و دسترسی به سرویس نقشه را بررسی کن.",
+    details: "جزئیات مکان", description: "درباره مکان", gallery: "مقایسه دو تصویر واقعی از مکان",
+    first: "نمای اول", second: "نمای دوم", slider: "نمایش بخشی از تصویر اول",
+    photoCredit: "اعتبار تصویر", sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+    categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
+    eras: { achaemenid: "هخامنشی", elamite: "ایلامی", sasanian: "ساسانی", islamic: "دوره اسلامی", safavid: "صفوی", qajar: "قاجار" }
+  },
+  en: {
+    title: "Iran's Heritage Map", intro: "Explore historic places. Filter by era or category, or search for a place by name.",
+    notice: "Short descriptions are flagged for verification before publication.", verify: "Needs verification",
+    search: "Search site names", placeholder: "Enter a Persian or English name…", era: "Historical era", category: "Category",
+    allEras: "All eras", allCategories: "All categories", reset: "Reset map view", count: "sites",
+    list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
+    mapError: "The map could not load. Check your internet connection and access to the map service.",
+    details: "Place details", description: "About this place", gallery: "Compare two site photographs",
+    first: "View one", second: "View two", slider: "Reveal the first site photograph",
+    photoCredit: "Photo credit", sources: "Sources", zoom: "Zoom to site", close: "Close details",
+    categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
+    eras: { achaemenid: "Achaemenid", elamite: "Elamite", sasanian: "Sasanian", islamic: "Islamic era", safavid: "Safavid", qajar: "Qajar" }
+  }
+};
+
+const defaultView = { center: [32, 53], zoom: 5 };
+const categoryColors = { palace: "#b9822d", tomb: "#3e6cb1", city: "#27847d", monument: "#644d8d" };
+const sourceLabelsFa = {
+  "UNESCO World Heritage Centre": "مرکز میراث جهانی یونسکو",
+  "Encyclopaedia Iranica — Hafez": "دانشنامهٔ ایرانیکا — حافظ",
+  "Encyclopaedia Iranica — Ferdowsi": "دانشنامهٔ ایرانیکا — فردوسی"
+};
+
+export default function MapPage({ language }) {
+  const text = translations[language];
+  const isEnglish = language === "en";
+  const mapElement = useRef(null);
+  const mapRef = useRef(null);
+  const markerLayer = useRef(null);
+  const detailsRef = useRef(null);
+  const [search, setSearch] = useState("");
+  const [era, setEra] = useState("all");
+  const [category, setCategory] = useState("all");
+  const [selectedId, setSelectedId] = useState(null);
+  const [mapError, setMapError] = useState(false);
+  const [mapReady, setMapReady] = useState(false);
+
+  const filteredSites = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase(language);
+    return sites.filter((site) => {
+      const byEra = era === "all" || site.era === era;
+      const byCategory = category === "all" || site.category === category;
+      const byName = !query || `${site.name.fa} ${site.name.en}`.toLocaleLowerCase(language).includes(query);
+      return byEra && byCategory && byName;
+    });
+  }, [category, era, language, search]);
+  const selectedSite = sites.find((site) => site.id === selectedId && filteredSites.some((visible) => visible.id === site.id));
+  const photoUrl = (path) => localImages[`../../img/${path.split("/").pop()}`] || path;
+
+  useEffect(() => {
+    if (!mapElement.current) return undefined;
+    let timer = 0;
+    let tileErrors = 0;
+    let firstTileLoaded = false;
+    let map;
+    try {
+      map = L.map(mapElement.current, { scrollWheelZoom: true, zoomControl: true }).setView(defaultView.center, defaultView.zoom);
+      mapRef.current = map;
+      markerLayer.current = L.layerGroup().addTo(map);
+      const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
+      });
+      tileLayer.on("tileload", () => {
+        firstTileLoaded = true;
+        tileErrors = 0;
+        window.clearTimeout(timer);
+        setMapError(false);
+        setMapReady(true);
+      });
+      tileLayer.on("tileerror", () => {
+        tileErrors += 1;
+        if (tileErrors >= 3) setMapError(true);
+      });
+      tileLayer.addTo(map);
+      timer = window.setTimeout(() => {
+        if (!firstTileLoaded) setMapError(true);
+      }, 8000);
+    } catch (error) {
+      console.error("Could not initialize the heritage map.", error);
+      setMapError(true);
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      if (map) map.remove();
+      mapRef.current = null;
+      markerLayer.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const layer = markerLayer.current;
+    if (!layer) return;
+    layer.clearLayers();
+    filteredSites.forEach((site, index) => {
+      const label = site.name[language];
+      const number = isEnglish ? String(index + 1) : new Intl.NumberFormat("fa-IR").format(index + 1);
+      const icon = L.divIcon({
+        className: `heritage-marker marker-${site.category}`,
+        html: `<span aria-hidden="true"><b>${number}</b></span>`,
+        iconSize: [34, 40],
+        iconAnchor: [17, 36]
+      });
+      const marker = L.marker(site.coordinates, {
+        icon, title: label, alt: label, keyboard: true, riseOnHover: true
+      }).on("click", () => chooseSite(site.id));
+      marker.addTo(layer);
+    });
+  }, [filteredSites, language, mapReady]);
+
+  useEffect(() => {
+    if (selectedId && !filteredSites.some((site) => site.id === selectedId)) setSelectedId(null);
+  }, [filteredSites, selectedId]);
+
+  function chooseSite(id) {
+    setSelectedId(id);
+    if (window.matchMedia("(max-width: 700px)").matches) {
+      window.requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    }
+  }
+
+  function resetView() {
+    setSearch("");
+    setEra("all");
+    setCategory("all");
+    setSelectedId(null);
+    if (mapRef.current) mapRef.current.setView(defaultView.center, defaultView.zoom);
+  }
+
+  function zoomToSite(site) {
+    if (mapRef.current) mapRef.current.flyTo(site.coordinates, 10, { duration: .6 });
+  }
+
+  return (
+    <>
+      <PageHero language={language} pageId="map" title={text.title} description={text.intro} />
+      <div className="map-page-container">
+        <p className="map-sample-notice" role="note"><span>{text.notice}</span><strong>{text.verify}</strong></p>
+        {mapError && <div className="map-error" role="alert">{text.mapError}</div>}
+        <div className="map-layout">
+          <section className="map-column" aria-label={text.mapLabel}>
+            <div className="map-frame"><div id="heritage-map" ref={mapElement} role="application" aria-label={text.mapLabel} /></div>
+          </section>
+          <aside className="map-sidebar" aria-label={text.list}>
+            <section id="site-detail" className="site-detail" ref={detailsRef} tabIndex={-1} aria-live="polite" aria-labelledby="detail-heading" hidden={!selectedSite}>
+              {selectedSite && (
+                <>
+                  <div className="detail-heading-row">
+                    <div><p className="detail-eyebrow">{text.eras[selectedSite.era]} · {text.categories[selectedSite.category]}</p><h2 id="detail-heading">{selectedSite.name[language]}</h2></div>
+                    <button className="detail-close" type="button" onClick={() => setSelectedId(null)} aria-label={text.close}>×</button>
+                  </div>
+                  <h3>{text.description}</h3>
+                  <p className="site-description">{selectedSite.description[language]}</p>
+                  <p className="verify-flag">{text.verify}</p>
+                  <fieldset className="site-comparison">
+                    <legend>{text.gallery}</legend>
+                    <div className="compare-frame" style={{ "--split": "50%" }}>
+                      <img className="compare-after" src={photoUrl(selectedSite.images[1].src)} alt={selectedSite.images[1].alt[language]} loading="lazy" />
+                      <img className="compare-before" src={photoUrl(selectedSite.images[0].src)} alt={selectedSite.images[0].alt[language]} loading="lazy" />
+                    </div>
+                    <div className="compare-controls">
+                      <span>{text.first}</span>
+                      <input className="compare-slider" type="range" min="0" max="100" defaultValue="50" aria-label={text.slider} onInput={(event) => event.currentTarget.closest("fieldset").querySelector(".compare-frame").style.setProperty("--split", `${event.currentTarget.value}%`)} />
+                      <span>{text.second}</span>
+                    </div>
+                  </fieldset>
+                  <div className="site-photo-credits"><strong>{text.photoCredit}:</strong>{selectedSite.images.map((image) => <a key={image.source} href={image.source} target="_blank" rel="noreferrer">{image.credit}</a>)}</div>
+                  <div className="site-sources"><strong>{text.sources}:</strong>{selectedSite.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label : sourceLabelsFa[source.label] || source.label}</a>)}</div>
+                  <button className="zoom-site" type="button" onClick={() => zoomToSite(selectedSite)} disabled={!mapRef.current}>{text.zoom}</button>
+                </>
+              )}
+            </section>
+            <form className="map-filters" onSubmit={(event) => event.preventDefault()}>
+              <label className="map-search-label" htmlFor="map-search">{text.search}</label>
+              <input id="map-search" type="search" placeholder={text.placeholder} autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />
+              <div className="map-filter-row"><label htmlFor="era-filter">{text.era}</label><select id="era-filter" value={era} onChange={(event) => setEra(event.target.value)}><option value="all">{text.allEras}</option>{Object.entries(text.eras).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></div>
+              <div className="map-filter-row"><label htmlFor="category-filter">{text.category}</label><select id="category-filter" value={category} onChange={(event) => setCategory(event.target.value)}><option value="all">{text.allCategories}</option>{Object.entries(text.categories).map(([id, label]) => <option key={id} value={id}>{label}</option>)}</select></div>
+              <button className="map-reset" type="button" onClick={resetView}>{text.reset}</button>
+            </form>
+            <div className="site-list-header"><h2>{text.list}</h2><output aria-live="polite">{isEnglish ? `${filteredSites.length} ${filteredSites.length === 1 ? "site" : "sites"}` : `${new Intl.NumberFormat("fa-IR").format(filteredSites.length)} ${text.count}`}</output></div>
+            {filteredSites.length === 0
+              ? <p className="site-empty">{text.empty}</p>
+              : <ul className="site-list" aria-label={text.list}>{filteredSites.map((site, index) => (
+                <li key={site.id}><button className={`site-list-item${selectedId === site.id ? " is-selected" : ""}`} type="button" onClick={() => chooseSite(site.id)} aria-pressed={selectedId === site.id}>
+                  <span className={`site-index marker-${site.category}`} aria-hidden="true" style={{ backgroundColor: categoryColors[site.category] }}>{isEnglish ? index + 1 : new Intl.NumberFormat("fa-IR").format(index + 1)}</span>
+                  <span className="site-list-copy"><strong>{site.name[language]}</strong><span>{text.eras[site.era]} · {text.categories[site.category]}</span></span>
+                </button></li>
+              ))}</ul>}
+          </aside>
+        </div>
+      </div>
+    </>
+  );
+}
