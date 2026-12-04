@@ -16,14 +16,24 @@
     { id: "credits", fa: "منابع و سپاسگزاری", en: "Credits & References", group: "بیشتر", href: "pages/credits.html", desc: "فضای ثبت منابع، ارجاع‌ها و سپاسگزاری‌ها.", descEn: "A place for sources, references, and acknowledgements." }
   ];
 
+  const imageCredits = [
+    { fa: "کاخ تَچَرَه، تخت‌جمشید", en: "Tachara Palace, Persepolis", credit: "Laurens R. Krol · CC BY 4.0", url: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" },
+    { fa: "پیکره مرد پارتی", en: "Parthian Man statue", credit: "Arashk rp2 · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Parthian_Man_Statue.jpg" },
+    { fa: "طاق کسری", en: "Taq Kasra", credit: "Safa Daneshvar · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg" },
+    { fa: "مسجد جامع اصفهان", en: "Jameh Mosque of Isfahan", credit: "Amir Pashaei · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg" },
+    { fa: "میدان نقش جهان", en: "Naqsh-e Jahan Square", credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg" },
+    { fa: "کاخ گلستان", en: "Golestan Palace", credit: "Diego Delso · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg" },
+    { fa: "برج آزادی", en: "Azadi Tower", credit: "Bahador Hayzadeh · CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Azadi_Tower_in_the_spring.jpg" }
+  ];
+
   const eras = [
-    { fa: "هخامنشیان", en: "Achaemenid Empire", dateFa: "۵۵۰ پیش از میلاد", dateEn: "550 BCE", textFa: "آغاز روایتی بزرگ؛ از پاسارگاد تا تخت جمشید، امپراتوری‌ای که میراثش هنوز در جهان طنین دارد.", textEn: "A remarkable beginning: from Pasargadae to Persepolis, an empire whose legacy still resonates across the world.", color: "#0e4544", accent: "#e5bd70" },
-    { fa: "اشکانیان", en: "Parthian Empire", dateFa: "۲۴۷ پیش از میلاد", dateEn: "247 BCE", textFa: "فرهنگی پیونددهنده در چهارراه شرق و غرب؛ دوره‌ای از پویایی، دادوستد و هنر.", textEn: "A connecting culture at the crossroads of East and West, shaped by exchange, movement, and art.", color: "#593b32", accent: "#e6b96b" },
-    { fa: "ساسانیان", en: "Sasanian Empire", dateFa: "۲۲۴ میلادی", dateEn: "224 CE", textFa: "شکوه شهرها، نقش‌برجسته‌ها و هنر درباری، تصویری ماندگار از ایران پیش از اسلام ساخت.", textEn: "Cities, reliefs, and courtly arts shaped a lasting portrait of pre-Islamic Iran.", color: "#543b52", accent: "#e6b8c2" },
-    { fa: "عصر طلایی اسلام", en: "Islamic Golden Age", dateFa: "سده‌های میانه", dateEn: "Medieval centuries", textFa: "دانش، فلسفه، پزشکی و شعر در جهان ایرانی‌زبان شکوفا شد و مرزهای دانش را گسترش داد.", textEn: "Scholarship, philosophy, medicine, and poetry flourished across the Persian-speaking world.", color: "#28554c", accent: "#d5c77d" },
-    { fa: "صفویان", en: "Safavid Era", dateFa: "۱۵۰۱ میلادی", dateEn: "1501 CE", textFa: "اصفهان به صحنه‌ای برای معماری، کاشی‌کاری و هنرهایی بدل شد که هنوز چشم‌نوازند.", textEn: "Isfahan became a stage for architecture, tilework, and arts that continue to inspire.", color: "#174f66", accent: "#edc66d" },
-    { fa: "قاجار", en: "Qajar Era", dateFa: "۱۷۸۹ میلادی", dateEn: "1789 CE", textFa: "دوران دگرگونی و مواجهه با جهان مدرن؛ در هنر، عکاسی و زندگی شهری نشانه‌های تازه‌ای پدیدار شد.", textEn: "A period of change and encounter with modernity, visible in art, photography, and city life.", color: "#68434b", accent: "#e3b18d" },
-    { fa: "ایران معاصر", en: "Modern Iran", dateFa: "سده بیستم تا امروز", dateEn: "20th century to today", textFa: "روایت ایران همچنان در حال نوشته‌شدن است؛ با صداها، نگاه‌ها و تجربه‌های گوناگون.", textEn: "Iran's story is still being written, through many voices, perspectives, and experiences.", color: "#174b4d", accent: "#e5bd70" }
+    { fa: "هخامنشیان", en: "Achaemenid Empire", dateFa: "دوره هخامنشی", dateEn: "Achaemenid era", textFa: "تخت‌جمشید و پاسارگاد از محوطه‌های برجسته این دوره‌اند. نقش‌برجسته‌ها و معماری این مکان‌ها ردپایی دیدنی از تاریخ ایران به‌جا گذاشته‌اند.", textEn: "Persepolis and Pasargadae are among the era's notable sites. Their architecture and reliefs offer a tangible link to Iran's past.", highlightFa: "تخت‌جمشید و پاسارگاد", highlightEn: "Persepolis & Pasargadae", captionFa: "کاخ تَچَرَه، تخت‌جمشید", captionEn: "Tachara Palace, Persepolis", image: "img/persepolis.jpg", altFa: "کاخ تَچَرَه در تخت‌جمشید", altEn: "Tachara Palace at Persepolis", credit: "Laurens R. Krol · CC BY 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg", color: "#0e4544", accent: "#e5bd70" },
+    { fa: "اشکانیان", en: "Parthian Empire", dateFa: "دوره اشکانی", dateEn: "Parthian era", textFa: "دوره اشکانی بخشی مهم از تاریخ ایران باستان است. این پیکره با عنوان «مرد پارتی» در مجموعه موزه ملی ایران نگهداری می‌شود.", textEn: "The Parthian period is an important chapter of ancient Iranian history. This statue, known as the Parthian Man, is held by the National Museum of Iran.", highlightFa: "پیکره مرد پارتی", highlightEn: "Parthian Man statue", captionFa: "پیکره مرد پارتی، موزه ملی ایران", captionEn: "Parthian Man statue, National Museum of Iran", image: "img/parthian-statue.jpg", altFa: "پیکره مرد پارتی", altEn: "Statue of a Parthian man", credit: "Arashk rp2 · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:Parthian_Man_Statue.jpg", color: "#593b32", accent: "#e6b96b" },
+    { fa: "ساسانیان", en: "Sasanian Empire", dateFa: "دوره ساسانی", dateEn: "Sasanian era", textFa: "طاق کسری، ایوانی بزرگ در تیسفون، از بناهای شناخته‌شده دوره ساسانی است. این اثر تاریخی در عراق امروزی قرار دارد.", textEn: "Taq Kasra, a monumental iwan at Ctesiphon, is a well-known Sasanian structure. The historic site is in present-day Iraq.", highlightFa: "طاق کسری در تیسفون", highlightEn: "Taq Kasra at Ctesiphon", captionFa: "طاق کسری، تیسفون", captionEn: "Taq Kasra, Ctesiphon", image: "img/taq-kasra.jpg", altFa: "طاق کسری در تیسفون", altEn: "Taq Kasra at Ctesiphon", credit: "Safa Daneshvar · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg", color: "#543b52", accent: "#e6b8c2" },
+    { fa: "عصر طلایی اسلام", en: "Islamic Golden Age", dateFa: "سده‌های میانه", dateEn: "Medieval centuries", textFa: "مسجد جامع اصفهان لایه‌های گوناگون معماری ایرانی و اسلامی را در خود جای داده است. ایوان شرقی این بنا در تصویر دیده می‌شود.", textEn: "The Jameh Mosque of Isfahan reflects multiple layers of Iranian and Islamic architecture. The image shows its eastern iwan.", highlightFa: "مسجد جامع اصفهان", highlightEn: "Jameh Mosque of Isfahan", captionFa: "ایوان شرقی مسجد جامع اصفهان", captionEn: "Eastern iwan, Jameh Mosque of Isfahan", image: "img/jameh-mosque.jpg", altFa: "ایوان شرقی مسجد جامع اصفهان", altEn: "Eastern iwan of Isfahan's Jameh Mosque", credit: "Amir Pashaei · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg", color: "#28554c", accent: "#d5c77d" },
+    { fa: "صفویان", en: "Safavid Era", dateFa: "دوره صفوی", dateEn: "Safavid era", textFa: "میدان نقش جهان در مرکز تاریخی اصفهان قرار دارد. بناهای پیرامون میدان، معماری شهری دوره صفوی را به نمایش می‌گذارند.", textEn: "Naqsh-e Jahan Square lies in the historic center of Isfahan. Its surrounding buildings showcase Safavid-era urban architecture.", highlightFa: "میدان نقش جهان", highlightEn: "Naqsh-e Jahan Square", captionFa: "میدان نقش جهان، اصفهان", captionEn: "Naqsh-e Jahan Square, Isfahan", image: "img/naqsh-e-jahan.jpg", altFa: "نمای میدان نقش جهان اصفهان", altEn: "View across Naqsh-e Jahan Square in Isfahan", credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg", color: "#174f66", accent: "#edc66d" },
+    { fa: "قاجار", en: "Qajar Era", dateFa: "دوره قاجار", dateEn: "Qajar era", textFa: "کاخ گلستان در تهران، مجموعه‌ای تاریخی پیوندخورده با دوره قاجار است. تالار آینه و کاشی‌کاری‌ها از جلوه‌های شناخته‌شده این مجموعه‌اند.", textEn: "Golestan Palace in Tehran is a historic complex associated with the Qajar era. Its Mirror Hall and tilework are among the complex's best-known features.", highlightFa: "کاخ گلستان تهران", highlightEn: "Golestan Palace, Tehran", captionFa: "تالار آینه، کاخ گلستان", captionEn: "Mirror Hall, Golestan Palace", image: "img/golestan-palace.jpg", altFa: "تالار آینه در کاخ گلستان", altEn: "Mirror Hall inside Golestan Palace", credit: "Diego Delso · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg", color: "#68434b", accent: "#e3b18d" },
+    { fa: "ایران معاصر", en: "Modern Iran", dateFa: "دوره معاصر", dateEn: "Modern era", textFa: "برج آزادی از نمادهای شناخته‌شده شهر تهران است. معماری آن ترکیبی از فرم‌های مدرن و ارجاع‌هایی به معماری ایرانی دارد.", textEn: "Azadi Tower is a well-known landmark in Tehran. Its design combines modern forms with references to Iranian architecture.", highlightFa: "برج آزادی تهران", highlightEn: "Azadi Tower, Tehran", captionFa: "برج آزادی در تهران", captionEn: "Azadi Tower in Tehran", image: "img/azadi-tower.jpg", altFa: "برج آزادی در تهران", altEn: "Azadi Tower in Tehran", credit: "Bahador Hayzadeh · CC BY-SA 4.0", imageSource: "https://commons.wikimedia.org/wiki/File:Azadi_Tower_in_the_spring.jpg", color: "#174b4d", accent: "#e5bd70" }
   ];
 
   const ui = {
@@ -39,6 +49,8 @@
   let menuOpen = false;
   let utilitiesBound = false;
   let searchDismissBound = false;
+  let menuDismissBound = false;
+  let activeEraIndex = 0;
   const savedLanguage = readPreference("pars-language");
   if (savedLanguage === "en" || savedLanguage === "fa") language = savedLanguage;
   const savedTheme = readPreference("pars-theme");
@@ -72,8 +84,8 @@
     document.getElementById("site-header").innerHTML = `
       <header class="site-header">
         <div class="header-top">
-          <a class="brand" href="${homeHref}" aria-label="پارس — ${text.home}">
-            <span class="brand-copy"><span class="brand-name">پارس</span><span class="brand-tagline">${language === "fa" ? "روایتی از ایران، پلی به جهان" : "Stories of Iran, a bridge to the world"}</span></span>
+          <a class="brand" href="${homeHref}" aria-label="${language === "fa" ? "پارس" : "Pars"} — ${text.home}">
+            <span class="brand-copy"><span class="brand-name">${language === "fa" ? "پارس" : "Pars"}</span><span class="brand-tagline">${language === "fa" ? "روایتی از ایران، پلی به جهان" : "Stories of Iran, a bridge to the world"}</span></span>
             <span class="brand-mark" aria-hidden="true">✺</span>
           </a>
           <form class="search-wrap" role="search" autocomplete="off">
@@ -120,14 +132,64 @@
       renderPage();
       renderHeader();
       setupFooterAndUtilities();
+      window.dispatchEvent(new CustomEvent("pars:languagechange", { detail: { language } }));
     });
     document.querySelector('[data-action="font-down"]').addEventListener("click", () => changeFontSize(-0.05));
     document.querySelector('[data-action="font-up"]').addEventListener("click", () => changeFontSize(0.05));
     document.querySelectorAll(".nav-menu").forEach((details) => {
+      const summary = details.querySelector("summary");
+      const canHover = window.matchMedia("(hover: hover) and (min-width: 761px)");
+      let keyboardPinned = false;
+      details.addEventListener("pointerenter", () => {
+        if (canHover.matches) {
+          keyboardPinned = false;
+          details.open = true;
+        }
+      });
+      details.addEventListener("pointerleave", () => {
+        if (canHover.matches && !keyboardPinned) details.open = false;
+      });
+      summary.addEventListener("click", (event) => {
+        if (canHover.matches && event.detail > 0) {
+          event.preventDefault();
+          details.open = true;
+        }
+      });
+      summary.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") keyboardPinned = true;
+      });
       details.addEventListener("toggle", () => {
         if (details.open) document.querySelectorAll(".nav-menu").forEach((other) => { if (other !== details) other.open = false; });
+        else keyboardPinned = false;
       });
     });
+    if (!menuDismissBound) {
+      document.addEventListener("click", (event) => {
+        const nav = document.querySelector(".primary-nav");
+        if (!nav || event.target.closest(".mobile-toggle")) return;
+        if (!event.target.closest(".nav-menu")) {
+          const opened = nav.querySelector(".nav-menu[open]");
+          if (opened) opened.open = false;
+        }
+        if (!nav.contains(event.target) && menuOpen) {
+          menuOpen = false;
+          renderHeader();
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const opened = document.querySelector(".nav-menu[open]");
+        if (opened) {
+          opened.open = false;
+          opened.querySelector("summary").focus();
+        }
+        if (menuOpen) {
+          menuOpen = false;
+          renderHeader();
+        }
+      });
+      menuDismissBound = true;
+    }
   }
 
   function changeFontSize(change) {
@@ -167,6 +229,11 @@
 
   function renderPage() {
     const text = ui[language];
+    if (pageId === "map") {
+      document.title = language === "fa" ? "نقشه ایران | پارس" : "Map of Iran | Pars";
+      document.querySelector('meta[name="description"]').content = language === "fa" ? pages[0].desc : pages[0].descEn;
+      return;
+    }
     const item = pages.find((candidate) => candidate.id === pageId);
     if (isHome) {
       const heroTitle = document.getElementById("hero-title");
@@ -178,7 +245,7 @@
         document.querySelector(".hero-copy").textContent = "From the grandeur of Persepolis to the voice of Hafez, from Isfahan's tiles to living traditions — discover Iran with Pars.";
         document.querySelector(".hero-actions .button-gold").innerHTML = 'Begin the journey <span aria-hidden="true">→</span>';
         document.querySelector(".hero-actions .button-glass").innerHTML = '<span aria-hidden="true">▷</span> A window into Iranian culture';
-        document.querySelector(".hero-caption").innerHTML = '<span class="caption-pin" aria-hidden="true">⌖</span> Art and architecture, a legacy beyond borders';
+        document.querySelector(".hero-caption").innerHTML = '<span class="caption-pin" aria-hidden="true">⌖</span> Art and architecture, a legacy beyond borders <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" target="_blank" rel="noreferrer">Photo: Laurens R. Krol / Wikimedia Commons · CC BY 4.0</a>';
         document.querySelector(".hero-scroll").setAttribute("aria-label", "Scroll to the journey through history");
         document.querySelector(".intro .section-kicker").textContent = text.intro;
         document.querySelector(".intro h2").innerHTML = 'Stories that <em>live on</em>';
@@ -203,7 +270,7 @@
         document.querySelector(".hero-copy").textContent = "از شکوه تخت جمشید تا طنین شعر حافظ، از رنگ کاشی‌های اصفهان تا گرمای آیین‌ها؛ با پارس، ایران را دوباره کشف کن.";
         document.querySelector(".hero-actions .button-gold").innerHTML = 'سفر را آغاز کن <span aria-hidden="true">←</span>';
         document.querySelector(".hero-actions .button-glass").innerHTML = '<span aria-hidden="true">▷</span> دریچه‌ای به فرهنگ ایران';
-        document.querySelector(".hero-caption").innerHTML = '<span class="caption-pin" aria-hidden="true">⌖</span> هنر و معماری، میراثی فراتر از مرزها';
+        document.querySelector(".hero-caption").innerHTML = '<span class="caption-pin" aria-hidden="true">⌖</span> هنر و معماری، میراثی فراتر از مرزها <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" target="_blank" rel="noreferrer">عکس: Laurens R. Krol / Wikimedia Commons · CC BY 4.0</a>';
         document.querySelector(".hero-scroll").setAttribute("aria-label", "پیمایش به بخش سفر در تاریخ");
         document.querySelector(".intro .section-kicker").textContent = text.intro;
         document.querySelector(".intro h2").innerHTML = 'روایت‌هایی که <em>زنده‌اند</em>';
@@ -223,7 +290,7 @@
         document.querySelectorAll(".closing-links a").forEach((anchor, index) => { anchor.firstChild.textContent = ["آیین‌های نوروز ", "فرهنگ و هنر ", "تازه‌های پارس "][index]; });
       }
       document.title = language === "fa" ? "پارس | ایران، سرزمین هزار و یک روایت" : "Pars | Iran, a land of a thousand stories";
-      updateEra(0);
+      updateEra(activeEraIndex);
       return;
     }
     if (!item) return;
@@ -233,6 +300,12 @@
     document.querySelector('meta[name="description"]').content = description;
     const container = document.getElementById("page-content");
     if (!container) return;
+    const photoCredits = pageId === "credits" ? `
+      <section class="page-card photo-credits">
+        <h2>${language === "fa" ? "اعتبار تصاویر واقعی" : "Photo credits"}</h2>
+        <p>${language === "fa" ? "تصاویر از ویکی‌مدیا کامنز دریافت و برای نمایش اندازه‌گذاری یا برش داده شده‌اند. برای جزئیات و شرایط هر مجوز، صفحه منبع را ببینید." : "Photographs are from Wikimedia Commons and have been resized or cropped for display. See each source page for full license terms."}</p>
+        <ul>${imageCredits.map((image) => `<li><a href="${image.url}" target="_blank" rel="noreferrer">${language === "fa" ? image.fa : image.en}</a><span>${image.credit}</span></li>`).join("")}</ul>
+      </section>` : "";
     container.innerHTML = `
       <section class="page-hero">
         <div class="page-hero-inner">
@@ -252,20 +325,32 @@
           <p>${language === "fa" ? "برای گسترش این صفحه، محتوای مستند و منابع معتبر به این بخش افزوده خواهد شد." : "Sourced content and references will be added here as this page is developed."}</p>
           <div class="page-link-grid">${(pageId === "sitemap" ? pages : pages.filter((candidate) => candidate.id !== pageId).slice(0, 6)).map((candidate) => `<a href="../${candidate.href}">${pageName(candidate)} ↗</a>`).join("")}</div>
         </div>
+        ${photoCredits}
       </section>`;
   }
 
   function updateEra(index) {
     const era = eras[index];
     if (!era || !document.getElementById("era-title")) return;
+    activeEraIndex = index;
     const text = ui[language];
     const stage = document.getElementById("journey-stage");
     stage.style.setProperty("--era-color", era.color);
     stage.style.setProperty("--era-accent", era.accent);
+    stage.style.setProperty("--era-image", `url("../${era.image}")`);
     document.getElementById("era-date").textContent = language === "fa" ? era.dateFa : era.dateEn;
     document.getElementById("journey-title").textContent = text.journey;
     document.getElementById("era-title").textContent = language === "fa" ? era.fa : era.en;
     document.getElementById("era-description").textContent = language === "fa" ? era.textFa : era.textEn;
+    document.getElementById("era-highlight-label").textContent = language === "fa" ? "ردپایی برای کشف" : "A place to explore";
+    document.getElementById("era-highlight").textContent = language === "fa" ? era.highlightFa : era.highlightEn;
+    const eraImage = document.getElementById("era-image");
+    eraImage.src = era.image;
+    eraImage.alt = language === "fa" ? era.altFa : era.altEn;
+    document.getElementById("era-image-caption").textContent = language === "fa" ? era.captionFa : era.captionEn;
+    const photoCredit = document.getElementById("era-credit");
+    photoCredit.textContent = era.credit;
+    photoCredit.href = era.imageSource;
     document.getElementById("era-link").textContent = `${text.journeyLink} ←`;
     document.getElementById("era-link").href = "pages/map.html";
     document.getElementById("era-current").textContent = language === "fa" ? new Intl.NumberFormat("fa-IR", { minimumIntegerDigits: 2 }).format(index + 1) : String(index + 1).padStart(2, "0");
@@ -303,7 +388,7 @@
     document.getElementById("site-footer").innerHTML = `
       <footer class="site-footer">
         <div class="footer-main">
-          <div><a class="footer-brand" href="${isHome ? "#main-content" : "../index.html"}">پارس <span aria-hidden="true">✺</span></a><p>${text.footerAbout}</p></div>
+          <div><a class="footer-brand" href="${isHome ? "#main-content" : "../index.html"}">${language === "fa" ? "پارس" : "Pars"} <span aria-hidden="true">✺</span></a><p>${text.footerAbout}</p></div>
           <div class="footer-column"><strong>${text.footerExplore}</strong>${popular.map((item) => `<a href="${linkFor(item.href)}">${pageName(item)}</a>`).join("")}</div>
           <div class="footer-column"><strong>${text.footerProject}</strong>${pages.slice(7).map((item) => `<a href="${linkFor(item.href)}">${pageName(item)}</a>`).join("")}</div>
         </div>
