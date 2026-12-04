@@ -8,14 +8,22 @@ const presets = [
   { id: "ivory", fa: "عاجی", en: "Ivory", color: "#f7f5ef" },
   { id: "brick", fa: "آجری", en: "Brick", color: "#984b3c" }
 ];
-const initial = { symmetry: 8, type: "rosette", thickness: 3, layers: 3, colorCount: 3, colors: ["#3a8986", "#174f66", "#d7a64c"] };
+const initial = { symmetry: 8, type: "rosette", thickness: 3, layers: 3, colorCount: 3, colors: ["#3a8986", "#174f66", "#d7a64c"], rotation: 0 };
 const symmetryValues = [4, 6, 8, 10, 12];
+const designRecipes = [
+  { id: "blue-garden", fa: "باغ آبی", en: "Blue garden", symmetry: 8, type: "rosette", layers: 4, colors: ["#174f66", "#3a8986", "#f7f5ef"] },
+  { id: "saffron-sun", fa: "خورشید زعفرانی", en: "Saffron sun", symmetry: 10, type: "interlaced", layers: 3, colors: ["#d7a64c", "#984b3c", "#f7f5ef"] },
+  { id: "midnight-tile", fa: "کاشی شب", en: "Midnight tile", symmetry: 12, type: "tile", layers: 4, colors: ["#174f66", "#d7a64c", "#fffefa"] },
+  { id: "pomegranate", fa: "انار و فیروزه", en: "Pomegranate & turquoise", symmetry: 6, type: "rosette", layers: 5, colors: ["#984b3c", "#3a8986", "#f7f5ef"] }
+];
 
 const words = {
   fa: {
-    title: "استودیو نقش", intro: "نقش‌های هندسی بساز، رنگ و تقارنشان را تغییر بده و فایلشان را بارگیری کن.",
+    title: "استودیو نقش", intro: "یک نقش زنده بساز: رنگ، تقارن و لایه‌ها را تغییر بده؛ بعد آن را بچرخان و بارگیری کن.",
     symmetry: "تقارن", type: "گونه نقش", thickness: "ضخامت خط", layers: "لایه‌ها", colors: "رنگ‌ها",
-    colorCount: "تعداد رنگ‌ها", two: "دو رنگ", three: "سه رنگ", random: "تصادفی‌سازی", reset: "بازنشانی",
+    colorCount: "تعداد رنگ‌ها", two: "دو رنگ", three: "سه رنگ", random: "غافلگیرم کن", reset: "از نو",
+    recipes: "از یک ترکیب شروع کن", rotate: "چرخاندن نقش", rotateHint: "نقش را یک گام بچرخان",
+    howTo: "۱. یک ترکیب رنگ انتخاب کن  ·  ۲. تقارن و لایه‌ها را بساز  ·  ۳. نقش را بچرخان و خروجی بگیر",
     seamless: "پیش‌نمایش کاشیِ تکرارشونده ۳×۳", downloadSvg: "بارگیری SVG", downloadPng: "بارگیری PNG با وضوح بالا",
     wallpaper: "بارگیری تصویر پس‌زمینه", rosette: "گل‌نقش {n/k}", interlaced: "خطوط درهم‌تنیده", tile: "کاشی تکرارشونده",
     geometry: "این نقش الگوریتمی از چندضلعی‌های منظم و چرخش‌های برابر پیرامون مرکز ساخته می‌شود. تعداد محورهای چرخش با مقدار تقارن انتخاب‌شده هماهنگ است.",
@@ -24,9 +32,11 @@ const words = {
     preview: "پیش‌نمایش نقش هندسی", line: "رنگ خط", colorName: "رنگ"
   },
   en: {
-    title: "Pattern Studio", intro: "Create geometric patterns, tune their symmetry and colors, then download your design.",
+    title: "Pattern Studio", intro: "Build a living geometric motif: tune its colors, symmetry and layers, then turn and export it.",
     symmetry: "Symmetry", type: "Pattern type", thickness: "Line thickness", layers: "Layers", colors: "Colors",
-    colorCount: "Number of colors", two: "Two colors", three: "Three colors", random: "Randomize", reset: "Reset",
+    colorCount: "Number of colors", two: "Two colors", three: "Three colors", random: "Surprise me", reset: "Start over",
+    recipes: "Start with a color story", rotate: "Turn the motif", rotateHint: "Rotate the motif by one symmetry step",
+    howTo: "1. Pick a color story  ·  2. Shape its symmetry and layers  ·  3. Turn and export your design",
     seamless: "Seamless 3×3 tile preview", downloadSvg: "Download SVG", downloadPng: "Download high-resolution PNG",
     wallpaper: "Download as wallpaper", rosette: "Star polygon {n/k} rosette", interlaced: "Interlaced lines", tile: "Repeating tile",
     geometry: "This procedural design uses regular polygons and equal rotations around a center. The selected symmetry sets the number of repeated rotational axes.",
@@ -95,7 +105,17 @@ function PatternMotif({ settings }) {
     }
   }
 
-  return <g>{ornaments}</g>;
+  return (
+    <g
+      style={{
+        transform: `rotate(${settings.rotation}deg)`,
+        transformOrigin: "100px 100px",
+        transition: "transform .42s cubic-bezier(.2,.8,.2,1)"
+      }}
+    >
+      {ornaments}
+    </g>
+  );
 }
 
 function PatternSvg({ settings, tiled, svgRef, label }) {
@@ -132,11 +152,13 @@ export default function PatternPage({ language }) {
   const [settings, setSettings] = useState(initial);
   const [tiled, setTiled] = useState(false);
   const [status, setStatus] = useState(text.status);
+  const [recipeId, setRecipeId] = useState("");
   const svgRef = useRef(null);
   const label = `${text.preview}: ${settings.symmetry}-fold ${text[settings.type]}`;
 
   function update(key, value) {
     setSettings((current) => ({ ...current, [key]: value }));
+    setRecipeId("");
     setStatus(text.status);
   }
 
@@ -146,6 +168,31 @@ export default function PatternPage({ language }) {
       next[index] = color;
       return { ...current, colors: next };
     });
+    setRecipeId("");
+    setStatus(text.status);
+  }
+
+  function applyRecipe(recipe) {
+    setSettings({
+      symmetry: recipe.symmetry,
+      type: recipe.type,
+      thickness: 3,
+      layers: recipe.layers,
+      colorCount: 3,
+      colors: [...recipe.colors],
+      rotation: 0
+    });
+    setRecipeId(recipe.id);
+    setTiled(false);
+    setStatus(text.status);
+  }
+
+  function rotateMotif() {
+    setSettings((current) => ({
+      ...current,
+      rotation: (current.rotation + 360 / current.symmetry) % 360
+    }));
+    setRecipeId("");
     setStatus(text.status);
   }
 
@@ -158,13 +205,16 @@ export default function PatternPage({ language }) {
       thickness: choice([2, 3, 4, 5]),
       layers: choice([2, 3, 4, 5]),
       colorCount: choice([2, 3]),
-      colors: palette
+      colors: palette,
+      rotation: 0
     });
+    setRecipeId("");
     setStatus(text.status);
   }
 
   function reset() {
     setSettings(initial);
+    setRecipeId("");
     setTiled(false);
     setStatus(text.status);
   }
@@ -173,6 +223,7 @@ export default function PatternPage({ language }) {
     const node = svgRef.current;
     if (!node) throw new Error("Pattern preview is not ready.");
     const clone = node.cloneNode(true);
+    clone.classList.remove("is-unfolding");
     const rootSize = wallpaper ? 600 : tiled ? 600 : 200;
     clone.setAttribute("viewBox", `0 0 ${rootSize} ${rootSize}`);
     clone.setAttribute("width", String(rootSize));
@@ -239,12 +290,37 @@ export default function PatternPage({ language }) {
       <PageHero language={language} pageId="pattern" title={text.title} description={text.intro} />
       <section className="pattern-main" aria-label={text.title}>
         <div className="pattern-explanation">
-          <p>{text.geometry}</p>
+          <div>
+            <p>{text.geometry}</p>
+            <strong>{text.howTo}</strong>
+          </div>
           <span>{text.verification}</span>
         </div>
+        <section className="pattern-recipes" aria-labelledby="pattern-recipes-title">
+          <h2 id="pattern-recipes-title">{text.recipes}</h2>
+          <div className="pattern-recipe-list">
+            {designRecipes.map((recipe) => (
+              <button
+                type="button"
+                className={`pattern-recipe${recipeId === recipe.id ? " is-selected" : ""}`}
+                key={recipe.id}
+                aria-pressed={recipeId === recipe.id}
+                onClick={() => applyRecipe(recipe)}
+              >
+                <span className="pattern-recipe-swatches" aria-hidden="true">
+                  {recipe.colors.map((color) => <i key={color} style={{ backgroundColor: color }} />)}
+                </span>
+                <span>{recipe[language]}</span>
+              </button>
+            ))}
+          </div>
+        </section>
         <div className="pattern-workbench">
           <section className="pattern-preview-card">
-            <h2>{text.preview}</h2>
+            <div className="pattern-preview-heading">
+              <h2>{text.preview}</h2>
+              <button className="pattern-rotate" type="button" onClick={rotateMotif} aria-label={`${text.rotate}: ${text.rotateHint}`}>⟳ {text.rotate}</button>
+            </div>
             <div className={`pattern-preview${tiled ? " is-tiled" : ""}`}>
               <PatternSvg settings={settings} tiled={tiled} svgRef={svgRef} label={label} />
             </div>

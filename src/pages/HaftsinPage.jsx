@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useReducer, useState } from "react";
 import { haftsinItems } from "../../js/data/haftsin.js";
 import HaftsinObject from "../components/HaftsinObject.jsx";
 import PageHero from "../components/PageHero.jsx";
@@ -12,6 +12,7 @@ const words = {
     clear: "پاک‌کردن سفره", progress: "اقلام هفت‌سین چیده‌شده", meaning: "دربارهٔ این قلم",
     source: "منبع", verify: "نیازمند راستی‌آزمایی",
     noItem: "ابتدا یک قلم از فهرست انتخاب کن.", full: "همهٔ جایگاه‌ها پر شده‌اند؛ ابتدا یکی را خالی کن.",
+    duplicate: "این قلم از قبل روی سفره است.",
     placed: "قلم روی سفره قرار گرفت.", removed: "قلم از سفره برداشته شد.",
     slotNames: ["بالا، راست", "بالا، میانه", "بالا، چپ", "میانه، راست", "میانه", "میانه، چپ", "پایین، راست", "پایین، میانه", "پایین، چپ"]
   },
@@ -23,19 +24,51 @@ const words = {
     clear: "Clear table", progress: "Haft-Sin items placed", meaning: "About this item",
     source: "Source", verify: "Needs verification",
     noItem: "Select an item from the list first.", full: "All table places are occupied; remove an item first.",
+    duplicate: "That item is already on the table.",
     placed: "Item placed on the table.", removed: "Item removed from the table.",
     slotNames: ["Upper right", "Upper center", "Upper left", "Middle right", "Center", "Middle left", "Lower right", "Lower center", "Lower left"]
   }
 };
 
 const positions = Array.from({ length: 9 }, (_, index) => `slot-${index + 1}`);
+
+function placementReducer(state, action) {
+  if (action.type === "message") return { ...state, status: action.message };
+  if (action.type === "clear") return { placed: {}, status: "" };
+
+  if (action.type === "remove") {
+    const placed = { ...state.placed };
+    delete placed[action.positionId];
+    return { placed, status: action.message };
+  }
+
+  if (action.type === "place" || action.type === "place-next") {
+    if (Object.values(state.placed).includes(action.itemId)) {
+      return { ...state, status: action.duplicate };
+    }
+
+    const positionId = action.type === "place"
+      ? action.positionId
+      : action.positions.find((position) => !state.placed[position]);
+    if (!positionId || state.placed[positionId]) {
+      return { ...state, status: action.full };
+    }
+    return {
+      placed: { ...state.placed, [positionId]: action.itemId },
+      status: action.message
+    };
+  }
+
+  return state;
+}
+
 export default function HaftsinPage({ language }) {
   const text = words[language];
   const isEnglish = language === "en";
-  const [placed, setPlaced] = useState({});
+  const [scene, dispatch] = useReducer(placementReducer, { placed: {}, status: "" });
+  const { placed, status } = scene;
   const [selectedId, setSelectedId] = useState("");
   const [detailItem, setDetailItem] = useState(null);
-  const [status, setStatus] = useState("");
   const placedIds = useMemo(() => new Set(Object.values(placed)), [placed]);
   const availableItems = haftsinItems.filter((item) => !placedIds.has(item.id));
   const sevenItems = haftsinItems.filter((item) => item.isS);
@@ -48,39 +81,35 @@ export default function HaftsinPage({ language }) {
 
   function placeAt(positionId, itemId = selectedId) {
     if (!itemId) {
-      setStatus(text.noItem);
+      dispatch({ type: "message", message: text.noItem });
       return;
     }
-    if (Object.values(placed).includes(itemId)) {
-      setSelectedId("");
-      return;
-    }
-    if (placed[positionId]) {
-      setStatus(text.full);
-      return;
-    }
-    setPlaced((current) => ({ ...current, [positionId]: itemId }));
+    dispatch({
+      type: "place",
+      positionId,
+      itemId,
+      full: text.full,
+      duplicate: text.duplicate,
+      message: text.placed
+    });
     setSelectedId("");
-    setStatus(text.placed);
   }
 
   function addToNextPlace(itemId) {
-    const emptyPosition = positions.find((position) => !placed[position]);
-    if (!emptyPosition) {
-      setStatus(text.full);
-      return;
-    }
-    placeAt(emptyPosition, itemId);
+    dispatch({
+      type: "place-next",
+      positions,
+      itemId,
+      full: text.full,
+      duplicate: text.duplicate,
+      message: text.placed
+    });
+    setSelectedId("");
   }
 
   function removeFrom(positionId) {
     const itemId = placed[positionId];
-    setPlaced((current) => {
-      const next = { ...current };
-      delete next[positionId];
-      return next;
-    });
-    if (itemId) setStatus(text.removed);
+    dispatch({ type: "remove", positionId, message: itemId ? text.removed : "" });
     if (detailItem?.id === itemId) setDetailItem(null);
   }
 
@@ -93,14 +122,13 @@ export default function HaftsinPage({ language }) {
   function selectItem(item) {
     setSelectedId(item.id);
     setDetailItem(item);
-    setStatus(isEnglish ? `${itemName(item)} ${text.selected.toLowerCase()}.` : `${itemName(item)} انتخاب شد.`);
+    dispatch({ type: "message", message: isEnglish ? `${itemName(item)} ${text.selected.toLowerCase()}.` : `${itemName(item)} انتخاب شد.` });
   }
 
   function clearTable() {
-    setPlaced({});
+    dispatch({ type: "clear" });
     setSelectedId("");
     setDetailItem(null);
-    setStatus("");
   }
 
   return (
@@ -108,8 +136,10 @@ export default function HaftsinPage({ language }) {
       <PageHero language={language} pageId="haftsin" title={text.title} description={text.intro} />
       <section className="haftsin-main">
         <div className="haftsin-progress-card">
-          <div className="haftsin-progress-heading"><h2>{text.progress}</h2><output>{isEnglish ? `${sevenCount} / 7` : `${new Intl.NumberFormat("fa-IR").format(sevenCount)} / ۷`}</output></div>
-          <div className="haftsin-progress-track" role="progressbar" aria-label={text.progress} aria-valuemin={0} aria-valuemax={7} aria-valuenow={sevenCount} aria-valuetext={progressText}><span style={{ width: `${percent}%` }} /></div>
+          <div className="haftsin-progress-heading"><h2>{text.progress}</h2><output dir={isEnglish ? "ltr" : "rtl"}>{new Intl.NumberFormat(isEnglish ? "en-US" : "fa-IR").format(sevenCount)} / {new Intl.NumberFormat(isEnglish ? "en-US" : "fa-IR").format(7)}</output></div>
+          <div className="haftsin-progress-track">
+            <progress max="7" value={sevenCount} aria-label={text.progress} aria-valuetext={progressText}>{percent}%</progress>
+          </div>
           <div className="haftsin-progress-items" aria-hidden="true">
             {sevenItems.map((item, index) => <span className={placedIds.has(item.id) ? "is-placed" : ""} key={item.id}>{new Intl.NumberFormat(isEnglish ? "en-US" : "fa-IR").format(index + 1)}</span>)}
           </div>

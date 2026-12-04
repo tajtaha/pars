@@ -1,0 +1,19 @@
+.read-aloud-tools { width: min(1120px, calc(100% - 48px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px 16px; margin: 0 auto; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.read-aloud-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.read-aloud-actions button, .read-aloud-actions select { min-height: 36px; padding: 5px 10px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: .75rem; cursor: pointer; }
+.read-aloud-actions .read-aloud-play { color: #fff; background: var(--deep-2); border-color: var(--deep-2); }
+.read-aloud-actions label { margin-inline-start: 5px; color: var(--ink-soft); font-size: .75rem; }
+.read-aloud-actions button:disabled { cursor: not-allowed; opacity: .5; }
+.read-aloud-status { flex: 1 1 230px; margin: 0; color: var(--ink-soft); font-size: .74rem; }
+.read-aloud-status:empty { display: none; }
+::highlight(pars-read-aloud) { color: #102b2c; background: #f1cf7e; text-decoration: underline; text-decoration-color: #9c6915; text-underline-offset: 3px; }
+body.dark-mode ::highlight(pars-read-aloud) { color: #102b2c; background: #f1cf7e; }
+@media (max-width: 600px) {
+  .read-aloud-tools { width: calc(100% - 28px); align-items: flex-start; }
+  .read-aloud-actions { gap: 5px; }
+  .read-aloud-actions button, .read-aloud-actions select { min-height: 40px; }
+  .read-aloud-status { flex-basis: 100%; }
+}
+@media print {
+  .read-aloud-tools { display: none !important; }
+}

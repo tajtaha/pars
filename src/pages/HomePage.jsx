@@ -90,6 +90,9 @@ export default function HomePage({ language }) {
   const [activeEra, setActiveEra] = useState(0);
   const isEnglish = language === "en";
   const era = eraData[activeEra];
+  const eraProgressText = isEnglish
+    ? `${activeEra + 1} of ${eraData.length} eras`
+    : `${new Intl.NumberFormat("fa-IR").format(activeEra + 1)} از ${new Intl.NumberFormat("fa-IR").format(eraData.length)} دوره`;
 
   useEffect(() => {
     const steps = [...document.querySelectorAll(".era-step")];
@@ -178,7 +181,11 @@ export default function HomePage({ language }) {
           <div className="journey-inner">
             <div className="journey-meta">
               <p className="section-kicker">{isEnglish ? "Pars timeline" : "خط زمان پارس"}</p>
-              <p className="journey-count"><span>{isEnglish ? String(activeEra + 1).padStart(2, "0") : new Intl.NumberFormat("fa-IR").format(activeEra + 1).padStart(2, "۰")}</span><span className="count-divider">/</span><span>{isEnglish ? "07" : "۰۷"}</span></p>
+              <p className="journey-count" aria-label={eraProgressText}>
+                <span>{isEnglish ? String(activeEra + 1).padStart(2, "0") : new Intl.NumberFormat("fa-IR").format(activeEra + 1).padStart(2, "۰")}</span>
+                <span className="count-divider" aria-hidden="true">—</span>
+                <span>{isEnglish ? "07" : "۰۷"}</span>
+              </p>
             </div>
             <div className="journey-copy" aria-live="polite">
               <p className="era-date">{isEnglish ? era.dateEn : era.dateFa}</p>
@@ -197,12 +204,14 @@ export default function HomePage({ language }) {
             </figure>
             <div className="era-progress" aria-label={isEnglish ? "Journey through time" : "سفر در زمان"}>
               <span className="progress-label">{isEnglish ? "Journey through time" : "سفر در زمان"}</span>
-              <div className="progress-track"><span style={{ width: `${((activeEra + 1) / eraData.length) * 100}%` }} /></div>
+              <div className="progress-track" role="progressbar" aria-label={isEnglish ? "Journey through the eras" : "پیشرفت سفر در دوره‌ها"} aria-valuemin={1} aria-valuemax={eraData.length} aria-valuenow={activeEra + 1} aria-valuetext={eraProgressText}>
+                <span style={{ width: `${((activeEra + 1) / eraData.length) * 100}%` }} />
+              </div>
             </div>
           </div>
         </div>
-        <div className="era-steps" aria-label={isEnglish ? "Historical eras" : "دوره‌های تاریخی"}>
-          {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en}><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
+        <div className="era-steps" aria-hidden="true">
+          {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en} aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
         </div>
       </section>
       <LatestNews language={language} />

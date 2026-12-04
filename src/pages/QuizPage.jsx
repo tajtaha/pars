@@ -265,10 +265,10 @@ export default function QuizPage({ language }) {
         {selectedTopic && finished && (
           <section className={`quiz-result quiz-topic-${selectedTopic.id}`} aria-live="polite">
             <div className="quiz-score-seal" style={{ "--score-progress": `${(score / selectedTopic.questions.length) * 100}%` }} aria-hidden="true">
-              <span>{localizedNumber(score, language)}<small>/{selectedTopic.questions.length}</small></span>
+              <span dir={isEnglish ? "ltr" : "rtl"}>{localizedNumber(score, language)}<small>/{localizedNumber(selectedTopic.questions.length, language)}</small></span>
             </div>
             <p className="section-kicker">{selectedTopic.title[language]}</p>
-            <h2>{words.score}: {localizedNumber(score, language)} / {selectedTopic.questions.length}</h2>
+            <h2>{words.score}: {localizedNumber(score, language)} / {localizedNumber(selectedTopic.questions.length, language)}</h2>
             <p>{score === selectedTopic.questions.length ? words.perfectMessage : score >= 3 ? words.goodMessage : words.retryMessage}</p>
             <div className="quiz-result-actions">
               <button className="quiz-primary" type="button" onClick={() => startTopic(topicId)}>{words.retry}</button>

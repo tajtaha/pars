@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useEffect, useState } from "react";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
+import ReadAloudControls from "./components/ReadAloudControls.jsx";
 import { notFoundPage, pages } from "./data/pages.js";
 
 const GenericPage = lazy(() => import("./pages/GenericPage.jsx"));
@@ -14,6 +15,7 @@ const HaftsinPage = lazy(() => import("./pages/HaftsinPage.jsx"));
 const QuizPage = lazy(() => import("./pages/QuizPage.jsx"));
 const NewsPage = lazy(() => import("./pages/NewsPage.jsx"));
 const CulturePage = lazy(() => import("./pages/CulturePage.jsx"));
+const ShahnamehPage = lazy(() => import("./pages/ShahnamehPage.jsx"));
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars.example";
@@ -104,6 +106,7 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "pattern") content = <PatternPage language={language} />;
   else if (pageId === "haftsin") content = <HaftsinPage language={language} />;
   else if (pageId === "quiz") content = <QuizPage language={language} />;
+  else if (pageId === "shahnameh") content = <ShahnamehPage language={language} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "culture" || ["poetry", "music", "cuisine", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
@@ -114,6 +117,7 @@ export default function App({ pageId: initialPageId }) {
       <a className="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "رفتن به محتوای اصلی"}</a>
       <SiteHeader language={language} setLanguage={setLanguage} theme={theme} toggleTheme={toggleTheme} fontSize={fontSize} setFontSize={setFontSize} pageId={resolvedPageId} />
       <main id="main-content">
+        <ReadAloudControls language={language} pageId={resolvedPageId} />
         <Suspense fallback={<p className="route-loading" role="status">{isEnglish ? "Loading page…" : "در حال بارگذاری صفحه…"}</p>}>{content}</Suspense>
         <PageFeedback language={language} pageId={resolvedPageId} />
       </main>

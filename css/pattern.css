@@ -1,12 +1,25 @@
 .pattern-main { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 84px; }
-.pattern-explanation { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 20px; padding: 14px 18px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 5px; }
-.pattern-explanation p { margin: 0; }
+.pattern-explanation { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; margin-bottom: 18px; padding: 16px 20px; color: var(--ink-soft); background: linear-gradient(110deg, var(--surface), var(--paper-2)); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 5px; }
+.pattern-explanation p { margin: 0 0 5px; }
+.pattern-explanation strong { color: var(--ink); font-size: .79rem; font-weight: 600; }
 .pattern-explanation span { flex: 0 0 auto; color: var(--gold-ink); font-size: .78rem; font-weight: 600; }
+.pattern-recipes { margin-bottom: 20px; padding: 17px 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.pattern-recipes h2 { margin: 0 0 12px; font-size: .96rem; }
+.pattern-recipe-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.pattern-recipe { min-width: 0; min-height: 60px; display: flex; align-items: center; gap: 10px; padding: 9px 11px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: .8rem; text-align: start; cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+.pattern-recipe:hover, .pattern-recipe.is-selected { background: var(--paper-2); border-color: var(--gold); transform: translateY(-2px); }
+.pattern-recipe-swatches { display: flex; flex: 0 0 auto; padding-inline-start: 7px; }
+.pattern-recipe-swatches i { width: 18px; height: 28px; margin-inline-start: -7px; border: 2px solid var(--surface); border-radius: 99px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
 .pattern-workbench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .75fr); align-items: start; gap: 20px; }
 .pattern-preview-card, .pattern-controls { min-width: 0; padding: clamp(17px, 3vw, 26px); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
-.pattern-preview-card h2 { margin: 0 0 14px; font-size: 1.15rem; }
-.pattern-preview { width: min(100%, 600px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: 5px; }
+.pattern-preview-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.pattern-preview-card h2 { margin: 0; font-size: 1.15rem; }
+.pattern-rotate { min-height: 40px; padding: 7px 12px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; font: inherit; font-size: .78rem; cursor: pointer; }
+.pattern-rotate:hover { border-color: var(--gold); }
+.pattern-preview { width: min(100%, 600px); aspect-ratio: 1; margin: 0 auto; overflow: hidden; background: #e8dfcd; border: 8px solid #d5bd8e; border-radius: 50%; box-shadow: inset 0 0 0 4px rgba(255,255,255,.55), 0 12px 30px rgba(17,39,39,.14); }
+.pattern-preview.is-tiled { border-radius: 8px; }
 .pattern-artwork { width: 100%; height: 100%; display: block; }
+.pattern-artwork g { transform-box: view-box; }
 .pattern-status { min-height: 1.6em; margin: 10px 0; color: var(--ink-soft); font-size: .8rem; }
 .pattern-downloads { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .pattern-downloads button, .pattern-random, .pattern-reset { min-height: 44px; padding: 9px 12px; color: var(--deep); background: var(--gold-light); border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
@@ -35,11 +48,17 @@ body.dark-mode .pattern-downloads button, body.dark-mode .pattern-random { color
   .pattern-workbench { grid-template-columns: 1fr; }
   .pattern-preview-card { grid-row: 1; }
   .pattern-preview { width: min(100%, 520px); }
+  .pattern-recipe-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .pattern-main { width: min(100% - 28px, 520px); padding-block: 20px 56px; }
   .pattern-explanation { display: block; }
   .pattern-explanation span { display: inline-block; margin-top: 8px; }
+  .pattern-recipe-list { grid-template-columns: 1fr 1fr; }
   .pattern-downloads { grid-template-columns: 1fr; }
   .pattern-color-row { grid-template-columns: 75px minmax(0, 1fr) 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pattern-recipe { transition: none; }
+  .pattern-artwork g { transition: none !important; }
 }

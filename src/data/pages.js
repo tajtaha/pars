@@ -2,6 +2,7 @@ export const pages = [
   { id: "map", route: "map.html", group: "history", fa: "نقشه ایران", en: "Map of Iran", descFa: "کاوش مکان‌های تاریخی ایران روی نقشه.", descEn: "Explore historic places in Iran on an interactive map." },
   { id: "culture", route: "culture.html", group: "culture", fa: "فرهنگ و هنر", en: "Culture & Arts", descFa: "آشنایی با هنرها، آیین‌ها و زندگی فرهنگی ایران.", descEn: "Discover Iranian arts, traditions, and cultural life." },
   { id: "poetry", route: "poetry.html", group: "culture", fa: "شعر و ادب", en: "Poetry & Literature", descFa: "نگاهی به شاعران و سنت‌های ادبی فارسی.", descEn: "Explore Persian poets and literary traditions." },
+  { id: "shahnameh", route: "shahnameh.html", group: "culture", fa: "نمایشگاه داستان‌های شاهنامه", en: "Shahnameh Story Theater", descFa: "داستان‌های انتخابی شاهنامه با مسیرهای اصلی و خیالی.", descEn: "Branching Shahnameh retellings with traditional and what-if paths." },
   { id: "music", route: "music.html", group: "culture", fa: "موسیقی", en: "Music", descFa: "آشنایی با سنت‌های موسیقی ایران.", descEn: "Discover Iranian musical traditions." },
   { id: "cuisine", route: "cuisine.html", group: "culture", fa: "خوراک", en: "Cuisine", descFa: "نگاهی به خوراک‌ها و تنوع منطقه‌ای ایران.", descEn: "Explore Iranian foods and regional variety." },
   { id: "architecture", route: "architecture.html", group: "culture", fa: "معماری", en: "Architecture", descFa: "کاوش در معماری و بناهای تاریخی ایران.", descEn: "Explore Iranian architecture and historic buildings." },

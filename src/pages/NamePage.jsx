@@ -5,12 +5,28 @@ const fonts = ["Noto Nastaliq Urdu", "Aref Ruqaa", "Reem Kufi", "Lalezar", "Amir
 const letters = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئ".split("");
 const persianLetters = /[\u0621-\u063A\u0641-\u064A\u067E\u0686\u0698\u06A9\u06AF\u06CC]/;
 const latinLetters = /[a-z]/i;
-const transliteration = {
-  kh: "خ", sh: "ش", ch: "چ", zh: "ژ", gh: "غ", ph: "ف", th: "ث",
-  aa: "ا", ee: "ی", oo: "و", ou: "و", a: "ا", b: "ب", d: "د", e: "ی",
-  f: "ف", g: "گ", h: "ه", i: "ی", j: "ج", k: "ک", l: "ل", m: "م",
-  n: "ن", o: "و", p: "پ", q: "ق", r: "ر", s: "س", t: "ت", u: "و",
-  v: "و", w: "و", x: "کس", y: "ی", z: "ز"
+const nameSpellings = {
+  "ozzy osbourne": "اوزی آزبورن",
+  ozzy: "اوزی",
+  osbourne: "آزبورن",
+  sean: "شان",
+  shawn: "شان",
+  john: "جان",
+  michael: "مایکل",
+  matthew: "متیو",
+  catherine: "کاترین"
+};
+const transliterationPairs = [
+  ["sch", "ش"], ["tch", "چ"], ["sh", "ش"], ["ch", "چ"], ["zh", "ژ"],
+  ["kh", "خ"], ["gh", "غ"], ["ph", "ف"], ["th", "ث"], ["ck", "ک"],
+  ["qu", "کو"], ["oo", "و"], ["ou", "او"], ["ow", "او"], ["ee", "ی"],
+  ["ea", "ی"], ["ai", "ای"], ["ay", "ی"], ["ie", "ی"], ["oi", "اوی"]
+];
+const transliterationLetters = {
+  a: "ا", b: "ب", c: "ک", d: "د", e: "ی", f: "ف", g: "گ", h: "ه",
+  i: "ی", j: "ج", k: "ک", l: "ل", m: "م", n: "ن", o: "و", p: "پ",
+  q: "ک", r: "ر", s: "س", t: "ت", u: "و", v: "و", w: "و", x: "کس",
+  y: "ی", z: "ز"
 };
 const textColors = ["#143b3c", "#092d2d", "#805711", "#3a8986", "#174f66"];
 const backgroundColors = ["#f7f5ef", "#efc477", "#123d3b", "#174f66", "#fffefa"];
@@ -60,25 +76,42 @@ function starPath(context, cx, cy, outer, inner, points) {
 }
 
 function transliterateToPersian(value) {
-  return value.replace(/[a-z]+/gi, (word) => {
+  function transliterateWord(word) {
+    const lower = word.toLowerCase();
+    if (nameSpellings[lower]) return nameSpellings[lower];
+
+    const letters = lower
+      .replace(/([a-z])\1+/g, "$1")
+      .replace(/(?<![iey])e$/, "");
     let result = "";
-    for (let index = 0; index < word.length;) {
-      const pair = word.slice(index, index + 2).toLowerCase();
-      if (transliteration[pair]) {
-        result += transliteration[pair];
-        index += 2;
+    let index = 0;
+    if (/^[aeiou]/.test(letters)) {
+      result = letters[0] === "i" ? "ای" : letters[0] === "o" || letters[0] === "u" ? "او" : "ا";
+      index = 1;
+    }
+
+    while (index < letters.length) {
+      const pair = transliterationPairs.find(([source]) => letters.startsWith(source, index));
+      if (pair) {
+        result += pair[1];
+        index += pair[0].length;
         continue;
       }
-      const letter = word[index].toLowerCase();
+      const letter = letters[index];
       if (letter === "c") {
-        result += /[eiy]/i.test(word[index + 1] || "") ? "س" : "ک";
+        result += /[eiy]/.test(letters[index + 1] || "") ? "س" : "ک";
       } else {
-        result += transliteration[letter] || letter;
+        result += transliterationLetters[letter] || letter;
       }
       index += 1;
     }
     return result;
-  });
+  }
+
+  const normalized = value.trim().replace(/\s+/g, " ");
+  const fullName = nameSpellings[normalized.toLowerCase()];
+  if (fullName) return fullName;
+  return normalized.replace(/[a-z]+(?:['’][a-z]+)*/gi, transliterateWord);
 }
 
 function drawNameCard(canvas, name, settings, words) {
@@ -197,7 +230,7 @@ export default function NamePage({ language }) {
   const inputRef = useRef(null);
   const canvasRef = useRef(null);
   const valid = persianLetters.test(name.trim()) || latinLetters.test(name.trim());
-  const renderedName = persianLetters.test(name) ? name.trim() : transliterateToPersian(name.trim());
+  const renderedName = transliterateToPersian(name.trim());
   const settings = { font, textColor, background, size, border };
   const words = {
     empty: text.empty,

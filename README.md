@@ -21,7 +21,7 @@ static web server.
 
 - `src/` — React app, shared components, page components, and page registry
 - `css/` — shared design system and page-specific styles
-- `js/data/` — site, culture, quiz, news, and Haft-Sin content
+- `js/data/` — site, culture, quiz, news, Haft-Sin, and Shahnameh story content
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
@@ -54,6 +54,8 @@ prefix in `PARS_SITE_URL` and verify the host's fallback to `404.html`.
   records, Leaflet/OpenStreetMap map, filters, search, and accessible place list
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
   pattern studio, and interactive Haft-Sin table
+- **Storytelling and access:** branching Shahnameh retellings with labeled
+  what-if paths, plus read-aloud controls using voices available on the device
 - **Learning:** four-topic quiz, local progress, and a clearly non-official
   participation certificate
 - **Publishing:** sample news posts, RSS 2.0 feed, and culture topic pages
@@ -73,6 +75,10 @@ prefix in `PARS_SITE_URL` and verify the host's fallback to `404.html`.
   matching is not a substitute for editorial review.
 - Verify the quiz answers/explanations, culture facts and references, Haft-Sin
   meanings, and all Hafez text and references before educational use.
+- Verify the Shahnameh retellings against their Ganjoor references; their
+  alternate paths are explicitly fictional and all story claims are flagged.
+- Test read-aloud voice availability, sentence highlighting, pause/resume, and
+  stop behavior on devices with and without Persian speech voices.
 - Replace the five sample news posts with reviewed material and update their
   dates, author, source links, image descriptions, and image licenses.
 - Review every photograph's Commons source, author, and license; replace
@@ -118,7 +124,7 @@ npm run dev
 
 - `src/` — برنامه و اجزای React، صفحه‌ها و فهرست مسیرها
 - `css/` — نظام طراحی مشترک و سبک‌های اختصاصی صفحه‌ها
-- `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون، تازه‌ها و هفت‌سین
+- `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون، تازه‌ها، هفت‌سین و داستان‌های شاهنامه
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
@@ -151,6 +157,8 @@ npm run build
   محلی، فیلتر و جست‌وجو و فهرست دسترس‌پذیر مکان‌ها
 - **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی و سفرهٔ تعاملی
   هفت‌سین
+- **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر» و
+  دکمهٔ خواندن متن با صداهای موجود در دستگاه
 - **یادگیری:** آزمون چهارموضوعی، ذخیرهٔ محلی پیشرفت و گواهی مشارکتِ غیررسمی
 - **انتشار:** نوشته‌های نمونه، خوراک RSS 2.0 و صفحه‌های موضوعی فرهنگ
 - **اطلاعات و دسترس‌پذیری:** درباره، تماس، پرسش‌های متداول، تور راهنما، حریم خصوصی،
@@ -167,6 +175,10 @@ npm run build
   بررسی کنید؛ پرچم راستی‌آزمایی جای بررسی تحریریه را نمی‌گیرد.
 - پاسخ‌ها و توضیحات آزمون، واقعیت‌ها و منابع فرهنگی، معنی اقلام هفت‌سین و متن و
   ارجاع‌های حافظ را پیش از استفادهٔ آموزشی بررسی کنید.
+- بازگویی داستان‌های شاهنامه را با ارجاع‌های گنجور بررسی کنید؛ شاخه‌های جایگزین
+  داستانی و خیالی‌اند و ادعاهای داستانی پرچم بررسی دارند.
+- دسترس‌پذیری صدای فارسی، برجسته‌شدن جمله، مکث/ادامه و توقف را روی دستگاه‌های
+  دارای صدا و فاقد صدای فارسی بیازمایید.
 - پنج نوشتهٔ نمونهٔ تازه‌ها را با محتوای بازبینی‌شده جایگزین و تاریخ، نویسنده،
   منبع، شرح تصویر و مجوز را اصلاح کنید.
 - منبع، نویسنده و مجوز هر عکس را بررسی کنید؛ تصویرهای نمونهٔ نامتناسب در گالری
