@@ -20,23 +20,12 @@ export const todayHistoryEntries = Object.fromEntries(jalaliMonths.map((month, i
     month: monthNumber,
     day: 1,
     text: {
-      fa: `رویداد تاریخیِ راستی‌آزمایی‌شده برای ${month.fa} ۱ را جایگزین کن.`,
-      en: `REPLACE WITH VERIFIED CONTENT for ${month.en} 1.`
+      fa: `برای ${month.fa} ۱ هنوز رویداد تاریخیِ مستندی ثبت نشده است.`,
+      en: `No verified historical event has been recorded for ${month.en} 1 yet.`
     },
-    year: {
-      fa: "جایگزین با سال یا دورهٔ راستی‌آزمایی‌شده",
-      en: "REPLACE WITH VERIFIED YEAR OR ERA"
-    },
-    category: {
-      fa: "جایگزین با دسته‌بندی راستی‌آزمایی‌شده",
-      en: "REPLACE WITH VERIFIED CATEGORY"
-    },
-    source: {
-      fa: "جایگزین با منبع معتبر",
-      en: "REPLACE WITH VERIFIED SOURCE",
-      url: ""
-    },
-    placeholderText: "REPLACE WITH VERIFIED CONTENT",
+    year: { fa: "—", en: "—" },
+    category: { fa: "—", en: "—" },
+    source: { fa: "—", en: "—", url: "" },
     isPlaceholder: true,
     needsVerification: true
   }];

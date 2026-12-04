@@ -9,14 +9,14 @@ const text = {
     steps: "روش آماده‌سازی", check: "انتخاب همهٔ مواد", stepMode: "حالت مرحله‌به‌مرحله", previous: "مرحلهٔ پیشین",
     next: "مرحلهٔ بعد", print: "چاپ دستور", allergy: "یادداشت حساسیت: پیش از پخت، مواد و برچسب محصولات را بررسی کن.",
     missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "نیازمند راستی‌آزمایی",
-    reference: "منبع: جای‌نگهدار؛ منبع آشپزی بررسی‌شده را اضافه کن.", step: "مرحله"
+    reference: "منبع: هنوز یک مرجع آشپزی بررسی‌شده ثبت نشده است.", step: "مرحله"
   },
   en: {
-    intro: "A sample recipe to review and edit before publication.", servings: "Servings", ingredients: "Ingredients",
+    intro: "A sample recipe that has not yet been verified.", servings: "Servings", ingredients: "Ingredients",
     steps: "Method", check: "Mark each ingredient", stepMode: "Step-by-step mode", previous: "Previous step",
     next: "Next step", print: "Print recipe", allergy: "Allergy note: check ingredients and product labels before cooking.",
     missing: "This recipe was not found.", back: "Back to cuisine", verify: "Needs verification",
-    reference: "Source: placeholder; add a reviewed culinary reference.", step: "Step"
+    reference: "Source: no reviewed culinary reference has been recorded yet.", step: "Step"
   }
 };
 

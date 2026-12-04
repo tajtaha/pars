@@ -14,7 +14,7 @@
 .alphabet-tile.is-active { box-shadow: inset 0 -2px 0 var(--gold); }
 .alphabet-tile-letter { font-size: 1.65rem; line-height: 1.25; }
 .alphabet-tile-name { color: var(--ink-soft); font-size: .62rem; }
-.alphabet-dot-marker { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; max-width: 26px; overflow: hidden; color: var(--gold-ink); font-size: .52rem; letter-spacing: 1px; line-height: 1; direction: ltr; white-space: nowrap; }
+.alphabet-tile::after { content: attr(data-dots); position: absolute; inset-block-start: 4px; inset-inline-end: 4px; max-width: 26px; overflow: hidden; color: var(--gold-ink); font-size: .52rem; letter-spacing: 1px; line-height: 1; direction: ltr; white-space: nowrap; }
 .alphabet-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 13px; color: var(--ink-soft); font-size: .72rem; }
 .alphabet-legend > span { display: inline-flex; align-items: center; gap: 5px; }
 .alphabet-legend i { color: var(--gold-ink); font-size: .7rem; font-style: normal; letter-spacing: 1px; }

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { hafezEntries } from "../../js/data/hafez.js";
+import "../../css/hafez.css";
 import PageHero from "../components/PageHero.jsx";
 
 const catalogUrl = "https://api.ganjoor.net/api/ganjoor/cat?url=%2Fhafez";
@@ -268,7 +269,7 @@ export default function HafezPage({ language }) {
         </div>
         <div className="hafez-ritual">
           <p className="hafez-instruction">{loadingCatalog ? text.loadingCatalog : catalogError ? text.catalogError : entry ? text.attribution : text.statusEmpty}</p>
-          <button className={`hafez-book${opening ? " is-opening" : ""}`} type="button" onClick={() => reveal()} disabled={loadingCatalog || catalogError || loadingPoem || opening} aria-label={text.draw} aria-expanded={Boolean(entry)} aria-controls={entry ? "fal-content" : undefined}>
+          <button className={`hafez-book${opening ? " is-opening" : ""}`} type="button" onClick={() => reveal()} disabled={loadingCatalog || catalogError || loadingPoem || opening} aria-expanded={Boolean(entry)} aria-controls={entry ? "fal-content" : undefined}>
             <span className="hafez-book-cover"><strong>{text.book}</strong><span>{text.bookHint}</span></span>
           </button>
           {catalogError && <button className="hafez-retry" type="button" onClick={() => window.location.reload()}>{text.retry}</button>}

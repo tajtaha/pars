@@ -64,7 +64,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   return (
     <header className="site-header">
       <div className="header-top">
-        <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"} aria-label={`${isEnglish ? "Pars" : "پارس"} — ${isEnglish ? "Home" : "خانه"}`}>
+        <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
           <span className="brand-copy">
             <span className="brand-name">{isEnglish ? "Pars" : "پارس"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>

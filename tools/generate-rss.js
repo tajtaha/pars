@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { newsPosts } from "../js/data/news.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const configuredSiteUrl = process.env.PARS_SITE_URL || "http://localhost:5173/";
+const configuredSiteUrl = process.env.PARS_SITE_URL || "https://pars.example/";
 const siteUrl = new URL(configuredSiteUrl.endsWith("/") ? configuredSiteUrl : `${configuredSiteUrl}/`);
 
 function escapeXml(value) {

@@ -226,7 +226,7 @@ export default function HomePage({ language, season = "spring" }) {
         <div className="fact-strip-heading">
           <p className="section-kicker">{isEnglish ? "Small notes, long stories" : "یادداشت‌هایی کوتاه، روایت‌هایی بلند"}</p>
           <h2 id="fact-strip-title">{isEnglish ? "Did you know?" : "می‌دانستی؟"}</h2>
-          <p>{isEnglish ? "Reference-linked fact placeholders — verify wording before publication." : "واقعیت‌های نمونه با ارجاع؛ پیش از انتشار، عبارت‌ها را بررسی کن."}</p>
+          <p>{isEnglish ? "Reference-linked facts; their wording has not yet been verified." : "واقعیت‌های دارای ارجاع؛ متن آن‌ها هنوز راستی‌آزمایی نشده است."}</p>
         </div>
         <div className="fact-strip-grid">
           {todayFallbackFacts.map((fact, index) => (

@@ -1,6 +1,6 @@
 import React, { useId, useState } from "react";
 
-const updatedDate = "2026-03-19";
+const updatedDate = "2026-12-04";
 
 export default function PageFeedback({ language, pageId }) {
   const isEnglish = language === "en";

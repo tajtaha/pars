@@ -13,24 +13,24 @@ const localImages = import.meta.glob("../../img/*.webp", {
 const labels = {
   fa: {
     title: "تازه‌ها", intro: "یادداشت‌های نمونه درباره فرهنگ و میراث؛ این صفحه خبر زنده منتشر نمی‌کند.",
-    notice: "همه نوشته‌ها نمونه‌اند و باید با محتوای مستند جایگزین شوند.",
+    notice: "همه نوشته‌ها نمونه‌اند و هنوز با منابع مستقل راستی‌آزمایی نشده‌اند.",
     search: "جست‌وجو در نوشته‌ها", placeholder: "عنوان یا خلاصه را جست‌وجو کن…",
     category: "دسته", all: "همه دسته‌ها", empty: "نوشته‌ای با این جست‌وجو پیدا نشد.",
-    rss: "دریافت خوراک RSS", sample: "نمونه · جایگزین شود",
+    rss: "دریافت خوراک RSS", sample: "نمونه · در انتظار راستی‌آزمایی",
     author: "نویسنده", sources: "منابع", back: "بازگشت به تازه‌ها",
     missing: "این نوشته پیدا نشد یا شناسه آن معتبر نیست.", read: "خواندن نوشته",
-    latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "تصویر نمونه؛ شرح و ارتباط آن را بررسی کنید.",
+    latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "تصویر نمونه؛ شرح و ارتباط آن هنوز بررسی نشده است.",
     categories: { traditions: "آیین‌ها", literature: "ادبیات", heritage: "میراث" }
   },
   en: {
     title: "News & stories", intro: "Sample cultural and heritage posts; this is not a live news feed.",
-    notice: "All posts are samples and must be replaced with sourced content.",
+    notice: "All posts are samples and have not yet been verified against sources.",
     search: "Search posts", placeholder: "Search a title or summary…",
     category: "Category", all: "All categories", empty: "No posts match this search.",
-    rss: "Subscribe to RSS", sample: "Sample · replace with real content",
+    rss: "Subscribe to RSS", sample: "Sample · awaiting verification",
     author: "Author", sources: "Sources", back: "Back to news",
     missing: "This article could not be found or has an invalid id.", read: "Read story",
-    latest: "Latest stories", more: "All stories", imageNote: "Sample image; verify its caption and relevance.",
+    latest: "Latest stories", more: "All stories", imageNote: "Sample image; its caption and relevance have not yet been verified.",
     categories: { traditions: "Traditions", literature: "Literature", heritage: "Heritage" }
   }
 };
@@ -60,7 +60,7 @@ export function LatestNews({ language, pageId = "home" }) {
       <div className="news-card-grid latest-news-grid">
         {newsPosts.slice(0, 3).map((post) => (
           <article className="news-card" key={post.id}>
-            <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
+            <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}${post.sample ? ` — ${text.sample}` : ""}`}>
               <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
               <span>{text.sample}</span>
             </a>
@@ -163,7 +163,7 @@ export default function NewsPage({ language, pageId }) {
           ? <div className="news-card-grid">
             {filtered.map((post) => (
               <article className="news-card" key={post.id}>
-                <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
+                <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}${post.sample ? ` — ${text.sample}` : ""}`}>
                   <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
                   <span>{text.sample}</span>
                 </a>

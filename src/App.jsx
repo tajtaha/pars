@@ -27,6 +27,10 @@ const InstrumentsPage = lazy(() => import("./pages/InstrumentsPage.jsx"));
 const CeremoniesPage = lazy(() => import("./pages/CeremoniesPage.jsx"));
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
+const aliasCanonicalPaths = {
+  "/pages/pattern-studio.html": "/pages/pattern.html",
+  "/pages/haft-sin.html": "/pages/haftsin.html"
+};
 const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars.example";
 
 function readPreference(key, fallback) {
@@ -89,8 +93,19 @@ export default function App({ pageId: initialPageId }) {
     const socialUrl = document.querySelector('meta[property="og:url"]');
     const socialLocale = document.querySelector('meta[property="og:locale"]');
     const queryId = ["news-article", "recipe"].includes(pageId) ? new URLSearchParams(window.location.search).get("id") : null;
-    const canonicalUrl = `${canonicalBase}${window.location.pathname}${queryId ? `?id=${encodeURIComponent(queryId)}` : ""}`;
-    if (canonical) {
+    const canonicalPath = aliasCanonicalPaths[window.location.pathname] || window.location.pathname;
+    const canonicalUrl = `${canonicalBase}${canonicalPath}${queryId ? `?id=${encodeURIComponent(queryId)}` : ""}`;
+    const isNotFound = !page && !["home", "news-article"].includes(pageId) && !recipe;
+    if (isNotFound) {
+      canonical?.remove();
+      let robots = document.querySelector('meta[name="robots"]');
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+      }
+      robots.content = "noindex, follow";
+    } else if (canonical) {
       canonical.href = canonicalUrl;
     }
     if (socialUrl) socialUrl.content = canonicalUrl;

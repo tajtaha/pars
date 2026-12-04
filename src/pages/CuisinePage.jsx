@@ -17,7 +17,7 @@ const words = {
     verification: "دستور و یادداشت تاریخی نمونه‌اند و نیازمند راستی‌آزمایی هستند."
   },
   en: {
-    title: "Iranian Cuisine", intro: "Explore sample recipes by region, time, and tag; review them before publication.",
+    title: "Iranian Cuisine", intro: "Explore sample recipes by region, time, and tag; they have not yet been verified.",
     search: "Search dishes", region: "Region", tag: "Type", time: "Maximum time", all: "All", count: "recipes",
     noResults: "No recipes match these filters.", map: "Regional food map", regionList: "Regions",
     mapError: "The map is unavailable; the region list remains usable.",

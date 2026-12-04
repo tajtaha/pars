@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import "../../css/pattern.css";
 import PageHero from "../components/PageHero.jsx";
 
 const presets = [
@@ -319,7 +320,7 @@ export default function PatternPage({ language }) {
           <section className="pattern-preview-card">
             <div className="pattern-preview-heading">
               <h2>{text.preview}</h2>
-              <button className="pattern-rotate" type="button" onClick={rotateMotif} aria-label={`${text.rotate}: ${text.rotateHint}`}>⟳ {text.rotate}</button>
+              <button className="pattern-rotate" type="button" onClick={rotateMotif} title={text.rotateHint}>⟳ {text.rotate}</button>
             </div>
             <div className={`pattern-preview${tiled ? " is-tiled" : ""}`}>
               <PatternSvg settings={settings} tiled={tiled} svgRef={svgRef} label={label} />

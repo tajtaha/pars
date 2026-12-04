@@ -161,12 +161,12 @@ export default function AlphabetPage({ language }) {
                     type="button"
                     key={letter.id}
                     aria-pressed={selectedId === letter.id}
-                    aria-label={`${letter.letter}, ${letter.name[language]}, ${number(letter.dotCount, language)} ${text.dotCount}`}
+                    aria-label={`${letter.letter} ${letter.name[language]} — ${number(letter.dotCount, language)} ${text.dotCount}`}
+                    data-dots={letter.dotCount ? "•".repeat(letter.dotCount) : "◇"}
                     onClick={() => setSelectedId(letter.id)}
                   >
-                    <span className="alphabet-tile-letter" lang="fa" dir="rtl">{letter.letter}</span>
+                    <span className="alphabet-tile-letter" lang="fa" dir="rtl">{letter.letter}</span>{" "}
                     <span className="alphabet-tile-name">{letter.name[language]}</span>
-                    <span className="alphabet-dot-marker" aria-hidden="true">{letter.dotCount ? "•".repeat(letter.dotCount) : "◇"}</span>
                   </button>
                 ))}
               </div>

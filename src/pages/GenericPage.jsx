@@ -155,19 +155,19 @@ function AboutContent({ language }) {
     ? [
       ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages and interactive learning tools."],
       ["Audience", "Students, educators, families, and curious readers. This is a student web-design project, not an official heritage authority."],
-      ["Project history", "[Add a short, sourced timeline of the project's development.]"],
-      ["Creation date", "[Replace with the confirmed project creation date.]"],
-      ["Project manager", "[Replace with the manager's approved name.]"],
-      ["Authors and designers", "[Replace with the authors' and designers' approved names and roles.]"],
+      ["Project history", "A short, sourced timeline of the project's development has not been added yet."],
+      ["Creation date", "Not recorded yet."],
+      ["Project manager", "Not listed yet."],
+      ["Authors and designers", "Not listed yet."],
       ["How it was built", "Pars uses React, Vite, semantic HTML, CSS, and JavaScript. Leaflet powers the map; other interactions run in the browser."]
     ]
     : [
       ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر و ابزارهای تعاملی یادگیری."],
       ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. پارس پروژهٔ طراحی وب دانشجویی است، نه مرجع رسمی میراث."],
-      ["پیشینهٔ پروژه", "[یک خط زمانی کوتاه و مستند از روند شکل‌گیری پروژه اضافه کنید.]"],
-      ["تاریخ ایجاد", "[تاریخ قطعی آغاز پروژه را جایگزین کنید.]"],
-      ["مدیر پروژه", "[نام تأییدشدهٔ مدیر را جایگزین کنید.]"],
-      ["نویسندگان و طراحان", "[نام و نقش تأییدشدهٔ نویسندگان و طراحان را جایگزین کنید.]"],
+      ["پیشینهٔ پروژه", "خط زمانی کوتاه و مستند از روند شکل‌گیری پروژه هنوز اضافه نشده است."],
+      ["تاریخ ایجاد", "هنوز ثبت نشده است."],
+      ["مدیر پروژه", "هنوز معرفی نشده است."],
+      ["نویسندگان و طراحان", "هنوز معرفی نشده‌اند."],
       ["شیوهٔ ساخت", "پارس با React، Vite، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet استفاده می‌کند و دیگر تعامل‌ها در مرورگر اجرا می‌شوند."]
     ];
   return (
@@ -182,14 +182,14 @@ function ContactContent({ language }) {
   return (
     <>
       <section className="page-card contact-details">
-        <h2>{isEnglish ? "Contact details (replace before publishing)" : "راه‌های تماس (پیش از انتشار جایگزین کنید)"}</h2>
-        <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:contact@example.com">contact@example.com</a></p>
-        <p>{isEnglish ? "Address: [Add an approved postal address]" : "نشانی: [نشانی پستی تأییدشده را اضافه کنید]"}</p>
-        <p>{isEnglish ? "Phone: [Add an approved phone number]" : "تلفن: [شمارهٔ تلفن تأییدشده را اضافه کنید]"}</p>
+        <h2>{isEnglish ? "Contact details (incomplete)" : "راه‌های تماس (ناقص)"}</h2>
+        <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:contact@example.com">contact@example.com</a> <span>({isEnglish ? "placeholder, not active" : "جای‌نگهدار، فعال نیست"})</span></p>
+        <p>{isEnglish ? "Address: no approved postal address has been added yet." : "نشانی: هنوز نشانی پستی تأییدشده‌ای اضافه نشده است."}</p>
+        <p>{isEnglish ? "Phone: no approved phone number has been added yet." : "تلفن: هنوز شمارهٔ تلفن تأییدشده‌ای اضافه نشده است."}</p>
       </section>
       <section className="page-card">
         <h2>{isEnglish ? "Prepare an email" : "آماده‌سازی ایمیل"}</h2>
-        <p>{isEnglish ? "This form opens the visitor's email application; it does not submit data to a server. Replace the sample email address before use." : "این فرم برنامهٔ ایمیل بازدیدکننده را باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. پیش از استفاده، ایمیل نمونه را جایگزین کنید."}</p>
+        <p>{isEnglish ? "This form opens the visitor's email application; it does not submit data to a server. The address below is a placeholder and has not been activated." : "این فرم برنامهٔ ایمیل بازدیدکننده را باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. نشانی زیر جای‌نگهدار است و فعال نشده است."}</p>
         <form className="contact-form" action="mailto:contact@example.com?subject=Pars%20website%20message" method="post" encType="text/plain">
           <label htmlFor="contact-name">{isEnglish ? "Your name" : "نام شما"}<input id="contact-name" name="Name" autoComplete="name" required maxLength="100" /></label>
           <label htmlFor="contact-email">{isEnglish ? "Your email" : "ایمیل شما"}<input id="contact-email" name="Email" type="email" autoComplete="email" required maxLength="254" /></label>
@@ -205,7 +205,7 @@ function CreditsContent({ language }) {
   const isEnglish = language === "en";
   return (
     <>
-      <p className="sample-notice">{isEnglish ? "Review each reference and license before publication." : "پیش از انتشار، هر منبع و مجوز را بررسی کنید."}</p>
+      <p className="sample-notice">{isEnglish ? "Some references and licenses may still need review." : "برخی منابع و مجوزها ممکن است هنوز نیاز به بررسی داشته باشند."}</p>
       <section className="page-card source-list">
         <h2>{isEnglish ? "Text sources" : "منابع متن"}</h2>
         <ul>
@@ -219,10 +219,10 @@ function CreditsContent({ language }) {
       <section className="page-card credits-placeholder">
         <h2>{isEnglish ? "Fonts, libraries, and tools" : "قلم‌ها، کتابخانه‌ها و ابزارها"}</h2>
         <ul>
-          <li>{isEnglish ? "Vazirmatn — Google Fonts; confirm the font license and add its version." : "وزیرمتن — گوگل فونتس؛ مجوز و نسخهٔ قلم را بررسی و ثبت کنید."}</li>
-          <li>{isEnglish ? "Leaflet — interactive map library; record version and license." : "Leaflet — کتابخانهٔ نقشه؛ نسخه و مجوز را ثبت کنید."}</li>
-          <li>{isEnglish ? "React and Vite — interface and build tools; record versions and licenses." : "React و Vite — ابزارهای رابط و ساخت؛ نسخه و مجوزها را ثبت کنید."}</li>
-          <li>{isEnglish ? "[Add any additional authors, tools, and reviewed licenses here.]" : "[نام دیگر نویسندگان و ابزارها و مجوزهای بررسی‌شده را اینجا اضافه کنید.]"}</li>
+          <li>{isEnglish ? "Vazirmatn — Google Fonts; its license and version have not been recorded yet." : "وزیرمتن — گوگل فونتس؛ مجوز و نسخهٔ آن هنوز ثبت نشده است."}</li>
+          <li>{isEnglish ? "Leaflet — interactive map library; its version and license have not been recorded yet." : "Leaflet — کتابخانهٔ نقشه؛ نسخه و مجوز آن هنوز ثبت نشده است."}</li>
+          <li>{isEnglish ? "React and Vite — interface and build tools; their versions and licenses have not been recorded yet." : "React و Vite — ابزارهای رابط و ساخت؛ نسخه‌ها و مجوزهای آن‌ها هنوز ثبت نشده است."}</li>
+          <li>{isEnglish ? "Additional authors, tools, and reviewed licenses have not been listed yet." : "نویسندگان، ابزارها و مجوزهای بررسی‌شدهٔ دیگری هنوز ثبت نشده‌اند."}</li>
         </ul>
       </section>
     </>

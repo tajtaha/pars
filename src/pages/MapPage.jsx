@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import "../../css/map.css";
 import { sites } from "../../js/data/sites.js";
 import mapPlaces from "../../js/data/map-places.json";
 import PageHero from "../components/PageHero.jsx";

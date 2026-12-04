@@ -1,5 +1,6 @@
 import React, { lazy, Suspense, useMemo, useReducer, useState } from "react";
 import { haftsinItems } from "../../js/data/haftsin.js";
+import "../../css/haftsin.css";
 import HaftsinObject from "../components/HaftsinObject.jsx";
 import PageHero from "../components/PageHero.jsx";
 
@@ -154,12 +155,12 @@ export default function HaftsinPage({ language }) {
           <section className="haftsin-scene-card" aria-labelledby="haftsin-scene-heading">
             <div className="haftsin-scene-heading"><h2 id="haftsin-scene-heading">{text.scene}</h2><button className="haftsin-clear" type="button" onClick={clearTable} disabled={Object.keys(placed).length === 0}>{text.clear}</button></div>
             <div className="haftsin-scene">
-              <div className={`haftsin-table-surface${has3DModels ? " has-3d-models" : ""}`} role="grid" aria-label={text.scene}>
+              <div className={`haftsin-table-surface${has3DModels ? " has-3d-models" : ""}`} role="group" aria-label={text.scene}>
                 {placedCount > 0 && <Suspense fallback={null}><HaftsinModelsLayer placed={placed} onReady={() => setModelsReady(true)} onFailure={() => setModelError(true)} /></Suspense>}
                 {positions.map((position, index) => {
                   const item = haftsinItems.find((candidate) => candidate.id === placed[position]);
                   return (
-                    <div className={`haftsin-slot${selectedId ? " has-selection" : ""}${item ? " is-occupied" : ""}`} key={position} data-position-id={position} role="gridcell" onDragOver={(event) => event.preventDefault()} onDrop={(event) => handleDrop(event, position)}>
+                    <div className={`haftsin-slot${selectedId ? " has-selection" : ""}${item ? " is-occupied" : ""}`} key={position} data-position-id={position} onDragOver={(event) => event.preventDefault()} onDrop={(event) => handleDrop(event, position)}>
                       {item ? (
                         <div className="haftsin-placed">
                           <button className="haftsin-placed-item" type="button" onClick={() => setDetailItem(item)} aria-label={`${itemName(item)} — ${text.meaning}`}>

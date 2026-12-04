@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import "../../css/name.css";
 import PageHero from "../components/PageHero.jsx";
 
 const fonts = ["Noto Nastaliq Urdu", "Aref Ruqaa", "Reem Kufi", "Lalezar", "Amiri"];
