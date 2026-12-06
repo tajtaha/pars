@@ -4,6 +4,8 @@ import { hafezEntries } from "../../js/data/hafez.js";
 import { haftsinItems } from "../../js/data/haftsin.js";
 import PageHero from "../components/PageHero.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import { recipePhotos } from "../data/recipePhotos.js";
+import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
 
 const timelinePhotoCredits = [
   { fa: "کاخ تَچَرَه، تخت‌جمشید", en: "Tachara Palace, Persepolis", credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" },
@@ -83,7 +85,17 @@ function CreditList({ language }) {
       title: `${site.name[language]} · ${image.alt[language]}`,
       source: image.source,
       credit: image.credit
-    })))
+    }))),
+    ...Object.values(recipePhotos).map((photo) => ({
+      title: photo.alt[language],
+      source: photo.source,
+      credit: `${photo.credit} · ${photo.license}`
+    })),
+    ...Object.values(shahnamehPhotos).map((photo) => ({
+      title: photo.title[language],
+      source: photo.source,
+      credit: `${photo.credit} · ${photo.license}`
+    }))
   ].filter((item, index, list) => list.findIndex((other) => other.source === item.source) === index);
 
   return (

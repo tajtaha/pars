@@ -5,6 +5,7 @@ import PageHero from "../components/PageHero.jsx";
 
 const catalogUrl = "https://api.ganjoor.net/api/ganjoor/cat?url=%2Fhafez";
 const poemUrl = (path) => `https://api.ganjoor.net/api/ganjoor/poem?url=${encodeURIComponent(path)}`;
+const localDataUrl = new URL("../data/hafez-divan.json", document.baseURI).href;
 
 const copy = {
   fa: {
@@ -95,6 +96,7 @@ export default function HafezPage({ language }) {
   const [poemError, setPoemError] = useState(false);
   const [status, setStatus] = useState("");
   const cache = useRef(new Map());
+  const localPoems = useRef(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -107,6 +109,19 @@ export default function HafezPage({ language }) {
       setLoadingCatalog(true);
       setCatalogError(false);
       try {
+        try {
+          const localResponse = await fetch(localDataUrl, { signal: controller.signal });
+          if (localResponse.ok) {
+            const localData = await localResponse.json();
+            if (Array.isArray(localData.catalog) && localData.catalog.length > 0) {
+              localPoems.current = localData.poems || {};
+              setCatalog(localData.catalog);
+              return;
+            }
+          }
+        } catch (error) {
+          if (error.name === "AbortError") throw error;
+        }
         const response = await fetch(catalogUrl, { signal: controller.signal });
         if (!response.ok) throw new Error(`Ganjoor catalog request failed: ${response.status}`);
         const data = await response.json();
@@ -161,7 +176,7 @@ export default function HafezPage({ language }) {
     const controller = new AbortController();
     const timeoutId = window.setTimeout(() => controller.abort(), 18000);
     try {
-      let data = cache.current.get(chosen.id);
+      let data = cache.current.get(chosen.id) || localPoems.current?.[chosen.id];
       if (!data) {
         const response = await fetch(poemUrl(chosen.apiPath), { signal: controller.signal });
         if (!response.ok) throw new Error(`Ganjoor poem request failed: ${response.status}`);

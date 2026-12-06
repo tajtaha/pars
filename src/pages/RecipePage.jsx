@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import { recipes } from "../../js/data/recipes.js";
+import { recipePhotos } from "../data/recipePhotos.js";
 import "../../css/cuisine.css";
 
 const text = {
@@ -9,14 +10,14 @@ const text = {
     steps: "روش آماده‌سازی", check: "انتخاب همهٔ مواد", stepMode: "حالت مرحله‌به‌مرحله", previous: "مرحلهٔ پیشین",
     next: "مرحلهٔ بعد", print: "چاپ دستور", allergy: "یادداشت حساسیت: پیش از پخت، مواد و برچسب محصولات را بررسی کن.",
     missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "نیازمند راستی‌آزمایی",
-    reference: "منبع: هنوز یک مرجع آشپزی بررسی‌شده ثبت نشده است.", step: "مرحله"
+    reference: "منبع: هنوز یک مرجع آشپزی بررسی‌شده ثبت نشده است.", step: "مرحله", photoCredit: "عکس:"
   },
   en: {
     intro: "A sample recipe that has not yet been verified.", servings: "Servings", ingredients: "Ingredients",
     steps: "Method", check: "Mark each ingredient", stepMode: "Step-by-step mode", previous: "Previous step",
     next: "Next step", print: "Print recipe", allergy: "Allergy note: check ingredients and product labels before cooking.",
     missing: "This recipe was not found.", back: "Back to cuisine", verify: "Needs verification",
-    reference: "Source: no reviewed culinary reference has been recorded yet.", step: "Step"
+    reference: "Source: no reviewed culinary reference has been recorded yet.", step: "Step", photoCredit: "Photo:"
   }
 };
 
@@ -31,6 +32,7 @@ export default function RecipePage({ language, recipeId }) {
   const [stepMode, setStepMode] = useState(false);
   const [stepIndex, setStepIndex] = useState(0);
   const recipe = recipes.find((item) => item.id === recipeId);
+  const photo = recipeId ? recipePhotos[recipeId] : null;
   const labels = text[language];
 
   if (!recipe) {
@@ -49,6 +51,12 @@ export default function RecipePage({ language, recipeId }) {
       <PageHero language={language} pageId="recipe" title={recipe.name[language]} description={`${recipe.region[language]} · ${labels.intro}`} />
       <article className="recipe-detail">
         <p className="recipe-verify">{labels.verify}</p>
+        {photo && (
+          <figure className="recipe-photo">
+            <img src={photo.src} alt={photo.alt[language]} loading="eager" decoding="async" />
+            <figcaption><span>{labels.photoCredit}</span> <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit} · {photo.license} ↗</a></figcaption>
+          </figure>
+        )}
         <p>{recipe.historyNote[language]}</p>
         <div className="recipe-detail-tools">
           <label>{labels.servings}

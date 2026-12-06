@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 
 const groupNames = {
-  fa: { history: "تاریخ ایران", culture: "فرهنگ و هنر", learn: "یاد بگیر و بیازما", more: "بیشتر" },
-  en: { history: "Iranian History", culture: "Culture & Arts", learn: "Learn & Explore", more: "More" }
+  fa: { culture: "فرهنگ و هنر", learn: "یاد بگیر و بیازما", more: "بیشتر" },
+  en: { culture: "Culture & Arts", learn: "Learn & Explore", more: "More" }
 };
 
 export default function SiteHeader({ language, setLanguage, theme, toggleTheme, fontSize, setFontSize, pageId }) {
@@ -23,12 +23,29 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     ? pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`.toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language))).slice(0, 6)
     : [];
   const now = new Date();
-  const jalaliDate = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+  const jalaliDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-persian" : "fa-IR-u-ca-persian", {
     year: "numeric", month: "long", day: "numeric"
   }).format(now);
-  const gregorianDate = new Intl.DateTimeFormat("fa-IR-u-ca-gregory", {
+  const gregorianDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-gregory" : "fa-IR-u-ca-gregory", {
     year: "numeric", month: "short", day: "numeric"
   }).format(now);
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+    function measure() {
+      document.documentElement.style.setProperty("--header-sticky", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+    }
+    measure();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
+    observer?.observe(header);
+    window.addEventListener("resize", measure, { passive: true });
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   useEffect(() => {
     function dismiss(event) {
@@ -62,7 +79,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }
 
   return (
-    <header className="site-header">
+    <header className="site-header" ref={headerRef}>
       <div className="header-top">
         <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
           <span className="brand-copy">
@@ -144,7 +161,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             </div>
           ))}
         </nav>
-        <time className="nav-date" lang="fa" dir="rtl" dateTime={now.toISOString().slice(0, 10)} aria-label={`${jalaliDate}، برابر با ${gregorianDate}`}>
+        <time className="nav-date" lang={isEnglish ? "en" : "fa"} dir={isEnglish ? "ltr" : "rtl"} dateTime={now.toISOString().slice(0, 10)} aria-label={isEnglish ? `${jalaliDate} in the Persian calendar, ${gregorianDate} in the Gregorian calendar` : `${jalaliDate}، برابر با ${gregorianDate}`}>
           <span className="nav-date-jalali">{jalaliDate}</span>
           <span className="nav-date-divider" aria-hidden="true">·</span>
           <span className="nav-date-gregorian">{gregorianDate}</span>

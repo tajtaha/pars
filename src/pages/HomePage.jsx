@@ -5,6 +5,7 @@ import { LatestNews } from "./NewsPage.jsx";
 import TodayInHistory from "../components/TodayInHistory.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
+import { eraDetails } from "../data/eras.js";
 
 const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
@@ -85,17 +86,35 @@ const eraData = [
   }
 ];
 
-const photoCreditUrl = "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg";
-
 export const eraPhotoCredits = eraData;
 
 export default function HomePage({ language, season = "spring" }) {
   const [activeEra, setActiveEra] = useState(0);
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [exploreEra, setExploreEra] = useState(0);
   const isEnglish = language === "en";
   const era = eraData[activeEra];
+  const hero = eraData[heroIndex];
+  const explored = eraData[exploreEra];
+  const exploredDetails = eraDetails[explored.en] || eraDetails[eraData[0].en];
+
+  function openEraDetails(index) {
+    setExploreEra(index);
+    window.requestAnimationFrame(() => {
+      document.getElementById("explore-era")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
   const eraProgressText = isEnglish
     ? `${activeEra + 1} of ${eraData.length} eras`
     : `${new Intl.NumberFormat("fa-IR").format(activeEra + 1)} از ${new Intl.NumberFormat("fa-IR").format(eraData.length)} دوره`;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const timer = window.setInterval(() => {
+      setHeroIndex((current) => (current + 1) % eraData.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [heroIndex]);
 
   useEffect(() => {
     const steps = [...document.querySelectorAll(".era-step")];
@@ -142,7 +161,9 @@ export default function HomePage({ language, season = "spring" }) {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="hero-art" aria-hidden="true" />
+        <div className="hero-art" aria-hidden="true">
+          <img key={hero.image} src={asset(hero.image)} alt="" loading="eager" decoding="async" />
+        </div>
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-content">
           <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✧</span>{isEnglish ? "A journey to our roots, a view to tomorrow" : "سفری به ریشه‌ها، نگاهی به فردا"}</p>
@@ -154,10 +175,40 @@ export default function HomePage({ language, season = "spring" }) {
           </div>
         </div>
         <a className="hero-scroll" href="#journey" aria-label={isEnglish ? "Scroll to the journey through history" : "پیمایش به بخش سفر در تاریخ"}><span /></a>
+        <div className="hero-slides" role="group" aria-label={isEnglish ? "Featured images from Iranian history" : "تصاویر برگزیده از تاریخ ایران"}>
+          <button
+            type="button"
+            className="hero-slide-arrow"
+            aria-label={isEnglish ? "Previous featured image" : "تصویر برگزیدهٔ قبلی"}
+            onClick={() => setHeroIndex((current) => (current - 1 + eraData.length) % eraData.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={isEnglish ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} /></svg>
+          </button>
+          <div className="hero-slide-dots">
+            {eraData.map((slide, index) => (
+              <button
+                key={slide.image}
+                type="button"
+                className={index === heroIndex ? "is-active" : ""}
+                aria-label={`${isEnglish ? slide.captionEn : slide.captionFa} (${index + 1}/${eraData.length})`}
+                aria-pressed={index === heroIndex}
+                onClick={() => setHeroIndex(index)}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            className="hero-slide-arrow"
+            aria-label={isEnglish ? "Next featured image" : "تصویر برگزیدهٔ بعدی"}
+            onClick={() => setHeroIndex((current) => (current + 1) % eraData.length)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={isEnglish ? "M9 18l6-6-6-6" : "M15 18l-6-6 6-6"} /></svg>
+          </button>
+        </div>
       </section>
       <div className="hero-credit-strip">
-        <span>{isEnglish ? "Tachara Palace, Persepolis" : "کاخ تَچَرَه، تخت‌جمشید"}</span>
-        <a href={photoCreditUrl} target="_blank" rel="noreferrer">Laurens R. Krol · CC BY 4.0</a>
+        <span>{isEnglish ? hero.captionEn : hero.captionFa}</span>
+        <a href={hero.source} target="_blank" rel="noreferrer">{hero.credit}</a>
       </div>
       <SeasonalGreeting language={language} season={season} />
       <section className="intro section-wrap">
@@ -199,7 +250,7 @@ export default function HomePage({ language, season = "spring" }) {
               <h3>{isEnglish ? era.en : era.fa}</h3>
               <p>{isEnglish ? era.textEn : era.textFa}</p>
               <p className="era-highlight"><span>{isEnglish ? "A place to explore" : "ردپایی برای کشف"}</span><strong>{isEnglish ? era.highlightEn : era.highlightFa}</strong></p>
-              <a className="text-link" href={pageHref(pages.find((page) => page.id === "map"), "home")}>{isEnglish ? "Explore this era" : "بیشتر درباره این دوره"} <span aria-hidden="true">←</span></a>
+              <button className="text-link era-explore-button" type="button" onClick={() => openEraDetails(activeEra)}>{isEnglish ? "Explore this era" : "بیشتر درباره این دوره"} <span aria-hidden="true">↓</span></button>
             </div>
             <figure className="journey-visual">
               <img {...getImageDimensions(era.image)} src={asset(era.image)} alt={isEnglish ? era.altEn : era.altFa} loading="lazy" decoding="async" />
@@ -218,6 +269,41 @@ export default function HomePage({ language, season = "spring" }) {
         </div>
         <div className="era-steps" aria-hidden="true">
           {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en} aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
+        </div>
+      </section>
+      <section className="era-explore section-wrap" id="explore-era" aria-labelledby="explore-era-title">
+        <div className="era-explore-head">
+          <div>
+            <p className="section-kicker">{isEnglish ? "Era notes" : "یادداشت دوره"}</p>
+            <h2 id="explore-era-title">{isEnglish ? explored.en : explored.fa}</h2>
+            <p className="era-explore-period">{isEnglish ? exploredDetails.period.en : exploredDetails.period.fa}</p>
+          </div>
+          <div className="era-explore-tabs" role="group" aria-label={isEnglish ? "Choose an era" : "یک دوره را انتخاب کن"}>
+            {eraData.map((item, index) => (
+              <button key={item.en} type="button" className={index === exploreEra ? "is-active" : ""} aria-pressed={index === exploreEra} onClick={() => setExploreEra(index)}>
+                {isEnglish ? item.en : item.fa}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="era-explore-summary">{isEnglish ? exploredDetails.summary.en : exploredDetails.summary.fa}</p>
+        <div className="era-explore-grid">
+          <section>
+            <h3>{isEnglish ? "Key developments" : "رویدادهای کلیدی"}</h3>
+            <ol>{(isEnglish ? exploredDetails.events.en : exploredDetails.events.fa).map((item) => <li key={item}>{item}</li>)}</ol>
+          </section>
+          <section>
+            <h3>{isEnglish ? "Places to explore" : "مکان‌هایی برای کاوش"}</h3>
+            <ul>{(isEnglish ? exploredDetails.sites.en : exploredDetails.sites.fa).map((item) => <li key={item}>{item}</li>)}</ul>
+            <a className="era-explore-map" href={pageHref(pages.find((page) => page.id === "map"), "home")}>{isEnglish ? "Open these places on the heritage map" : "این مکان‌ها را روی نقشهٔ میراث ببین"} ↗</a>
+          </section>
+          <section>
+            <h3>{isEnglish ? "Sources to check" : "منابع برای بررسی"}</h3>
+            <ul className="era-explore-sources">
+              {exploredDetails.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label.en : source.label.fa} ↗</a></li>)}
+            </ul>
+            <p className="era-explore-note">{isEnglish ? "Dates are approximate; open the sources to verify details." : "تاریخ‌ها تقریبی‌اند؛ برای بررسی جزئیات، منابع را باز کن."}</p>
+          </section>
         </div>
       </section>
       <TodayInHistory language={language} compact />

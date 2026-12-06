@@ -23,6 +23,7 @@ const translations = {
     mapError: "نقشه بارگذاری نشد. اتصال اینترنت و دسترسی به سرویس نقشه را بررسی کن.",
     details: "جزئیات مکان", description: "درباره مکان", gallery: "تصاویر مکان",
     photoCredit: "اعتبار تصویر",     sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+    legendTitle: "رنگ نشانگرها نوع مکان را نشان می‌دهد", legendNote: "شمارهٔ هر نشانگر با شمارهٔ همان مکان در فهرست یکی است.",
     noPhotos: "برای این رکورد عکس دارای منبع در دسترس نیست.", unknownEra: "نامشخص",
     categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
     eras: { achaemenid: "هخامنشی", elamite: "ایلامی", sasanian: "ساسانی", islamic: "دوره اسلامی", safavid: "صفوی", qajar: "قاجار", unknown: "نامشخص" }
@@ -36,6 +37,7 @@ const translations = {
     mapError: "The map could not load. Check your internet connection and access to the map service.",
     details: "Place details", description: "About this place", gallery: "Site photographs",
     photoCredit: "Photo credit",     sources: "Sources", zoom: "Zoom to site", close: "Close details",
+    legendTitle: "Marker colours show the type of place", legendNote: "Each number matches the same place in the list.",
     noPhotos: "No sourced photograph is available for this record.", unknownEra: "Unspecified",
     categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
     eras: { achaemenid: "Achaemenid", elamite: "Elamite", sasanian: "Sasanian", islamic: "Islamic era", safavid: "Safavid", qajar: "Qajar", unknown: "Unspecified" }
@@ -176,8 +178,15 @@ export default function MapPage({ language }) {
         <div className="map-layout">
           <section className="map-column" aria-label={text.mapLabel}>
             <div className="map-frame"><div id="heritage-map" ref={mapElement} role="application" aria-label={text.mapLabel} /></div>
-          </section>
-          <aside className="map-sidebar" aria-label={text.list}>
+            <div className="map-legend">
+              <p className="map-legend-title">{text.legendTitle}</p>
+              <ul>
+                {Object.entries(text.categories).map(([id, label]) => (
+                  <li key={id}><span className={`map-legend-swatch marker-${id}`} style={{ backgroundColor: categoryColors[id] }} aria-hidden="true" />{label}</li>
+                ))}
+              </ul>
+              <p className="map-legend-note">{text.legendNote}</p>
+            </div>
             <section id="site-detail" className="site-detail" ref={detailsRef} tabIndex={-1} aria-live="polite" aria-labelledby="detail-heading" hidden={!selectedSite}>
               {selectedSite && (
                 <>
@@ -206,6 +215,8 @@ export default function MapPage({ language }) {
                 </>
               )}
             </section>
+          </section>
+          <aside className="map-sidebar" aria-label={text.list}>
             <form className="map-filters" onSubmit={(event) => event.preventDefault()}>
               <label className="map-search-label" htmlFor="map-search">{text.search}</label>
               <input id="map-search" type="search" placeholder={text.placeholder} autoComplete="off" value={search} onChange={(event) => setSearch(event.target.value)} />

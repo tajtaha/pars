@@ -67,7 +67,9 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
         aria-label={isEnglish ? "Back to top" : "بازگشت به بالا"}
         title={isEnglish ? "Back to top" : "بازگشت به بالا"}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      >⌃</button>
+      >
+        <span className="back-to-top-icon" aria-hidden="true">↑</span>
+      </button>
     </>
   );
 }

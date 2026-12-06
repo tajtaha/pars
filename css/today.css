@@ -3,15 +3,40 @@
 .today-history-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
 .today-history-head h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); }
 .today-history-description { margin: 7px 0 0; color: var(--ink-soft); font-size: .86rem; }
-.today-date-controls { display: flex; align-items: flex-end; gap: 7px; }
+.today-date-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 7px; }
 .today-date-controls button { width: 38px; height: 38px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 3px; font-size: 1.15rem; cursor: pointer; }
 .today-date-controls button:hover { border-color: var(--gold); color: var(--gold-ink); }
+.today-date-controls .today-text-button { width: auto; height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; color: var(--ink-soft); font-size: .74rem; font-weight: 600; }
+.today-date-controls .today-text-button:hover, .today-date-controls .today-text-button.is-active { color: var(--gold-ink); border-color: var(--gold); }
+.today-date-controls .today-text-button:focus-visible, .today-date-controls button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 .today-date-controls label { display: grid; gap: 4px; color: var(--ink-soft); font-size: .68rem; }
 .today-date-controls input { min-height: 38px; padding: 5px 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 3px; font: inherit; font-size: .75rem; }
-.today-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 20px 0 16px; }
+.today-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin: 20px 0 8px; }
 .today-dates p { display: grid; gap: 3px; margin: 0; padding: 10px 12px; background: var(--paper); border-inline-start: 2px solid var(--turquoise); }
 .today-dates p > span { color: var(--ink-soft); font-size: .7rem; }
 .today-dates time { font-size: .94rem; font-weight: 600; }
+.today-computus-note { margin: 0 0 16px; color: var(--ink-soft); font-size: .72rem; }
+.today-calendar { margin: 0 0 16px; padding: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.today-calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.today-calendar-head p { margin: 0; font-size: .92rem; font-weight: 700; text-align: center; }
+.today-calendar-head button { width: 32px; height: 32px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; font-size: .95rem; cursor: pointer; }
+.today-calendar-head button:hover { border-color: var(--gold); color: var(--gold-ink); }
+.today-calendar-head button:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.today-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.today-calendar-weekday { padding: 2px 0 5px; color: var(--ink-soft); font-size: .68rem; text-align: center; }
+.today-calendar-pad { min-height: 38px; }
+.today-calendar-day { position: relative; min-height: 38px; display: grid; place-items: center; padding: 3px; color: var(--ink); background: var(--surface); border: 1px solid transparent; border-radius: 4px; font: inherit; font-size: .82rem; cursor: pointer; }
+.today-calendar-day:hover { border-color: var(--gold); }
+.today-calendar-day:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 1px; }
+.today-calendar-day.is-today { border-color: var(--turquoise); font-weight: 700; }
+.today-calendar-day.is-selected { color: var(--paper); background: var(--deep-2); border-color: var(--deep-2); }
+.today-calendar-day.is-selected:hover { color: var(--paper); border-color: var(--gold); }
+.today-calendar-dot { position: absolute; bottom: 4px; inset-inline-start: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--gold); transform: translateX(50%); }
+.today-calendar-day.is-selected .today-calendar-dot { background: var(--gold-light); }
+.today-calendar-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 10px 0 0; color: var(--ink-soft); font-size: .7rem; }
+.today-calendar-legend .today-calendar-dot { position: static; display: inline-block; transform: none; }
+.today-calendar-today-mark { display: inline-block; width: 9px; height: 9px; margin-inline-start: 8px; border: 1px solid var(--turquoise); border-radius: 2px; }
+.today-calendar-legend .today-calendar-dot:first-child { margin-inline-start: 0; }
 .today-entry { padding: clamp(16px, 2.5vw, 22px); background: var(--paper); border-inline-start: 3px solid var(--gold); }
 .today-entry.is-placeholder { border-inline-start-style: dashed; }
 .today-entry-kicker { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--gold-ink); font-size: .73rem; font-weight: 600; }

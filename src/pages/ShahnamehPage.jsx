@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import { readShahnamehProgress, saveShahnamehProgress } from "../../js/shahnameh.js";
 import { shahnamehStories } from "../../js/data/shahnameh.js";
+import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
 import "../../css/shahnameh.css";
 
 const words = {
@@ -17,6 +18,7 @@ const words = {
     lesson: "برداشت پایانی", sources: "منابع برای بررسی",
     saved: "آخرین صحنه روی همین دستگاه ذخیره شد.",
     saveError: "ذخیرهٔ پیشرفت در این مرورگر ممکن نشد؛ می‌توانی بدون ذخیره ادامه بدهی.",
+    continueStory: "ادامهٔ داستان", nextScene: "صحنهٔ بعد", artwork: "نگارهٔ تاریخی",
     noStory: "این صحنه پیدا نشد."
   },
   en: {
@@ -31,6 +33,7 @@ const words = {
     lesson: "Closing thought", sources: "References to check",
     saved: "Your last scene was saved on this device.",
     saveError: "Progress could not be saved in this browser; you can continue without saving.",
+    continueStory: "Continue the story", nextScene: "Next scene", artwork: "Historical painting",
     noStory: "This scene could not be found."
   }
 };
@@ -184,6 +187,7 @@ export default function ShahnamehPage({ language }) {
   const [status, setStatus] = useState("");
   const story = shahnamehStories.find((item) => item.id === storyId);
   const scene = story?.scenes.find((item) => item.id === sceneId);
+  const storyPhoto = story ? shahnamehPhotos[story.id] : null;
   const visitedSet = useMemo(() => new Set(visited), [visited]);
 
   function persistProgress(activeStory, activeSceneId, nextVisited) {
@@ -244,8 +248,15 @@ export default function ShahnamehPage({ language }) {
             <div className="shahnameh-story-grid">
               {shahnamehStories.map((item) => {
                 const hasSaved = Boolean(storedProgress.records[item.id]);
+                const photo = shahnamehPhotos[item.id];
                 return (
                   <article className="shahnameh-story-card" key={item.id}>
+                    {photo && (
+                      <figure className="shahnameh-story-card-art">
+                        <img src={photo.src} alt={photo.alt[language]} loading="lazy" decoding="async" />
+                        <figcaption><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit} · {photo.license} ↗</a></figcaption>
+                      </figure>
+                    )}
                     <span className="shahnameh-card-mark" aria-hidden="true">✦</span>
                     <p className="section-kicker">{text.verify}</p>
                     <h3>{item.title[language]}</h3>
@@ -283,6 +294,17 @@ export default function ShahnamehPage({ language }) {
                 {Math.round((visitedSet.size / story.scenes.length) * 100)}%
               </progress>
             </section>
+
+            {storyPhoto && (
+              <figure className="shahnameh-story-banner">
+                <img src={storyPhoto.src} alt={storyPhoto.alt[language]} loading="lazy" decoding="async" />
+                <figcaption>
+                  <span>{text.artwork}</span>
+                  <strong>{storyPhoto.title[language]}</strong>
+                  <a href={storyPhoto.source} target="_blank" rel="noreferrer">{storyPhoto.credit} · {storyPhoto.license} ↗</a>
+                </figcaption>
+              </figure>
+            )}
 
             <div className="shahnameh-reading-layout">
               <article className={`shahnameh-scene${scene.whatIf ? " is-what-if" : ""}`}>
@@ -322,14 +344,14 @@ export default function ShahnamehPage({ language }) {
                     <div className="shahnameh-choices" aria-label={language === "fa" ? "انتخاب مسیر بعدی" : "Choose the next path"}>
                       {scene.choices.map((choice, index) => (
                         <button
-                          className={`shahnameh-choice${choice.type === "what-if" ? " is-what-if" : ""}`}
+                          className={`shahnameh-choice${choice.type === "what-if" ? " is-what-if" : " is-continue"}`}
                           type="button"
                           key={`${choice.targetId}-${index}`}
                           onClick={() => visitScene(choice.targetId)}
                         >
-                          <span>{choice.type === "what-if" ? text.whatIf : text.traditional}</span>
+                          <span>{choice.type === "what-if" ? text.whatIf : `${text.continueStory} · ${text.nextScene}`}</span>
                           <strong>{choice.label[language]}</strong>
-                          <i aria-hidden="true">↗</i>
+                          <i aria-hidden="true">{choice.type === "what-if" ? "↗" : language === "fa" ? "←" : "→"}</i>
                         </button>
                       ))}
                     </div>

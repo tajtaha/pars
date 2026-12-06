@@ -26,7 +26,7 @@ export const shahnamehStories = [
           fa: "در روایت شاهنامه، دیدار رستم و تهمینه سرآغاز زاده‌شدن سهراب است.",
           en: "In the Shahnameh account, Rostam's meeting with Tahmineh leads to Sohrab's birth."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: کاروان‌سرا و دروازهٔ سمنگان", en: "Illustration placeholder: Samangan's gate and an inn" },
+        illustration: { fa: "نقش نمادین: کاروان‌سرا و دروازهٔ سمنگان", en: "Symbolic motif: Samangan's gate and an inn" },
         needsVerification: true,
         choices: [
           { label: { fa: "راه روایت اصلی را دنبال کن", en: "Follow the traditional account" }, targetId: "token", type: "traditional", needsVerification: true },
@@ -43,7 +43,7 @@ export const shahnamehStories = [
           fa: "نشانی که رستم می‌سپارد، در پایان داستان برای شناسایی سهراب اهمیت پیدا می‌کند.",
           en: "The token Rostam leaves becomes important to Sohrab's identity later in the story."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: دستبند و صندوقچه", en: "Illustration placeholder: an armlet and a small chest" },
+        illustration: { fa: "نقش نمادین: دستبند و صندوقچه", en: "Symbolic motif: an armlet and a small chest" },
         needsVerification: true,
         choices: [
           { label: { fa: "بزرگ‌شدن سهراب را دنبال کن", en: "Follow Sohrab's childhood" }, targetId: "growing", type: "traditional", needsVerification: true },
@@ -60,7 +60,7 @@ export const shahnamehStories = [
           fa: "جست‌وجوی سهراب برای یافتن رستم، بخش اصلی حرکت داستان به سوی نبرد است.",
           en: "Sohrab's search for Rostam drives the story toward the coming battle."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: جوانی در کنار نقشهٔ سفر", en: "Illustration placeholder: a young traveler beside a route map" },
+        illustration: { fa: "نقش نمادین: جوانی در کنار نقشهٔ سفر", en: "Symbolic motif: a young traveler beside a route map" },
         needsVerification: true,
         choices: [
           { label: { fa: "به سوی میدان نبرد برو", en: "Continue toward the battlefield" }, targetId: "march", type: "traditional", needsVerification: true },
@@ -77,7 +77,7 @@ export const shahnamehStories = [
           fa: "در داستان، هیچ‌یک از دو پهلوان در آغاز نمی‌دانند که با خویشاوند نزدیک خود روبه‌رو خواهند شد.",
           en: "In the story, neither warrior initially knows he is about to face a close relative."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: دو سپاه در دو سوی دشت", en: "Illustration placeholder: two armies on opposite sides of a plain" },
+        illustration: { fa: "نقش نمادین: دو سپاه در دو سوی دشت", en: "Symbolic motif: two armies on opposite sides of a plain" },
         needsVerification: true,
         choices: [
           { label: { fa: "رویارویی را دنبال کن", en: "Follow the encounter" }, targetId: "duel", type: "traditional", needsVerification: true },
@@ -94,7 +94,7 @@ export const shahnamehStories = [
           fa: "پنهان‌ماندن هویت دو پهلوان، گرهٔ تراژیک روایت را می‌سازد.",
           en: "The warriors' hidden identities form the tragedy's central turning point."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: دو سپر در میدان", en: "Illustration placeholder: two shields on a battlefield" },
+        illustration: { fa: "نقش نمادین: دو سپر در میدان", en: "Symbolic motif: two shields on a battlefield" },
         needsVerification: true,
         choices: [
           { label: { fa: "نشانی را به یاد بیاور", en: "Remember the token" }, targetId: "recognition", type: "traditional", needsVerification: true },
@@ -111,7 +111,7 @@ export const shahnamehStories = [
           fa: "در پایان روایت، نشانیِ سپرده‌شده به تهمینه هویت سهراب را برای رستم آشکار می‌کند.",
           en: "In the traditional ending, the token entrusted to Tahmineh reveals Sohrab's identity to Rostam."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: دستبند در میان گرد میدان", en: "Illustration placeholder: an armlet in the dust of the field" },
+        illustration: { fa: "نقش نمادین: دستبند در میان گرد میدان", en: "Symbolic motif: an armlet in the dust of the field" },
         needsVerification: true,
         ending: true,
         choices: [
@@ -129,7 +129,7 @@ export const shahnamehStories = [
           fa: "این رویداد در داستان اصلی رخ نمی‌دهد؛ مسیر اصلی از دیدار رستم و تهمینه می‌گذرد.",
           en: "This event is not part of the traditional story; its main path includes Rostam and Tahmineh's meeting."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: جاده‌ای که از شهر می‌گذرد", en: "Illustration placeholder: a road passing beyond the city" },
+        illustration: { fa: "نقش نمادین: جاده‌ای که از شهر می‌گذرد", en: "Symbolic motif: a road passing beyond the city" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -147,7 +147,7 @@ export const shahnamehStories = [
           fa: "در روایت اصلی، شناخت رستم پس از زخمی‌شدن سهراب رخ می‌دهد، نه پیش از نبرد.",
           en: "In the traditional account, Rostam recognizes Sohrab after he is wounded, not before the battle."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: نشانی که پیش از نبرد آشکار شده", en: "Illustration placeholder: a token revealed before battle" },
+        illustration: { fa: "نقش نمادین: نشانی که پیش از نبرد آشکار شده", en: "Symbolic motif: a token revealed before battle" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -165,7 +165,7 @@ export const shahnamehStories = [
           fa: "این انتخابِ داستان‌پردازی است؛ روایت سنتی، نبرد را پیش از شناخت هویت‌ها پیش می‌برد.",
           en: "This is a storytelling choice; the traditional account proceeds to battle before their identities are known."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: دو جنگجو پیش از رویارویی", en: "Illustration placeholder: two warriors before an encounter" },
+        illustration: { fa: "نقش نمادین: دو جنگجو پیش از رویارویی", en: "Symbolic motif: two warriors before an encounter" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -183,7 +183,7 @@ export const shahnamehStories = [
           fa: "در روایت اصلی، نبرد با زخمی‌شدن سهراب پایان می‌گیرد و شناخت پس از آن رخ می‌دهد.",
           en: "In the traditional account, Sohrab is wounded in battle and recognition follows afterward."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: سپرهای فروگذاشته‌شده", en: "Illustration placeholder: shields set aside" },
+        illustration: { fa: "نقش نمادین: سپرهای فروگذاشته‌شده", en: "Symbolic motif: shields set aside" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -220,7 +220,7 @@ export const shahnamehStories = [
           fa: "ضحاک در شاهنامه پادشاهی ستمگر است که داستان در برابرش به ایستادگی می‌رسد.",
           en: "In the Shahnameh, Zahhak is a tyrant whose rule sets the stage for resistance."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: کاخی در سایه", en: "Illustration placeholder: a palace in shadow" },
+        illustration: { fa: "نقش نمادین: کاخی در سایه", en: "Symbolic motif: a palace in shadow" },
         needsVerification: true,
         choices: [
           { label: { fa: "پیامدهای فرمانروایی را دنبال کن", en: "Follow the consequences of his rule" }, targetId: "hardship", type: "traditional", needsVerification: true },
@@ -237,7 +237,7 @@ export const shahnamehStories = [
           fa: "کاوه در این روایت پیشه‌وری است که رنج شخصی‌اش او را به اعتراض در برابر ضحاک می‌کشاند.",
           en: "In this account, Kaveh is a craftsman whose personal loss leads him to challenge Zahhak."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: آهنگری با چکش", en: "Illustration placeholder: a blacksmith at an anvil" },
+        illustration: { fa: "نقش نمادین: آهنگری با چکش", en: "Symbolic motif: a blacksmith at an anvil" },
         needsVerification: true,
         choices: [
           { label: { fa: "اعتراض کاوه را دنبال کن", en: "Follow Kaveh's protest" }, targetId: "protest", type: "traditional", needsVerification: true },
@@ -254,7 +254,7 @@ export const shahnamehStories = [
           fa: "روایت، اعتراض کاوه را لحظه‌ای می‌داند که صدای دادخواهی از دربار به میان مردم می‌رود.",
           en: "The story turns Kaveh's protest into a call for justice beyond the palace."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: پیش‌بند آهنگر در دست کاوه", en: "Illustration placeholder: Kaveh holding a blacksmith's apron" },
+        illustration: { fa: "نقش نمادین: پیش‌بند آهنگر در دست کاوه", en: "Symbolic motif: Kaveh holding a blacksmith's apron" },
         needsVerification: true,
         choices: [
           { label: { fa: "مردم را دنبال کاوه بیاور", en: "Follow Kaveh as people join him" }, targetId: "banner", type: "traditional", needsVerification: true },
@@ -271,7 +271,7 @@ export const shahnamehStories = [
           fa: "درفش کاویانی در این روایت از پیش‌بند آهنگر پدید می‌آید و به نشانی برای خیزش بدل می‌شود.",
           en: "In the story, Kaveh's banner begins as a blacksmith's apron and becomes a rallying sign."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: درفش در باد", en: "Illustration placeholder: a banner in the wind" },
+        illustration: { fa: "نقش نمادین: درفش در باد", en: "Symbolic motif: a banner in the wind" },
         needsVerification: true,
         choices: [
           { label: { fa: "به سوی فریدون برو", en: "Continue toward Fereydun" }, targetId: "alliance", type: "traditional", needsVerification: true },
@@ -288,7 +288,7 @@ export const shahnamehStories = [
           fa: "در شاهنامه، خیزش کاوه و پادشاهی فریدون در یک مسیر روایی به هم می‌رسند.",
           en: "In the Shahnameh, Kaveh's uprising converges with Fereydun's rise."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: همراهان در راه", en: "Illustration placeholder: companions on the road" },
+        illustration: { fa: "نقش نمادین: همراهان در راه", en: "Symbolic motif: companions on the road" },
         needsVerification: true,
         choices: [
           { label: { fa: "پایان روایت را ببین", en: "See the traditional ending" }, targetId: "ending", type: "traditional", needsVerification: true },
@@ -305,7 +305,7 @@ export const shahnamehStories = [
           fa: "پایان سنتی داستان، ضحاک را به جای کشتن در دماوند در بند می‌گذارد.",
           en: "In the traditional ending, Zahhak is imprisoned in Damavand rather than killed."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: کوه دماوند در سپیده‌دم", en: "Illustration placeholder: Mount Damavand at dawn" },
+        illustration: { fa: "نقش نمادین: کوه دماوند در سپیده‌دم", en: "Symbolic motif: Mount Damavand at dawn" },
         needsVerification: true,
         ending: true,
         choices: [
@@ -323,7 +323,7 @@ export const shahnamehStories = [
           fa: "در مسیر اصلی، اعتراض کاوه به گردآمدن مردم می‌انجامد.",
           en: "In the traditional path, Kaveh's protest is what draws people together."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: میدان شهر و مردم", en: "Illustration placeholder: a town square and its people" },
+        illustration: { fa: "نقش نمادین: میدان شهر و مردم", en: "Symbolic motif: a town square and its people" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -341,7 +341,7 @@ export const shahnamehStories = [
           fa: "این شاخه ساختهٔ بازی است؛ در مسیر اصلی مردم به کاوه می‌پیوندند.",
           en: "This branch is created for the game; in the traditional path, people join Kaveh."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: پیش‌بند و چکش در کارگاه", en: "Illustration placeholder: an apron and hammer in a workshop" },
+        illustration: { fa: "نقش نمادین: پیش‌بند و چکش در کارگاه", en: "Symbolic motif: an apron and hammer in a workshop" },
         needsVerification: true,
         whatIf: true,
         choices: [
@@ -359,7 +359,7 @@ export const shahnamehStories = [
           fa: "در مسیر اصلی، همراهی مردم به پیشروی فریدون و پایان کار ضحاک می‌انجامد.",
           en: "In the traditional path, people's support helps Fereydun move against Zahhak."
         },
-        illustration: { fa: "جای‌نگهدار تصویر: راهی خلوت به سوی کوه", en: "Illustration placeholder: an empty road toward the mountain" },
+        illustration: { fa: "نقش نمادین: راهی خلوت به سوی کوه", en: "Symbolic motif: an empty road toward the mountain" },
         needsVerification: true,
         whatIf: true,
         choices: [

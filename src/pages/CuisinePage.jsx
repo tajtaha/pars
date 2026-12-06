@@ -3,6 +3,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import PageHero from "../components/PageHero.jsx";
 import { recipes } from "../../js/data/recipes.js";
+import { recipePhotos } from "../data/recipePhotos.js";
 import "../../css/map.css";
 import "../../css/cuisine.css";
 
@@ -43,7 +44,7 @@ function RecipeMap({ language, activeRegion, setActiveRegion }) {
     let firstTileLoaded = false;
     let tileErrors = 0;
     try {
-      map = L.map(elementRef.current, { scrollWheelZoom: false, zoomControl: true }).setView([33, 53], 5);
+      map = L.map(elementRef.current, { scrollWheelZoom: true, zoomControl: true }).setView([33, 53], 5);
       const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
@@ -130,19 +131,27 @@ export default function CuisinePage({ language }) {
         </form>
         <div className="cuisine-results-heading"><h2>{language === "fa" ? "دستورها" : "Recipes"}</h2><output aria-live="polite">{filtered.length} {text.count}</output></div>
         {filtered.length ? <div className="recipe-card-grid">
-          {filtered.map((recipe) => (
-            <article className="recipe-card" key={recipe.id}>
-              <div className="recipe-card-art" aria-hidden="true"><span>{recipe.name[language].slice(0, 1)}</span></div>
-              <div className="recipe-card-copy">
-                <p className="section-kicker">{recipe.region[language]}</p>
-                <h3>{recipe.name[language]}</h3>
-                <p>{recipe.historyNote[language]}</p>
-                <div className="recipe-tags">{recipe.tags.map((item) => <span key={item}>{text.tags[item]}</span>)}</div>
-                <p className="recipe-time">{text.prep}: {recipe.prepMinutes} · {text.cook}: {recipe.cookMinutes} {text.minutes}</p>
-                <a href={`./recipe.html?id=${encodeURIComponent(recipe.id)}`}>{text.recipe} ↗</a>
-              </div>
-            </article>
-          ))}
+          {filtered.map((recipe) => {
+            const photo = recipePhotos[recipe.id];
+            return (
+              <article className="recipe-card" key={recipe.id}>
+                {photo && (
+                  <figure className="recipe-card-art">
+                    <img src={photo.src} alt={photo.alt[language]} loading="lazy" decoding="async" />
+                  </figure>
+                )}
+                <div className="recipe-card-copy">
+                  <p className="section-kicker">{recipe.region[language]}</p>
+                  <h3>{recipe.name[language]}</h3>
+                  <p>{recipe.historyNote[language]}</p>
+                  <div className="recipe-tags">{recipe.tags.map((item) => <span key={item}>{text.tags[item]}</span>)}</div>
+                  <p className="recipe-time">{text.prep}: {recipe.prepMinutes} · {text.cook}: {recipe.cookMinutes} {text.minutes}</p>
+                  {photo && <p className="recipe-photo-credit"><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit} · {photo.license} ↗</a></p>}
+                  <a href={`./recipe.html?id=${encodeURIComponent(recipe.id)}`}>{text.recipe} ↗</a>
+                </div>
+              </article>
+            );
+          })}
         </div> : <p className="cuisine-empty" role="status">{text.noResults}</p>}
       </div>
     </>
