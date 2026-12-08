@@ -146,7 +146,7 @@ export default function HomePage({ language, season = "spring" }) {
       ["Explore the alphabet", "Learn all 32 Persian letters"],
       ["Design a pattern", "Create geometric tile-inspired art"],
       ["Arrange Haft-Sin", "Build a Nowruz table"],
-      ["Test your knowledge", "Try sample culture quizzes"]
+      ["Test your knowledge", "Try culture quizzes"]
     ]
     : [
       ["نقشهٔ میراث را ببین", "مکان‌هایی در گوشه‌وکنار ایران"],
@@ -155,7 +155,7 @@ export default function HomePage({ language, season = "spring" }) {
       ["الفبای فارسی را بیاموز", "با ۳۲ حرف فارسی آشنا شو"],
       ["نقشی طراحی کن", "نقش‌های هندسی الهام‌گرفته از کاشی"],
       ["هفت‌سین را بچین", "سفره‌ای برای نوروز بساز"],
-      ["دانسته‌هایت را بیازما", "آزمون‌های نمونهٔ فرهنگ"]
+      ["دانسته‌هایت را بیازما", "آزمون‌های فرهنگ"]
     ];
 
   return (
@@ -298,11 +298,11 @@ export default function HomePage({ language, season = "spring" }) {
             <a className="era-explore-map" href={pageHref(pages.find((page) => page.id === "map"), "home")}>{isEnglish ? "Open these places on the heritage map" : "این مکان‌ها را روی نقشهٔ میراث ببین"} ↗</a>
           </section>
           <section>
-            <h3>{isEnglish ? "Sources to check" : "منابع برای بررسی"}</h3>
+            <h3>{isEnglish ? "Sources" : "منابع"}</h3>
             <ul className="era-explore-sources">
               {exploredDetails.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label.en : source.label.fa} ↗</a></li>)}
             </ul>
-            <p className="era-explore-note">{isEnglish ? "Dates are approximate; open the sources to verify details." : "تاریخ‌ها تقریبی‌اند؛ برای بررسی جزئیات، منابع را باز کن."}</p>
+            <p className="era-explore-note">{isEnglish ? "Dates are approximate; open a source for details." : "تاریخ‌ها تقریبی‌اند؛ برای جزئیات، منبع را باز کن."}</p>
           </section>
         </div>
       </section>
@@ -312,14 +312,14 @@ export default function HomePage({ language, season = "spring" }) {
         <div className="fact-strip-heading">
           <p className="section-kicker">{isEnglish ? "Small notes, long stories" : "یادداشت‌هایی کوتاه، روایت‌هایی بلند"}</p>
           <h2 id="fact-strip-title">{isEnglish ? "Did you know?" : "می‌دانستی؟"}</h2>
-          <p>{isEnglish ? "Reference-linked facts; their wording has not yet been verified." : "واقعیت‌های دارای ارجاع؛ متن آن‌ها هنوز راستی‌آزمایی نشده است."}</p>
+          <p>{isEnglish ? "Short reference-linked facts; follow each link for the full source." : "واقعیت‌های کوتاه همراه با ارجاع؛ برای متن کامل، هر پیوند را باز کن."}</p>
         </div>
         <div className="fact-strip-grid">
           {todayFallbackFacts.map((fact, index) => (
             <article className="fact-card" key={fact.source}>
               <span aria-hidden="true">0{index + 1}</span>
               <p>{isEnglish ? fact.en : fact.fa}</p>
-              <a href={fact.source} target="_blank" rel="noreferrer">{isEnglish ? "Verify with source" : "بررسی منبع"} ↗</a>
+              <a href={fact.source} target="_blank" rel="noreferrer">{isEnglish ? "Open source" : "منبع"} ↗</a>
             </article>
           ))}
         </div>

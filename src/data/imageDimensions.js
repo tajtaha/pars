@@ -1,5 +1,13 @@
 const dimensions = {
   "azadi-tower.webp": [1280, 774],
+  "craft-ardabil-carpet.webp": [1280, 668],
+  "craft-persian-carpet.webp": [1280, 853],
+  "cuisine-fesenjan.webp": [1280, 851],
+  "cuisine-ghormeh-sabzi.webp": [1280, 1280],
+  "festival-haftsin.webp": [1280, 854],
+  "festival-yalda.webp": [1280, 1034],
+  "music-kamancheh.webp": [853, 1280],
+  "music-tar.webp": [1280, 1280],
   "golestan-palace.webp": [960, 606],
   "jameh-mosque.webp": [1280, 803],
   "map-bam-alt.webp": [1280, 693],

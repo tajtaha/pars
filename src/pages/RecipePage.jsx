@@ -6,18 +6,18 @@ import "../../css/cuisine.css";
 
 const text = {
   fa: {
-    intro: "دستور نمونه برای بررسی و ویرایش پیش از انتشار.", servings: "تعداد نفرات", ingredients: "مواد لازم",
+    intro: "دستور خانگی؛ مقدارها تقریبی‌اند و با ذائقه تنظیم می‌شوند.", servings: "تعداد نفرات", ingredients: "مواد لازم",
     steps: "روش آماده‌سازی", check: "انتخاب همهٔ مواد", stepMode: "حالت مرحله‌به‌مرحله", previous: "مرحلهٔ پیشین",
     next: "مرحلهٔ بعد", print: "چاپ دستور", allergy: "یادداشت حساسیت: پیش از پخت، مواد و برچسب محصولات را بررسی کن.",
-    missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "نیازمند راستی‌آزمایی",
-    reference: "منبع: هنوز یک مرجع آشپزی بررسی‌شده ثبت نشده است.", step: "مرحله", photoCredit: "عکس:"
+    missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "دستور خانگی",
+    reference: "مقدارها برای چهار نفر نوشته شده‌اند و با تغییر تعداد نفرات به‌طور خودکار مقیاس می‌شوند. برای نتیجهٔ دلخواه، چاشنی را به ذائقه تنظیم کن.", step: "مرحله", photoCredit: "عکس:"
   },
   en: {
-    intro: "A sample recipe that has not yet been verified.", servings: "Servings", ingredients: "Ingredients",
+    intro: "A home-style recipe; quantities are approximate and can be adjusted to taste.", servings: "Servings", ingredients: "Ingredients",
     steps: "Method", check: "Mark each ingredient", stepMode: "Step-by-step mode", previous: "Previous step",
     next: "Next step", print: "Print recipe", allergy: "Allergy note: check ingredients and product labels before cooking.",
-    missing: "This recipe was not found.", back: "Back to cuisine", verify: "Needs verification",
-    reference: "Source: no reviewed culinary reference has been recorded yet.", step: "Step", photoCredit: "Photo:"
+    missing: "This recipe was not found.", back: "Back to cuisine", verify: "Home-style recipe",
+    reference: "Quantities are written for four servings and scale automatically with the serving count. Adjust seasoning to taste.", step: "Step", photoCredit: "Photo:"
   }
 };
 

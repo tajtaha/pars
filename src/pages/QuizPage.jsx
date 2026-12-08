@@ -71,13 +71,13 @@ function drawCertificate(name, language, completedCount) {
 export default function QuizPage({ language }) {
   const isEnglish = language === "en";
   const words = isEnglish ? {
-    title: "Iran: Quick Quiz", intro: "Choose a topic and explore sample questions about Iranian history and culture.",
-    notice: "Sample questions only — all answers and explanations need independent verification.",
+    title: "Iran: Quick Quiz", intro: "Choose a topic and test what you know about Iranian history and culture.",
+    notice: "Questions draw on the site's sourced pages; open the references if you want to check a detail.",
     fieldNote: "A field guide to culture & history",
-    chapters: "Four chapters · 20 sample questions",
+    chapters: "Four chapters · 20 questions",
     choose: "Choose a topic", start: "Start quiz", best: "Best score", completed: "Completed",
     question: "Question", next: "Next question", finish: "See my score", correct: "Correct answer.",
-    incorrect: "Not quite. The correct answer is shown above.", explanation: "Why", verify: "Needs verification",
+    incorrect: "Not quite. The correct answer is shown above.", explanation: "Why",
     score: "Your score", retry: "Retry this topic", another: "Try another topic",
     perfectMessage: "Excellent work — every answer was correct.",
     goodMessage: "Good effort. Review the explanations and give it another try.",
@@ -89,13 +89,13 @@ export default function QuizPage({ language }) {
     exportError: "Could not create the certificate image. Try again.", ready: "Certificate image downloaded.",
     questionCount: "questions"
   } : {
-    title: "آزمون دانستنی‌های ایران", intro: "موضوعی را برگزین و چند پرسش نمونه درباره تاریخ و فرهنگ ایران را بیازما.",
-    notice: "پرسش‌ها نمونه‌اند؛ پاسخ‌ها و توضیحات نیازمند راستی‌آزمایی مستقل هستند.",
+    title: "آزمون دانستنی‌های ایران", intro: "موضوعی را برگزین و دانسته‌هایت را درباره تاریخ و فرهنگ ایران بسنج.",
+    notice: "پرسش‌ها بر پایهٔ صفحه‌های دارای منبع سایت‌اند؛ برای بررسی جزئیات، منابع را باز کن.",
     fieldNote: "راهنمایی برای کاوش فرهنگ و تاریخ",
-    chapters: "چهار فصل · ۲۰ پرسش نمونه",
+    chapters: "چهار فصل · ۲۰ پرسش",
     choose: "انتخاب موضوع", start: "آغاز آزمون", best: "بهترین امتیاز", completed: "تکمیل‌شده",
     question: "پرسش", next: "پرسش بعد", finish: "دیدن امتیاز", correct: "پاسخ درست است.",
-    incorrect: "این پاسخ درست نیست؛ پاسخ درست در بالا مشخص شده است.", explanation: "چرا؟", verify: "نیازمند راستی‌آزمایی",
+    incorrect: "این پاسخ درست نیست؛ پاسخ درست در بالا مشخص شده است.", explanation: "چرا؟",
     score: "امتیاز تو", retry: "دوباره همین موضوع", another: "آزمودن موضوع دیگر",
     perfectMessage: "آفرین؛ همه پاسخ‌ها درست بود.",
     goodMessage: "تلاش خوبی بود؛ توضیح‌ها را مرور کن و دوباره بیازمای.",
@@ -234,7 +234,6 @@ export default function QuizPage({ language }) {
             <div className="quiz-progress-track" role="progressbar" aria-label={`${words.question} ${questionIndex + 1}`} aria-valuemin={0} aria-valuemax={selectedTopic.questions.length} aria-valuenow={questionIndex + 1}>
               <span style={{ width: `${((questionIndex + 1) / selectedTopic.questions.length) * 100}%` }} />
             </div>
-            <p className="quiz-verification">{words.verify}</p>
             <h2 id="quiz-question-title">{currentQuestion.question[language]}</h2>
             <div className="quiz-options">
               {currentQuestion.options[language].map((option, index) => {

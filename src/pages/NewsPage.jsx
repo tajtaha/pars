@@ -12,25 +12,25 @@ const localImages = import.meta.glob("../../img/*.webp", {
 
 const labels = {
   fa: {
-    title: "تازه‌ها", intro: "یادداشت‌های نمونه درباره فرهنگ و میراث؛ این صفحه خبر زنده منتشر نمی‌کند.",
-    notice: "همه نوشته‌ها نمونه‌اند و هنوز با منابع مستقل راستی‌آزمایی نشده‌اند.",
+    title: "تازه‌ها", intro: "یادداشت‌های مستند درباره فرهنگ و میراث ایران، همراه با پیوند منابع.",
+    notice: "هر نوشته بر پایهٔ منابع عمومی و پیوندشده نوشته شده است؛ این صفحه خبر زنده منتشر نمی‌کند.",
     search: "جست‌وجو در نوشته‌ها", placeholder: "عنوان یا خلاصه را جست‌وجو کن…",
     category: "دسته", all: "همه دسته‌ها", empty: "نوشته‌ای با این جست‌وجو پیدا نشد.",
-    rss: "دریافت خوراک RSS", sample: "نمونه · در انتظار راستی‌آزمایی",
+    rss: "دریافت خوراک RSS",
     author: "نویسنده", sources: "منابع", back: "بازگشت به تازه‌ها",
     missing: "این نوشته پیدا نشد یا شناسه آن معتبر نیست.", read: "خواندن نوشته",
-    latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "تصویر نمونه؛ شرح و ارتباط آن هنوز بررسی نشده است.",
+    latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "عکس از ویکی‌مدیا کامانز؛ پیوند نویسنده و مجوز:",
     categories: { traditions: "آیین‌ها", literature: "ادبیات", heritage: "میراث" }
   },
   en: {
-    title: "News & stories", intro: "Sample cultural and heritage posts; this is not a live news feed.",
-    notice: "All posts are samples and have not yet been verified against sources.",
+    title: "News & stories", intro: "Sourced features on Iranian culture and heritage, with references.",
+    notice: "Each article is written from public, linked references; this is not a live news feed.",
     search: "Search posts", placeholder: "Search a title or summary…",
     category: "Category", all: "All categories", empty: "No posts match this search.",
-    rss: "Subscribe to RSS", sample: "Sample · awaiting verification",
+    rss: "Subscribe to RSS",
     author: "Author", sources: "Sources", back: "Back to news",
     missing: "This article could not be found or has an invalid id.", read: "Read story",
-    latest: "Latest stories", more: "All stories", imageNote: "Sample image; its caption and relevance have not yet been verified.",
+    latest: "Latest stories", more: "All stories", imageNote: "Photograph from Wikimedia Commons; author and licence:",
     categories: { traditions: "Traditions", literature: "Literature", heritage: "Heritage" }
   }
 };
@@ -51,6 +51,7 @@ function postImage(post) {
 
 export function LatestNews({ language, pageId = "home" }) {
   const text = labels[language];
+  const latest = [...newsPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
   return (
     <section className="latest-news section-wrap" aria-labelledby="latest-news-title">
       <div className="news-section-heading">
@@ -58,11 +59,10 @@ export function LatestNews({ language, pageId = "home" }) {
         <a href={pageId === "home" ? "pages/news.html" : "./news.html"}>{text.more} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="news-card-grid latest-news-grid">
-        {newsPosts.slice(0, 3).map((post) => (
+        {latest.map((post) => (
           <article className="news-card" key={post.id}>
-            <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}${post.sample ? ` — ${text.sample}` : ""}`}>
+            <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
               <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
-              <span>{text.sample}</span>
             </a>
             <div className="news-card-copy">
               <time dateTime={post.date}>{formatDate(post.date, language)}</time>
@@ -86,7 +86,7 @@ export default function NewsPage({ language, pageId }) {
   const [category, setCategory] = useState("all");
   const filtered = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
-    return newsPosts.filter((post) => {
+    return [...newsPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).filter((post) => {
       const inCategory = category === "all" || post.category === category;
       const searchable = `${post.title.fa} ${post.title.en} ${post.summary.fa} ${post.summary.en}`.toLocaleLowerCase(language);
       return inCategory && (!normalized || searchable.includes(normalized));
@@ -120,7 +120,6 @@ export default function NewsPage({ language, pageId }) {
         <PageHero language={language} pageId="news" title={article.title[language]} description={article.summary[language]} />
         <article className="news-article">
           <a className="news-back" href="./news.html">← {text.back}</a>
-          <p className="news-sample-badge">{text.sample}</p>
           <div className="news-article-meta">
             <time dateTime={article.date}>{formatDate(article.date, language)}</time>
             <span>{text.author}: {article.author[language]}</span>
@@ -163,9 +162,8 @@ export default function NewsPage({ language, pageId }) {
           ? <div className="news-card-grid">
             {filtered.map((post) => (
               <article className="news-card" key={post.id}>
-                <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}${post.sample ? ` — ${text.sample}` : ""}`}>
+                <a className="news-card-image" href={articleHref(post, pageId)} aria-label={`${text.read}: ${post.title[language]}`}>
                   <img {...getImageDimensions(post.image)} src={postImage(post)} alt={post.imageAlt[language]} loading="lazy" decoding="async" />
-                  <span>{text.sample}</span>
                 </a>
                 <div className="news-card-copy">
                   <div className="news-card-meta"><time dateTime={post.date}>{formatDate(post.date, language)}</time><span>{text.categories[post.category]}</span></div>

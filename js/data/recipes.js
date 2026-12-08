@@ -20,7 +20,7 @@ export const recipes = [
       { fa: "گردو را اضافه کن و چند دقیقه آرام تفت بده.", en: "Add the walnuts and cook gently for a few minutes." },
       { fa: "آب، رب انار و مرغ را اضافه کن و با حرارت کم بپز تا خورش جا بیفتد.", en: "Add water, pomegranate paste, and chicken; simmer until the stew thickens." }
     ],
-    needsVerification: true
+
   },
   {
     id: "ghormeh-sabzi", name: { fa: "قورمه‌سبزی", en: "Ghormeh Sabzi" },
@@ -39,7 +39,7 @@ export const recipes = [
       { fa: "سبزی خردشده را جداگانه تفت بده و به قابلمه اضافه کن.", en: "Cook the chopped herbs separately, then add them to the pot." },
       { fa: "لوبیا، لیموعمانی و آب را اضافه کن و با حرارت کم بپز تا مواد نرم شوند.", en: "Add beans, dried lime, and water; simmer until tender." }
     ],
-    needsVerification: true
+
   },
   {
     id: "tahdig", name: { fa: "ته‌دیگ", en: "Tahdig" },
@@ -58,7 +58,7 @@ export const recipes = [
       { fa: "کمی برنج را با ماست و زعفران مخلوط کن.", en: "Mix some of the rice with yogurt and saffron." },
       { fa: "روغن را گرم کن، مخلوط برنج را کف قابلمه پخش کن و بقیهٔ برنج را روی آن بریز؛ دم بگذار تا زیر آن برشته شود.", en: "Warm the oil, spread the saffron mixture on the pot bottom, add the remaining rice, and steam until crisp underneath." }
     ],
-    needsVerification: true
+
   },
   {
     id: "ash-reshteh", name: { fa: "آش رشته", en: "Ash Reshteh" },
@@ -77,7 +77,7 @@ export const recipes = [
       { fa: "سبزی خردشده را اضافه کن و تا نرم‌شدن بپز.", en: "Add chopped herbs and cook until tender." },
       { fa: "رشته را اضافه کن و مرتب هم بزن تا آش غلیظ شود.", en: "Add the noodles and stir regularly until the soup thickens." }
     ],
-    needsVerification: true
+
   },
   {
     id: "mirza-ghasemi", name: { fa: "میرزاقاسمی", en: "Mirza Ghasemi" },
@@ -96,7 +96,7 @@ export const recipes = [
       { fa: "سیر و گوجه را در تابه بپز تا گوجه نرم شود، سپس بادمجان را اضافه کن.", en: "Cook the garlic and tomatoes until soft, then add the eggplant." },
       { fa: "تخم‌مرغ‌ها را اضافه کن و هم بزن تا کاملاً بپزند.", en: "Add the eggs and stir until fully cooked." }
     ],
-    needsVerification: true
+
   },
   {
     id: "sholeh-zard", name: { fa: "شله‌زرد", en: "Sholeh Zard" },
@@ -115,7 +115,7 @@ export const recipes = [
       { fa: "شکر و زعفران را اضافه کن و آرام هم بزن.", en: "Add sugar and saffron, stirring gently." },
       { fa: "گلاب را نزدیک پایان پخت بیفزا و پس از غلیظ‌شدن در ظرف بریز.", en: "Add rose water near the end, then serve once thickened." }
     ],
-    needsVerification: true
+
   },
   {
     id: "gaz", name: { fa: "گز", en: "Gaz" },
@@ -134,7 +134,7 @@ export const recipes = [
       { fa: "سفیده‌ها را بزن و شربت گرم را کم‌کم اضافه کن.", en: "Whisk the egg whites and gradually add the warm syrup." },
       { fa: "پسته را مخلوط کن و پس از خنک‌شدن به قطعات کوچک برش بزن.", en: "Fold in the pistachios; once cool, cut into small pieces." }
     ],
-    needsVerification: true
+
   },
   {
     id: "dizi", name: { fa: "دیزی", en: "Dizi" },
@@ -153,6 +153,6 @@ export const recipes = [
       { fa: "پس از نرم‌شدن گوشت، سیب‌زمینی و گوجه را اضافه کن.", en: "Once the meat softens, add the potato and tomatoes." },
       { fa: "پس از پخت کامل، آب خوراک را جدا سرو کن و مواد جامد را بکوب یا یک‌جا نگه دار.", en: "When fully cooked, serve the broth separately and mash or keep the solids whole." }
     ],
-    needsVerification: true
+
   }
 ];

@@ -20,7 +20,7 @@ export function getHistoryEntry(date) {
 }
 
 export function getRandomFallbackFact() {
-  const eligibleFacts = todayFallbackFacts.filter((fact) => fact.needsVerification && fact.source);
+  const eligibleFacts = todayFallbackFacts.filter((fact) => fact.source);
   return eligibleFacts[Math.floor(Math.random() * eligibleFacts.length)];
 }
 

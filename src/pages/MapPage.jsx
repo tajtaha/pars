@@ -16,7 +16,7 @@ const localImages = import.meta.glob("../../img/*.webp", {
 const translations = {
   fa: {
     title: "نقشه میراث ایران", intro: "مکان‌های تاریخی را با فیلتر دوره و دسته‌بندی یا جست‌وجوی نام کاوش کن.",
-    notice: "توضیحات کوتاه‌اند و برای انتشار نهایی نیازمند راستی‌آزمایی هستند.", verify: "نیازمند راستی‌آزمایی",
+    notice: "توضیحات و مختصات از منابع پیوندشده گرفته شده‌اند؛ برای جزئیات کامل منبع را باز کنید.",
     search: "جست‌وجو در نام مکان‌ها", placeholder: "نام فارسی یا انگلیسی را بنویس…", era: "دوره تاریخی", category: "دسته‌بندی",
     allEras: "همه دوره‌ها", allCategories: "همه دسته‌ها", reset: "بازنشانی نمای نقشه", count: "مکان",
     list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
@@ -30,7 +30,7 @@ const translations = {
   },
   en: {
     title: "Iran's Heritage Map", intro: "Explore historic places. Filter by era or category, or search for a place by name.",
-    notice: "Short descriptions are flagged for verification before publication.", verify: "Needs verification",
+    notice: "Descriptions and coordinates come from the linked sources; open them for the full record.",
     search: "Search site names", placeholder: "Enter a Persian or English name…", era: "Historical era", category: "Category",
     allEras: "All eras", allCategories: "All categories", reset: "Reset map view", count: "sites",
     list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
@@ -173,7 +173,7 @@ export default function MapPage({ language }) {
     <>
       <PageHero language={language} pageId="map" title={text.title} description={text.intro} />
       <div className="map-page-container">
-        <p className="map-sample-notice" role="note"><span>{text.notice}</span><strong>{text.verify}</strong></p>
+        <p className="map-sample-notice" role="note"><span>{text.notice}</span></p>
         {mapError && <div className="map-error" role="alert">{text.mapError}</div>}
         <div className="map-layout">
           <section className="map-column" aria-label={text.mapLabel}>
@@ -196,7 +196,6 @@ export default function MapPage({ language }) {
                   </div>
                   <h3>{text.description}</h3>
                   <p className="site-description">{selectedSite.description[language]}</p>
-                  <p className="verify-flag">{text.verify}</p>
                   {selectedSite.images.length
                     ? <section className="site-gallery" aria-label={text.gallery}>
                       <h3>{text.gallery}</h3>

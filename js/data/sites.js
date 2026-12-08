@@ -14,7 +14,7 @@ export const sites = [
       { src: "../img/map-persepolis-alt.webp", alt: { fa: "نمایی دیگر از تخت‌جمشید", en: "Another view of Persepolis" }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_15.jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/114/" }],
-    needsVerification: true
+
   },
   {
     id: "pasargadae",
@@ -31,7 +31,7 @@ export const sites = [
       { src: "../img/map-pasargadae-alt.webp", alt: { fa: "نمایی دیگر از پاسارگاد", en: "Another view of Pasargadae" }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Pasargadae,_Ir%C3%A1n,_2016-09-24,_DD_06.jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1106/" }],
-    needsVerification: true
+
   },
   {
     id: "bisotun",
@@ -48,7 +48,7 @@ export const sites = [
       { src: "../img/map-bisotun-alt.webp", alt: { fa: "کتیبه و نقش‌برجسته بیستون", en: "Inscription and relief at Bisotun" }, credit: "dynamosquito · CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Behistun_I_%26_II_(3948706622).jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1222/" }],
-    needsVerification: true
+
   },
   {
     id: "chogha-zanbil",
@@ -65,7 +65,7 @@ export const sites = [
       { src: "../img/map-chogha-zanbil-alt.webp", alt: { fa: "سوی شرقی زیگورات چغازنبیل", en: "East side of the Chogha Zanbil ziggurat" }, credit: "Carole Raddato · CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:The_east_side_of_the_ziggurat,_Chogha_Zanbil,_Iran_(47780495562).jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/113/" }],
-    needsVerification: true
+
   },
   {
     id: "takht-e-soleyman",
@@ -82,7 +82,7 @@ export const sites = [
       { src: "../img/map-takht-e-soleyman-alt.webp", alt: { fa: "گل‌ها و ویرانه‌های تخت سلیمان", en: "Flowers and ruins at Takht-e Soleyman" }, credit: "Adam Jones · CC BY-SA 2.0", source: "https://commons.wikimedia.org/wiki/File:Flowers_and_Ruins_-_Takht-e_Soleiman_-_Western_Iran_(7421821748).jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1188/" }],
-    needsVerification: true
+
   },
   {
     id: "naqsh-e-jahan",
@@ -99,7 +99,7 @@ export const sites = [
       { src: "../img/map-naqsh-e-jahan-alt.webp", alt: { fa: "نمایی دیگر از میدان نقش جهان", en: "Another view of Naqsh-e Jahan Square" }, credit: "Reza Sobhani · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naghsh-e_Jahan_Square.jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/115/" }],
-    needsVerification: true
+
   },
   {
     id: "yazd",
@@ -116,7 +116,7 @@ export const sites = [
       { src: "../img/map-yazd-alt.webp", alt: { fa: "نمایی دیگر از بافت تاریخی یزد", en: "Another view of Yazd's historic district" }, credit: "ZxxZxxZ · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Historical_District_of_Yazd_(12).jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1544/" }],
-    needsVerification: true
+
   },
   {
     id: "arg-e-bam",
@@ -133,7 +133,7 @@ export const sites = [
       { src: "../img/map-bam-alt.webp", alt: { fa: "نمایی دیگر از ارگ بم", en: "Another view of Arg-e Bam" }, credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Fortaleza_de_Bam,_Ir%C3%A1n,_2016-09-23,_DD_16.jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1208/" }],
-    needsVerification: true
+
   },
   {
     id: "hafez-tomb",
@@ -150,7 +150,7 @@ export const sites = [
       { src: "../img/map-hafez-alt.webp", alt: { fa: "آرامگاه حافظ در شب", en: "Tomb of Hafez at night" }, credit: "Mshayati · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Hafez_StarTrail_2.jpg" }
     ],
     sources: [{ label: "Encyclopaedia Iranica — Hafez", url: "https://iranicaonline.org/articles/hafez/" }],
-    needsVerification: true
+
   },
   {
     id: "ferdowsi-tomb",
@@ -167,7 +167,7 @@ export const sites = [
       { src: "../img/map-ferdowsi-alt.webp", alt: { fa: "نمایی دیگر از آرامگاه فردوسی", en: "Another view of the Tomb of Ferdowsi" }, credit: "AR VLD · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Tomb_of_Ferdowsi,_Tus,_Mashhad,_Iran_(7)_(cropped).jpg" }
     ],
     sources: [{ label: "Encyclopaedia Iranica — Ferdowsi", url: "https://iranicaonline.org/articles/ferdowsi/" }],
-    needsVerification: true
+
   },
   {
     id: "golestan-palace",
@@ -184,6 +184,6 @@ export const sites = [
       { src: "../img/map-golestan-alt.webp", alt: { fa: "نمای اصلی کاخ گلستان", en: "Main terrace of Golestan Palace" }, credit: "Miladpoorali · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Milad-poorali.jpg" }
     ],
     sources: [{ label: "UNESCO World Heritage Centre", url: "https://whc.unesco.org/en/list/1422/" }],
-    needsVerification: true
+
   }
 ];

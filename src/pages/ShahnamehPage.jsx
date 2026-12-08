@@ -14,7 +14,8 @@ const words = {
     back: "بازگشت به داستان‌ها", progress: "پیشرفت داستان", map: "نقشهٔ داستان",
     visited: "دیده‌شده", notVisited: "هنوز دیده نشده", traditional: "مسیر روایت اصلی",
     whatIf: "چه می‌شد اگر؟", original: "روایت اصلی می‌گوید",
-    verify: "نیازمند راستی‌آزمایی",
+    verify: "منبع",
+    retelling: "روایت نمایشی",
     lesson: "برداشت پایانی", sources: "منابع برای بررسی",
     saved: "آخرین صحنه روی همین دستگاه ذخیره شد.",
     saveError: "ذخیرهٔ پیشرفت در این مرورگر ممکن نشد؛ می‌توانی بدون ذخیره ادامه بدهی.",
@@ -29,8 +30,9 @@ const words = {
     back: "Back to stories", progress: "Story progress", map: "Story map",
     visited: "Visited", notVisited: "Not visited yet", traditional: "Traditional account",
     whatIf: "What if?", original: "What the traditional account tells",
-    verify: "Needs verification",
-    lesson: "Closing thought", sources: "References to check",
+    verify: "Source",
+    retelling: "Story theatre",
+    lesson: "Closing thought", sources: "References",
     saved: "Your last scene was saved on this device.",
     saveError: "Progress could not be saved in this browser; you can continue without saving.",
     continueStory: "Continue the story", nextScene: "Next scene", artwork: "Historical painting",
@@ -258,7 +260,7 @@ export default function ShahnamehPage({ language }) {
                       </figure>
                     )}
                     <span className="shahnameh-card-mark" aria-hidden="true">✦</span>
-                    <p className="section-kicker">{text.verify}</p>
+                    <p className="section-kicker">{text.retelling}</p>
                     <h3>{item.title[language]}</h3>
                     <p>{item.intro[language]}</p>
                     <span className="shahnameh-scene-count">
@@ -310,7 +312,7 @@ export default function ShahnamehPage({ language }) {
               <article className={`shahnameh-scene${scene.whatIf ? " is-what-if" : ""}`}>
                 <div className="shahnameh-scene-top">
                   <span>{scene.whatIf ? text.whatIf : text.traditional}</span>
-                  <span>{text.verify}</span>
+                  <span>{text.retelling}</span>
                 </div>
                 <figure className="shahnameh-illustration" key={scene.id}>
                   <div className={`shahnameh-illustration-art${scene.whatIf ? " is-what-if" : ""}`}>
@@ -334,7 +336,6 @@ export default function ShahnamehPage({ language }) {
                         {story.sources.map((source) => (
                           <li key={source.url}>
                             <a href={source.url} target="_blank" rel="noreferrer">{source.title[language]} ↗</a>
-                            <span>{text.verify}</span>
                           </li>
                         ))}
                       </ul>

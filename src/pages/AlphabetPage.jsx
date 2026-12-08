@@ -9,7 +9,7 @@ const words = {
     title: "کاوشگر الفبای فارسی", intro: "۳۲ حرف فارسی را ببین، شکل‌های پیوسته را مقایسه کن و با کارت و آزمون تمرین کن.",
     explore: "کاوش حروف", practice: "کارت‌های تمرین", test: "آزمون کوتاه",
     letters: "حروف فارسی", selected: "حرف انتخاب‌شده", isolated: "جدا", initial: "آغاز", medial: "میانه", final: "پایان",
-    sound: "آوای حرف", examples: "دو واژهٔ نمونه",
+    sound: "آوای حرف", examples: "دو واژه",
     dotConstellation: "نقشهٔ نقطه‌های حروف", dotCount: "نقطه",
     learned: "این حرف را یاد گرفتم", learnedCount: "حرف یادگرفته‌شده",
     flip: "نمایش پشت کارت", hide: "نمایش روی کارت", previous: "قبلی", next: "بعدی",

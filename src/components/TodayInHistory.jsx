@@ -18,11 +18,11 @@ import "../../css/today.css";
 
 const words = {
   fa: {
-    title: "امروز در تاریخ", description: "یک روز در تقویم شمسی و میلادی، همراه با یادداشتی برای بررسی.",
+    title: "امروز در تاریخ", description: "یک روز در تقویم شمسی و میلادی، همراه با مدخل‌های دارای منبع.",
     jalali: "تقویم شمسی", gregorian: "تقویم میلادی", previous: "روز قبل", next: "روز بعد",
     datePicker: "انتخاب تاریخ میلادی", year: "سال یا دوره", category: "دسته‌بندی", source: "منبع",
-    placeholder: "در انتظار محتوا", replace: "برای این روز هنوز مدخل مستندی ثبت نشده است.",
-    verify: "نیازمند راستی‌آزمایی", fallback: "واقعیت نمونه با منبع برای روزی که مدخلی ندارد",
+    placeholder: "مدخل تاریخی", replace: "برای این روز مدخلی در آرشیو نیست؛ یکی از واقعیت‌های دارای منبع را ببین.",
+    verify: "دارای منبع", fallback: "از قفسهٔ منابع برای روزی که مدخلی ندارد",
     learnMore: "برو به صفحهٔ «امروز در تاریخ»", today: "برو به امروز",
     calendarView: "نمای تقویم شمسی", hideCalendar: "بستن تقویم", calendarLabel: "تقویم ماهانهٔ شمسی",
     previousMonth: "ماه قبل", nextMonth: "ماه بعد",
@@ -31,11 +31,11 @@ const words = {
     weekdays: ["ش", "ی", "د", "س", "چ", "پ", "ج"]
   },
   en: {
-    title: "Today in History", description: "A date in the Persian and Gregorian calendars, with a sourced note to review.",
+    title: "Today in History", description: "A date in the Persian and Gregorian calendars, with source-linked entries.",
     jalali: "Persian calendar", gregorian: "Gregorian calendar", previous: "Previous day", next: "Next day",
     datePicker: "Choose Gregorian date", year: "Year or era", category: "Category", source: "Source",
-    placeholder: "Awaiting content", replace: "No sourced entry has been added for this date yet.",
-    verify: "Needs verification", fallback: "Reference-linked sample fact for a day with no entry",
+    placeholder: "Historical entry", replace: "No archive entry covers this date; here is a sourced reference fact.",
+    verify: "Sourced", fallback: "From the reference shelf for a day without an entry",
     learnMore: "Open Today in History", today: "Jump to today",
     calendarView: "Persian calendar view", hideCalendar: "Hide calendar", calendarLabel: "Monthly Persian calendar",
     previousMonth: "Previous month", nextMonth: "Next month",
@@ -68,7 +68,7 @@ export default function TodayInHistory({ language, compact = false }) {
   const jalaliLabel = formatJalaliDate(date, language);
   const gregorianLabel = formatGregorianDate(date, language);
   const todayPage = pages.find((page) => page.id === "today");
-  const hasFallbackSources = todayFallbackFacts.some((fact) => fact.needsVerification && fact.source);
+  const hasFallbackSources = todayFallbackFacts.some((fact) => fact.source);
   const monthLabel = getJalaliMonthLabel(viewMonth.year, viewMonth.month, language);
   const monthGrid = useMemo(() => getJalaliMonthDays(viewMonth.year, viewMonth.month), [viewMonth.year, viewMonth.month]);
   const numberFormat = useMemo(() => new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US"), [language]);
@@ -175,7 +175,7 @@ export default function TodayInHistory({ language, compact = false }) {
       )}
 
       {entry ? (
-        <article className="today-entry is-placeholder" aria-live="polite">
+        <article className={`today-entry${entry.isPlaceholder ? " is-placeholder" : ""}`} aria-live="polite">
           <div className="today-entry-kicker">
             <span>{text.placeholder}</span>
             <span>{text.verify}</span>
@@ -184,9 +184,9 @@ export default function TodayInHistory({ language, compact = false }) {
           <dl className="today-entry-meta">
             <div><dt>{text.year}</dt><dd>{entry.year[language]}</dd></div>
             <div><dt>{text.category}</dt><dd>{entry.category[language]}</dd></div>
-            <div><dt>{text.source}</dt><dd>{entry.source[language]}</dd></div>
+            <div><dt>{text.source}</dt><dd>{entry.source.url ? <a href={entry.source.url} target="_blank" rel="noreferrer">{entry.source[language]} ↗</a> : entry.source[language]}</dd></div>
           </dl>
-          <p className="today-verify-note">{text.replace}</p>
+          {entry.isPlaceholder && <p className="today-verify-note">{text.replace}</p>}
         </article>
       ) : (
         fallback && hasFallbackSources && (

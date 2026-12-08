@@ -11,7 +11,7 @@ const words = {
     game: "حدس بزن", start: "شروع بازی", guess: "کدام ساز با این سرنخ جور است؟", check: "بررسی پاسخ",
     right: "درست حدس زدی!", wrong: "این بار نه؛ نام ساز را در کارت‌ها ببین.", next: "سرنخ بعدی",
     noAudio: "فایل صوتی دارای مجوز اضافه نشده است؛ بازی با سرنخ نوشتاری انجام می‌شود.",
-    verification: "شرح‌ها نمونه‌اند و نیازمند راستی‌آزمایی هستند.",
+    verification: "شرح‌ها مقدماتی‌اند و شکل و شیوهٔ نوازندگی در گونه‌های مختلف تفاوت دارد.",
     diagram: "طرح نمایشی", missingAudio: "فایل صوتی در دسترس نیست."
   },
   en: {
@@ -21,7 +21,7 @@ const words = {
     game: "Guess the instrument", start: "Start game", guess: "Which instrument matches this clue?", check: "Check answer",
     right: "That is right!", wrong: "Not this time; review the instrument cards.", next: "Next clue",
     noAudio: "No licensed audio files have been added; the game uses written clues.",
-    verification: "Descriptions are samples and need verification.",
+    verification: "Descriptions are introductory; instrument forms and playing methods vary between traditions.",
     diagram: "Diagram", missingAudio: "No audio file is available."
   }
 };

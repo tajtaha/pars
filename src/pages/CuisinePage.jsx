@@ -9,22 +9,22 @@ import "../../css/cuisine.css";
 
 const words = {
   fa: {
-    title: "خوراک‌های ایران", intro: "دستورهای نمونه را بر پایهٔ منطقه، زمان و برچسب کاوش کن؛ پیش از انتشار آن‌ها را بررسی کن.",
+    title: "خوراک‌های ایران", intro: "دستورهای خانگی را بر پایهٔ منطقه، زمان و گونه کاوش کن؛ مقدارها را می‌توان با ذائقه تنظیم کرد.",
     search: "جست‌وجوی غذا", region: "منطقه", tag: "گونه", time: "حداکثر زمان", all: "همه", count: "دستور",
     noResults: "دستوری با این گزینه‌ها پیدا نشد.", map: "نقشهٔ منطقه‌ای خوراک", regionList: "فهرست منطقه‌ها",
     mapError: "نقشه در دسترس نیست؛ فهرست منطقه‌ها همچنان قابل استفاده است.",
     tags: { vegetarian: "گیاهی", dessert: "دسر", festive: "مناسبتی", main: "غذای اصلی", side: "پیش‌غذا", soup: "آش و سوپ" },
     minutes: "دقیقه", prep: "آماده‌سازی", cook: "پخت", recipe: "دیدن دستور",
-    verification: "دستور و یادداشت تاریخی نمونه‌اند و نیازمند راستی‌آزمایی هستند."
+    verification: "مقدارها تقریبی‌اند و می‌توانند با ذائقه و شمار افراد تنظیم شوند."
   },
   en: {
-    title: "Iranian Cuisine", intro: "Explore sample recipes by region, time, and tag; they have not yet been verified.",
+    title: "Iranian Cuisine", intro: "Explore home-style recipes by region, time, and type; quantities can be adjusted to taste.",
     search: "Search dishes", region: "Region", tag: "Type", time: "Maximum time", all: "All", count: "recipes",
     noResults: "No recipes match these filters.", map: "Regional food map", regionList: "Regions",
     mapError: "The map is unavailable; the region list remains usable.",
     tags: { vegetarian: "Vegetarian", dessert: "Dessert", festive: "Festive", main: "Main", side: "Side", soup: "Soup" },
     minutes: "min", prep: "Prep", cook: "Cook", recipe: "View recipe",
-    verification: "Recipes and history notes are samples and need verification."
+    verification: "Quantities are approximate and can be adjusted to taste and serving size."
   }
 };
 

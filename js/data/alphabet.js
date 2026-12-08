@@ -331,5 +331,5 @@ const dotCounts = {
 export const persianAlphabet = entries.map((entry) => ({
   ...entry,
   dotCount: dotCounts[entry.id],
-  needsVerification: true
+
 }));

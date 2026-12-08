@@ -13,7 +13,7 @@ const words = {
     selectHint: "یک قلم را انتخاب کن، سپس جای آن را روی سفره بزن؛ برای افزودن سریع با صفحه‌کلید Enter بزن.",
     place: "جای‌گذاری در این نقطه",
     clear: "پاک‌کردن سفره", progress: "اقلام چیده‌شده روی سفره", essentialProgress: "پیشرفت هفت‌سین اصلی", meaning: "دربارهٔ این قلم",
-    source: "منبع", verify: "نیازمند راستی‌آزمایی", placedLabel: "چیده‌شده", notPlacedLabel: "چیده‌نشده",
+    source: "منبع", placedLabel: "چیده‌شده", notPlacedLabel: "چیده‌نشده",
     modelFallback: "نمایش سه‌بعدی در دسترس نبود؛ تصویر جایگزین نشان داده می‌شود.",
     full: "همهٔ جایگاه‌ها پر شده‌اند؛ ابتدا یکی را خالی کن.",
     duplicate: "این قلم از قبل روی سفره است.",
@@ -25,7 +25,7 @@ const words = {
     selectHint: "Select an item, then choose a table position; press Enter on an item to add it to the next open place.",
     place: "Place item here", empty: "No item has been placed here.",
     clear: "Clear table", progress: "Items placed on the table", essentialProgress: "Seven essential S items", meaning: "About this item",
-    source: "Source", verify: "Needs verification", placedLabel: "Placed", notPlacedLabel: "Not placed",
+    source: "Source", placedLabel: "Placed", notPlacedLabel: "Not placed",
     modelFallback: "3D models are unavailable; illustrated fallbacks are shown.",
     full: "All table places are occupied; remove an item first.",
     duplicate: "That item is already on the table.",
@@ -217,7 +217,6 @@ export default function HaftsinPage({ language }) {
                 ? <>
                   <h3><HaftsinObject id={detailItem.id} /> {itemName(detailItem)}</h3>
                   <p>{detailItem.meaning[language]}</p>
-                  {detailItem.needsVerification && <span className="haftsin-verify">{text.verify}</span>}
                   <a href={detailItem.source} target="_blank" rel="noreferrer">{text.source}: {isEnglish ? "Encyclopaedia Iranica" : "دانشنامهٔ ایرانیکا"} ↗</a>
                 </>
                 : <p>{isEnglish ? "Select an item to read a short description." : "برای خواندن توضیح کوتاه، یکی از اقلام را انتخاب کن."}</p>}

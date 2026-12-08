@@ -31,7 +31,7 @@ const aliasCanonicalPaths = {
   "/pages/pattern-studio.html": "/pages/pattern.html",
   "/pages/haft-sin.html": "/pages/haftsin.html"
 };
-const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars.example";
+const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars-nu.vercel.app";
 
 function readPreference(key, fallback) {
   try {

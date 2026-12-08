@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pars.example/sitemap.xml
+Sitemap: https://pars-nu.vercel.app/sitemap.xml

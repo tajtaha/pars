@@ -45,6 +45,7 @@
 .today-entry-meta > div { min-width: 0; padding: 8px 10px; border-top: 1px solid var(--line); }
 .today-entry-meta dt { margin-bottom: 3px; color: var(--ink-soft); font-size: .68rem; }
 .today-entry-meta dd { margin: 0; overflow-wrap: anywhere; font-size: .76rem; }
+.today-entry-meta dd a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
 .today-verify-note { margin: 12px 0 0; color: var(--ink-soft); font-size: .76rem; }
 .today-fallback > a { display: inline-block; margin-top: 5px; color: var(--gold-ink); font-size: .77rem; text-decoration: underline; text-underline-offset: 3px; }
 .today-more-link { display: inline-block; margin-top: 15px; color: var(--gold-ink); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }

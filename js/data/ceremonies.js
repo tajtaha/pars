@@ -5,7 +5,7 @@ export const ceremonies = [
     traditions: { fa: ["دیدوبازدید", "آماده‌کردن سفرهٔ هفت‌سین", "هدیه‌دادن در برخی خانواده‌ها"], en: ["Visiting friends and family", "Preparing a Haft-Sin table", "Gift-giving in some families"] },
     dateRule: { type: "jalali", month: 1, day: 1 },
     source: "https://ich.unesco.org/en/RL/nowruz-01161",
-    needsVerification: true
+
   },
   {
     id: "chaharshanbe-suri", name: { fa: "چهارشنبه‌سوری", en: "Chaharshanbe Suri" },
@@ -13,7 +13,7 @@ export const ceremonies = [
     traditions: { fa: ["گردهمایی", "آیین‌های آتش در برخی مناطق"], en: ["Gathering together", "Fire customs in some areas"] },
     dateRule: { type: "last-tuesday-of-jalali-year" },
     source: "https://www.iranicaonline.org/articles/cahar-samba-suri",
-    needsVerification: true
+
   },
   {
     id: "sizdah-bedar", name: { fa: "سیزده‌به‌در", en: "Sizdah Bedar" },
@@ -21,7 +21,7 @@ export const ceremonies = [
     traditions: { fa: ["گذراندن روز در طبیعت", "گردهمایی و خوراک‌خوردن"], en: ["Spending time outdoors", "Gathering and sharing food"] },
     dateRule: { type: "jalali", month: 1, day: 13 },
     source: "https://www.iranicaonline.org/articles/sizdah-bedaar",
-    needsVerification: true
+
   },
   {
     id: "yalda", name: { fa: "شب یلدا", en: "Yalda Night" },
@@ -29,7 +29,7 @@ export const ceremonies = [
     traditions: { fa: ["دورهم‌نشینی", "خواندن شعر یا روایت"], en: ["Gathering together", "Reading poetry or stories"] },
     dateRule: { type: "jalali", month: 9, day: 30 },
     source: "https://ich.unesco.org/en/RL/yalda-chelleh-01877",
-    needsVerification: true
+
   },
   {
     id: "mehregan", name: { fa: "مهرگان", en: "Mehregan" },
@@ -37,7 +37,7 @@ export const ceremonies = [
     traditions: { fa: ["گردهمایی", "چیدن سفره در برخی روایت‌ها"], en: ["Gathering", "Setting a ceremonial spread in some accounts"] },
     dateRule: { type: "jalali", month: 7, day: 16 },
     source: "https://www.iranicaonline.org/articles/mehragan",
-    needsVerification: true
+
   },
   {
     id: "tirgan", name: { fa: "تیرگان", en: "Tirgan" },
@@ -45,7 +45,7 @@ export const ceremonies = [
     traditions: { fa: ["آیین‌های مرتبط با آب در برخی مناطق", "گردهمایی"], en: ["Water-related customs in some areas", "Gathering"] },
     dateRule: { type: "jalali", month: 4, day: 13 },
     source: "https://www.iranicaonline.org/articles/tirgan",
-    needsVerification: true
+
   },
   {
     id: "sadeh", name: { fa: "سده", en: "Sadeh" },
@@ -53,7 +53,7 @@ export const ceremonies = [
     traditions: { fa: ["گردهمایی", "آتش‌افروزی در برخی جوامع"], en: ["Gathering", "Lighting a fire in some communities"] },
     dateRule: { type: "jalali", month: 11, day: 10 },
     source: "https://www.iranicaonline.org/articles/sada",
-    needsVerification: true
+
   }
 ];
 

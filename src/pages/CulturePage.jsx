@@ -14,14 +14,14 @@ const labels = {
   fa: {
     title: "فرهنگ و هنر", intro: "از شعر و موسیقی تا معماری، خوراک، جشن‌ها و هنرهای دستی را کاوش کن.",
     introHeading: "روایت‌هایی از زندگی فرهنگی", sections: "بخش‌ها",
-    gallery: "گالری نمونه", imageNote: "نمونه تصویر؛ شرح و ارتباط آن را بررسی کنید.",
+    gallery: "گالری تصاویر", imageNote: "عکس‌ها از ویکی‌مدیا کامانز؛ نویسنده و مجوز هر عکس زیر آن آمده است.",
     didYouKnow: "آیا می‌دانستی؟", miniQuiz: "آزمون کوتاه این موضوع",
     references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی"
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
     introHeading: "Stories of cultural life", sections: "Explore a topic",
-    gallery: "Sample gallery", imageNote: "Sample image; verify its caption and relevance.",
+    gallery: "Image gallery", imageNote: "Photographs from Wikimedia Commons; each caption links to its author and licence.",
     didYouKnow: "Did you know?", miniQuiz: "Take a short quiz on this topic",
     references: "References", close: "Close image", previous: "Previous image", next: "Next image"
   }

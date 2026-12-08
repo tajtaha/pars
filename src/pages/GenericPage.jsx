@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { sites } from "../../js/data/sites.js";
 import { hafezEntries } from "../../js/data/hafez.js";
 import { haftsinItems } from "../../js/data/haftsin.js";
+import { cultureTopics } from "../../js/data/culture.js";
+import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import { recipePhotos } from "../data/recipePhotos.js";
@@ -24,16 +26,16 @@ const sourceLinks = {
 
 const faqEntries = [
   {
-    question: ["آیا متن‌های تاریخی سایت راستی‌آزمایی شده‌اند؟", "Are all historical texts verified?"],
-    answer: ["نه. محتوای نمونه یا نیازمند بررسی با برچسب مشخص شده و باید پیش از انتشار با منابع معتبر سنجیده شود.", "No. Sample or verification-needed content is labeled and should be checked against reliable sources before publication."]
+    question: ["آیا متن‌های تاریخی سایت بر پایهٔ منبع نوشته شده‌اند؟", "Are the historical texts based on sources?"],
+    answer: ["هر بخش به منبع یا منابع خود پیوند می‌دهد؛ با این حال پارس یک پروژهٔ دانش‌آموزی است و برای پژوهش جدی باید به منابع اصلی مراجعه کنید.", "Each section links to its source or sources. Pars is nevertheless a school project; for serious research, consult the primary references."]
   },
   {
     question: ["آیا نقشه بدون اینترنت کار می‌کند؟", "Does the map work offline?"],
     answer: ["اطلاعات مکان‌ها همراه سایت بارگیری می‌شود، اما کاشی‌های نقشه از OpenStreetMap می‌آیند و برای نمایش نقشه به اینترنت نیاز است.", "Place records are bundled with the site, but map tiles come from OpenStreetMap and need an internet connection."]
   },
   {
-    question: ["چرا بعضی مکان‌ها توضیح نمونه دارند؟", "Why do some places have sample descriptions?"],
-    answer: ["توضیحات دریافت‌شده از منابع عمومی ممکن است ناقص باشند؛ هر رکورد پرچم نیازمند راستی‌آزمایی دارد.", "Descriptions collected from public references may be incomplete; each record is flagged for verification."]
+    question: ["توضیحات مکان‌ها از کجا آمده‌اند؟", "Where do the place descriptions come from?"],
+    answer: ["توضیحات و مختصات از ویکی‌داده و OpenStreetMap گرفته شده‌اند و هر رکورد پیوند منبع خود را دارد.", "Descriptions and coordinates come from Wikidata and OpenStreetMap, and each record links to its source."]
   },
   {
     question: ["آیا شعرهای فال حافظ از منبعی آمده‌اند؟", "Are the Hafez couplets sourced?"],
@@ -95,6 +97,16 @@ function CreditList({ language }) {
       title: photo.title[language],
       source: photo.source,
       credit: `${photo.credit} · ${photo.license}`
+    })),
+    ...cultureTopics.flatMap((topic) => topic.gallery.map((image) => ({
+      title: image.alt[language],
+      source: image.source,
+      credit: image.credit
+    }))),
+    ...newsPosts.map((post) => ({
+      title: post.imageAlt[language],
+      source: post.imageSource,
+      credit: post.imageCredit
     }))
   ].filter((item, index, list) => list.findIndex((other) => other.source === item.source) === index);
 
@@ -165,26 +177,48 @@ function AboutContent({ language }) {
   const isEnglish = language === "en";
   const blocks = isEnglish
     ? [
-      ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages and interactive learning tools."],
-      ["Audience", "Students, educators, families, and curious readers. This is a student web-design project, not an official heritage authority."],
-      ["Project history", "A short, sourced timeline of the project's development has not been added yet."],
-      ["Creation date", "Not recorded yet."],
-      ["Project manager", "Not listed yet."],
-      ["Authors and designers", "Not listed yet."],
-      ["How it was built", "Pars uses React, Vite, semantic HTML, CSS, and JavaScript. Leaflet powers the map; other interactions run in the browser."]
+      ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages, interactive learning tools, and source-linked features."],
+      ["Audience", "Students, educators, families, and curious readers. Pars is a school web-design project, not an official heritage authority."],
+      ["Creation date", "4 December 2026. The first project commit was recorded on that date."],
+      ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was reviewed and expanded through 8 December 2026."],
+      ["How it was built", "Pars uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, Three.js renders the Haft-Sin scene, and the complete Divan of Hafez is bundled locally."],
+      ["Data and sources", "Hafez's text comes from Ganjoor, place records from Wikidata and OpenStreetMap, and photographs from Wikimedia Commons. Text references include Encyclopaedia Iranica and UNESCO."]
     ]
     : [
-      ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر و ابزارهای تعاملی یادگیری."],
-      ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. پارس پروژهٔ طراحی وب دانشجویی است، نه مرجع رسمی میراث."],
-      ["پیشینهٔ پروژه", "خط زمانی کوتاه و مستند از روند شکل‌گیری پروژه هنوز اضافه نشده است."],
-      ["تاریخ ایجاد", "هنوز ثبت نشده است."],
-      ["مدیر پروژه", "هنوز معرفی نشده است."],
-      ["نویسندگان و طراحان", "هنوز معرفی نشده‌اند."],
-      ["شیوهٔ ساخت", "پارس با React، Vite، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet استفاده می‌کند و دیگر تعامل‌ها در مرورگر اجرا می‌شوند."]
+      ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر، ابزارهای تعاملی یادگیری و نوشته‌های دارای منبع."],
+      ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. پارس یک پروژهٔ دانش‌آموزی طراحی وب است، نه مرجع رسمی میراث."],
+      ["تاریخ ایجاد", "۴ دسامبر ۲۰۲۶. نخستین commit پروژه در همین تاریخ ثبت شد."],
+      ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت تا ۸ دسامبر ۲۰۲۶ بازبینی و گسترش یافت."],
+      ["شیوهٔ ساخت", "پارس با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 و صحنهٔ هفت‌سین از Three.js استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
+      ["داده‌ها و منابع", "متن حافظ از گنجور، داده‌های مکانی از ویکی‌داده و OpenStreetMap، و عکس‌ها از ویکی‌مدیا کامانز گرفته شده‌اند. منابع متنی شامل دانشنامهٔ ایرانیکا و یونسکو است."]
+    ];
+  const team = isEnglish
+    ? [
+      ["Manager, author, and designer", "Taha"],
+      ["Teacher and project supervisor", "Abbas Ashofteh"]
+    ]
+    : [
+      ["مدیر، نویسنده و طراح", "طاها"],
+      ["آموزگار و ناظر پروژه", "عباس آشفته"]
     ];
   return (
     <div className="info-card-grid">
       {blocks.map(([title, text]) => <section className="page-card" key={title}><h2>{title}</h2><p>{text}</p></section>)}
+      <section className="page-card">
+        <h2>{isEnglish ? "Project team" : "گروه پروژه"}</h2>
+        <ul className="about-team-list">
+          {team.map(([role, name]) => <li key={role}><strong>{role}:</strong> {name}</li>)}
+        </ul>
+      </section>
+      <section className="page-card">
+        <h2>{isEnglish ? "Project links" : "پیوندهای پروژه"}</h2>
+        <ul className="about-team-list">
+          <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
+          <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha on GitHub (@tajtaha)" : "طاها در GitHub (@tajtaha)"}</a></li>
+          <li><a href="https://pars-nu.vercel.app" target="_blank" rel="noreferrer">{isEnglish ? "Live site: pars-nu.vercel.app" : "سایت منتشرشده: pars-nu.vercel.app"}</a></li>
+          <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
+        </ul>
+      </section>
     </div>
   );
 }
@@ -194,15 +228,17 @@ function ContactContent({ language }) {
   return (
     <>
       <section className="page-card contact-details">
-        <h2>{isEnglish ? "Contact details (incomplete)" : "راه‌های تماس (ناقص)"}</h2>
-        <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:contact@example.com">contact@example.com</a> <span>({isEnglish ? "placeholder, not active" : "جای‌نگهدار، فعال نیست"})</span></p>
-        <p>{isEnglish ? "Address: no approved postal address has been added yet." : "نشانی: هنوز نشانی پستی تأییدشده‌ای اضافه نشده است."}</p>
-        <p>{isEnglish ? "Phone: no approved phone number has been added yet." : "تلفن: هنوز شمارهٔ تلفن تأییدشده‌ای اضافه نشده است."}</p>
+        <h2>{isEnglish ? "Contact details" : "راه‌های تماس"}</h2>
+        <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></p>
+        <p>{isEnglish ? "Phone: " : "تلفن: "}<a href="tel:+989387597786" dir="ltr">+98 938 759 7786</a></p>
+        <p>{isEnglish ? "Location: Iran. A postal address is available on request by email." : "موقعیت: ایران. نشانی پستی در صورت نیاز از طریق ایمیل در دسترس است."}</p>
+        <p>{isEnglish ? "Project manager and designer: Taha (" : "مدیر و طراح پروژه: طاها ("}<a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">@tajtaha</a>)</p>
+        <p>{isEnglish ? "Teacher and supervisor: Abbas Ashofteh" : "آموزگار و ناظر پروژه: عباس آشفته"}</p>
       </section>
       <section className="page-card">
         <h2>{isEnglish ? "Prepare an email" : "آماده‌سازی ایمیل"}</h2>
-        <p>{isEnglish ? "This form opens the visitor's email application; it does not submit data to a server. The address below is a placeholder and has not been activated." : "این فرم برنامهٔ ایمیل بازدیدکننده را باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. نشانی زیر جای‌نگهدار است و فعال نشده است."}</p>
-        <form className="contact-form" action="mailto:contact@example.com?subject=Pars%20website%20message" method="post" encType="text/plain">
+        <p>{isEnglish ? "This form opens your email application with a prepared message; it does not submit data to a server. You can also write directly to the address above." : "این فرم برنامهٔ ایمیل شما را با پیامی آماده باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. می‌توانید مستقیم هم به نشانی بالا بنویسید."}</p>
+        <form className="contact-form" action="mailto:tajprogram710@gmail.com?subject=Pars%20website%20message" method="post" encType="text/plain">
           <label htmlFor="contact-name">{isEnglish ? "Your name" : "نام شما"}<input id="contact-name" name="Name" autoComplete="name" required maxLength="100" /></label>
           <label htmlFor="contact-email">{isEnglish ? "Your email" : "ایمیل شما"}<input id="contact-email" name="Email" type="email" autoComplete="email" required maxLength="254" /></label>
           <label htmlFor="contact-message">{isEnglish ? "Message" : "پیام"}<textarea id="contact-message" name="Message" rows="5" required maxLength="3000" /></label>
@@ -217,13 +253,14 @@ function CreditsContent({ language }) {
   const isEnglish = language === "en";
   return (
     <>
-      <p className="sample-notice">{isEnglish ? "Some references and licenses may still need review." : "برخی منابع و مجوزها ممکن است هنوز نیاز به بررسی داشته باشند."}</p>
+      <p className="sample-notice">{isEnglish ? "Text sources and image licences are listed below for independent checking." : "منابع متن و مجوز تصاویر برای بررسی مستقل در ادامه آمده‌اند."}</p>
       <section className="page-card source-list">
         <h2>{isEnglish ? "Text sources" : "منابع متن"}</h2>
         <ul>
           <li><a href={sourceLinks.iranica.href} target="_blank" rel="noreferrer">{sourceLinks.iranica[language]}</a></li>
           <li><a href={sourceLinks.unesco.href} target="_blank" rel="noreferrer">{sourceLinks.unesco[language]}</a></li>
           {hafezEntries.map((entry) => <li key={entry.id}><a href={entry.source} target="_blank" rel="noreferrer">{entry.reference[language]}</a></li>)}
+          {cultureTopics.flatMap((topic) => topic.references).map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}
           <li><a href={haftsinItems[0].source} target="_blank" rel="noreferrer">{isEnglish ? "Encyclopaedia Iranica · Haft-Sin" : "دانشنامهٔ ایرانیکا · هفت‌سین"}</a></li>
         </ul>
       </section>
@@ -231,10 +268,12 @@ function CreditsContent({ language }) {
       <section className="page-card credits-placeholder">
         <h2>{isEnglish ? "Fonts, libraries, and tools" : "قلم‌ها، کتابخانه‌ها و ابزارها"}</h2>
         <ul>
-          <li>{isEnglish ? "Vazirmatn — Google Fonts; its license and version have not been recorded yet." : "وزیرمتن — گوگل فونتس؛ مجوز و نسخهٔ آن هنوز ثبت نشده است."}</li>
-          <li>{isEnglish ? "Leaflet — interactive map library; its version and license have not been recorded yet." : "Leaflet — کتابخانهٔ نقشه؛ نسخه و مجوز آن هنوز ثبت نشده است."}</li>
-          <li>{isEnglish ? "React and Vite — interface and build tools; their versions and licenses have not been recorded yet." : "React و Vite — ابزارهای رابط و ساخت؛ نسخه‌ها و مجوزهای آن‌ها هنوز ثبت نشده است."}</li>
-          <li>{isEnglish ? "Additional authors, tools, and reviewed licenses have not been listed yet." : "نویسندگان، ابزارها و مجوزهای بررسی‌شدهٔ دیگری هنوز ثبت نشده‌اند."}</li>
+          <li>{isEnglish ? "Vazirmatn by Saber Rastikerdar — SIL Open Font License 1.1." : "وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1."}</li>
+          <li>{isEnglish ? "Leaflet 1.9.4 — BSD 2-Clause License." : "Leaflet 1.9.4 — مجوز BSD 2-Clause."}</li>
+          <li>{isEnglish ? "React 19.1.0 and React DOM 19.1.0 — MIT License." : "React 19.1.0 و React DOM 19.1.0 — مجوز MIT."}</li>
+          <li>{isEnglish ? "Vite 6.3.5 — MIT License." : "Vite 6.3.5 — مجوز MIT."}</li>
+          <li>{isEnglish ? "Three.js 0.180.0 — MIT License." : "Three.js 0.180.0 — مجوز MIT."}</li>
+          <li>{isEnglish ? "Hafez text: Ganjoor. Place records: Wikidata and OpenStreetMap contributors (ODbL)." : "متن حافظ: گنجور. داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)."}</li>
         </ul>
       </section>
     </>
@@ -275,7 +314,7 @@ export default function GenericPage({ page, language, pageId }) {
             const item = pages.find((candidate) => candidate.id === id);
             return <li key={id}><a href={pageHref(item, pageId)}>{pageTitle(item, language)}</a></li>;
           })}</ul>
-          <p>{isEnglish ? "Use the page controls and keyboard focus order to explore; map records and sample facts may need verification." : "از کنترل‌های هر صفحه و ترتیب پیمایش صفحه‌کلید استفاده کن؛ داده‌های نقشه و واقعیت‌های نمونه ممکن است به راستی‌آزمایی نیاز داشته باشند."}</p>
+          <p>{isEnglish ? "Use the page controls and keyboard focus order to explore; source links and image credits are provided on each page." : "از کنترل‌های هر صفحه و ترتیب پیمایش صفحه‌کلید استفاده کن؛ پیوند منابع و اعتبار تصاویر در هر صفحه آمده است."}</p>
         </section>
         <section className="page-card">
           <h2>{isEnglish ? "Guided tour" : "تور راهنمای سایت"}</h2>

@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const canonicalBase = (process.env.PARS_SITE_URL || "https://pars.example").replace(/\/+$/, "");
+const canonicalBase = (process.env.PARS_SITE_URL || "https://pars-nu.vercel.app").replace(/\/+$/, "");
 const aliasRoutes = {
   "pages/pattern-studio.html": "pages/pattern.html",
   "pages/haft-sin.html": "pages/haftsin.html"
@@ -28,16 +28,46 @@ function htmlMetadata() {
       const assetPrefix = sourcePath.includes("/") ? "../" : "./";
       const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "Pars";
       const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || "";
+      const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Pars",
+        alternateName: "پارس",
+        url: canonicalBase,
+        inLanguage: ["fa", "en"],
+        description: description,
+        author: {
+          "@type": "Person",
+          name: "Taha",
+          alternateName: "tajtaha",
+          url: "https://github.com/tajtaha"
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Pars",
+          email: "tajprogram710@gmail.com"
+        }
+      };
       const tags = [
         `<link rel="icon" type="image/svg+xml" href="${assetPrefix}favicon.svg">`,
         ...(isNotFound ? [] : [`<link rel="canonical" href="${canonical}">`]),
+        `<meta name="author" content="Taha (tajtaha)">`,
+        `<meta name="designer" content="Taha (tajtaha)">`,
+        `<meta name="contact" content="tajprogram710@gmail.com">`,
+        `<link rel="alternate" type="application/rss+xml" title="Pars — News &amp; Stories" href="${assetPrefix}feed.xml">`,
+        `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`,
         `<meta property="og:type" content="website">`,
+        `<meta property="og:site_name" content="Pars">`,
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:description" content="${description}">`,
         `<meta property="og:url" content="${canonical}">`,
         `<meta property="og:image" content="${canonicalBase}/img/persepolis.webp">`,
+        `<meta property="og:image:alt" content="Persepolis, Iran">`,
         `<meta property="og:locale" content="fa_IR">`,
+        `<meta property="og:locale:alternate" content="en_US">`,
         `<meta name="twitter:card" content="summary_large_image">`,
+        `<meta name="twitter:title" content="${title}">`,
+        `<meta name="twitter:description" content="${description}">`,
         ...(isNotFound || aliasRoutes[sourcePath] ? [`<meta name="robots" content="noindex, follow">`] : [])
       ].join("\n  ");
       return html.replace("</head>", `  ${tags}\n</head>`);

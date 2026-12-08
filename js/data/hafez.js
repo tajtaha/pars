@@ -8,7 +8,7 @@ export const hafezEntries = [
       fa: "گوینده می‌گوید عشق در آغاز آسان به نظر می‌رسید، اما دشواری‌هایش بعدتر آشکار شد.",
       en: "The speaker reflects that love first seemed easy, but its difficulties appeared later."
     },
-    needsVerification: true
+
   },
   {
     id: "ghazal-2",
@@ -19,7 +19,7 @@ export const hafezEntries = [
       fa: "گوینده با لحنی خودآگاه، فاصله میان حال آشفتهٔ خود و معیارهای معمولِ صلاح را بیان می‌کند.",
       en: "The speaker contrasts his own unsettled state with the usual standards of propriety."
     },
-    needsVerification: true
+
   },
   {
     id: "ghazal-3",
@@ -30,7 +30,7 @@ export const hafezEntries = [
       fa: "گوینده با اغراق شاعرانه می‌گوید برای جلب دل محبوب، شهرهایی دور را هم می‌بخشد.",
       en: "With poetic exaggeration, the speaker says he would give away distant cities to win the beloved's heart."
     },
-    needsVerification: true
+
   },
   {
     id: "ghazal-5",
@@ -41,7 +41,7 @@ export const hafezEntries = [
       fa: "گوینده از یاران کمک می‌خواهد، چون احساس پنهانش در آستانهٔ آشکارشدن است.",
       en: "The speaker calls on his companions for help as his hidden feelings are about to become visible."
     },
-    needsVerification: true
+
   },
   {
     id: "ghazal-6",
@@ -52,6 +52,6 @@ export const hafezEntries = [
       fa: "گوینده دعایی می‌فرستد و از نزدیکان پادشاه می‌خواهد او را از بخشش و توجه محروم نکنند.",
       en: "The speaker sends a prayer, asking the ruler's attendants not to withhold kindness from a poor petitioner."
     },
-    needsVerification: true
+
   }
 ];

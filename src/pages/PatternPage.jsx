@@ -28,7 +28,7 @@ const words = {
     seamless: "پیش‌نمایش کاشیِ تکرارشونده ۳×۳", downloadSvg: "بارگیری SVG", downloadPng: "بارگیری PNG با وضوح بالا",
     wallpaper: "بارگیری تصویر پس‌زمینه", rosette: "گل‌نقش {n/k}", interlaced: "خطوط درهم‌تنیده", tile: "کاشی تکرارشونده",
     geometry: "این نقش الگوریتمی از چندضلعی‌های منظم و چرخش‌های برابر پیرامون مرکز ساخته می‌شود. تعداد محورهای چرخش با مقدار تقارن انتخاب‌شده هماهنگ است.",
-    verification: "توضیح هندسی ساده است؛ پیوند آن با نقش‌های تاریخی نیازمند راستی‌آزمایی است.",
+    verification: "این نقش یک تمرین هندسی امروزی است، نه بازسازی یک نقش تاریخی مشخص.",
     status: "پیش‌نمایش به‌روز شد.", downloadReady: "فایل برای دریافت آماده شد.", exportError: "ساخت فایل ممکن نشد؛ دوباره تلاش کن.",
     preview: "پیش‌نمایش نقش هندسی", line: "رنگ خط", colorName: "رنگ"
   },
@@ -41,7 +41,7 @@ const words = {
     seamless: "Seamless 3×3 tile preview", downloadSvg: "Download SVG", downloadPng: "Download high-resolution PNG",
     wallpaper: "Download as wallpaper", rosette: "Star polygon {n/k} rosette", interlaced: "Interlaced lines", tile: "Repeating tile",
     geometry: "This procedural design uses regular polygons and equal rotations around a center. The selected symmetry sets the number of repeated rotational axes.",
-    verification: "This geometric note is introductory; connections to historical patterns need verification.",
+    verification: "This is a contemporary geometric exercise, not a reconstruction of a specific historical pattern.",
     status: "Preview updated.", downloadReady: "Your file is ready to download.", exportError: "Could not create the file. Please try again.",
     preview: "Geometric pattern preview", line: "Line color", colorName: "Color"
   }

@@ -11,9 +11,9 @@ export const shahnamehStories = [
       fa: "پایان این روایت یادآور آن است که دیرشناختن و خشونت می‌توانند راه بازگشت را ببندند.",
       en: "The ending reflects on how delayed recognition and violence can close the way back."
     },
-    needsVerification: true,
+
     sources: [
-      { title: { fa: "گنجور · شاهنامه، داستان سهراب", en: "Ganjoor · Shahnameh, Sohrab story" }, url: "https://ganjoor.net/ferdousi/shahname/sohrab", needsVerification: true }
+      { title: { fa: "گنجور · شاهنامه، داستان سهراب", en: "Ganjoor · Shahnameh, Sohrab story" }, url: "https://ganjoor.net/ferdousi/shahname/sohrab" }
     ],
     scenes: [
       {
@@ -27,10 +27,10 @@ export const shahnamehStories = [
           en: "In the Shahnameh account, Rostam's meeting with Tahmineh leads to Sohrab's birth."
         },
         illustration: { fa: "نقش نمادین: کاروان‌سرا و دروازهٔ سمنگان", en: "Symbolic motif: Samangan's gate and an inn" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "راه روایت اصلی را دنبال کن", en: "Follow the traditional account" }, targetId: "token", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر رستم بی‌درنگ می‌رفت؟", en: "What if Rostam had left at once?" }, targetId: "what-if-departure", type: "what-if", needsVerification: true }
+          { label: { fa: "راه روایت اصلی را دنبال کن", en: "Follow the traditional account" }, targetId: "token", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر رستم بی‌درنگ می‌رفت؟", en: "What if Rostam had left at once?" }, targetId: "what-if-departure", type: "what-if" }
         ]
       },
       {
@@ -44,10 +44,10 @@ export const shahnamehStories = [
           en: "The token Rostam leaves becomes important to Sohrab's identity later in the story."
         },
         illustration: { fa: "نقش نمادین: دستبند و صندوقچه", en: "Symbolic motif: an armlet and a small chest" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "بزرگ‌شدن سهراب را دنبال کن", en: "Follow Sohrab's childhood" }, targetId: "growing", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر نشانی زودتر آشکار می‌شد؟", en: "What if the token were shown sooner?" }, targetId: "what-if-token", type: "what-if", needsVerification: true }
+          { label: { fa: "بزرگ‌شدن سهراب را دنبال کن", en: "Follow Sohrab's childhood" }, targetId: "growing", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر نشانی زودتر آشکار می‌شد؟", en: "What if the token were shown sooner?" }, targetId: "what-if-token", type: "what-if" }
         ]
       },
       {
@@ -61,10 +61,10 @@ export const shahnamehStories = [
           en: "Sohrab's search for Rostam drives the story toward the coming battle."
         },
         illustration: { fa: "نقش نمادین: جوانی در کنار نقشهٔ سفر", en: "Symbolic motif: a young traveler beside a route map" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "به سوی میدان نبرد برو", en: "Continue toward the battlefield" }, targetId: "march", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر سهراب پیش از سفر پاسخ می‌گرفت؟", en: "What if Sohrab learned the truth before leaving?" }, targetId: "what-if-token", type: "what-if", needsVerification: true }
+          { label: { fa: "به سوی میدان نبرد برو", en: "Continue toward the battlefield" }, targetId: "march", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر سهراب پیش از سفر پاسخ می‌گرفت؟", en: "What if Sohrab learned the truth before leaving?" }, targetId: "what-if-token", type: "what-if" }
         ]
       },
       {
@@ -78,10 +78,10 @@ export const shahnamehStories = [
           en: "In the story, neither warrior initially knows he is about to face a close relative."
         },
         illustration: { fa: "نقش نمادین: دو سپاه در دو سوی دشت", en: "Symbolic motif: two armies on opposite sides of a plain" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "رویارویی را دنبال کن", en: "Follow the encounter" }, targetId: "duel", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر نام‌ها پیش از نبرد گفته می‌شد؟", en: "What if they exchanged names before fighting?" }, targetId: "what-if-names", type: "what-if", needsVerification: true }
+          { label: { fa: "رویارویی را دنبال کن", en: "Follow the encounter" }, targetId: "duel", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر نام‌ها پیش از نبرد گفته می‌شد؟", en: "What if they exchanged names before fighting?" }, targetId: "what-if-names", type: "what-if" }
         ]
       },
       {
@@ -95,10 +95,10 @@ export const shahnamehStories = [
           en: "The warriors' hidden identities form the tragedy's central turning point."
         },
         illustration: { fa: "نقش نمادین: دو سپر در میدان", en: "Symbolic motif: two shields on a battlefield" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "نشانی را به یاد بیاور", en: "Remember the token" }, targetId: "recognition", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر نبرد متوقف می‌شد؟", en: "What if the fight had been stopped?" }, targetId: "what-if-truce", type: "what-if", needsVerification: true }
+          { label: { fa: "نشانی را به یاد بیاور", en: "Remember the token" }, targetId: "recognition", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر نبرد متوقف می‌شد؟", en: "What if the fight had been stopped?" }, targetId: "what-if-truce", type: "what-if" }
         ]
       },
       {
@@ -112,11 +112,11 @@ export const shahnamehStories = [
           en: "In the traditional ending, the token entrusted to Tahmineh reveals Sohrab's identity to Rostam."
         },
         illustration: { fa: "نقش نمادین: دستبند در میان گرد میدان", en: "Symbolic motif: an armlet in the dust of the field" },
-        needsVerification: true,
+
         ending: true,
         choices: [
-          { label: { fa: "داستان را از آغاز دوباره بخوان", en: "Read the story again from the beginning" }, targetId: "meeting", type: "traditional", needsVerification: true },
-          { label: { fa: "به صحنهٔ نبرد بازگرد", en: "Return to the battlefield" }, targetId: "duel", type: "traditional", needsVerification: true }
+          { label: { fa: "داستان را از آغاز دوباره بخوان", en: "Read the story again from the beginning" }, targetId: "meeting", type: "traditional" },
+          { label: { fa: "به صحنهٔ نبرد بازگرد", en: "Return to the battlefield" }, targetId: "duel", type: "traditional" }
         ]
       },
       {
@@ -130,11 +130,11 @@ export const shahnamehStories = [
           en: "This event is not part of the traditional story; its main path includes Rostam and Tahmineh's meeting."
         },
         illustration: { fa: "نقش نمادین: جاده‌ای که از شهر می‌گذرد", en: "Symbolic motif: a road passing beyond the city" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به روایت اصلی برگرد", en: "Return to the traditional account" }, targetId: "token", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر نشانی هم پنهان می‌ماند؟", en: "What if the token stayed hidden?" }, targetId: "what-if-token", type: "what-if", needsVerification: true }
+          { label: { fa: "به روایت اصلی برگرد", en: "Return to the traditional account" }, targetId: "token", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر نشانی هم پنهان می‌ماند؟", en: "What if the token stayed hidden?" }, targetId: "what-if-token", type: "what-if" }
         ]
       },
       {
@@ -148,11 +148,11 @@ export const shahnamehStories = [
           en: "In the traditional account, Rostam recognizes Sohrab after he is wounded, not before the battle."
         },
         illustration: { fa: "نقش نمادین: نشانی که پیش از نبرد آشکار شده", en: "Symbolic motif: a token revealed before battle" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به جست‌وجوی سهراب برگرد", en: "Return to Sohrab's search" }, targetId: "growing", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر دو سپاه آشتی می‌کردند؟", en: "What if the armies made peace?" }, targetId: "what-if-truce", type: "what-if", needsVerification: true }
+          { label: { fa: "به جست‌وجوی سهراب برگرد", en: "Return to Sohrab's search" }, targetId: "growing", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر دو سپاه آشتی می‌کردند؟", en: "What if the armies made peace?" }, targetId: "what-if-truce", type: "what-if" }
         ]
       },
       {
@@ -166,11 +166,11 @@ export const shahnamehStories = [
           en: "This is a storytelling choice; the traditional account proceeds to battle before their identities are known."
         },
         illustration: { fa: "نقش نمادین: دو جنگجو پیش از رویارویی", en: "Symbolic motif: two warriors before an encounter" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به رویارویی اصلی بازگرد", en: "Return to the traditional encounter" }, targetId: "duel", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر پیمان آشتی می‌بستند؟", en: "What if they made a truce?" }, targetId: "what-if-truce", type: "what-if", needsVerification: true }
+          { label: { fa: "به رویارویی اصلی بازگرد", en: "Return to the traditional encounter" }, targetId: "duel", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر پیمان آشتی می‌بستند؟", en: "What if they made a truce?" }, targetId: "what-if-truce", type: "what-if" }
         ]
       },
       {
@@ -184,11 +184,11 @@ export const shahnamehStories = [
           en: "In the traditional account, Sohrab is wounded in battle and recognition follows afterward."
         },
         illustration: { fa: "نقش نمادین: سپرهای فروگذاشته‌شده", en: "Symbolic motif: shields set aside" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به میدان نبرد بازگرد", en: "Return to the battlefield" }, targetId: "duel", type: "traditional", needsVerification: true },
-          { label: { fa: "پایان اصلی را ببین", en: "See the traditional ending" }, targetId: "recognition", type: "traditional", needsVerification: true }
+          { label: { fa: "به میدان نبرد بازگرد", en: "Return to the battlefield" }, targetId: "duel", type: "traditional" },
+          { label: { fa: "پایان اصلی را ببین", en: "See the traditional ending" }, targetId: "recognition", type: "traditional" }
         ]
       }
     ]
@@ -205,9 +205,9 @@ export const shahnamehStories = [
       fa: "این داستان، دادخواهی و همراهی مردم را در برابر فرمانروایی ستمگر برجسته می‌کند.",
       en: "The story foregrounds the search for justice and people acting together against tyranny."
     },
-    needsVerification: true,
+
     sources: [
-      { title: { fa: "گنجور · شاهنامه، داستان ضحاک", en: "Ganjoor · Shahnameh, Zahhak story" }, url: "https://ganjoor.net/ferdousi/shahname/zahak", needsVerification: true }
+      { title: { fa: "گنجور · شاهنامه، داستان ضحاک", en: "Ganjoor · Shahnameh, Zahhak story" }, url: "https://ganjoor.net/ferdousi/shahname/zahak" }
     ],
     scenes: [
       {
@@ -221,10 +221,10 @@ export const shahnamehStories = [
           en: "In the Shahnameh, Zahhak is a tyrant whose rule sets the stage for resistance."
         },
         illustration: { fa: "نقش نمادین: کاخی در سایه", en: "Symbolic motif: a palace in shadow" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "پیامدهای فرمانروایی را دنبال کن", en: "Follow the consequences of his rule" }, targetId: "hardship", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر مردم زودتر گرد هم می‌آمدند؟", en: "What if people gathered sooner?" }, targetId: "what-if-gathering", type: "what-if", needsVerification: true }
+          { label: { fa: "پیامدهای فرمانروایی را دنبال کن", en: "Follow the consequences of his rule" }, targetId: "hardship", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر مردم زودتر گرد هم می‌آمدند؟", en: "What if people gathered sooner?" }, targetId: "what-if-gathering", type: "what-if" }
         ]
       },
       {
@@ -238,10 +238,10 @@ export const shahnamehStories = [
           en: "In this account, Kaveh is a craftsman whose personal loss leads him to challenge Zahhak."
         },
         illustration: { fa: "نقش نمادین: آهنگری با چکش", en: "Symbolic motif: a blacksmith at an anvil" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "اعتراض کاوه را دنبال کن", en: "Follow Kaveh's protest" }, targetId: "protest", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر کاوه تنها می‌ماند؟", en: "What if Kaveh stood alone?" }, targetId: "what-if-alone", type: "what-if", needsVerification: true }
+          { label: { fa: "اعتراض کاوه را دنبال کن", en: "Follow Kaveh's protest" }, targetId: "protest", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر کاوه تنها می‌ماند؟", en: "What if Kaveh stood alone?" }, targetId: "what-if-alone", type: "what-if" }
         ]
       },
       {
@@ -255,10 +255,10 @@ export const shahnamehStories = [
           en: "The story turns Kaveh's protest into a call for justice beyond the palace."
         },
         illustration: { fa: "نقش نمادین: پیش‌بند آهنگر در دست کاوه", en: "Symbolic motif: Kaveh holding a blacksmith's apron" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "مردم را دنبال کاوه بیاور", en: "Follow Kaveh as people join him" }, targetId: "banner", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر اعتراض در شهر می‌ماند؟", en: "What if the protest stayed in the city?" }, targetId: "what-if-alone", type: "what-if", needsVerification: true }
+          { label: { fa: "مردم را دنبال کاوه بیاور", en: "Follow Kaveh as people join him" }, targetId: "banner", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر اعتراض در شهر می‌ماند؟", en: "What if the protest stayed in the city?" }, targetId: "what-if-alone", type: "what-if" }
         ]
       },
       {
@@ -272,10 +272,10 @@ export const shahnamehStories = [
           en: "In the story, Kaveh's banner begins as a blacksmith's apron and becomes a rallying sign."
         },
         illustration: { fa: "نقش نمادین: درفش در باد", en: "Symbolic motif: a banner in the wind" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "به سوی فریدون برو", en: "Continue toward Fereydun" }, targetId: "alliance", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر مردم منتظر می‌ماندند؟", en: "What if the people had waited?" }, targetId: "what-if-wait", type: "what-if", needsVerification: true }
+          { label: { fa: "به سوی فریدون برو", en: "Continue toward Fereydun" }, targetId: "alliance", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر مردم منتظر می‌ماندند؟", en: "What if the people had waited?" }, targetId: "what-if-wait", type: "what-if" }
         ]
       },
       {
@@ -289,10 +289,10 @@ export const shahnamehStories = [
           en: "In the Shahnameh, Kaveh's uprising converges with Fereydun's rise."
         },
         illustration: { fa: "نقش نمادین: همراهان در راه", en: "Symbolic motif: companions on the road" },
-        needsVerification: true,
+
         choices: [
-          { label: { fa: "پایان روایت را ببین", en: "See the traditional ending" }, targetId: "ending", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر فریدون درنگ می‌کرد؟", en: "What if Fereydun delayed?" }, targetId: "what-if-wait", type: "what-if", needsVerification: true }
+          { label: { fa: "پایان روایت را ببین", en: "See the traditional ending" }, targetId: "ending", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر فریدون درنگ می‌کرد؟", en: "What if Fereydun delayed?" }, targetId: "what-if-wait", type: "what-if" }
         ]
       },
       {
@@ -306,11 +306,11 @@ export const shahnamehStories = [
           en: "In the traditional ending, Zahhak is imprisoned in Damavand rather than killed."
         },
         illustration: { fa: "نقش نمادین: کوه دماوند در سپیده‌دم", en: "Symbolic motif: Mount Damavand at dawn" },
-        needsVerification: true,
+
         ending: true,
         choices: [
-          { label: { fa: "داستان را از آغاز دوباره بخوان", en: "Read the story again from the beginning" }, targetId: "rise", type: "traditional", needsVerification: true },
-          { label: { fa: "به درفش کاویانی بازگرد", en: "Return to Kaveh's banner" }, targetId: "banner", type: "traditional", needsVerification: true }
+          { label: { fa: "داستان را از آغاز دوباره بخوان", en: "Read the story again from the beginning" }, targetId: "rise", type: "traditional" },
+          { label: { fa: "به درفش کاویانی بازگرد", en: "Return to Kaveh's banner" }, targetId: "banner", type: "traditional" }
         ]
       },
       {
@@ -324,11 +324,11 @@ export const shahnamehStories = [
           en: "In the traditional path, Kaveh's protest is what draws people together."
         },
         illustration: { fa: "نقش نمادین: میدان شهر و مردم", en: "Symbolic motif: a town square and its people" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به آغاز روایت برگرد", en: "Return to the traditional beginning" }, targetId: "rise", type: "traditional", needsVerification: true },
-          { label: { fa: "اعتراض کاوه را دنبال کن", en: "Follow Kaveh's protest" }, targetId: "protest", type: "traditional", needsVerification: true }
+          { label: { fa: "به آغاز روایت برگرد", en: "Return to the traditional beginning" }, targetId: "rise", type: "traditional" },
+          { label: { fa: "اعتراض کاوه را دنبال کن", en: "Follow Kaveh's protest" }, targetId: "protest", type: "traditional" }
         ]
       },
       {
@@ -342,11 +342,11 @@ export const shahnamehStories = [
           en: "This branch is created for the game; in the traditional path, people join Kaveh."
         },
         illustration: { fa: "نقش نمادین: پیش‌بند و چکش در کارگاه", en: "Symbolic motif: an apron and hammer in a workshop" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به اعتراض در دربار بازگرد", en: "Return to the court protest" }, targetId: "protest", type: "traditional", needsVerification: true },
-          { label: { fa: "چه می‌شد اگر مردم زودتر می‌آمدند؟", en: "What if people gathered earlier?" }, targetId: "what-if-gathering", type: "what-if", needsVerification: true }
+          { label: { fa: "به اعتراض در دربار بازگرد", en: "Return to the court protest" }, targetId: "protest", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر مردم زودتر می‌آمدند؟", en: "What if people gathered earlier?" }, targetId: "what-if-gathering", type: "what-if" }
         ]
       },
       {
@@ -360,11 +360,11 @@ export const shahnamehStories = [
           en: "In the traditional path, people's support helps Fereydun move against Zahhak."
         },
         illustration: { fa: "نقش نمادین: راهی خلوت به سوی کوه", en: "Symbolic motif: an empty road toward the mountain" },
-        needsVerification: true,
+
         whatIf: true,
         choices: [
-          { label: { fa: "به همراهی فریدون بازگرد", en: "Return to Fereydun's alliance" }, targetId: "alliance", type: "traditional", needsVerification: true },
-          { label: { fa: "به درفش کاویانی برگرد", en: "Return to Kaveh's banner" }, targetId: "banner", type: "traditional", needsVerification: true }
+          { label: { fa: "به همراهی فریدون بازگرد", en: "Return to Fereydun's alliance" }, targetId: "alliance", type: "traditional" },
+          { label: { fa: "به درفش کاویانی برگرد", en: "Return to Kaveh's banner" }, targetId: "banner", type: "traditional" }
         ]
       }
     ]

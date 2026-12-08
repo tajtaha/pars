@@ -2,49 +2,49 @@
 <rss version="2.0">
 <channel>
   <title>Pars — News &amp; Stories</title>
-  <link>https://pars.example/pages/news.html</link>
-  <description>Sample cultural and heritage posts from Pars. Replace sample posts with verified content.</description>
+  <link>https://pars-nu.vercel.app/pages/news.html</link>
+  <description>Sourced cultural and heritage features from Pars.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 06 Dec 2026 08:41:24 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 06:55:38 GMT</lastBuildDate>
   <item>
-    <title>Nowruz: A season of renewal and reunion</title>
-    <link>https://pars.example/pages/news-article.html?id=nowruz-sample</link>
-    <guid isPermaLink="false">pars-news-nowruz-sample</guid>
-    <pubDate>Thu, 20 Mar 2025 09:00:00 GMT</pubDate>
-    <description>SAMPLE — replace with real content. A sample introduction to Nowruz and the many ways families and communities mark the season.</description>
-    <category>traditions</category>
-  </item>
-  <item>
-    <title>Yalda Night: Gathering on the winter solstice</title>
-    <link>https://pars.example/pages/news-article.html?id=yalda-sample</link>
-    <guid isPermaLink="false">pars-news-yalda-sample</guid>
-    <pubDate>Sat, 21 Dec 2024 09:00:00 GMT</pubDate>
-    <description>SAMPLE — replace with real content. A sample note on Yalda gatherings and their links to family and oral traditions.</description>
-    <category>traditions</category>
-  </item>
-  <item>
-    <title>Ferdowsi and the Shahnameh: A sample note</title>
-    <link>https://pars.example/pages/news-article.html?id=ferdowsi-day-sample</link>
-    <guid isPermaLink="false">pars-news-ferdowsi-day-sample</guid>
-    <pubDate>Thu, 15 May 2025 09:00:00 GMT</pubDate>
-    <description>SAMPLE — replace with real content. A sample post for the news section about Ferdowsi and the Shahnameh in Persian literature.</description>
-    <category>literature</category>
-  </item>
-  <item>
-    <title>Reading Hafez on an autumn day</title>
-    <link>https://pars.example/pages/news-article.html?id=hafez-day-sample</link>
-    <guid isPermaLink="false">pars-news-hafez-day-sample</guid>
-    <pubDate>Sun, 12 Oct 2025 09:00:00 GMT</pubDate>
-    <description>SAMPLE — replace with real content. A sample article about reading Hafez&apos;s ghazals and poetry at cultural gatherings.</description>
-    <category>literature</category>
-  </item>
-  <item>
-    <title>Cultural heritage: care and understanding</title>
-    <link>https://pars.example/pages/news-article.html?id=heritage-sample</link>
-    <guid isPermaLink="false">pars-news-heritage-sample</guid>
-    <pubDate>Sat, 27 Sep 2025 09:00:00 GMT</pubDate>
-    <description>SAMPLE — replace with real content. A sample note on presenting historic places carefully and linking information to sources.</description>
+    <title>Persepolis: a World Heritage site</title>
+    <link>https://pars-nu.vercel.app/pages/news-article.html?id=persepolis-heritage</link>
+    <guid isPermaLink="false">pars-news-persepolis-heritage</guid>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Persepolis was a ceremonial and administrative centre of the Achaemenid Empire and has been a UNESCO World Heritage site since 1979.</description>
     <category>heritage</category>
+  </item>
+  <item>
+    <title>Hafez: the ghazal and the Divan</title>
+    <link>https://pars-nu.vercel.app/pages/news-article.html?id=hafez-ghazals</link>
+    <guid isPermaLink="false">pars-news-hafez-ghazals</guid>
+    <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Hafez of Shiraz is known above all for his ghazals, and his Divan is one of the most widely read works of Persian poetry.</description>
+    <category>literature</category>
+  </item>
+  <item>
+    <title>Ferdowsi and the Shahnameh</title>
+    <link>https://pars-nu.vercel.app/pages/news-article.html?id=ferdowsi-shahnameh</link>
+    <guid isPermaLink="false">pars-news-ferdowsi-shahnameh</guid>
+    <pubDate>Sun, 06 Dec 2026 09:00:00 GMT</pubDate>
+    <description>The Shahnameh, the great Persian epic, is associated with Ferdowsi and is a foundational work of Persian literature.</description>
+    <category>literature</category>
+  </item>
+  <item>
+    <title>Yalda: the longest night of the year</title>
+    <link>https://pars-nu.vercel.app/pages/news-article.html?id=yalda-night</link>
+    <guid isPermaLink="false">pars-news-yalda-night</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Yalda, also called Chelleh, is inscribed by UNESCO and is marked in many families with gatherings and poetry.</description>
+    <category>traditions</category>
+  </item>
+  <item>
+    <title>Nowruz: a festival of spring and renewal</title>
+    <link>https://pars-nu.vercel.app/pages/news-article.html?id=nowruz-heritage</link>
+    <guid isPermaLink="false">pars-news-nowruz-heritage</guid>
+    <pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Nowruz marks the start of the Solar Hijri year and is inscribed on UNESCO&apos;s Intangible Cultural Heritage list.</description>
+    <category>traditions</category>
   </item>
 </channel>
 </rss>

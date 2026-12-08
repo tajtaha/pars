@@ -6,8 +6,8 @@ export default function TodayPage({ language }) {
   const isEnglish = language === "en";
   const title = isEnglish ? "Today in History" : "امروز در تاریخ";
   const description = isEnglish
-    ? "Browse a date in the Persian calendar, with source-linked entries and clearly marked gaps."
-    : "تاریخی را در گاه‌شمار شمسی ببین؛ مدخل‌های دارای منبع و جاهای خالی برای بررسی مشخص شده‌اند.";
+    ? "Browse a date in the Persian calendar, with source-linked entries and reference facts."
+    : "تاریخی را در گاه‌شمار شمسی ببین؛ مدخل‌های دارای منبع و واقعیت‌های ارجاع‌دار.";
   return (
     <>
       <PageHero language={language} pageId="today" title={title} description={description} />

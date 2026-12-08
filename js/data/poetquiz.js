@@ -13,7 +13,7 @@ export const poetProfiles = [
       fa: "در این بازی، حافظ برای کسی است که از چندلایه‌بودن معنا و تفسیرهای گوناگون لذت می‌برد. انتخاب‌هایت نشان می‌دهد دوست داری میان شور، شوخ‌طبعی و پرسش‌گری رفت‌وآمد کنی. این نتیجه فقط یک بازی سبک‌دلانه است، نه ارزیابی شخصیت.",
       en: "In this quiz, Hafez suits someone who enjoys layered meanings and more than one interpretation. Your choices suggest you like moving between passion, playfulness, and curiosity. This is a lighthearted match, not a personality assessment."
     },
-    needsVerification: true
+
   },
   {
     id: "rumi",
@@ -23,7 +23,7 @@ export const poetProfiles = [
       fa: "در این بازی، مولانا برای کسی است که به تجربه، حرکت و پیوند میان آدم‌ها علاقه دارد. پاسخ‌هایت به انتخاب مسیرهای باز و یادگیری از راه تجربه نزدیک بود. این نتیجه تنها برای سرگرمی است و چیزی را دربارهٔ شخصیت یا باورهای تو تشخیص نمی‌دهد.",
       en: "In this quiz, Rumi suits someone drawn to experience, movement, and human connection. Your answers leaned toward open paths and learning by trying. This result is for fun only and does not assess your personality or beliefs."
     },
-    needsVerification: true
+
   },
   {
     id: "ferdowsi",
@@ -33,7 +33,7 @@ export const poetProfiles = [
       fa: "در این بازی، فردوسی برای کسی است که از داستان‌های بلند، تصمیم‌های دشوار و پیوند با گذشته لذت می‌برد. انتخاب‌هایت بیشتر به پایداری و روایت‌های پرماجرا نزدیک بود. این فقط یک نتیجهٔ سرگرم‌کننده است و آزمون روان‌شناختی نیست.",
       en: "In this quiz, Ferdowsi suits someone who enjoys long stories, difficult choices, and links to the past. Your answers leaned toward resilience and adventurous storytelling. This is an entertaining result, not a psychological test."
     },
-    needsVerification: true
+
   },
   {
     id: "saadi",
@@ -43,7 +43,7 @@ export const poetProfiles = [
       fa: "در این بازی، سعدی برای کسی است که به مشاهدهٔ آدم‌ها و گفت‌وگوی روشن علاقه دارد. پاسخ‌هایت نشان می‌دهد مثال‌های ملموس و نگاه اجتماعی برایت جذاب‌اند. این نتیجه برای سرگرمی ساخته شده و ارزیابی علمی نیست.",
       en: "In this quiz, Saadi suits someone who enjoys observing people and clear conversation. Your answers suggest you value concrete examples and a social point of view. This result is for entertainment and is not a scientific assessment."
     },
-    needsVerification: true
+
   },
   {
     id: "khayyam",
@@ -53,7 +53,7 @@ export const poetProfiles = [
       fa: "در این بازی، خیام برای کسی است که از مکث، پرسش‌های بی‌پاسخ و لحظه‌های کوچک لذت می‌برد. انتخاب‌هایت بیشتر به کنجکاوی و تأمل نزدیک بود تا پاسخ‌های قطعی. این نتیجه فقط برای تفریح است، نه آزمون شخصیت.",
       en: "In this quiz, Khayyam suits someone who enjoys pauses, open questions, and small moments. Your choices leaned toward curiosity and reflection rather than firm answers. This result is just for fun, not a personality test."
     },
-    needsVerification: true
+
   }
 ];
 
@@ -67,7 +67,7 @@ export const poetQuizQuestions = [
       option("به یک داستان بلند برمی‌گردم.", "Return to a long story.", "ferdowsi", "داستان‌های گسترده و پرماجرا را می‌پسندی.", "You like expansive, adventurous stories."),
       option("با دوستی گپ می‌زنم.", "Have a thoughtful chat with a friend.", "saadi", "گفت‌وگو و مشاهدهٔ آدم‌ها برایت مهم است.", "Conversation and observing people matter to you.")
     ],
-    needsVerification: true
+
   },
   {
     id: "travel",
@@ -78,7 +78,7 @@ export const poetQuizQuestions = [
       option("دیدن یک بنای تاریخی و شنیدن داستانش.", "Visit a historic place and hear its story.", "ferdowsi", "پیوند مکان و روایت برایت جذاب است.", "You enjoy the link between place and story."),
       option("بازاری آرام و فرصتی برای فکرکردن.", "A quiet market and time to reflect.", "khayyam", "از مکث و پرسش‌های باز لذت می‌بری.", "You enjoy pauses and open questions.")
     ],
-    needsVerification: true
+
   },
   {
     id: "team-role",
@@ -89,7 +89,7 @@ export const poetQuizQuestions = [
       option("مسیر و هدف را روشن می‌کنم.", "Keep the goal and direction in view.", "ferdowsi", "به پیگیری یک مسیر بلند علاقه داری.", "You enjoy following a long-term direction."),
       option("مطمئن می‌شوم همه شنیده شوند.", "Make sure everyone is heard.", "saadi", "به تعادل در گفت‌وگو اهمیت می‌دهی.", "You value balance in conversation.")
     ],
-    needsVerification: true
+
   },
   {
     id: "question",
@@ -100,7 +100,7 @@ export const poetQuizQuestions = [
       option("چه چیزی یک روایت را ماندگار می‌کند؟", "What makes a story endure?", "ferdowsi", "ماندگاری و حافظهٔ جمعی برایت جذاب است.", "You are interested in endurance and shared memory."),
       option("چطور می‌توان با یکدیگر بهتر رفتار کرد؟", "How can people treat one another better?", "saadi", "به رابطه‌ها و رفتار روزمره توجه می‌کنی.", "You pay attention to relationships and daily conduct.")
     ],
-    needsVerification: true
+
   },
   {
     id: "small-joy",
@@ -111,7 +111,7 @@ export const poetQuizQuestions = [
       option("تمام کردن کاری که به آن پایبند بوده‌ام.", "Finishing something I committed to.", "ferdowsi", "پشتکار و به‌پایان‌رساندن برایت ارزشمند است.", "You value persistence and follow-through."),
       option("دیدن یک رفتار مهربانانه.", "Noticing a kind gesture.", "saadi", "مهربانی‌های کوچک توجهت را جلب می‌کنند.", "Small acts of kindness stand out to you.")
     ],
-    needsVerification: true
+
   },
   {
     id: "book",
@@ -122,7 +122,7 @@ export const poetQuizQuestions = [
       option("حماسه و روایت‌های تاریخی.", "Epic and historical storytelling.", "ferdowsi", "از روایت‌های بزرگ و پرشخصیت لذت می‌بری.", "You enjoy large-scale stories with many characters."),
       option("حکایت و یادداشت‌های کوتاه.", "Anecdotes and short essays.", "khayyam", "تأمل‌های کوتاه و پرسش‌های بی‌پاسخ را می‌پسندی.", "You enjoy brief reflections and unanswered questions.")
     ],
-    needsVerification: true
+
   },
   {
     id: "late-night",
@@ -133,7 +133,7 @@ export const poetQuizQuestions = [
       option("کدام داستان را باید به یاد سپرد؟", "Which story should be remembered?", "ferdowsi", "حافظه و روایت برایت اهمیت دارند.", "Memory and storytelling matter to you."),
       option("کدام گفت‌وگو را می‌توانستم بهتر پیش ببرم؟", "Which conversation could I have handled better?", "saadi", "از بازاندیشی در رابطه‌ها می‌آموزی.", "You learn by reflecting on relationships.")
     ],
-    needsVerification: true
+
   },
   {
     id: "pause",
@@ -144,6 +144,6 @@ export const poetQuizQuestions = [
       option("به یک هدف بلندمدت برمی‌گردم.", "Return to a long-term goal.", "ferdowsi", "از دنبال‌کردن مسیرهای طولانی خسته نمی‌شوی.", "You can stay with a long journey."),
       option("برای کسی وقت می‌گذارم.", "Make time for someone.", "saadi", "ارتباط انسانی را در اولویت می‌گذاری.", "You put human connection first.")
     ],
-    needsVerification: true
+
   }
 ];

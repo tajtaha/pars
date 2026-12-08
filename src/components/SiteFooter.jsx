@@ -51,7 +51,10 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Pars</span>
-          <span>{isEnglish ? "Student web design project · Historical descriptions need verification" : "پروژهٔ دانشجویی طراحی وب · توضیحات تاریخی نیازمند راستی‌آزمایی‌اند"}</span>
+          <span>{isEnglish ? "Last updated: 8 December 2026" : "آخرین به‌روزرسانی: ۱۷ آذر ۱۴۰۵"}</span>
+          <span>{isEnglish ? "Student project · Manager & designer: Taha · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها · ناظر: عباس آشفته"}</span>
+          <a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a>
+          <a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code" : "کد منبع"}</a>
           <label className="footer-season-control" htmlFor="season-override">
             {seasonText.label}
             <select id="season-override" value={seasonOverride} onChange={(event) => onSeasonChange(event.target.value)}>

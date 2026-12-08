@@ -9,15 +9,15 @@ const words = {
     title: "شمارش آیین‌ها", intro: "روزهای پیشِ‌رو را بر پایهٔ تاریخ‌های تقویمی ببین.",
     next: "آیین بعدی", today: "امروز روز این آیین است.", in: "تا روز آیین باقی‌مانده",
     days: "روز", hours: "ساعت", minutes: "دقیقه", all: "همهٔ آیین‌ها",
-    traditions: "رسم‌های نمونه", add: "افزودن به تقویم", verify: "نیازمند راستی‌آزمایی",
-    timing: "شمارش بر پایهٔ روز تقویمی است؛ زمان دقیق نجومی نوروز و یلدا باید پیش از انتشار در پیکربندی بررسی شود."
+    traditions: "رسم‌های مرتبط", add: "افزودن به تقویم",
+    timing: "شمارش بر پایهٔ روز تقویمی است؛ زمان دقیق نجومی نوروز و یلدا هر سال متفاوت است."
   },
   en: {
     title: "Ceremonies Countdown", intro: "See upcoming celebrations by their calendar dates.",
     next: "Next ceremony", today: "Today is the day of this ceremony.", in: "Time until the ceremony day",
     days: "days", hours: "hours", minutes: "minutes", all: "All ceremonies",
-    traditions: "Sample traditions", add: "Add to calendar", verify: "Needs verification",
-    timing: "Countdowns use calendar dates; verify exact astronomical moments for Nowruz and Yalda in the configuration before publishing."
+    traditions: "Related customs", add: "Add to calendar",
+    timing: "Countdowns use calendar dates; the exact astronomical moment of Nowruz and Yalda varies by year."
   }
 };
 
@@ -86,8 +86,7 @@ export default function CeremoniesPage({ language }) {
               <p>{event.description[language]}</p>
               <h4>{text.traditions}</h4>
               <ul>{event.traditions[language].map((item) => <li key={item}>{item}</li>)}</ul>
-              {event.needsVerification && <span className="ceremony-verify-tag">{text.verify}</span>}
-              <a className="ceremony-source" href={event.source} target="_blank" rel="noreferrer">{language === "fa" ? "منبع برای بررسی" : "Reference to review"} ↗</a>
+              <a className="ceremony-source" href={event.source} target="_blank" rel="noreferrer">{language === "fa" ? "منبع" : "Source"} ↗</a>
             </article>
           ))}
         </div>
