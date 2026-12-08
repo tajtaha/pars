@@ -38,7 +38,6 @@
 .today-calendar-today-mark { display: inline-block; width: 9px; height: 9px; margin-inline-start: 8px; border: 1px solid var(--turquoise); border-radius: 2px; }
 .today-calendar-legend .today-calendar-dot:first-child { margin-inline-start: 0; }
 .today-entry { padding: clamp(16px, 2.5vw, 22px); background: var(--paper); border-inline-start: 3px solid var(--gold); }
-.today-entry.is-placeholder { border-inline-start-style: dashed; }
 .today-entry-kicker { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--gold-ink); font-size: .73rem; font-weight: 600; }
 .today-entry-copy { margin: 12px 0; font-size: 1rem; line-height: 1.9; }
 .today-entry-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
@@ -46,7 +45,6 @@
 .today-entry-meta dt { margin-bottom: 3px; color: var(--ink-soft); font-size: .68rem; }
 .today-entry-meta dd { margin: 0; overflow-wrap: anywhere; font-size: .76rem; }
 .today-entry-meta dd a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
-.today-verify-note { margin: 12px 0 0; color: var(--ink-soft); font-size: .76rem; }
 .today-fallback > a { display: inline-block; margin-top: 5px; color: var(--gold-ink); font-size: .77rem; text-decoration: underline; text-underline-offset: 3px; }
 .today-more-link { display: inline-block; margin-top: 15px; color: var(--gold-ink); font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 650px) {
