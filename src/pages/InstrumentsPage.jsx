@@ -1,7 +1,18 @@
 import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import { instruments } from "../../js/data/instruments.js";
+import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/instruments.css";
+
+const localImages = import.meta.glob("../../img/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
+function imageUrl(file) {
+  return localImages[`../../img/${file}`] || `../img/${file}`;
+}
 
 const words = {
   fa: {
@@ -71,7 +82,9 @@ export default function InstrumentsPage({ language }) {
         <div className="instrument-grid">
           {filtered.map((instrument) => (
             <article className="instrument-card" key={instrument.id}>
-              <InstrumentDiagram instrument={instrument} label={text.diagram} language={language} />
+              <figure className="instrument-photo">
+                <img {...getImageDimensions(instrument.photo)} src={imageUrl(instrument.photo)} alt={instrument.photoAlt[language]} loading="lazy" decoding="async" />
+              </figure>
               <p className="instrument-family">{text.families[instrument.family]}</p>
               <h2>{instrument.name[language]}</h2>
               <h3>{text.play}</h3><p>{instrument.howPlayed[language]}</p>
@@ -79,7 +92,7 @@ export default function InstrumentsPage({ language }) {
               {instrument.audioPath
                 ? <audio controls src={instrument.audioPath}>{text.missingAudio}</audio>
                 : <p className="instrument-audio-note">{text.noAudio}</p>}
-              <small>{instrument.credits.image}</small>
+              <small><a href={instrument.credits.imageSource} target="_blank" rel="noreferrer">{instrument.credits.image}</a></small>
             </article>
           ))}
         </div>

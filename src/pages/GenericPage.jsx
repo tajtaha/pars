@@ -3,6 +3,7 @@ import { sites } from "../../js/data/sites.js";
 import { hafezEntries } from "../../js/data/hafez.js";
 import { haftsinItems } from "../../js/data/haftsin.js";
 import { cultureTopics } from "../../js/data/culture.js";
+import { instruments } from "../../js/data/instruments.js";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
@@ -104,6 +105,11 @@ function CreditList({ language }) {
       source: image.source,
       credit: image.credit
     }))),
+    ...instruments.map((instrument) => ({
+      title: instrument.photoAlt[language],
+      source: instrument.credits.imageSource,
+      credit: instrument.credits.image
+    })),
     ...newsPosts.map((post) => ({
       title: post.imageAlt[language],
       source: post.imageSource,
