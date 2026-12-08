@@ -3,6 +3,7 @@ import { pages, pageHref, pageTitle } from "../data/pages.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import { LatestNews } from "./NewsPage.jsx";
 import TodayInHistory from "../components/TodayInHistory.jsx";
+import VideoGallery from "../components/VideoGallery.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import { eraDetails } from "../data/eras.js";
@@ -307,6 +308,12 @@ export default function HomePage({ language, season = "spring" }) {
         </div>
       </section>
       <TodayInHistory language={language} compact />
+      <VideoGallery
+        language={language}
+        heading={isEnglish ? "Iran in motion" : "ایران در حرکت"}
+        note={isEnglish ? "Short clips from Wikimedia Commons; each caption links to its author and licence." : "ویدیوهای کوتاه از ویکی‌مدیا کامانز؛ نام سازنده و مجوز هر ویدیو زیر آن آمده است."}
+        className="section-wrap"
+      />
       <LatestNews language={language} />
       <section className="fact-strip section-wrap" aria-labelledby="fact-strip-title">
         <div className="fact-strip-heading">

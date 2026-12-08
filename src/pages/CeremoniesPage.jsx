@@ -2,7 +2,45 @@ import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import { ceremonies } from "../../js/data/ceremonies.js";
 import { createCeremonyIcs, getUpcomingCeremonies, isCeremonyToday } from "../../js/ceremonies.js";
+import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/ceremonies.css";
+
+const localImages = import.meta.glob("../../img/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
+function imageUrl(file) {
+  return localImages[`../../img/${file}`] || `../img/${file}`;
+}
+
+const ceremonyPhotos = [
+  {
+    image: "festival-haftsin.webp",
+    caption: { fa: "سفرهٔ هفت‌سین، چیده‌شده برای نوروز.", en: "A Haft-Sin table arranged for Nowruz." },
+    credit: "Katzenfee50 · CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Haft-sin,_Nowruz,_Still-life-3205068.jpg"
+  },
+  {
+    image: "festival-yalda.webp",
+    caption: { fa: "سفرهٔ یلدا در آمستردام، ۲۰۱۱.", en: "A Yalda table in Amsterdam, 2011." },
+    credit: "PersianDutchNetwork · CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Yalda_Night_Table_Amsterdam_2011_Photo_by_Pejman_Akbarzadeh_Persian_Dutch_Network.jpg"
+  },
+  {
+    image: "festival-chaharshanbeh.webp",
+    caption: { fa: "جشن آتش چهارشنبه‌سوری.", en: "The Chaharshanbeh Suri fire festival." },
+    credit: "CC BY-SA 4.0 · Adventure.ir",
+    source: "https://commons.wikimedia.org/wiki/File:Fire-festival-in-Iran.jpg"
+  },
+  {
+    image: "festival-sizdah-bedar.webp",
+    caption: { fa: "بزرگداشت سیزده‌بدر در هلند، ۲۰۱۱.", en: "A Sizdah Bedar gathering in the Netherlands, 2011." },
+    credit: "PersianDutchNetwork · CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Persians_in_Holland_Celebrating_Sizdah_Bedar,_April_2011_-_Photo_by_Persian_Dutch_Network-PDN.jpg"
+  }
+];
 
 const words = {
   fa: {
@@ -10,6 +48,7 @@ const words = {
     next: "آیین بعدی", today: "امروز روز این آیین است.", in: "تا روز آیین باقی‌مانده",
     days: "روز", hours: "ساعت", minutes: "دقیقه", all: "همهٔ آیین‌ها",
     traditions: "رسم‌های مرتبط", add: "افزودن به تقویم",
+    photos: "آیین‌ها در تصویر", photosNote: "عکس‌ها از ویکی‌مدیا کامانز؛ نویسنده و مجوز هر عکس زیر آن آمده است.",
     timing: "شمارش بر پایهٔ روز تقویمی است؛ زمان دقیق نجومی نوروز و یلدا هر سال متفاوت است."
   },
   en: {
@@ -17,6 +56,7 @@ const words = {
     next: "Next ceremony", today: "Today is the day of this ceremony.", in: "Time until the ceremony day",
     days: "days", hours: "hours", minutes: "minutes", all: "All ceremonies",
     traditions: "Related customs", add: "Add to calendar",
+    photos: "Traditions in pictures", photosNote: "Photographs from Wikimedia Commons; each caption links to its author and licence.",
     timing: "Countdowns use calendar dates; the exact astronomical moment of Nowruz and Yalda varies by year."
   }
 };
@@ -90,6 +130,18 @@ export default function CeremoniesPage({ language }) {
             </article>
           ))}
         </div>
+        <section className="ceremony-gallery" aria-labelledby="ceremony-gallery-title">
+          <h2 id="ceremony-gallery-title">{text.photos}</h2>
+          <p className="ceremony-gallery-note">{text.photosNote}</p>
+          <div className="ceremony-gallery-grid">
+            {ceremonyPhotos.map((photo) => (
+              <figure key={photo.image}>
+                <img {...getImageDimensions(photo.image)} src={imageUrl(photo.image)} alt={photo.caption[language]} loading="lazy" decoding="async" />
+                <figcaption>{photo.caption[language]} <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a></figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
       </div>
     </>
   );

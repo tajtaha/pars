@@ -79,7 +79,8 @@ include that prefix in `PARS_SITE_URL` and verify the host's fallback to
 - **Food and calendar:** home-style recipes with scalable ingredients and a
   regional map; ceremony countdowns with downloadable all-day calendar entries
 - **Publishing:** five sourced news features, an RSS 2.0 feed, and culture topic
-  pages with Wikimedia Commons photography and attribution
+  pages with Wikimedia Commons photography, short locally hosted video clips,
+  and attribution
 - **Information and access:** About, Contact, FAQ, guided site tour, privacy,
   credits, sitemap, 404 page, theme/language/text-size controls, and local page
   feedback
@@ -93,6 +94,8 @@ include that prefix in `PARS_SITE_URL` and verify the host's fallback to
 - Place records: Wikidata and OpenStreetMap contributors (ODbL)
 - Photographs: Wikimedia Commons, with author and licence credited beneath each
   image and on the Credits page
+- Video clips: Wikimedia Commons, downloaded at 480p, converted to MP4, and
+  credited beneath each clip and on the Credits page
 - Vazirmatn by Saber Rastikerdar â€” SIL Open Font License 1.1
 - Leaflet 1.9.4 â€” BSD 2-Clause; React 19.1.0 â€” MIT; Vite 6.3.5 â€” MIT;
   Three.js 0.180.0 â€” MIT

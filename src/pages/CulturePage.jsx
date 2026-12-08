@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { cultureTopics } from "../../js/data/culture.js";
 import PageHero from "../components/PageHero.jsx";
+import VideoGallery from "../components/VideoGallery.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
 
@@ -16,6 +17,7 @@ const labels = {
     introHeading: "روایت‌هایی از زندگی فرهنگی", sections: "بخش‌ها",
     gallery: "گالری تصاویر", imageNote: "عکس‌ها از ویکی‌مدیا کامانز؛ نویسنده و مجوز هر عکس زیر آن آمده است.",
     didYouKnow: "آیا می‌دانستی؟", miniQuiz: "آزمون کوتاه این موضوع",
+    videos: "ویدیوها", videoNote: "ویدیوها از ویکی‌مدیا کامانز؛ نام سازنده و مجوز هر ویدیو زیر آن آمده است.",
     references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی"
   },
   en: {
@@ -23,6 +25,7 @@ const labels = {
     introHeading: "Stories of cultural life", sections: "Explore a topic",
     gallery: "Image gallery", imageNote: "Photographs from Wikimedia Commons; each caption links to its author and licence.",
     didYouKnow: "Did you know?", miniQuiz: "Take a short quiz on this topic",
+    videos: "Videos", videoNote: "Videos from Wikimedia Commons; each caption links to its author and licence.",
     references: "References", close: "Close image", previous: "Previous image", next: "Next image"
   }
 };
@@ -88,6 +91,7 @@ export default function CulturePage({ language, pageId }) {
               </a>
             ))}
           </div>
+          <VideoGallery language={language} heading={text.videos} note={text.videoNote} />
         </section>
         : <article className="culture-article">
           <section aria-labelledby="culture-sections-title">
@@ -113,6 +117,7 @@ export default function CulturePage({ language, pageId }) {
               ))}
             </div>
           </section>
+          <VideoGallery language={language} topic={topic.id} heading={text.videos} note={text.videoNote} />
           <aside className="culture-fact"><h2>{text.didYouKnow}</h2><p>{topic.didYouKnow[language]}</p></aside>
           <a className="culture-quiz-link" href={`./quiz.html?topic=${encodeURIComponent(topic.quizTopic)}`}>{text.miniQuiz} ↗</a>
           <section className="culture-references" aria-labelledby="culture-references-title">

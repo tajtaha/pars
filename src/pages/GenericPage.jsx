@@ -8,6 +8,7 @@ import PageHero from "../components/PageHero.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import { recipePhotos } from "../data/recipePhotos.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
+import { videos } from "../data/videos.js";
 
 const timelinePhotoCredits = [
   { fa: "کاخ تَچَرَه، تخت‌جمشید", en: "Tachara Palace, Persepolis", credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" },
@@ -107,12 +108,17 @@ function CreditList({ language }) {
       title: post.imageAlt[language],
       source: post.imageSource,
       credit: post.imageCredit
+    })),
+    ...videos.map((video) => ({
+      title: `${video.title[language]} (${language === "fa" ? "ویدیو" : "video"})`,
+      source: video.source,
+      credit: video.credit
     }))
   ].filter((item, index, list) => list.findIndex((other) => other.source === item.source) === index);
 
   return (
     <section className="page-card photo-credits">
-      <h2>{language === "fa" ? "اعتبار تصاویر" : "Image credits"}</h2>
+      <h2>{language === "fa" ? "اعتبار تصاویر و ویدیوها" : "Image and video credits"}</h2>
       <p>{language === "fa" ? "پیوند هر منبع را برای دیدن نویسنده و مجوز باز کنید." : "Open each source link to review its author and license."}</p>
       <ul>{entries.map((item) => <li key={item.source}><a href={item.source} target="_blank" rel="noreferrer">{item.title}</a><span>{item.credit}</span></li>)}</ul>
     </section>
@@ -253,7 +259,7 @@ function CreditsContent({ language }) {
   const isEnglish = language === "en";
   return (
     <>
-      <p className="sample-notice">{isEnglish ? "Text sources and image licences are listed below for independent checking." : "منابع متن و مجوز تصاویر برای بررسی مستقل در ادامه آمده‌اند."}</p>
+      <p className="credits-note">{isEnglish ? "Text sources and image licences are listed below for independent checking." : "منابع متن و مجوز تصاویر برای بررسی مستقل در ادامه آمده‌اند."}</p>
       <section className="page-card source-list">
         <h2>{isEnglish ? "Text sources" : "منابع متن"}</h2>
         <ul>
@@ -265,7 +271,7 @@ function CreditsContent({ language }) {
         </ul>
       </section>
       <CreditList language={language} />
-      <section className="page-card credits-placeholder">
+      <section className="page-card credits-tools">
         <h2>{isEnglish ? "Fonts, libraries, and tools" : "قلم‌ها، کتابخانه‌ها و ابزارها"}</h2>
         <ul>
           <li>{isEnglish ? "Vazirmatn by Saber Rastikerdar — SIL Open Font License 1.1." : "وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1."}</li>

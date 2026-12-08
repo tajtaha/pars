@@ -173,7 +173,7 @@ export default function MapPage({ language }) {
     <>
       <PageHero language={language} pageId="map" title={text.title} description={text.intro} />
       <div className="map-page-container">
-        <p className="map-sample-notice" role="note"><span>{text.notice}</span></p>
+        <p className="map-data-notice" role="note"><span>{text.notice}</span></p>
         {mapError && <div className="map-error" role="alert">{text.mapError}</div>}
         <div className="map-layout">
           <section className="map-column" aria-label={text.mapLabel}>

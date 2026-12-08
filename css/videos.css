@@ -1,0 +1,15 @@
+.video-gallery { margin: 34px 0; }
+.video-gallery h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.video-gallery-note { margin: 0 0 14px; color: var(--gold-ink); font-size: .8rem; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.video-card { margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
+.video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 0; background: #041414; object-fit: cover; }
+.video-card figcaption { display: grid; gap: 3px; padding: 10px 12px 12px; color: var(--ink-soft); font-size: .78rem; line-height: 1.75; }
+.video-card figcaption strong { color: var(--ink); font-size: .92rem; }
+.video-card figcaption a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-card { transition: none; }
+}

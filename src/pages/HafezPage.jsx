@@ -2,6 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { hafezEntries } from "../../js/data/hafez.js";
 import "../../css/hafez.css";
 import PageHero from "../components/PageHero.jsx";
+import { getImageDimensions } from "../data/imageDimensions.js";
+
+const localImages = import.meta.glob("../../img/*.{webp,svg}", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
+function imageUrl(file) {
+  return localImages[`../../img/${file}`] || `../img/${file}`;
+}
 
 const catalogUrl = "https://api.ganjoor.net/api/ganjoor/cat?url=%2Fhafez";
 const poemUrl = (path) => `https://api.ganjoor.net/api/ganjoor/poem?url=${encodeURIComponent(path)}`;
@@ -281,6 +292,13 @@ export default function HafezPage({ language }) {
         <div className="hafez-intro">
           <h2 id="hafez-heading">{text.instruction}</h2>
           <p className="hafez-note" role="note">{text.caution}</p>
+          <figure className="hafez-portrait">
+            <img {...getImageDimensions("poet-hafez.webp")} src={imageUrl("poet-hafez.webp")} alt={language === "fa" ? "نگارهٔ حافظ اثر آنسلم فویرباخ" : "Hafez painted by Anselm Feuerbach"} loading="lazy" decoding="async" />
+            <figcaption>
+              {language === "fa" ? "«حافظ در کنار میخانه»، اثر آنسلم فویرباخ." : "\"Hafis vor der Schenke\" by Anselm Feuerbach."}{" "}
+              <a href="https://commons.wikimedia.org/wiki/File:Anselm_Feuerbach_Hafis_vor_der_Schenke_(cropped).jpg" target="_blank" rel="noreferrer">Public domain ↗</a>
+            </figcaption>
+          </figure>
         </div>
         <div className="hafez-ritual">
           <p className="hafez-instruction">{loadingCatalog ? text.loadingCatalog : catalogError ? text.catalogError : entry ? text.attribution : text.statusEmpty}</p>

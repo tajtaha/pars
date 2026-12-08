@@ -11,6 +11,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const navRef = useRef(null);
   const searchRef = useRef(null);
   const isEnglish = language === "en";
@@ -48,6 +49,56 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }, []);
 
   useEffect(() => {
+    function syncOffset() {
+      const height = Math.ceil(headerRef.current?.getBoundingClientRect().height || 0);
+      document.documentElement.style.setProperty("--header-offset", `${headerHidden ? 0 : height}px`);
+    }
+    syncOffset();
+    window.addEventListener("resize", syncOffset, { passive: true });
+    return () => window.removeEventListener("resize", syncOffset);
+  }, [headerHidden]);
+
+  useEffect(() => {
+    const keepVisible = menuOpen || searchOpen || Boolean(openGroup);
+    if (keepVisible) setHeaderHidden(false);
+  }, [menuOpen, searchOpen, openGroup]);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header) return undefined;
+    let lastY = window.scrollY || 0;
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const y = window.scrollY || 0;
+      const delta = y - lastY;
+      const interacting = menuOpen || searchOpen || Boolean(openGroup) || header.contains(document.activeElement);
+
+      if (interacting || y <= 80 || Math.abs(delta) < 6) {
+        setHeaderHidden(false);
+      } else if (delta > 0) {
+        setHeaderHidden(true);
+      } else {
+        setHeaderHidden(false);
+      }
+      lastY = y;
+    }
+
+    function onScroll() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("focusin", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("focusin", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [menuOpen, searchOpen, openGroup]);
+
+  useEffect(() => {
     function dismiss(event) {
       if (navRef.current && !navRef.current.contains(event.target)) {
         setOpenGroup("");
@@ -79,7 +130,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }
 
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className={`site-header${headerHidden ? " is-hidden" : ""}`} ref={headerRef}>
       <div className="header-top">
         <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
           <span className="brand-copy">

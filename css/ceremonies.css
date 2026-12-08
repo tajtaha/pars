@@ -20,4 +20,12 @@
 .ceremony-card ul { margin: 0 0 10px; padding-inline-start: 20px; color: var(--ink-soft); font-size: .8rem; }
 .ceremony-verify-tag { display: inline-block; margin-inline-end: 8px; padding: 2px 6px; color: var(--gold-ink); background: rgba(215,166,76,.14); font-size: .68rem; }
 .ceremony-source { color: var(--gold-ink); font-size: .75rem; text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 680px) { .ceremonies-main { width: min(100% - 28px, 560px); } .ceremony-list { grid-template-columns: 1fr; } }
+.ceremony-gallery { margin-top: 34px; }
+.ceremony-gallery h2 { margin: 0 0 4px; font-size: 1.3rem; }
+.ceremony-gallery-note { margin: 0 0 13px; color: var(--gold-ink); font-size: .8rem; }
+.ceremony-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.ceremony-gallery-grid figure { min-width: 0; margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.ceremony-gallery-grid img { width: 100%; height: clamp(170px, 26vw, 260px); display: block; object-fit: cover; }
+.ceremony-gallery-grid figcaption { display: flex; flex-wrap: wrap; gap: 3px 7px; padding: 9px 11px; color: var(--ink-soft); font-size: .75rem; }
+.ceremony-gallery-grid a { color: var(--gold-ink); text-decoration: underline; }
+@media (max-width: 680px) { .ceremonies-main { width: min(100% - 28px, 560px); } .ceremony-list, .ceremony-gallery-grid { grid-template-columns: 1fr; } }

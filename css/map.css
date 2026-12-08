@@ -1,7 +1,7 @@
 .map-page-hero { min-height: 270px; }
 .map-page-container { width: min(1240px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 84px; }
-.map-sample-notice { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; margin: 0 0 18px; padding: 10px 14px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 4px; font-size: .82rem; }
-.map-sample-notice span, .verify-flag { color: var(--gold-ink); font-weight: 600; }
+.map-data-notice { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 5px 16px; margin: 0 0 18px; padding: 10px 14px; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); border-radius: 4px; font-size: .82rem; }
+.map-data-notice span, .verify-flag { color: var(--gold-ink); font-weight: 600; }
 .map-error { margin-bottom: 16px; padding: 12px 15px; color: #8e3434; background: #fff0ed; border: 1px solid #e8bbb1; border-radius: 5px; }
 .map-error[hidden] { display: none; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 22px; align-items: start; }
