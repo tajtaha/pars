@@ -121,7 +121,7 @@ function PatternMotif({ settings }) {
 
 function PatternSvg({ settings, tiled, svgRef, label }) {
   const viewSize = tiled ? 600 : 200;
-  const patternId = `pars-pattern-${settings.symmetry}-${settings.type}`;
+  const patternId = `irannegasht-pattern-${settings.symmetry}-${settings.type}`;
   return (
     <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${viewSize} ${viewSize}`} role="img" aria-label={label} className="pattern-artwork">
       <title>{label}</title>
@@ -240,7 +240,7 @@ export default function PatternPage({ language }) {
 
   function downloadSvg() {
     try {
-      downloadBlob(new Blob([getSvgMarkup()], { type: "image/svg+xml;charset=utf-8" }), "pars-geometric-pattern.svg");
+      downloadBlob(new Blob([getSvgMarkup()], { type: "image/svg+xml;charset=utf-8" }), "irannegasht-geometric-pattern.svg");
       setStatus(text.downloadReady);
     } catch (error) {
       console.error("Could not export the pattern as SVG.", error);
@@ -271,7 +271,7 @@ export default function PatternPage({ language }) {
             setStatus(text.exportError);
             return;
           }
-          downloadBlob(blob, wallpaper ? "pars-seamless-wallpaper.png" : "pars-geometric-pattern.png");
+          downloadBlob(blob, wallpaper ? "irannegasht-seamless-wallpaper.png" : "irannegasht-geometric-pattern.png");
           setStatus(text.downloadReady);
         }, "image/png");
       };

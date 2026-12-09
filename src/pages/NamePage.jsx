@@ -235,7 +235,7 @@ export default function NamePage({ language }) {
   const settings = { font, textColor, background, size, border };
   const words = {
     empty: text.empty,
-    signature: language === "fa" ? "نام‌نویسی پارسی · PARS" : "PERSIAN LETTERING · PARS"
+    signature: language === "fa" ? "نام‌نویسی پارسی · IRAN NEGASHT" : "PERSIAN LETTERING · IRAN NEGASHT"
   };
 
   useEffect(() => {
@@ -305,7 +305,7 @@ export default function NamePage({ language }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "pars-persian-name.png";
+      link.download = "irannegasht-persian-name.png";
       document.body.appendChild(link);
       link.click();
       link.remove();

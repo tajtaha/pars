@@ -169,7 +169,7 @@ export default function HomePage({ language, season = "spring" }) {
         <div className="hero-content">
           <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✧</span>{isEnglish ? "A journey to our roots, a view to tomorrow" : "سفری به ریشه‌ها، نگاهی به فردا"}</p>
           <h1 id="hero-title">{isEnglish ? <>Iran, a land of<br /><span>a thousand stories</span></> : <>ایران، سرزمین<br /><span>هزار و یک روایت</span></>}</h1>
-          <p className="hero-copy">{isEnglish ? "From the grandeur of Persepolis to the voice of Hafez, from Isfahan's tiles to living traditions — discover Iran with Pars." : "از شکوه تخت جمشید تا طنین شعر حافظ، از رنگ کاشی‌های اصفهان تا گرمای آیین‌ها؛ با پارس، ایران را دوباره کشف کن."}</p>
+          <p className="hero-copy">{isEnglish ? "From the grandeur of Persepolis to the voice of Hafez, from Isfahan's tiles to living traditions — discover Iran with Iran Negasht." : "از شکوه تخت جمشید تا طنین شعر حافظ، از رنگ کاشی‌های اصفهان تا گرمای آیین‌ها؛ با ایران نگاشت، ایران را دوباره کشف کن."}</p>
           <div className="hero-actions">
             <a className="button button-gold" href="#journey">{isEnglish ? "Begin the journey" : "سفر را آغاز کن"} <span aria-hidden="true">{isEnglish ? "→" : "←"}</span></a>
             <a className="button button-glass" href={pageHref(pages.find((page) => page.id === "culture"), "home")}><span aria-hidden="true">▷</span>{isEnglish ? "A window into Iranian culture" : "دریچه‌ای به فرهنگ ایران"}</a>
@@ -213,7 +213,7 @@ export default function HomePage({ language, season = "spring" }) {
       </div>
       <SeasonalGreeting language={language} season={season} />
       <section className="intro section-wrap">
-        <div className="section-kicker">{isEnglish ? "Pars, a window to Iran" : "پارس، پنجره‌ای به ایران"}</div>
+        <div className="section-kicker">{isEnglish ? "Iran Negasht, a window to Iran" : "ایران نگاشت، پنجره‌ای به ایران"}</div>
         <h2>{isEnglish ? <>Stories that <em>live on</em></> : <>روایت‌هایی که <em>زنده‌اند</em></>}</h2>
         <p>{intro}</p>
         <div className="feature-links">
@@ -228,7 +228,7 @@ export default function HomePage({ language, season = "spring" }) {
           })}
         </div>
         <a className="home-about-teaser" href={pageHref(pages.find((page) => page.id === "about"), "home")}>
-          <span className="section-kicker">{isEnglish ? "About Pars" : "دربارهٔ پارس"}</span>
+          <span className="section-kicker">{isEnglish ? "About Iran Negasht" : "دربارهٔ ایران نگاشت"}</span>
           <strong>{isEnglish ? "A student project for thoughtful, bilingual exploration." : "پروژه‌ای دانشجویی برای کاوشی سنجیده و دوزبانه."}</strong>
           <span aria-hidden="true">↗</span>
         </a>
@@ -238,7 +238,7 @@ export default function HomePage({ language, season = "spring" }) {
           <div className="journey-ornament" aria-hidden="true" />
           <div className="journey-inner">
             <div className="journey-meta">
-              <p className="section-kicker">{isEnglish ? "Pars timeline" : "خط زمان پارس"}</p>
+              <p className="section-kicker">{isEnglish ? "Iran Negasht timeline" : "خط زمان ایران نگاشت"}</p>
               <p className="journey-count" aria-label={eraProgressText}>
                 <span>{isEnglish ? String(activeEra + 1).padStart(2, "0") : new Intl.NumberFormat("fa-IR").format(activeEra + 1).padStart(2, "۰")}</span>
                 <span className="count-divider" aria-hidden="true">—</span>
@@ -337,7 +337,7 @@ export default function HomePage({ language, season = "spring" }) {
         <div className="closing-links">
           {["haftsin", "culture", "news"].map((id, index) => {
             const page = pages.find((item) => item.id === id);
-            const labels = isEnglish ? ["Build a Haft-Sin table", "Culture & arts", "Pars updates"] : ["سفره هفت‌سین را بچین", "فرهنگ و هنر", "تازه‌های پارس"];
+            const labels = isEnglish ? ["Build a Haft-Sin table", "Culture & arts", "Iran Negasht updates"] : ["سفره هفت‌سین را بچین", "فرهنگ و هنر", "تازه‌های ایران نگاشت"];
             return <a key={id} href={pageHref(page, "home")}>{labels[index]} <span aria-hidden="true">↗</span></a>;
           })}
         </div>

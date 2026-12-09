@@ -1,8 +1,11 @@
-const storageKey = "pars-shahnameh-progress";
+import { readStorageWithLegacy } from "./storage.js";
+
+const storageKey = "irannegasht-shahnameh-progress";
+const legacyStorageKey = "pars-shahnameh-progress";
 
 export function readShahnamehProgress(stories) {
   try {
-    const stored = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+    const stored = JSON.parse(readStorageWithLegacy(storageKey, legacyStorageKey) || "null");
     const records = {};
     for (const story of stories) {
       const record = stored?.[story.id];
@@ -24,7 +27,7 @@ export function readShahnamehProgress(stories) {
 
 export function saveShahnamehProgress(storyId, sceneId, visited) {
   try {
-    const stored = JSON.parse(window.localStorage.getItem(storageKey) || "{}");
+    const stored = JSON.parse(readStorageWithLegacy(storageKey, legacyStorageKey) || "{}");
     const next = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
     next[storyId] = { sceneId, visited };
     window.localStorage.setItem(storageKey, JSON.stringify(next));

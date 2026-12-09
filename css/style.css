@@ -1,4 +1,4 @@
-/* Pars — shared visual system */
+/* Iran Negasht — shared visual system */
 @font-face {
   font-family: "Vazirmatn";
   font-style: normal;
@@ -50,7 +50,7 @@ img, svg { max-width: 100%; }
 .brand { grid-column: 1; justify-self: start; display: inline-flex; align-items: center; gap: 12px; line-height: 1.15; }
 .brand-copy { direction: rtl; }
 body[lang="en"] .brand-copy, body[lang="en"] .search-wrap { direction: ltr; }
-.brand-name { font-size: 2rem; font-weight: 800; letter-spacing: -.06em; }
+.brand-name { font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
 .brand-tagline { display: block; margin-top: 5px; font-size: .68rem; color: var(--ink-soft); }
 .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: var(--gold); font-size: 2rem; line-height: 1; }
 .search-wrap { grid-column: 2; grid-row: 1; position: relative; display: flex; align-items: center; height: 50px; border: 1px solid rgba(20,59,60,.08); border-radius: 9px; background: var(--paper-2); padding: 5px; }
@@ -347,6 +347,17 @@ body.dark-mode .home-about-teaser { background: #0b292a; }
 body.dark-mode .feedback-status { color: #9bd4b0; }
 body.dark-mode .feedback-status.is-error { color: #ffb8ad; }
 
+@media (max-width: 1100px) {
+  .header-top { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 9px 16px; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .brand-name { font-size: 1.65rem; }
+  .brand-tagline { font-size: .58rem; }
+  .brand-mark { width: 27px; font-size: 1.65rem; }
+  .header-tools { grid-column: 2; grid-row: 1; gap: 0; }
+  .font-size-popover { inset-inline-end: -38px; }
+  .search-wrap { grid-column: 1 / -1; grid-row: 2; height: 43px; }
+  .search-wrap input { font-size: .88rem; }
+}
 @media (max-width: 760px) {
   :root { --header-height: 66px; }
   .header-top { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 9px 16px; }
@@ -408,6 +419,15 @@ body.dark-mode .feedback-status.is-error { color: #ffb8ad; }
 }
 @media (prefers-reduced-motion: reduce) {
   .journey-sticky, .journey-sticky::before, .journey-sticky::after, .progress-track span { transition: none; }
+}
+@media (max-width: 380px) {
+  .header-top { padding-inline: 12px; }
+  .brand { gap: 7px; }
+  .brand-name { font-size: 1.3rem; letter-spacing: -.03em; }
+  .brand-mark { width: 22px; font-size: 1.35rem; }
+}
+@media (max-width: 340px) {
+  .hero h1 { font-size: clamp(2rem, 9vw, 3rem); }
 }
 @media (max-width: 400px) {
   .brand-tagline { display: none; }

@@ -1,8 +1,11 @@
-const storageKey = "pars-alphabet-learned";
+import { readStorageWithLegacy } from "./storage.js";
+
+const storageKey = "irannegasht-alphabet-learned";
+const legacyStorageKey = "pars-alphabet-learned";
 
 export function readLearnedLetters(letters) {
   try {
-    const stored = JSON.parse(window.localStorage.getItem(storageKey) || "[]");
+    const stored = JSON.parse(readStorageWithLegacy(storageKey, legacyStorageKey) || "[]");
     const validIds = new Set(letters.map((letter) => letter.id));
     return {
       learned: Array.isArray(stored) ? stored.filter((id) => validIds.has(id)) : [],

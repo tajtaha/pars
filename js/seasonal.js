@@ -1,6 +1,8 @@
 import { getJalaliDateParts } from "./today.js";
+import { readStorageWithLegacy } from "./storage.js";
 
-const storageKey = "pars-season-override";
+const storageKey = "irannegasht-season-override";
+const legacyStorageKey = "pars-season-override";
 const allowedOverrides = new Set(["auto", "spring", "summer", "autumn", "winter", "nowruz", "yalda"]);
 
 export function getSeasonForDate(date = new Date()) {
@@ -15,7 +17,7 @@ export function getSeasonForDate(date = new Date()) {
 
 export function readSeasonOverride() {
   try {
-    const stored = window.localStorage.getItem(storageKey);
+    const stored = readStorageWithLegacy(storageKey, legacyStorageKey);
     return allowedOverrides.has(stored) ? stored : "auto";
   } catch {
     return "auto";

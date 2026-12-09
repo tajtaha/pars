@@ -55,7 +55,7 @@ export function LatestNews({ language, pageId = "home" }) {
   return (
     <section className="latest-news section-wrap" aria-labelledby="latest-news-title">
       <div className="news-section-heading">
-        <div><p className="section-kicker">{language === "en" ? "From the Pars journal" : "از دفتر پارس"}</p><h2 id="latest-news-title">{text.latest}</h2></div>
+        <div><p className="section-kicker">{language === "en" ? "From the Iran Negasht journal" : "از دفتر ایران نگاشت"}</p><h2 id="latest-news-title">{text.latest}</h2></div>
         <a href={pageId === "home" ? "pages/news.html" : "./news.html"}>{text.more} <span aria-hidden="true">↗</span></a>
       </div>
       <div className="news-card-grid latest-news-grid">
@@ -96,13 +96,13 @@ export default function NewsPage({ language, pageId }) {
   useEffect(() => {
     if (!isArticle) return;
     const title = article ? article.title[language] : text.title;
-    document.title = `${title} | Pars`;
+    document.title = `${title} | Iran Negasht`;
     const description = document.querySelector('meta[name="description"]');
     const socialTitle = document.querySelector('meta[property="og:title"]');
     const socialDescription = document.querySelector('meta[property="og:description"]');
     const summary = article ? article.summary[language] : text.missing;
     if (description) description.content = summary;
-    if (socialTitle) socialTitle.content = `${title} | Pars`;
+    if (socialTitle) socialTitle.content = `${title} | Iran Negasht`;
     if (socialDescription) socialDescription.content = summary;
   }, [article, isArticle, language, text]);
 

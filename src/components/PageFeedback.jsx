@@ -8,7 +8,7 @@ export default function PageFeedback({ language, pageId }) {
   const articleId = pageId === "news-article"
     ? new URLSearchParams(window.location.search).get("id") || "missing"
     : "";
-  const storageKey = `pars-feedback:${pageId}${articleId ? `:${articleId}` : ""}`;
+  const storageKey = `irannegasht-feedback:${pageId}${articleId ? `:${articleId}` : ""}`;
   const [status, setStatus] = useState("");
   const labels = isEnglish
     ? {

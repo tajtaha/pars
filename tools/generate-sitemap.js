@@ -6,7 +6,7 @@ import { recipes } from "../js/data/recipes.js";
 import { pages } from "../src/data/pages.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const siteUrl = (process.env.PARS_SITE_URL || "https://pars-nu.vercel.app").replace(/\/+$/, "");
+const siteUrl = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.vercel.app").replace(/\/+$/, "");
 const routes = [
   "/",
   ...pages.map((page) => `/pages/${page.route}`),

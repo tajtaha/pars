@@ -37,7 +37,7 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
       <footer className="site-footer">
         <div className="footer-main">
           <div>
-            <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>{isEnglish ? "Pars" : "پارس"} <span aria-hidden="true">✺</span></a>
+            <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>{isEnglish ? "Iran Negasht" : "ایران نگاشت"} <span aria-hidden="true">✺</span></a>
             <p>{isEnglish ? "Stories of Iran, a bridge to the world." : "روایتی از ایران، پلی به جهان."}</p>
           </div>
           <div className="footer-column">
@@ -45,12 +45,12 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
             {popular.map((page) => <a key={page.id} href={pageHref(page, pageId)}>{pageTitle(page, language)}</a>)}
           </div>
           <div className="footer-column">
-            <strong>{isEnglish ? "Pars" : "پارس"}</strong>
+            <strong>{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</strong>
             {project.map((page) => <a key={page.id} href={pageHref(page, pageId)}>{pageTitle(page, language)}</a>)}
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Pars</span>
+          <span>© {new Date().getFullYear()} Iran Negasht</span>
           <span>{isEnglish ? "Last updated: 8 December 2026" : "آخرین به‌روزرسانی: ۱۷ آذر ۱۴۰۵"}</span>
           <span>{isEnglish ? "Student project · Manager & designer: Taha · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها · ناظر: عباس آشفته"}</span>
           <a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a>

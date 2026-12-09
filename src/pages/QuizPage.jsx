@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import { quizTopics } from "../../js/data/quiz.js";
 import PageHero from "../components/PageHero.jsx";
+import { readStorageWithLegacy } from "../../js/storage.js";
 import "../../css/quiz.css";
 
-const storageKey = "pars-quiz-progress";
+const storageKey = "irannegasht-quiz-progress";
+const legacyStorageKey = "pars-quiz-progress";
 const emptyProgress = { best: {}, completedTopics: [], attempts: 0 };
 
 function readProgress() {
   try {
-    const saved = JSON.parse(window.localStorage.getItem(storageKey) || "null");
+    const saved = JSON.parse(readStorageWithLegacy(storageKey, legacyStorageKey) || "null");
     if (!saved || typeof saved !== "object") return { value: emptyProgress, failed: false };
     return {
       value: {
@@ -57,14 +59,14 @@ function drawCertificate(name, language, completedCount) {
   context.fillStyle = "#143b3c";
   context.font = "400 44px Vazirmatn, sans-serif";
   context.fillText(language === "fa"
-    ? `برای تکمیل ${localizedNumber(completedCount, language)} موضوع آزمون در وب‌سایت پارس`
-    : `for completing ${completedCount} quiz topics on the Pars website`, 1200, 840, 1950);
+    ? `برای تکمیل ${localizedNumber(completedCount, language)} موضوع آزمون در وب‌سایت ایران نگاشت`
+    : `for completing ${completedCount} quiz topics on the Iran Negasht website`, 1200, 840, 1950);
   context.font = "400 32px Vazirmatn, sans-serif";
   context.fillText(language === "fa"
-    ? "این گواهی مشارکت از وب‌سایت پارس است و گواهی رسمی محسوب نمی‌شود."
+    ? "این گواهی مشارکت از وب‌سایت ایران نگاشت است و گواهی رسمی محسوب نمی‌شود."
     : "A participation certificate from this website; it is not an official certification.", 1200, 1010, 2000);
   context.font = "600 38px Vazirmatn, sans-serif";
-  context.fillText("PARS · CULTURE & HISTORY", 1200, 1190);
+  context.fillText("IRAN NEGASHT · CULTURE & HISTORY", 1200, 1190);
   return canvas;
 }
 
@@ -179,7 +181,7 @@ export default function QuizPage({ language }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "pars-participation-certificate.png";
+      link.download = "irannegasht-participation-certificate.png";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -290,7 +292,7 @@ export default function QuizPage({ language }) {
             <div className="certificate-preview" aria-label={words.certificateTitle}>
               <strong>{words.certificateTitle}</strong>
               <span>{certificateName || (isEnglish ? "Your name" : "نام شما")}</span>
-              <small>{isEnglish ? "Participation certificate from Pars · Not official" : "گواهی مشارکت از پارس · غیررسمی"}</small>
+              <small>{isEnglish ? "Participation certificate from Iran Negasht · Not official" : "گواهی مشارکت از ایران نگاشت · غیررسمی"}</small>
             </div>
             <label htmlFor="certificate-name">{words.name}</label>
             <input id="certificate-name" type="text" maxLength={60} value={certificateName} onChange={(event) => setCertificateName(event.target.value)} />
@@ -303,7 +305,7 @@ export default function QuizPage({ language }) {
               <p>{words.certificateTitle}</p>
               <h2>{certificateName || (isEnglish ? "Participant" : "شرکت‌کننده")}</h2>
               <p>{words.certificateHelp}</p>
-              <strong>{isEnglish ? "Participation certificate from Pars — not an official certification." : "گواهی مشارکت از وب‌سایت پارس — گواهی رسمی نیست."}</strong>
+              <strong>{isEnglish ? "Participation certificate from Iran Negasht — not an official certification." : "گواهی مشارکت از وب‌سایت ایران نگاشت — گواهی رسمی نیست."}</strong>
             </div>
           </>}
         </section>

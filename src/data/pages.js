@@ -19,13 +19,13 @@ export const pages = [
   { id: "poet-quiz", route: "poet-quiz.html", group: "learn", fa: "تو کدام شاعر هستی؟", en: "Which Persian Poet Are You?", descFa: "آزمونی سرگرم‌کننده برای پیدا کردن هم‌نشین شاعرانه.", descEn: "A lighthearted quiz to find your poetic match." },
   { id: "news", route: "news.html", group: "learn", fa: "تازه‌ها", en: "News & Stories", descFa: "یادداشت‌های مستند درباره فرهنگ و میراث ایران، همراه با منابع.", descEn: "Sourced features on Iranian culture and heritage." },
   { id: "today", route: "today.html", group: "learn", fa: "امروز در تاریخ", en: "Today in History", descFa: "تاریخ شمسی و میلادی با مدخل‌های دارای منبع و واقعیت‌های ارجاع‌دار.", descEn: "Persian and Gregorian dates with sourced entries and reference facts." },
-  { id: "about", route: "about.html", group: "more", fa: "درباره ما", en: "About Us", descFa: "هدف و مسیر پروژه دانشجویی پارس.", descEn: "The goals and direction of the Pars student project." },
-  { id: "contact", route: "contact.html", group: "more", fa: "تماس با ما", en: "Contact", descFa: "اطلاعات مربوط به راه‌های ارتباط با گروه پارس.", descEn: "Information about contacting the Pars team." },
+  { id: "about", route: "about.html", group: "more", fa: "درباره ما", en: "About Us", descFa: "هدف و مسیر پروژه دانشجویی ایران نگاشت.", descEn: "The goals and direction of the Iran Negasht student project." },
+  { id: "contact", route: "contact.html", group: "more", fa: "تماس با ما", en: "Contact", descFa: "اطلاعات مربوط به راه‌های ارتباط با گروه ایران نگاشت.", descEn: "Information about contacting the Iran Negasht team." },
   { id: "faq", route: "faq.html", group: "more", fa: "پرسش‌های متداول", en: "FAQ", descFa: "پاسخ به پرسش‌های رایج درباره محتوای سایت.", descEn: "Answers to common questions about this site." },
-  { id: "guide", route: "guide.html", group: "more", fa: "راهنمای سایت", en: "Site Guide", descFa: "راهنمای نقشه، ابزارها و شیوه استفاده از پارس.", descEn: "A guide to Pars pages and interactive tools." },
+  { id: "guide", route: "guide.html", group: "more", fa: "راهنمای سایت", en: "Site Guide", descFa: "راهنمای نقشه، ابزارها و شیوه استفاده از ایران نگاشت.", descEn: "A guide to Iran Negasht pages and interactive tools." },
   { id: "sitemap", route: "sitemap.html", group: "more", fa: "نقشه سایت", en: "Sitemap", descFa: "فهرست صفحه‌ها و مسیرهای وب‌سایت.", descEn: "A directory of the site's pages." },
   { id: "credits", route: "credits.html", group: "more", fa: "منابع و سپاسگزاری", en: "Credits & References", descFa: "منابع متنی، عکس‌ها و ارجاع‌های پروژه.", descEn: "Sources, photographs, and references used by the project." },
-  { id: "privacy", route: "privacy.html", group: "more", fa: "حریم خصوصی", en: "Privacy", descFa: "آنچه پارس در مرورگر ذخیره می‌کند و شیوهٔ استفاده از داده‌ها.", descEn: "What Pars stores in your browser and how the site handles data." }
+  { id: "privacy", route: "privacy.html", group: "more", fa: "حریم خصوصی", en: "Privacy", descFa: "آنچه ایران نگاشت در مرورگر ذخیره می‌کند و شیوهٔ استفاده از داده‌ها.", descEn: "What Iran Negasht stores in your browser and how the site handles data." }
 ];
 
 export const notFoundPage = {

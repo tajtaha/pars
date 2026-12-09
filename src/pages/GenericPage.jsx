@@ -29,7 +29,7 @@ const sourceLinks = {
 const faqEntries = [
   {
     question: ["آیا متن‌های تاریخی سایت بر پایهٔ منبع نوشته شده‌اند؟", "Are the historical texts based on sources?"],
-    answer: ["هر بخش به منبع یا منابع خود پیوند می‌دهد؛ با این حال پارس یک پروژهٔ دانش‌آموزی است و برای پژوهش جدی باید به منابع اصلی مراجعه کنید.", "Each section links to its source or sources. Pars is nevertheless a school project; for serious research, consult the primary references."]
+    answer: ["هر بخش به منبع یا منابع خود پیوند می‌دهد؛ با این حال ایران نگاشت یک پروژهٔ دانش‌آموزی است و برای پژوهش جدی باید به منابع اصلی مراجعه کنید.", "Each section links to its source or sources. Iran Negasht is nevertheless a school project; for serious research, consult the primary references."]
   },
   {
     question: ["آیا نقشه بدون اینترنت کار می‌کند؟", "Does the map work offline?"],
@@ -61,7 +61,7 @@ const faqEntries = [
   },
   {
     question: ["آیا فرم تماس پیام را به سرور می‌فرستد؟", "Does the contact form send data to a server?"],
-    answer: ["خیر. فرم فقط برنامهٔ ایمیل دستگاه را با پیام آماده باز می‌کند و چیزی به سرور پارس ارسال نمی‌کند.", "No. The form only opens your device's email app with a prepared message; it does not send anything to a Pars server."]
+    answer: ["خیر. فرم فقط برنامهٔ ایمیل دستگاه را با پیام آماده باز می‌کند و چیزی به سرور ایران نگاشت ارسال نمی‌کند.", "No. The form only opens your device's email app with a prepared message; it does not send anything to an Iran Negasht server."]
   }
 ];
 
@@ -190,18 +190,18 @@ function AboutContent({ language }) {
   const blocks = isEnglish
     ? [
       ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages, interactive learning tools, and source-linked features."],
-      ["Audience", "Students, educators, families, and curious readers. Pars is a school web-design project, not an official heritage authority."],
+      ["Audience", "Students, educators, families, and curious readers. Iran Negasht is a school web-design project, not an official heritage authority."],
       ["Creation date", "4 December 2026. The first project commit was recorded on that date."],
       ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was reviewed and expanded through 8 December 2026."],
-      ["How it was built", "Pars uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, Three.js renders the Haft-Sin scene, and the complete Divan of Hafez is bundled locally."],
+      ["How it was built", "Iran Negasht uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, Three.js renders the Haft-Sin scene, and the complete Divan of Hafez is bundled locally."],
       ["Data and sources", "Hafez's text comes from Ganjoor, place records from Wikidata and OpenStreetMap, and photographs from Wikimedia Commons. Text references include Encyclopaedia Iranica and UNESCO."]
     ]
     : [
       ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر، ابزارهای تعاملی یادگیری و نوشته‌های دارای منبع."],
-      ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. پارس یک پروژهٔ دانش‌آموزی طراحی وب است، نه مرجع رسمی میراث."],
+      ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. ایران نگاشت یک پروژهٔ دانش‌آموزی طراحی وب است، نه مرجع رسمی میراث."],
       ["تاریخ ایجاد", "۴ دسامبر ۲۰۲۶. نخستین commit پروژه در همین تاریخ ثبت شد."],
       ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت تا ۸ دسامبر ۲۰۲۶ بازبینی و گسترش یافت."],
-      ["شیوهٔ ساخت", "پارس با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 و صحنهٔ هفت‌سین از Three.js استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
+      ["شیوهٔ ساخت", "ایران نگاشت با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 و صحنهٔ هفت‌سین از Three.js استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
       ["داده‌ها و منابع", "متن حافظ از گنجور، داده‌های مکانی از ویکی‌داده و OpenStreetMap، و عکس‌ها از ویکی‌مدیا کامانز گرفته شده‌اند. منابع متنی شامل دانشنامهٔ ایرانیکا و یونسکو است."]
     ];
   const team = isEnglish
@@ -227,7 +227,7 @@ function AboutContent({ language }) {
         <ul className="about-team-list">
           <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
           <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha on GitHub (@tajtaha)" : "طاها در GitHub (@tajtaha)"}</a></li>
-          <li><a href="https://pars-nu.vercel.app" target="_blank" rel="noreferrer">{isEnglish ? "Live site: pars-nu.vercel.app" : "سایت منتشرشده: pars-nu.vercel.app"}</a></li>
+          <li><a href="https://irannegasht.vercel.app" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.vercel.app" : "سایت منتشرشده: irannegasht.vercel.app"}</a></li>
           <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
         </ul>
       </section>
@@ -250,7 +250,7 @@ function ContactContent({ language }) {
       <section className="page-card">
         <h2>{isEnglish ? "Prepare an email" : "آماده‌سازی ایمیل"}</h2>
         <p>{isEnglish ? "This form opens your email application with a prepared message; it does not submit data to a server. You can also write directly to the address above." : "این فرم برنامهٔ ایمیل شما را با پیامی آماده باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. می‌توانید مستقیم هم به نشانی بالا بنویسید."}</p>
-        <form className="contact-form" action="mailto:tajprogram710@gmail.com?subject=Pars%20website%20message" method="post" encType="text/plain">
+        <form className="contact-form" action="mailto:tajprogram710@gmail.com?subject=Iran%20Negasht%20website%20message" method="post" encType="text/plain">
           <label htmlFor="contact-name">{isEnglish ? "Your name" : "نام شما"}<input id="contact-name" name="Name" autoComplete="name" required maxLength="100" /></label>
           <label htmlFor="contact-email">{isEnglish ? "Your email" : "ایمیل شما"}<input id="contact-email" name="Email" type="email" autoComplete="email" required maxLength="254" /></label>
           <label htmlFor="contact-message">{isEnglish ? "Message" : "پیام"}<textarea id="contact-message" name="Message" rows="5" required maxLength="3000" /></label>
@@ -321,7 +321,7 @@ export default function GenericPage({ page, language, pageId }) {
     content = (
       <>
         <section className="page-card guide-links">
-          <h2>{isEnglish ? "Explore Pars" : "در پارس کاوش کن"}</h2>
+          <h2>{isEnglish ? "Explore Iran Negasht" : "در ایران نگاشت کاوش کن"}</h2>
           <ul>{guideLinks.map((id) => {
             const item = pages.find((candidate) => candidate.id === id);
             return <li key={id}><a href={pageHref(item, pageId)}>{pageTitle(item, language)}</a></li>;
@@ -341,7 +341,7 @@ export default function GenericPage({ page, language, pageId }) {
     content = (
       <section className="page-card privacy-copy">
         <h2>{isEnglish ? "Stored on this device" : "ذخیره‌شده روی همین دستگاه"}</h2>
-        <p>{isEnglish ? "Pars stores the selected language and theme, quiz progress, text-size preference, and optional page-feedback rating/comment in this browser's local storage. This information is not sent to a Pars server and can be removed by clearing this site's browser data." : "پارس زبان و پوستهٔ انتخاب‌شده، پیشرفت آزمون، اندازهٔ متن و امتیاز یا دیدگاه اختیاری هر صفحه را در فضای ذخیره‌سازی محلی همین مرورگر نگه می‌دارد. این اطلاعات به سرور پارس فرستاده نمی‌شوند و با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
+        <p>{isEnglish ? "Iran Negasht stores the selected language and theme, quiz progress, text-size preference, and optional page-feedback rating/comment in this browser's local storage. This information is not sent to an Iran Negasht server and can be removed by clearing this site's browser data." : "ایران نگاشت زبان و پوستهٔ انتخاب‌شده، پیشرفت آزمون، اندازهٔ متن و امتیاز یا دیدگاه اختیاری هر صفحه را در فضای ذخیره‌سازی محلی همین مرورگر نگه می‌دارد. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
         <p>{isEnglish ? "The site does not operate an account system, analytics, public comment feed, or visitor counter. The map requests tiles from OpenStreetMap providers, the name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies." : "این سایت حساب کاربری، ابزار آمارگیری، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. نقشه کاشی‌ها را از ارائه‌دهندگان OpenStreetMap می‌گیرد، ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند."}</p>
       </section>
     );
@@ -358,7 +358,7 @@ export default function GenericPage({ page, language, pageId }) {
       </section>
     );
   } else {
-    content = <p>{isEnglish ? "This page introduces the Pars project and links to the site's interactive features." : "این صفحه به معرفی پروژهٔ پارس و پیوند ابزارهای تعاملی آن می‌پردازد."}</p>;
+    content = <p>{isEnglish ? "This page introduces the Iran Negasht project and links to the site's interactive features." : "این صفحه به معرفی پروژهٔ ایران نگاشت و پیوند ابزارهای تعاملی آن می‌پردازد."}</p>;
   }
 
   return (

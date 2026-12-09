@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const canonicalBase = (process.env.PARS_SITE_URL || "https://pars-nu.vercel.app").replace(/\/+$/, "");
+const canonicalBase = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.vercel.app").replace(/\/+$/, "");
 const aliasRoutes = {
   "pages/pattern-studio.html": "pages/pattern.html",
   "pages/haft-sin.html": "pages/haftsin.html"
@@ -18,7 +18,7 @@ const pages = Object.fromEntries(
 
 function htmlMetadata() {
   return {
-    name: "pars-html-metadata",
+    name: "irannegasht-html-metadata",
     transformIndexHtml(html, context) {
       const sourcePath = relative(root, context.filename).replace(/\\/g, "/");
       const route = sourcePath === "index.html" ? "/" : `/${sourcePath}`;
@@ -26,13 +26,13 @@ function htmlMetadata() {
       const canonical = `${canonicalBase}${canonicalRoute}`;
       const isNotFound = sourcePath === "404.html";
       const assetPrefix = sourcePath.includes("/") ? "../" : "./";
-      const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "Pars";
+      const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "Iran Negasht";
       const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || "";
       const structuredData = {
         "@context": "https://schema.org",
         "@type": "WebSite",
-        name: "Pars",
-        alternateName: "پارس",
+        name: "Iran Negasht",
+        alternateName: "ایران نگاشت",
         url: canonicalBase,
         inLanguage: ["fa", "en"],
         description: description,
@@ -44,7 +44,7 @@ function htmlMetadata() {
         },
         publisher: {
           "@type": "Organization",
-          name: "Pars",
+          name: "Iran Negasht",
           email: "tajprogram710@gmail.com"
         }
       };
@@ -54,10 +54,10 @@ function htmlMetadata() {
         `<meta name="author" content="Taha (tajtaha)">`,
         `<meta name="designer" content="Taha (tajtaha)">`,
         `<meta name="contact" content="tajprogram710@gmail.com">`,
-        `<link rel="alternate" type="application/rss+xml" title="Pars — News &amp; Stories" href="${assetPrefix}feed.xml">`,
+        `<link rel="alternate" type="application/rss+xml" title="Iran Negasht — News &amp; Stories" href="${assetPrefix}feed.xml">`,
         `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`,
         `<meta property="og:type" content="website">`,
-        `<meta property="og:site_name" content="Pars">`,
+        `<meta property="og:site_name" content="Iran Negasht">`,
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:description" content="${description}">`,
         `<meta property="og:url" content="${canonical}">`,
@@ -78,7 +78,7 @@ function htmlMetadata() {
 export default defineConfig({
   base: "./",
   define: {
-    __PARS_SITE_URL__: JSON.stringify(canonicalBase)
+    __IRAN_NEGASHT_SITE_URL__: JSON.stringify(canonicalBase)
   },
   plugins: [react(), htmlMetadata()],
   build: {

@@ -40,7 +40,7 @@ function saveResultImage(profile, displayName, language) {
   context.direction = language === "fa" ? "rtl" : "ltr";
   context.fillStyle = "#efc477";
   context.font = "600 34px Vazirmatn, sans-serif";
-  context.fillText(language === "fa" ? "پارس · آزمون سرگرمی" : "PARS · FOR FUN", 600, 150);
+  context.fillText(language === "fa" ? "ایران نگاشت · آزمون سرگرمی" : "IRAN NEGASHT · FOR FUN", 600, 150);
   context.fillStyle = "#fffefa";
   context.font = "700 72px Vazirmatn, sans-serif";
   context.fillText(profile.name[language], 600, 310);
@@ -51,7 +51,7 @@ function saveResultImage(profile, displayName, language) {
   context.font = "400 26px Vazirmatn, sans-serif";
   context.fillText(language === "fa" ? "نتیجه‌ای برای سرگرمی، نه آزمون روان‌شناختی" : "A playful match, not a psychological test", 600, 540);
   const link = document.createElement("a");
-  link.download = "pars-poet-match.png";
+  link.download = "irannegasht-poet-match.png";
   link.href = canvas.toDataURL("image/png");
   link.click();
 }

@@ -16,7 +16,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const searchRef = useRef(null);
   const isEnglish = language === "en";
   const groups = groupNames[language];
-  const searchText = isEnglish ? "Search Pars" : "در پارس جست‌وجو کن...";
+  const searchText = isEnglish ? "Search Iran Negasht" : "در ایران نگاشت جست‌وجو کن...";
   const resultsLabel = isEnglish ? "Search results" : "نتایج جست‌وجو";
   const emptyLabel = isEnglish ? "No matching pages found." : "نتیجه‌ای پیدا نشد.";
   const textSizeLabel = isEnglish ? "Text size" : "اندازهٔ متن";
@@ -134,7 +134,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
       <div className="header-top">
         <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
           <span className="brand-copy">
-            <span className="brand-name">{isEnglish ? "Pars" : "پارس"}</span>
+            <span className="brand-name">{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>
           </span>
           <span className="brand-mark" aria-hidden="true">✺</span>

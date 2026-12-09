@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pars-nu.vercel.app/sitemap.xml
+Sitemap: https://irannegasht.vercel.app/sitemap.xml

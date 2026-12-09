@@ -262,7 +262,7 @@ export default function HafezPage({ language }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `pars-hafez-${entry.urlSlug}.png`;
+      link.download = `irannegasht-hafez-${entry.urlSlug}.png`;
       document.body.appendChild(link);
       link.click();
       link.remove();

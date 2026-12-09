@@ -1,6 +1,6 @@
-﻿# Pars
+﻿# Iran Negasht
 
-Pars (پارس) is a bilingual (Persian RTL / English LTR) school project exploring
+Iran Negasht (ایران نگاشت) is a bilingual (Persian RTL / English LTR) school project exploring
 Iranian culture and history through accessible stories, interactive tools, and
 source-linked features. The interface is built with React, Vite, semantic HTML,
 CSS, and JavaScript.
@@ -10,10 +10,10 @@ CSS, and JavaScript.
 - **Email:** tajprogram710@gmail.com
 - **Phone:** +98 938 759 7786
 - **Source code:** https://github.com/tajtaha/pars
-- **Live site:** https://pars-nu.vercel.app
+- **Interim site URL:** https://irannegasht.vercel.app (confirm the Vercel alias before publishing)
 - **First commit:** 4 December 2026
 
-Pars has no backend: search, quizzes, local progress, the name tool, the pattern
+Iran Negasht has no backend: search, quizzes, local progress, the name tool, the pattern
 studio, and the Haft-Sin scene all run in the browser. The contact form opens the
 visitor's email application; it does not submit data to a server.
 
@@ -52,15 +52,18 @@ sourced from Wikidata and OpenStreetMap. To refresh that dataset, run
 updates `public/robots.txt`. Both run automatically before the production build:
 
 ```powershell
-$env:PARS_SITE_URL = "https://your-domain.example/"
+$env:IRAN_NEGASHT_SITE_URL = "https://your-domain.example/"
 npm run build
 ```
 
-Set `PARS_SITE_URL` when the final custom domain is confirmed; it is used for
+Set `IRAN_NEGASHT_SITE_URL` when the final custom domain is confirmed; it is used for
 canonical URLs, Open Graph metadata, the RSS feed, the sitemap, and `robots.txt`.
-Without it, generated links use `https://pars-nu.vercel.app`. Publish the
+Without it, generated links use `https://irannegasht.vercel.app`. The previous
+`PARS_SITE_URL` variable is still read as a fallback. That default is an interim
+address: confirm the Vercel alias, or set `IRAN_NEGASHT_SITE_URL` to a URL you
+control, before publishing. Publish the
 contents of `dist/` at the configured URL. If deploying below a path prefix,
-include that prefix in `PARS_SITE_URL` and verify the host's fallback to
+include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
 `404.html`.
 
 ## Features and competition areas
@@ -105,7 +108,7 @@ include that prefix in `PARS_SITE_URL` and verify the host's fallback to
 
 ## Content notes
 
-- Pars is a student project, not an official heritage authority. Each section
+- Iran Negasht is a student project, not an official heritage authority. Each section
   links to its source so readers can check a detail independently.
 - Quiz questions draw on the site's sourced pages; the participation
   certificate is not an official certification.
@@ -138,9 +141,9 @@ well below 5 GB.
 
 ---
 
-# پارس
+# ایران نگاشت
 
-پارس پروژه‌ای دانش‌آموزی و دوزبانه (فارسی راست‌به‌چپ / انگلیسی چپ‌به‌راست) برای
+ایران نگاشت پروژه‌ای دانش‌آموزی و دوزبانه (فارسی راست‌به‌چپ / انگلیسی چپ‌به‌راست) برای
 کاوش فرهنگ و تاریخ ایران با روایت‌های دسترس‌پذیر، ابزارهای تعاملی و نوشته‌های
 دارای ارجاع است. رابط با React، Vite، HTML معنایی، CSS و JavaScript ساخته شده است.
 
@@ -149,10 +152,10 @@ well below 5 GB.
 - **ایمیل:** tajprogram710@gmail.com
 - **تلفن:** ‎+98 938 759 7786
 - **کد منبع:** https://github.com/tajtaha/pars
-- **سایت منتشرشده:** https://pars-nu.vercel.app
+- **نشانی موقت سایت:** https://irannegasht.vercel.app (پیش از انتشار، نامک Vercel را بررسی و متصل کنید)
 - **نخستین commit:** ۴ دسامبر ۲۰۲۶
 
-پارس سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، ابزار نام، استودیو نقش و صحنهٔ
+ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، ابزار نام، استودیو نقش و صحنهٔ
 هفت‌سین 모두 در مرورگر اجرا می‌شوند. فرم تماس برنامهٔ ایمیل بازدیدکننده را باز
 می‌کند و چیزی به سرور نمی‌فرستد.
 
@@ -191,14 +194,16 @@ npm run dev
 ساخت نسخهٔ نهایی اجرا می‌شوند:
 
 ```powershell
-$env:PARS_SITE_URL = "https://your-domain.example/"
+$env:IRAN_NEGASHT_SITE_URL = "https://your-domain.example/"
 npm run build
 ```
 
-پس از تأیید دامنهٔ نهایی، `PARS_SITE_URL` را تنظیم کنید؛ همین مقدار در canonical،
+پس از تأیید دامنهٔ نهایی، `IRAN_NEGASHT_SITE_URL` را تنظیم کنید؛ همین مقدار در canonical،
 فرادادهٔ شبکه‌های اجتماعی، خوراک RSS، نقشهٔ سایت و `robots.txt` به کار می‌رود. اگر
-متغیر تنظیم نشود، پیوندها از `https://pars-nu.vercel.app` ساخته می‌شوند. محتوای
-`dist/` را در نشانی تنظیم‌شده منتشر و مسیر صفحهٔ `404.html` را در میزبان بررسی کنید.
+متغیر تنظیم نشود، پیوندها از `https://irannegasht.vercel.app` ساخته می‌شوند؛ این نشانی
+موقت است و باید پیش از انتشار، نامک Vercel را بررسی کنید یا
+`IRAN_NEGASHT_SITE_URL` را به نشانی نهایی تنظیم کنید. محتوای `dist/` را در نشانی
+تنظیم‌شده منتشر و مسیر صفحهٔ `404.html` را در میزبان بررسی کنید.
 
 ## قابلیت‌ها و حوزه‌های مسابقه
 
@@ -233,7 +238,7 @@ npm run build
 
 ## یادداشت‌های محتوا
 
-- پارس یک پروژهٔ دانش‌آموزی است، نه مرجع رسمی میراث. هر بخش پیوند منبع خود را
+- ایران نگاشت یک پروژهٔ دانش‌آموزی است، نه مرجع رسمی میراث. هر بخش پیوند منبع خود را
   دارد تا خواننده جزئیات را مستقل بررسی کند.
 - پرسش‌های آزمون بر پایهٔ صفحه‌های دارای منبع سایت‌اند و گواهی مشارکت رسمی نیست.
 - پنج نوشتهٔ تازه‌ها یادداشت‌های مستند و همیشگی‌اند، نه خبر زنده.

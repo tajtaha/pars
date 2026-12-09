@@ -4,6 +4,7 @@ import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
 import { notFoundPage, pages } from "./data/pages.js";
 import { getSeasonForDate, readSeasonOverride, saveSeasonOverride } from "../js/seasonal.js";
+import { readStorageWithLegacy } from "../js/storage.js";
 import { recipes } from "../js/data/recipes.js";
 import "../css/seasonal.css";
 
@@ -31,15 +32,11 @@ const aliasCanonicalPaths = {
   "/pages/pattern-studio.html": "/pages/pattern.html",
   "/pages/haft-sin.html": "/pages/haftsin.html"
 };
-const canonicalBase = typeof __PARS_SITE_URL__ === "string" ? __PARS_SITE_URL__ : "https://pars-nu.vercel.app";
+const canonicalBase = typeof __IRAN_NEGASHT_SITE_URL__ === "string" ? __IRAN_NEGASHT_SITE_URL__ : "https://irannegasht.vercel.app";
 
 function readPreference(key, fallback) {
-  try {
-    const value = window.localStorage.getItem(key);
-    return value || fallback;
-  } catch {
-    return fallback;
-  }
+  const value = readStorageWithLegacy(key, key.replace(/^irannegasht-/, "pars-"));
+  return value || fallback;
 }
 
 function writePreference(key, value) {
@@ -52,10 +49,10 @@ function writePreference(key, value) {
 
 export default function App({ pageId: initialPageId }) {
   const pageId = aliases[initialPageId] || initialPageId;
-  const [language, setLanguage] = useState(() => readPreference("pars-language", "fa"));
-  const [theme, setTheme] = useState(() => readPreference("pars-theme", "light"));
+  const [language, setLanguage] = useState(() => readPreference("irannegasht-language", "fa"));
+  const [theme, setTheme] = useState(() => readPreference("irannegasht-theme", "light"));
   const [fontSize, setFontSize] = useState(() => {
-    const stored = Number(readPreference("pars-font-size", "16"));
+    const stored = Number(readPreference("irannegasht-font-size", "16"));
     return Number.isInteger(stored) && stored >= 16 && stored <= 20 ? stored : 16;
   });
   const [seasonOverride, setSeasonOverride] = useState(readSeasonOverride);
@@ -75,9 +72,9 @@ export default function App({ pageId: initialPageId }) {
     document.body.classList.toggle("dark-mode", theme === "dark");
     document.body.dataset.season = activeSeason;
     document.documentElement.style.setProperty("--site-font-size", `${fontSize}px`);
-    writePreference("pars-language", language);
-    writePreference("pars-theme", theme);
-    writePreference("pars-font-size", String(fontSize));
+    writePreference("irannegasht-language", language);
+    writePreference("irannegasht-theme", theme);
+    writePreference("irannegasht-font-size", String(fontSize));
   }, [language, theme, isEnglish, fontSize, activeSeason]);
 
   useEffect(() => {
@@ -115,15 +112,15 @@ export default function App({ pageId: initialPageId }) {
     let title;
     let summary;
     if (pageId === "recipe" && recipe) {
-      title = `${recipe.name[language]} | Pars`;
+      title = `${recipe.name[language]} | Iran Negasht`;
       summary = recipe.historyNote[language];
     } else if (pageId === "home") {
-      title = isEnglish ? "Pars | Iran, a land of a thousand stories" : "پارس | ایران، سرزمین هزار و یک روایت";
+      title = isEnglish ? "Iran Negasht | Iran, a land of a thousand stories" : "ایران نگاشت | ایران، سرزمین هزار و یک روایت";
       summary = isEnglish
-        ? "Stories of Iran, a bridge to the world; explore Iranian culture and history with Pars."
+        ? "Stories of Iran, a bridge to the world; explore Iranian culture and history with Iran Negasht."
         : "روایتی از ایران، پلی به جهان؛ سفری در فرهنگ و تاریخ ایران.";
     } else {
-      title = `${isEnglish ? pageData.en : pageData.fa} | Pars`;
+      title = `${isEnglish ? pageData.en : pageData.fa} | Iran Negasht`;
       summary = isEnglish ? pageData.descEn : pageData.descFa;
     }
     document.title = title;
