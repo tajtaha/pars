@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { newsPosts } from "../js/data/news.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const configuredSiteUrl = process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.vercel.app/";
+const configuredSiteUrl = process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.ir/";
 const siteUrl = new URL(configuredSiteUrl.endsWith("/") ? configuredSiteUrl : `${configuredSiteUrl}/`);
 
 function escapeXml(value) {

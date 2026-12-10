@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { quizTopics } from "../../js/data/quiz.js";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 import { readStorageWithLegacy } from "../../js/storage.js";
 import "../../css/quiz.css";
 
@@ -297,8 +298,8 @@ export default function QuizPage({ language }) {
             <label htmlFor="certificate-name">{words.name}</label>
             <input id="certificate-name" type="text" maxLength={60} value={certificateName} onChange={(event) => setCertificateName(event.target.value)} />
             <div className="quiz-result-actions">
-              <button className="quiz-primary" type="button" onClick={downloadCertificate}>{words.download}</button>
-              <button className="quiz-secondary" type="button" onClick={() => window.print()}>{words.print}</button>
+              <button className="quiz-primary" type="button" onClick={downloadCertificate}><Icon name="download" size={16} className="btn-icon" />{words.download}</button>
+              <button className="quiz-secondary" type="button" onClick={() => window.print()}><Icon name="print" size={16} className="btn-icon" />{words.print}</button>
             </div>
             <p className="quiz-status" role="status" aria-live="polite">{status}</p>
             <div className="print-certificate" dir={isEnglish ? "ltr" : "rtl"}>

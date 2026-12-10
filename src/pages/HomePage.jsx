@@ -5,8 +5,9 @@ import { LatestNews } from "./NewsPage.jsx";
 import TodayInHistory from "../components/TodayInHistory.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
+import Icon from "../components/Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
-import { eraDetails } from "../data/eras.js";
+import { eras as eraData, eraHref } from "../data/eras.js";
 
 const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
@@ -14,97 +15,13 @@ const localImages = import.meta.glob("../../img/*.webp", {
   query: "?url"
 });
 
-const eraData = [
-  {
-    fa: "هخامنشیان", en: "Achaemenid Empire", dateFa: "دوره هخامنشی", dateEn: "Achaemenid era",
-    textFa: "تخت‌جمشید و پاسارگاد از محوطه‌های برجسته این دوره‌اند. نقش‌برجسته‌ها و معماری این مکان‌ها ردپایی دیدنی از تاریخ ایران به‌جا گذاشته‌اند.",
-    textEn: "Persepolis and Pasargadae are among the era's notable sites. Their architecture and reliefs offer a tangible link to Iran's past.",
-    highlightFa: "تخت‌جمشید و پاسارگاد", highlightEn: "Persepolis & Pasargadae",
-    captionFa: "کاخ تَچَرَه، تخت‌جمشید", captionEn: "Tachara Palace, Persepolis",
-    image: "persepolis.webp", altFa: "کاخ تَچَرَه در تخت‌جمشید", altEn: "Tachara Palace at Persepolis",
-    credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",
-    color: "#0e4544", accent: "#e5bd70"
-  },
-  {
-    fa: "اشکانیان", en: "Parthian Empire", dateFa: "دوره اشکانی", dateEn: "Parthian era",
-    textFa: "دوره اشکانی بخشی مهم از تاریخ ایران باستان است. پیکره‌ای که با عنوان «مرد پارتی» شناخته می‌شود، در موزه ملی ایران نگهداری می‌شود.",
-    textEn: "The Parthian period is an important chapter of ancient Iranian history. The statue known as the Parthian Man is held by the National Museum of Iran.",
-    highlightFa: "پیکره مرد پارتی", highlightEn: "Parthian Man statue",
-    captionFa: "پیکره مرد پارتی، موزه ملی ایران", captionEn: "Parthian Man statue, National Museum of Iran",
-    image: "parthian-statue.webp", altFa: "پیکره مرد پارتی", altEn: "Statue of a Parthian man",
-    credit: "Arashk rp2 · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Parthian_Man_Statue.jpg",
-    color: "#593b32", accent: "#e6b96b"
-  },
-  {
-    fa: "ساسانیان", en: "Sasanian Empire", dateFa: "دوره ساسانی", dateEn: "Sasanian era",
-    textFa: "طاق کسری، ایوانی بزرگ در تیسفون، از بناهای شناخته‌شده دوره ساسانی است. این اثر تاریخی در عراق امروزی قرار دارد.",
-    textEn: "Taq Kasra, a monumental iwan at Ctesiphon, is a well-known Sasanian structure. The historic site is in present-day Iraq.",
-    highlightFa: "طاق کسری در تیسفون", highlightEn: "Taq Kasra at Ctesiphon",
-    captionFa: "طاق کسری، تیسفون", captionEn: "Taq Kasra, Ctesiphon",
-    image: "taq-kasra.webp", altFa: "طاق کسری در تیسفون", altEn: "Taq Kasra at Ctesiphon",
-    credit: "Safa Daneshvar · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:001125-TaqKasra-Iraq-IMG_7914-2.jpg",
-    color: "#543b52", accent: "#e6b8c2"
-  },
-  {
-    fa: "عصر طلایی اسلام", en: "Islamic Golden Age", dateFa: "سده‌های میانه", dateEn: "Medieval centuries",
-    textFa: "مسجد جامع اصفهان لایه‌های گوناگون معماری ایرانی و اسلامی را در خود جای داده است. ایوان شرقی این بنا در تصویر دیده می‌شود.",
-    textEn: "The Jameh Mosque of Isfahan reflects multiple layers of Iranian and Islamic architecture. The image shows its eastern iwan.",
-    highlightFa: "مسجد جامع اصفهان", highlightEn: "Jameh Mosque of Isfahan",
-    captionFa: "ایوان شرقی مسجد جامع اصفهان", captionEn: "Eastern iwan, Jameh Mosque of Isfahan",
-    image: "jameh-mosque.webp", altFa: "ایوان شرقی مسجد جامع اصفهان", altEn: "Eastern iwan of Isfahan's Jameh Mosque",
-    credit: "Amir Pashaei · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Vault_of_the_Jameh_Mosque_of_Isfahan.jpg",
-    color: "#28554c", accent: "#d5c77d"
-  },
-  {
-    fa: "صفویان", en: "Safavid Era", dateFa: "دوره صفوی", dateEn: "Safavid era",
-    textFa: "میدان نقش جهان در مرکز تاریخی اصفهان قرار دارد. بناهای پیرامون میدان، معماری شهری دوره صفوی را به نمایش می‌گذارند.",
-    textEn: "Naqsh-e Jahan Square lies in the historic center of Isfahan. Its surrounding buildings showcase Safavid-era urban architecture.",
-    highlightFa: "میدان نقش جهان", highlightEn: "Naqsh-e Jahan Square",
-    captionFa: "میدان نقش جهان، اصفهان", captionEn: "Naqsh-e Jahan Square, Isfahan",
-    image: "naqsh-e-jahan.webp", altFa: "نمای میدان نقش جهان اصفهان", altEn: "View across Naqsh-e Jahan Square in Isfahan",
-    credit: "Ahmad Jamali Moghaddam · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Naqsh-i_Jahan_Square,_Jan._2018.jpg",
-    color: "#174f66", accent: "#edc66d"
-  },
-  {
-    fa: "قاجار", en: "Qajar Era", dateFa: "دوره قاجار", dateEn: "Qajar era",
-    textFa: "کاخ گلستان در تهران، مجموعه‌ای تاریخی پیوندخورده با دوره قاجار است. تالار آینه و کاشی‌کاری‌ها از جلوه‌های شناخته‌شده این مجموعه‌اند.",
-    textEn: "Golestan Palace in Tehran is a historic complex associated with the Qajar era. Its Mirror Hall and tilework are among the complex's best-known features.",
-    highlightFa: "کاخ گلستان تهران", highlightEn: "Golestan Palace, Tehran",
-    captionFa: "تالار آینه، کاخ گلستان", captionEn: "Mirror Hall, Golestan Palace",
-    image: "golestan-palace.webp", altFa: "تالار آینه در کاخ گلستان", altEn: "Mirror Hall inside Golestan Palace",
-    credit: "Diego Delso · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_24-26_HDR.jpg",
-    color: "#68434b", accent: "#e3b18d"
-  },
-  {
-    fa: "ایران معاصر", en: "Modern Iran", dateFa: "دوره معاصر", dateEn: "Modern era",
-    textFa: "برج آزادی از نمادهای شناخته‌شده شهر تهران است. معماری آن ترکیبی از فرم‌های مدرن و ارجاع‌هایی به معماری ایرانی دارد.",
-    textEn: "Azadi Tower is a well-known landmark in Tehran. Its design combines modern forms with references to Iranian architecture.",
-    highlightFa: "برج آزادی تهران", highlightEn: "Azadi Tower, Tehran",
-    captionFa: "برج آزادی در تهران", captionEn: "Azadi Tower in Tehran",
-    image: "azadi-tower.webp", altFa: "برج آزادی در تهران", altEn: "Azadi Tower in Tehran",
-    credit: "Bahador Hayzadeh · CC BY-SA 4.0", source: "https://commons.wikimedia.org/wiki/File:Azadi_Tower_in_the_spring.jpg",
-    color: "#174b4d", accent: "#e5bd70"
-  }
-];
-
-export const eraPhotoCredits = eraData;
-
 export default function HomePage({ language, season = "spring" }) {
   const [activeEra, setActiveEra] = useState(0);
   const [heroIndex, setHeroIndex] = useState(0);
-  const [exploreEra, setExploreEra] = useState(0);
   const isEnglish = language === "en";
   const era = eraData[activeEra];
   const hero = eraData[heroIndex];
-  const explored = eraData[exploreEra];
-  const exploredDetails = eraDetails[explored.en] || eraDetails[eraData[0].en];
 
-  function openEraDetails(index) {
-    setExploreEra(index);
-    window.requestAnimationFrame(() => {
-      document.getElementById("explore-era")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  }
   const eraProgressText = isEnglish
     ? `${activeEra + 1} of ${eraData.length} eras`
     : `${new Intl.NumberFormat("fa-IR").format(activeEra + 1)} از ${new Intl.NumberFormat("fa-IR").format(eraData.length)} دوره`;
@@ -139,6 +56,7 @@ export default function HomePage({ language, season = "spring" }) {
     ? "The past lives beyond books: in a tile's pattern, a familiar melody, and traditions carried across generations."
     : "اینجا گذشته فقط در کتاب‌ها نیست؛ در نقش یک کاشی، در نغمه‌ای آشنا و در رسم‌هایی که نسل به نسل مانده‌اند، جاری است.";
   const featureIds = ["map", "hafez", "name", "alphabet", "pattern", "haftsin", "quiz"];
+  const featureIcons = ["map", "book", "pen", "letters", "pattern", "bowl", "quiz"];
   const featureCopy = isEnglish
     ? [
       ["Explore the heritage map", "Discover places across Iran"],
@@ -163,16 +81,16 @@ export default function HomePage({ language, season = "spring" }) {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-art" aria-hidden="true">
-          <img key={hero.image} src={asset(hero.image)} alt="" loading="eager" decoding="async" />
+          <img key={hero.image} style={hero.imagePosition ? { objectPosition: hero.imagePosition } : undefined} src={asset(hero.image)} alt="" loading="eager" decoding="async" />
         </div>
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✧</span>{isEnglish ? "A journey to our roots, a view to tomorrow" : "سفری به ریشه‌ها، نگاهی به فردا"}</p>
+          <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true"><Icon name="sparkle" size={14} /></span>{isEnglish ? "A journey to our roots, a view to tomorrow" : "سفری به ریشه‌ها، نگاهی به فردا"}</p>
           <h1 id="hero-title">{isEnglish ? <>Iran, a land of<br /><span>a thousand stories</span></> : <>ایران، سرزمین<br /><span>هزار و یک روایت</span></>}</h1>
           <p className="hero-copy">{isEnglish ? "From the grandeur of Persepolis to the voice of Hafez, from Isfahan's tiles to living traditions — discover Iran with Iran Negasht." : "از شکوه تخت جمشید تا طنین شعر حافظ، از رنگ کاشی‌های اصفهان تا گرمای آیین‌ها؛ با ایران نگاشت، ایران را دوباره کشف کن."}</p>
           <div className="hero-actions">
-            <a className="button button-gold" href="#journey">{isEnglish ? "Begin the journey" : "سفر را آغاز کن"} <span aria-hidden="true">{isEnglish ? "→" : "←"}</span></a>
-            <a className="button button-glass" href={pageHref(pages.find((page) => page.id === "culture"), "home")}><span aria-hidden="true">▷</span>{isEnglish ? "A window into Iranian culture" : "دریچه‌ای به فرهنگ ایران"}</a>
+            <a className="button button-gold" href="#journey">{isEnglish ? "Begin the journey" : "سفر را آغاز کن"} <Icon name={isEnglish ? "arrowRight" : "arrowLeft"} size={18} /></a>
+            <a className="button button-glass" href={pageHref(pages.find((page) => page.id === "culture"), "home")}><Icon name="play" size={16} />{isEnglish ? "A window into Iranian culture" : "دریچه‌ای به فرهنگ ایران"}</a>
           </div>
         </div>
         <a className="hero-scroll" href="#journey" aria-label={isEnglish ? "Scroll to the journey through history" : "پیمایش به بخش سفر در تاریخ"}><span /></a>
@@ -183,7 +101,7 @@ export default function HomePage({ language, season = "spring" }) {
             aria-label={isEnglish ? "Previous featured image" : "تصویر برگزیدهٔ قبلی"}
             onClick={() => setHeroIndex((current) => (current - 1 + eraData.length) % eraData.length)}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={isEnglish ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6"} /></svg>
+            <Icon name={isEnglish ? "chevronLeft" : "chevronRight"} size={20} />
           </button>
           <div className="hero-slide-dots">
             {eraData.map((slide, index) => (
@@ -203,7 +121,7 @@ export default function HomePage({ language, season = "spring" }) {
             aria-label={isEnglish ? "Next featured image" : "تصویر برگزیدهٔ بعدی"}
             onClick={() => setHeroIndex((current) => (current + 1) % eraData.length)}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={isEnglish ? "M9 18l6-6-6-6" : "M15 18l-6-6 6-6"} /></svg>
+            <Icon name={isEnglish ? "chevronRight" : "chevronLeft"} size={20} />
           </button>
         </div>
       </section>
@@ -221,7 +139,7 @@ export default function HomePage({ language, season = "spring" }) {
             const page = pages.find((item) => item.id === id);
             return (
               <a key={id} href={pageHref(page, "home")}>
-                <span className="feature-icon" aria-hidden="true">{["⌖", "❧", "ا", "ب", "◇", "✿", "✦"][index]}</span>
+                <span className="feature-icon" aria-hidden="true"><Icon name={featureIcons[index]} size={22} /></span>
                 <strong>{featureCopy[index][0]}</strong><span>{featureCopy[index][1]}</span>
               </a>
             );
@@ -230,7 +148,7 @@ export default function HomePage({ language, season = "spring" }) {
         <a className="home-about-teaser" href={pageHref(pages.find((page) => page.id === "about"), "home")}>
           <span className="section-kicker">{isEnglish ? "About Iran Negasht" : "دربارهٔ ایران نگاشت"}</span>
           <strong>{isEnglish ? "A student project for thoughtful, bilingual exploration." : "پروژه‌ای دانشجویی برای کاوشی سنجیده و دوزبانه."}</strong>
-          <span aria-hidden="true">↗</span>
+          <span className="teaser-arrow" aria-hidden="true"><Icon name="arrowUp" size={20} /></span>
         </a>
       </section>
       <section className="journey" id="journey" aria-labelledby="journey-title">
@@ -251,7 +169,7 @@ export default function HomePage({ language, season = "spring" }) {
               <h3>{isEnglish ? era.en : era.fa}</h3>
               <p>{isEnglish ? era.textEn : era.textFa}</p>
               <p className="era-highlight"><span>{isEnglish ? "A place to explore" : "ردپایی برای کشف"}</span><strong>{isEnglish ? era.highlightEn : era.highlightFa}</strong></p>
-              <button className="text-link era-explore-button" type="button" onClick={() => openEraDetails(activeEra)}>{isEnglish ? "Explore this era" : "بیشتر درباره این دوره"} <span aria-hidden="true">↓</span></button>
+              <a className="text-link era-explore-button" href={eraHref(era.id, "home")}>{isEnglish ? "More about this era" : "بیشتر درباره این دوره"} <Icon name={isEnglish ? "arrowRight" : "arrowLeft"} size={16} /></a>
             </div>
             <figure className="journey-visual">
               <img {...getImageDimensions(era.image)} src={asset(era.image)} alt={isEnglish ? era.altEn : era.altFa} loading="lazy" decoding="async" />
@@ -272,39 +190,25 @@ export default function HomePage({ language, season = "spring" }) {
           {eraData.map((item, index) => <article className={`era-step${activeEra === index ? " is-active" : ""}`} data-era={index} key={item.en} aria-hidden="true"><span>{String(index + 1).padStart(2, "0")}</span><h3>{isEnglish ? item.en : item.fa}</h3></article>)}
         </div>
       </section>
-      <section className="era-explore section-wrap" id="explore-era" aria-labelledby="explore-era-title">
-        <div className="era-explore-head">
+      <section className="era-links section-wrap" id="era-pages" aria-labelledby="era-links-title">
+        <div className="era-links-head">
           <div>
-            <p className="section-kicker">{isEnglish ? "Era notes" : "یادداشت دوره"}</p>
-            <h2 id="explore-era-title">{isEnglish ? explored.en : explored.fa}</h2>
-            <p className="era-explore-period">{isEnglish ? exploredDetails.period.en : exploredDetails.period.fa}</p>
+            <p className="section-kicker">{isEnglish ? "Full era pages" : "صفحه‌های کامل دوره‌ها"}</p>
+            <h2 id="era-links-title">{isEnglish ? "Step into each era" : "به هر دوره قدم بگذار"}</h2>
           </div>
-          <div className="era-explore-tabs" role="group" aria-label={isEnglish ? "Choose an era" : "یک دوره را انتخاب کن"}>
-            {eraData.map((item, index) => (
-              <button key={item.en} type="button" className={index === exploreEra ? "is-active" : ""} aria-pressed={index === exploreEra} onClick={() => setExploreEra(index)}>
-                {isEnglish ? item.en : item.fa}
-              </button>
-            ))}
-          </div>
+          <p>{isEnglish ? "Each page collects images, videos, key events, facts, and sources." : "هر صفحه تصویرها، ویدیوها، رویدادهای کلیدی، واقعیت‌ها و منابع را یک‌جا گرد آورده است."}</p>
         </div>
-        <p className="era-explore-summary">{isEnglish ? exploredDetails.summary.en : exploredDetails.summary.fa}</p>
-        <div className="era-explore-grid">
-          <section>
-            <h3>{isEnglish ? "Key developments" : "رویدادهای کلیدی"}</h3>
-            <ol>{(isEnglish ? exploredDetails.events.en : exploredDetails.events.fa).map((item) => <li key={item}>{item}</li>)}</ol>
-          </section>
-          <section>
-            <h3>{isEnglish ? "Places to explore" : "مکان‌هایی برای کاوش"}</h3>
-            <ul>{(isEnglish ? exploredDetails.sites.en : exploredDetails.sites.fa).map((item) => <li key={item}>{item}</li>)}</ul>
-            <a className="era-explore-map" href={pageHref(pages.find((page) => page.id === "map"), "home")}>{isEnglish ? "Open these places on the heritage map" : "این مکان‌ها را روی نقشهٔ میراث ببین"} ↗</a>
-          </section>
-          <section>
-            <h3>{isEnglish ? "Sources" : "منابع"}</h3>
-            <ul className="era-explore-sources">
-              {exploredDetails.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label.en : source.label.fa} ↗</a></li>)}
-            </ul>
-            <p className="era-explore-note">{isEnglish ? "Dates are approximate; open a source for details." : "تاریخ‌ها تقریبی‌اند؛ برای جزئیات، منبع را باز کن."}</p>
-          </section>
+        <div className="era-link-grid">
+          {eraData.map((item) => (
+            <a className="era-link-card" href={eraHref(item.id, "home")} key={item.id} style={{ "--era-color": item.color, "--era-accent": item.accent }}>
+              <img {...getImageDimensions(item.image)} src={asset(item.image)} alt={isEnglish ? item.altEn : item.altFa} loading="lazy" decoding="async" />
+              <span className="era-link-copy">
+                <span className="era-link-period">{isEnglish ? item.period.en : item.period.fa}</span>
+                <strong>{isEnglish ? item.en : item.fa}</strong>
+                <span className="era-link-more">{isEnglish ? "Open era page" : "گشودن صفحهٔ دوره"} <Icon name={isEnglish ? "arrowRight" : "arrowLeft"} size={15} /></span>
+              </span>
+            </a>
+          ))}
         </div>
       </section>
       <TodayInHistory language={language} compact />
@@ -326,7 +230,7 @@ export default function HomePage({ language, season = "spring" }) {
             <article className="fact-card" key={fact.source}>
               <span aria-hidden="true">0{index + 1}</span>
               <p>{isEnglish ? fact.en : fact.fa}</p>
-              <a href={fact.source} target="_blank" rel="noreferrer">{isEnglish ? "Open source" : "منبع"} ↗</a>
+              <a href={fact.source} target="_blank" rel="noreferrer">{isEnglish ? "Open source" : "منبع"} <Icon name="external" size={13} /></a>
             </article>
           ))}
         </div>
@@ -338,7 +242,7 @@ export default function HomePage({ language, season = "spring" }) {
           {["haftsin", "culture", "news"].map((id, index) => {
             const page = pages.find((item) => item.id === id);
             const labels = isEnglish ? ["Build a Haft-Sin table", "Culture & arts", "Iran Negasht updates"] : ["سفره هفت‌سین را بچین", "فرهنگ و هنر", "تازه‌های ایران نگاشت"];
-            return <a key={id} href={pageHref(page, "home")}>{labels[index]} <span aria-hidden="true">↗</span></a>;
+            return <a key={id} href={pageHref(page, "home")}>{labels[index]} <Icon name="external" size={14} /></a>;
           })}
         </div>
       </section>

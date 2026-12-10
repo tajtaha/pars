@@ -1,17 +1,33 @@
 import React, { useEffect, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import { eraHref } from "../data/eras.js";
+import Icon from "./Icon.jsx";
 
 const seasonLabels = {
   fa: { label: "فصل", auto: "خودکار", spring: "بهار", summer: "تابستان", autumn: "پاییز", winter: "زمستان", nowruz: "نوروز", yalda: "یلدا", error: "ذخیرهٔ انتخاب فصل ممکن نیست." },
   en: { label: "Season", auto: "Automatic", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter", nowruz: "Nowruz", yalda: "Yalda", error: "The season preference could not be saved." }
 };
 
+const footerGroups = {
+  en: [
+    { title: "Explore", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
+    { title: "Discover", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
+    { title: "Create & Learn", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
+    { title: "Site", ids: ["today", "news", "about", "contact", "credits", "sitemap"] }
+  ],
+  fa: [
+    { title: "کاوش", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
+    { title: "کشف", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
+    { title: "بساز و بیاموز", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
+    { title: "سایت", ids: ["today", "news", "about", "contact", "credits", "sitemap"] }
+  ]
+};
+
 export default function SiteFooter({ language, pageId, seasonOverride, onSeasonChange, seasonSaveError }) {
   const [showTop, setShowTop] = useState(false);
   const isEnglish = language === "en";
   const seasonText = seasonLabels[language];
-  const popular = pages.slice(0, 6);
-  const project = pages.slice(6);
+  const groups = footerGroups[language];
 
   useEffect(() => {
     let frame = 0;
@@ -36,25 +52,34 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
     <>
       <footer className="site-footer">
         <div className="footer-main">
-          <div>
-            <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>{isEnglish ? "Iran Negasht" : "ایران نگاشت"} <span aria-hidden="true">✺</span></a>
+          <div className="footer-brand-block">
+            <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
+              <Icon name="star" size={24} />{isEnglish ? "Iran Negasht" : "ایران نگاشت"}
+            </a>
             <p>{isEnglish ? "Stories of Iran, a bridge to the world." : "روایتی از ایران، پلی به جهان."}</p>
+            <div className="footer-meta-links">
+              <a href={eraHref("achaemenid", pageId)}>{isEnglish ? "Historical eras" : "دوره‌های تاریخی"}</a>
+              <a href={pageHref(pages.find((page) => page.id === "faq"), pageId)}>{isEnglish ? "FAQ" : "پرسش‌ها"}</a>
+              <a href={pageHref(pages.find((page) => page.id === "guide"), pageId)}>{isEnglish ? "Site guide" : "راهنما"}</a>
+              <a href={pageHref(pages.find((page) => page.id === "privacy"), pageId)}>{isEnglish ? "Privacy" : "حریم خصوصی"}</a>
+            </div>
           </div>
-          <div className="footer-column">
-            <strong>{isEnglish ? "Explore" : "کاوش"}</strong>
-            {popular.map((page) => <a key={page.id} href={pageHref(page, pageId)}>{pageTitle(page, language)}</a>)}
-          </div>
-          <div className="footer-column">
-            <strong>{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</strong>
-            {project.map((page) => <a key={page.id} href={pageHref(page, pageId)}>{pageTitle(page, language)}</a>)}
-          </div>
+          {groups.map((group) => (
+            <nav className="footer-column" key={group.title} aria-label={group.title}>
+              <strong>{group.title}</strong>
+              {group.ids.map((id) => {
+                const page = pages.find((item) => item.id === id);
+                return page ? <a key={id} href={pageHref(page, pageId)}>{pageTitle(page, language)}</a> : null;
+              })}
+            </nav>
+          ))}
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Iran Negasht</span>
-          <span>{isEnglish ? "Last updated: 8 December 2026" : "آخرین به‌روزرسانی: ۱۷ آذر ۱۴۰۵"}</span>
+          <span>{isEnglish ? "Last updated: 10 December 2026" : "آخرین به‌روزرسانی: ۱۹ آذر ۱۴۰۵"}</span>
           <span>{isEnglish ? "Student project · Manager & designer: Taha · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها · ناظر: عباس آشفته"}</span>
-          <a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a>
-          <a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code" : "کد منبع"}</a>
+          <a href="mailto:tajprogram710@gmail.com"><Icon name="mail" size={15} />tajprogram710@gmail.com</a>
+          <a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer"><Icon name="github" size={15} />{isEnglish ? "Source code" : "کد منبع"}</a>
           <label className="footer-season-control" htmlFor="season-override">
             {seasonText.label}
             <select id="season-override" value={seasonOverride} onChange={(event) => onSeasonChange(event.target.value)}>
@@ -71,7 +96,7 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
         title={isEnglish ? "Back to top" : "بازگشت به بالا"}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       >
-        <span className="back-to-top-icon" aria-hidden="true">↑</span>
+        <Icon name="arrowUp" size={20} />
       </button>
     </>
   );

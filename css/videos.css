@@ -1,9 +1,13 @@
-.video-gallery { margin: 34px 0; }
+.video-gallery { width: 100%; max-width: 100%; margin: 34px auto; }
+.video-gallery.section-wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+@media (max-width: 640px) {
+  .video-gallery.section-wrap { width: calc(100% - 36px); }
+}
 .video-gallery h2 { margin: 0 0 4px; font-size: 1.3rem; }
 .video-gallery-note { margin: 0 0 14px; color: var(--gold-ink); font-size: .8rem; }
-.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.video-card { margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
-.video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 0; background: #041414; object-fit: cover; }
+.video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; }
+.video-card { min-width: 0; max-width: 100%; margin: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
+.video-card video { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 0; background: #041414; object-fit: cover; }
 .video-card figcaption { display: grid; gap: 3px; padding: 10px 12px 12px; color: var(--ink-soft); font-size: .78rem; line-height: 1.75; }
 .video-card figcaption strong { color: var(--ink); font-size: .92rem; }
 .video-card figcaption a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }

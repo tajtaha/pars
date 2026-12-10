@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/news.css";
 
@@ -147,7 +148,7 @@ export default function NewsPage({ language, pageId }) {
       <section className="news-main">
         <div className="news-toolbar">
           <p className="news-notice" role="note">{text.notice}</p>
-          <a className="news-rss-link" href="../feed.xml" type="application/rss+xml">{text.rss} <span aria-hidden="true">↗</span></a>
+          <a className="news-rss-link" href="../feed.xml" type="application/rss+xml"><Icon name="rss" size={15} className="btn-icon" />{text.rss}</a>
         </div>
         <form className="news-filters" onSubmit={(event) => event.preventDefault()}>
           <label htmlFor="news-search">{text.search}</label>

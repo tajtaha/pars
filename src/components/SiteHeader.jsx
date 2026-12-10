@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import Icon from "./Icon.jsx";
 
 const groupNames = {
   fa: { culture: "فرهنگ و هنر", learn: "یاد بگیر و بیازما", more: "بیشتر" },
@@ -11,9 +12,9 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
   const navRef = useRef(null);
   const searchRef = useRef(null);
+  const headerRef = useRef(null);
   const isEnglish = language === "en";
   const groups = groupNames[language];
   const searchText = isEnglish ? "Search Iran Negasht" : "در ایران نگاشت جست‌وجو کن...";
@@ -30,13 +31,14 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const gregorianDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-gregory" : "fa-IR-u-ca-gregory", {
     year: "numeric", month: "short", day: "numeric"
   }).format(now);
-  const headerRef = useRef(null);
 
   useEffect(() => {
     const header = headerRef.current;
     if (!header) return undefined;
     function measure() {
-      document.documentElement.style.setProperty("--header-sticky", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+      const height = `${Math.ceil(header.getBoundingClientRect().height)}px`;
+      document.documentElement.style.setProperty("--header-sticky", height);
+      document.documentElement.style.setProperty("--header-offset", height);
     }
     measure();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
@@ -47,56 +49,6 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
       window.removeEventListener("resize", measure);
     };
   }, []);
-
-  useEffect(() => {
-    function syncOffset() {
-      const height = Math.ceil(headerRef.current?.getBoundingClientRect().height || 0);
-      document.documentElement.style.setProperty("--header-offset", `${headerHidden ? 0 : height}px`);
-    }
-    syncOffset();
-    window.addEventListener("resize", syncOffset, { passive: true });
-    return () => window.removeEventListener("resize", syncOffset);
-  }, [headerHidden]);
-
-  useEffect(() => {
-    const keepVisible = menuOpen || searchOpen || Boolean(openGroup);
-    if (keepVisible) setHeaderHidden(false);
-  }, [menuOpen, searchOpen, openGroup]);
-
-  useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return undefined;
-    let lastY = window.scrollY || 0;
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      const y = window.scrollY || 0;
-      const delta = y - lastY;
-      const interacting = menuOpen || searchOpen || Boolean(openGroup) || header.contains(document.activeElement);
-
-      if (interacting || y <= 80 || Math.abs(delta) < 6) {
-        setHeaderHidden(false);
-      } else if (delta > 0) {
-        setHeaderHidden(true);
-      } else {
-        setHeaderHidden(false);
-      }
-      lastY = y;
-    }
-
-    function onScroll() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("focusin", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("focusin", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, [menuOpen, searchOpen, openGroup]);
 
   useEffect(() => {
     function dismiss(event) {
@@ -130,14 +82,14 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }
 
   return (
-    <header className={`site-header${headerHidden ? " is-hidden" : ""}`} ref={headerRef}>
+    <header className="site-header" ref={headerRef}>
       <div className="header-top">
         <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
+          <span className="brand-mark" aria-hidden="true"><Icon name="star" size={30} /></span>
           <span className="brand-copy">
             <span className="brand-name">{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>
           </span>
-          <span className="brand-mark" aria-hidden="true">✺</span>
         </a>
         <form className="search-wrap" role="search" autoComplete="off" ref={searchRef} onSubmit={navigateToFirst}>
           <input
@@ -148,7 +100,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             onChange={(event) => { setQuery(event.target.value); setSearchOpen(true); }}
             onFocus={() => setSearchOpen(true)}
           />
-          <button className="search-button" type="submit" aria-label={resultsLabel}>⌕</button>
+          <button className="search-button" type="submit" aria-label={resultsLabel}><Icon name="search" size={20} /></button>
           <div className={`search-results${searchOpen ? " is-open" : ""}`} role="listbox" aria-label={resultsLabel}>
             {matches.map((page) => (
               <a className="search-result" role="option" key={page.id} href={pageHref(page, pageId)} onClick={() => setSearchOpen(false)}>
@@ -161,11 +113,11 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
         </form>
         <div className="header-tools" aria-label={isEnglish ? "Display settings" : "تنظیمات نمایش"}>
           <button className="tool-button" type="button" data-action="theme" onClick={toggleTheme} aria-label={isEnglish ? "Toggle light or dark theme" : "تغییر پوسته روشن یا تیره"} title={isEnglish ? "Toggle theme" : "تغییر پوسته"}>
-            {theme === "dark" ? "☾" : "☼"}
+            <Icon name={theme === "dark" ? "moon" : "sun"} size={20} />
           </button>
           <span className="tool-divider" aria-hidden="true" />
           <details className="font-size-tool">
-            <summary className="tool-button" data-tour="text-size" aria-label={textSizeLabel} title={textSizeLabel}>Aa</summary>
+            <summary className="tool-button" data-tour="text-size" aria-label={textSizeLabel} title={textSizeLabel}><Icon name="text" size={20} /></summary>
             <div className="font-size-popover">
               <label htmlFor="font-size-control">{textSizeLabel}</label>
               <input id="font-size-control" type="range" min="16" max="20" step="1" value={fontSize} onChange={(event) => setFontSize(Number(event.target.value))} aria-label={textSizeLabel} />
@@ -173,14 +125,16 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             </div>
           </details>
           <span className="tool-divider" aria-hidden="true" />
-          <button className="tool-button" type="button" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
-            {isEnglish ? "فا" : "EN"}
+          <button className="tool-button tool-language" type="button" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
+            <Icon name="globe" size={18} />
+            <span>{isEnglish ? "فا" : "EN"}</span>
           </button>
         </div>
       </div>
       <div className="nav-bar">
         <button className="mobile-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen((open) => !open)}>
-          <span aria-hidden="true">☰</span><span>{isEnglish ? "Menu" : "فهرست"}</span>
+          <Icon name={menuOpen ? "close" : "menu"} size={20} />
+          <span>{isEnglish ? "Menu" : "فهرست"}</span>
         </button>
         <nav className={`primary-nav${menuOpen ? " is-open" : ""}`} id="primary-nav" aria-label={isEnglish ? "Main navigation" : "پیمایش اصلی"} ref={navRef}>
           <a className="nav-link" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"} aria-current={pageId === "home" ? "page" : undefined} onClick={chooseLink}>
@@ -198,9 +152,9 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
                 type="button"
                 aria-expanded={openGroup === groupId}
                 aria-controls={`mega-${groupId}`}
-                onClick={() => setOpenGroup(groupId)}
+                onClick={() => setOpenGroup((current) => (current === groupId ? "" : groupId))}
               >
-                {groupName}<span className="nav-chevron" aria-hidden="true" />
+                {groupName}<Icon name="chevronDown" size={15} className="nav-chevron" />
               </button>
               <div className="mega-menu" id={`mega-${groupId}`} hidden={openGroup !== groupId}>
                 {pages.filter((page) => page.group === groupId).map((page) => (

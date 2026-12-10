@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { hafezEntries } from "../../js/data/hafez.js";
 import "../../css/hafez.css";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
 
 const localImages = import.meta.glob("../../img/*.{webp,svg}", {
@@ -335,8 +336,8 @@ export default function HafezPage({ language }) {
           {entry && (
             <div className="hafez-actions">
               <button type="button" onClick={() => reveal()} disabled={loadingPoem}>{text.another}</button>
-              <button type="button" className="button-secondary" onClick={saveImage}>{text.save}</button>
-              <button type="button" className="button-secondary" onClick={copyText}>{text.copy}</button>
+              <button type="button" className="button-secondary" onClick={saveImage}><Icon name="download" size={16} className="btn-icon" />{text.save}</button>
+              <button type="button" className="button-secondary" onClick={copyText}><Icon name="copy" size={16} className="btn-icon" />{text.copy}</button>
             </div>
           )}
           <p className="hafez-status" role="status" aria-live="polite">{status}</p>

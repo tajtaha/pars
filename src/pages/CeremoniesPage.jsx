@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 import { ceremonies } from "../../js/data/ceremonies.js";
 import { createCeremonyIcs, getUpcomingCeremonies, isCeremonyToday } from "../../js/ceremonies.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
@@ -121,12 +122,12 @@ export default function CeremoniesPage({ language }) {
             <article key={event.id} className="ceremony-card">
               <div className="ceremony-card-heading">
                 <div><h3>{event.name[language]}</h3><time dateTime={`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`}>{formatDate(date, language)}</time></div>
-                <button type="button" onClick={() => downloadCalendar(event, date)}>{text.add}</button>
+                <button type="button" onClick={() => downloadCalendar(event, date)}><Icon name="download" size={16} className="btn-icon" />{text.add}</button>
               </div>
               <p>{event.description[language]}</p>
               <h4>{text.traditions}</h4>
               <ul>{event.traditions[language].map((item) => <li key={item}>{item}</li>)}</ul>
-              <a className="ceremony-source" href={event.source} target="_blank" rel="noreferrer">{language === "fa" ? "منبع" : "Source"} ↗</a>
+              <a className="ceremony-source" href={event.source} target="_blank" rel="noreferrer">{language === "fa" ? "منبع" : "Source"} <Icon name="external" size={13} /></a>
             </article>
           ))}
         </div>

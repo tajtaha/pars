@@ -227,7 +227,7 @@ function AboutContent({ language }) {
         <ul className="about-team-list">
           <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
           <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha on GitHub (@tajtaha)" : "طاها در GitHub (@tajtaha)"}</a></li>
-          <li><a href="https://irannegasht.vercel.app" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.vercel.app" : "سایت منتشرشده: irannegasht.vercel.app"}</a></li>
+          <li><a href="https://irannegasht.ir" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.ir" : "سایت منتشرشده: irannegasht.ir"}</a></li>
           <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
         </ul>
       </section>

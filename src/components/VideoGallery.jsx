@@ -12,8 +12,12 @@ function mediaUrl(file) {
   return localMedia[`../../media/${file}`] || `../media/${file}`;
 }
 
-export default function VideoGallery({ language, topic, heading, note, className = "" }) {
-  const list = topic ? videos.filter((video) => video.topics.includes(topic)) : videos;
+export default function VideoGallery({ language, topic, ids, heading, note, className = "" }) {
+  const list = ids
+    ? ids.map((id) => videos.find((video) => video.id === id)).filter(Boolean)
+    : topic
+      ? videos.filter((video) => video.topics.includes(topic))
+      : videos;
   if (!list.length) return null;
 
   return (

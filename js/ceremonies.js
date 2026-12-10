@@ -84,7 +84,7 @@ export function createCeremonyIcs(event, date) {
     "PRODID:-//Iran Negasht//Ceremonies//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    `UID:${event.id}-${dateValue}@irannegasht.vercel.app`,
+    `UID:${event.id}-${dateValue}@irannegasht.ir`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z")}`,
     `DTSTART;VALUE=DATE:${dateValue}`,
     `DTEND;VALUE=DATE:${endValue}`,

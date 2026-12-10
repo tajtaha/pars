@@ -10,7 +10,7 @@ CSS, and JavaScript.
 - **Email:** tajprogram710@gmail.com
 - **Phone:** +98 938 759 7786
 - **Source code:** https://github.com/tajtaha/pars
-- **Interim site URL:** https://irannegasht.vercel.app (confirm the Vercel alias before publishing)
+- **Site URL:** https://irannegasht.ir
 - **First commit:** 4 December 2026
 
 Iran Negasht has no backend: search, quizzes, local progress, the name tool, the pattern
@@ -56,12 +56,10 @@ $env:IRAN_NEGASHT_SITE_URL = "https://your-domain.example/"
 npm run build
 ```
 
-Set `IRAN_NEGASHT_SITE_URL` when the final custom domain is confirmed; it is used for
+Set `IRAN_NEGASHT_SITE_URL` when the final custom domain changes; it is used for
 canonical URLs, Open Graph metadata, the RSS feed, the sitemap, and `robots.txt`.
-Without it, generated links use `https://irannegasht.vercel.app`. The previous
-`PARS_SITE_URL` variable is still read as a fallback. That default is an interim
-address: confirm the Vercel alias, or set `IRAN_NEGASHT_SITE_URL` to a URL you
-control, before publishing. Publish the
+Without it, generated links use `https://irannegasht.ir`. The previous
+`PARS_SITE_URL` variable is still read as a fallback. Publish the
 contents of `dist/` at the configured URL. If deploying below a path prefix,
 include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
 `404.html`.
@@ -152,11 +150,11 @@ well below 5 GB.
 - **ایمیل:** tajprogram710@gmail.com
 - **تلفن:** ‎+98 938 759 7786
 - **کد منبع:** https://github.com/tajtaha/pars
-- **نشانی موقت سایت:** https://irannegasht.vercel.app (پیش از انتشار، نامک Vercel را بررسی و متصل کنید)
+- **نشانی سایت:** https://irannegasht.ir
 - **نخستین commit:** ۴ دسامبر ۲۰۲۶
 
 ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، ابزار نام، استودیو نقش و صحنهٔ
-هفت‌سین 모두 در مرورگر اجرا می‌شوند. فرم تماس برنامهٔ ایمیل بازدیدکننده را باز
+هفت‌سین همه در مرورگر اجرا می‌شوند. فرم تماس برنامهٔ ایمیل بازدیدکننده را باز
 می‌کند و چیزی به سرور نمی‌فرستد.
 
 ## اجرای محلی
@@ -200,10 +198,8 @@ npm run build
 
 پس از تأیید دامنهٔ نهایی، `IRAN_NEGASHT_SITE_URL` را تنظیم کنید؛ همین مقدار در canonical،
 فرادادهٔ شبکه‌های اجتماعی، خوراک RSS، نقشهٔ سایت و `robots.txt` به کار می‌رود. اگر
-متغیر تنظیم نشود، پیوندها از `https://irannegasht.vercel.app` ساخته می‌شوند؛ این نشانی
-موقت است و باید پیش از انتشار، نامک Vercel را بررسی کنید یا
-`IRAN_NEGASHT_SITE_URL` را به نشانی نهایی تنظیم کنید. محتوای `dist/` را در نشانی
-تنظیم‌شده منتشر و مسیر صفحهٔ `404.html` را در میزبان بررسی کنید.
+متغیر تنظیم نشود، پیوندها از `https://irannegasht.ir` ساخته می‌شوند. محتوای `dist/` را در
+نشانی تنظیم‌شده منتشر و مسیر صفحهٔ `404.html` را در میزبان بررسی کنید.
 
 ## قابلیت‌ها و حوزه‌های مسابقه
 

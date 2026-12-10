@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../../css/name.css";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 
 const fonts = ["Noto Nastaliq Urdu", "Aref Ruqaa", "Reem Kufi", "Lalezar", "Amiri"];
 const letters = "آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهیئ".split("");
@@ -331,7 +332,7 @@ export default function NamePage({ language }) {
             <div className="name-canvas-wrap"><canvas className="name-canvas" id="name-canvas" ref={canvasRef} width="1600" height="900" role="img" aria-label={text.empty} /></div>
             <p className="name-preview-caption">{valid ? renderedName : text.visualNote}</p>
             <p className="name-status" role="status" aria-live="polite">{status}</p>
-            <button className="name-download" type="button" onClick={downloadImage} disabled={!valid}>{text.download}</button>
+            <button className="name-download" type="button" onClick={downloadImage} disabled={!valid}><Icon name="download" size={16} className="btn-icon" />{text.download}</button>
             <p className="name-preview-note">{text.visualNote} · {font}</p>
           </section>
           <section className="name-controls" aria-label={text.field}>

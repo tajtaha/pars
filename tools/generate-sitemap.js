@@ -4,17 +4,19 @@ import { fileURLToPath } from "node:url";
 import { newsPosts } from "../js/data/news.js";
 import { recipes } from "../js/data/recipes.js";
 import { pages } from "../src/data/pages.js";
+import { eras } from "../src/data/eras.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const siteUrl = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.vercel.app").replace(/\/+$/, "");
+const siteUrl = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.ir").replace(/\/+$/, "");
 const routes = [
   "/",
   ...pages.map((page) => `/pages/${page.route}`),
+  ...eras.map((era) => `/pages/era.html?id=${encodeURIComponent(era.id)}`),
   ...recipes.map((recipe) => `/pages/recipe.html?id=${encodeURIComponent(recipe.id)}`),
   ...newsPosts.map((post) => `/pages/news-article.html?id=${encodeURIComponent(post.id)}`)
 ];
 const locations = [...new Set(routes)].map((route) => `${siteUrl}${route}`);
-const updated = "2026-12-08";
+const updated = "2026-12-10";
 const articleDates = new Map(newsPosts.map((post) => [`/pages/news-article.html?id=${encodeURIComponent(post.id)}`, post.date.slice(0, 10)]));
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locations.map((location) => {
   const route = location.slice(siteUrl.length);

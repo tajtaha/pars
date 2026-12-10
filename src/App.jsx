@@ -1,4 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
+import { ConfigProvider, Select, theme as antdTheme } from "antd";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
@@ -26,13 +27,14 @@ const CuisinePage = lazy(() => import("./pages/CuisinePage.jsx"));
 const RecipePage = lazy(() => import("./pages/RecipePage.jsx"));
 const InstrumentsPage = lazy(() => import("./pages/InstrumentsPage.jsx"));
 const CeremoniesPage = lazy(() => import("./pages/CeremoniesPage.jsx"));
+const EraPage = lazy(() => import("./pages/EraPage.jsx"));
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 const aliasCanonicalPaths = {
   "/pages/pattern-studio.html": "/pages/pattern.html",
   "/pages/haft-sin.html": "/pages/haftsin.html"
 };
-const canonicalBase = typeof __IRAN_NEGASHT_SITE_URL__ === "string" ? __IRAN_NEGASHT_SITE_URL__ : "https://irannegasht.vercel.app";
+const canonicalBase = typeof __IRAN_NEGASHT_SITE_URL__ === "string" ? __IRAN_NEGASHT_SITE_URL__ : "https://irannegasht.ir";
 
 function readPreference(key, fallback) {
   const value = readStorageWithLegacy(key, key.replace(/^irannegasht-/, "pars-"));
@@ -62,7 +64,7 @@ export default function App({ pageId: initialPageId }) {
   const activeSeason = seasonOverride === "auto" ? getSeasonForDate(currentDate) : seasonOverride;
   const page = pages.find((item) => item.id === pageId);
   const recipe = pageId === "recipe" ? recipes.find((item) => item.id === new URLSearchParams(window.location.search).get("id")) : null;
-  const resolvedPageId = page || ["home", "news-article"].includes(pageId) || recipe ? pageId : "not-found";
+  const resolvedPageId = page || ["home", "news-article", "era"].includes(pageId) || recipe ? pageId : "not-found";
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -89,10 +91,10 @@ export default function App({ pageId: initialPageId }) {
     const canonical = document.querySelector('link[rel="canonical"]');
     const socialUrl = document.querySelector('meta[property="og:url"]');
     const socialLocale = document.querySelector('meta[property="og:locale"]');
-    const queryId = ["news-article", "recipe"].includes(pageId) ? new URLSearchParams(window.location.search).get("id") : null;
+    const queryId = ["news-article", "recipe", "era"].includes(pageId) ? new URLSearchParams(window.location.search).get("id") : null;
     const canonicalPath = aliasCanonicalPaths[window.location.pathname] || window.location.pathname;
     const canonicalUrl = `${canonicalBase}${canonicalPath}${queryId ? `?id=${encodeURIComponent(queryId)}` : ""}`;
-    const isNotFound = !page && !["home", "news-article"].includes(pageId) && !recipe;
+    const isNotFound = !page && !["home", "news-article", "era"].includes(pageId) && !recipe;
     if (isNotFound) {
       canonical?.remove();
       let robots = document.querySelector('meta[name="robots"]');
@@ -108,6 +110,7 @@ export default function App({ pageId: initialPageId }) {
     if (socialUrl) socialUrl.content = canonicalUrl;
     if (socialLocale) socialLocale.content = isEnglish ? "en_US" : "fa_IR";
     if (pageId === "news-article") return;
+    if (pageId === "era") return;
     const pageData = page || (pageId === "home" ? null : notFoundPage);
     let title;
     let summary;
@@ -154,13 +157,30 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "shahnameh") content = <ShahnamehPage language={language} />;
   else if (pageId === "alphabet") content = <AlphabetPage language={language} />;
   else if (pageId === "today") content = <TodayPage language={language} />;
+  else if (pageId === "era") content = <EraPage language={language} eraId={new URLSearchParams(window.location.search).get("id")} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={notFoundPage} language={language} pageId="not-found" />;
 
   return (
-    <>
+    <ConfigProvider
+      direction={isEnglish ? "ltr" : "rtl"}
+      theme={{
+        algorithm: theme === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+        token: {
+          colorPrimary: "#b58a3a",
+          colorLink: "#805711",
+          borderRadius: 8,
+          fontFamily: '"Vazirmatn", Tahoma, sans-serif',
+          colorBgContainer: theme === "dark" ? "#143d3c" : "#fffdf8",
+          colorBgElevated: theme === "dark" ? "#164544" : "#fffdf8",
+          colorText: theme === "dark" ? "#f3ead9" : "#232323",
+          colorTextSecondary: theme === "dark" ? "#c7bcab" : "#5d5a52",
+          colorBorder: theme === "dark" ? "#2b5a57" : "#ddd4c3"
+        }
+      }}
+    >
       <a className="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "رفتن به محتوای اصلی"}</a>
       <SiteHeader language={language} setLanguage={setLanguage} theme={theme} toggleTheme={toggleTheme} fontSize={fontSize} setFontSize={setFontSize} pageId={resolvedPageId} />
       <main id="main-content">
@@ -168,6 +188,6 @@ export default function App({ pageId: initialPageId }) {
         <PageFeedback language={language} pageId={resolvedPageId} />
       </main>
       <SiteFooter language={language} pageId={resolvedPageId} seasonOverride={seasonOverride} onSeasonChange={changeSeason} seasonSaveError={seasonSaveError} />
-    </>
+    </ConfigProvider>
   );
 }

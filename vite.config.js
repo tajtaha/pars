@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const canonicalBase = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.vercel.app").replace(/\/+$/, "");
+const canonicalBase = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.ir").replace(/\/+$/, "");
 const aliasRoutes = {
   "pages/pattern-studio.html": "pages/pattern.html",
   "pages/haft-sin.html": "pages/haftsin.html"

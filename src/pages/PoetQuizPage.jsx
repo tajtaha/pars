@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 import { poetQuizQuestions } from "../../js/data/poetquiz.js";
 import { scorePoetQuiz } from "../../js/poetquiz.js";
 import "../../css/poetquiz.css";
@@ -121,7 +122,7 @@ export default function PoetQuizPage({ language }) {
             <label htmlFor="poet-card-name">{text.name}</label>
             <input id="poet-card-name" value={displayName} maxLength="40" placeholder={text.nameHint} onChange={(event) => setDisplayName(event.target.value)} />
             <div className="poet-quiz-actions">
-              <button type="button" className="poet-primary" onClick={downloadImage}>{text.save}</button>
+              <button type="button" className="poet-primary" onClick={downloadImage}><Icon name="download" size={16} className="btn-icon" />{text.save}</button>
               <button type="button" onClick={retry}>{text.retry}</button>
               <a href="./poetry.html">{text.poetry} ↗</a>
             </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { pageHref, pages } from "../data/pages.js";
+import Icon from "./Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import {
   formatGregorianDate,
@@ -108,12 +109,12 @@ export default function TodayInHistory({ language, compact = false }) {
           {!compact && <p className="today-history-description">{text.description}</p>}
         </div>
         <div className="today-date-controls" role="group" aria-label={language === "fa" ? "پیمایش تاریخ" : "Date navigation"}>
-          <button type="button" onClick={() => changeDay(-1)} aria-label={text.previous}>{language === "fa" ? "→" : "←"}</button>
+          <button type="button" onClick={() => changeDay(-1)} aria-label={text.previous}><Icon name={language === "fa" ? "chevronRight" : "chevronLeft"} size={16} /></button>
           <label>
             <span>{text.datePicker}</span>
             <input type="date" value={inputValue} onChange={chooseDate} aria-label={text.datePicker} />
           </label>
-          <button type="button" onClick={() => changeDay(1)} aria-label={text.next}>{language === "fa" ? "←" : "→"}</button>
+          <button type="button" onClick={() => changeDay(1)} aria-label={text.next}><Icon name={language === "fa" ? "chevronLeft" : "chevronRight"} size={16} /></button>
           <button type="button" className="today-text-button" onClick={jumpToToday}>{text.today}</button>
           <button
             type="button"
@@ -122,7 +123,7 @@ export default function TodayInHistory({ language, compact = false }) {
             aria-controls="today-calendar"
             onClick={() => setCalendarOpen((current) => !current)}
           >
-            <span aria-hidden="true">▦</span>{calendarOpen ? text.hideCalendar : text.calendarView}
+            <Icon name="calendar" size={15} className="btn-icon" />{calendarOpen ? text.hideCalendar : text.calendarView}
           </button>
         </div>
       </div>
@@ -136,9 +137,9 @@ export default function TodayInHistory({ language, compact = false }) {
       {calendarOpen && (
         <div className="today-calendar" id="today-calendar">
           <div className="today-calendar-head">
-            <button type="button" onClick={() => changeMonth(-1)} aria-label={text.previousMonth}>{language === "fa" ? "→" : "←"}</button>
+            <button type="button" onClick={() => changeMonth(-1)} aria-label={text.previousMonth}><Icon name={language === "fa" ? "chevronRight" : "chevronLeft"} size={16} /></button>
             <p aria-live="polite">{monthLabel}</p>
-            <button type="button" onClick={() => changeMonth(1)} aria-label={text.nextMonth}>{language === "fa" ? "←" : "→"}</button>
+            <button type="button" onClick={() => changeMonth(1)} aria-label={text.nextMonth}><Icon name={language === "fa" ? "chevronLeft" : "chevronRight"} size={16} /></button>
           </div>
           <div className="today-calendar-grid" role="group" aria-label={`${text.calendarLabel}: ${monthLabel}`}>
             {text.weekdays.map((weekday) => <span className="today-calendar-weekday" key={weekday} aria-hidden="true">{weekday}</span>)}
@@ -184,7 +185,7 @@ export default function TodayInHistory({ language, compact = false }) {
           <dl className="today-entry-meta">
             <div><dt>{text.year}</dt><dd>{entry.year[language]}</dd></div>
             <div><dt>{text.category}</dt><dd>{entry.category[language]}</dd></div>
-            <div><dt>{text.source}</dt><dd>{entry.source.url ? <a href={entry.source.url} target="_blank" rel="noreferrer">{entry.source[language]} ↗</a> : entry.source[language]}</dd></div>
+            <div><dt>{text.source}</dt><dd>{entry.source.url ? <a href={entry.source.url} target="_blank" rel="noreferrer">{entry.source[language]} <Icon name="external" size={13} /></a> : entry.source[language]}</dd></div>
           </dl>
         </article>
       ) : (
@@ -196,13 +197,13 @@ export default function TodayInHistory({ language, compact = false }) {
             </div>
             <p className="today-entry-copy" lang={language} dir={language === "fa" ? "rtl" : "ltr"}>{fallback[language]}</p>
             <a href={fallback.source} target="_blank" rel="noreferrer">
-              {text.source} ↗
+              {text.source} <Icon name="external" size={13} />
             </a>
           </article>
         )
       )}
 
-      {compact && <a className="today-more-link" href={pageHref(todayPage, "home")}>{text.learnMore} ↗</a>}
+      {compact && <a className="today-more-link" href={pageHref(todayPage, "home")}>{text.learnMore} <Icon name="external" size={13} /></a>}
     </section>
   );
 }

@@ -17,6 +17,60 @@ export const todayHistoryEntries = {
     "یونسکو · نوروز", "UNESCO · Nowruz",
     "https://ich.unesco.org/en/RL/nowruz-01161"
   ),
+  "1-10": entry(
+    1, 10,
+    "در ۱۰ فروردین ۱۳۵۸، همه‌پرسی تغییر نظام سیاسی ایران آغاز شد و رأی‌دهندگان به جمهوری اسلامی رأی دادند.",
+    "On 10 Farvardin 1358 (30 March 1979), a referendum on Iran's political system began; voters approved an Islamic republic.",
+    "۱۳۵۸", "1979",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · انقلاب ایران", "Encyclopaedia Britannica · Iranian Revolution",
+    "https://www.britannica.com/event/Iranian-Revolution"
+  ),
+  "1-12": entry(
+    1, 12,
+    "۱۲ فروردین، روز جمهوری اسلامی، یادآور اعلام نتیجهٔ همه‌پرسی فروردین ۱۳۵۸ است.",
+    "12 Farvardin, Islamic Republic Day, marks the announcement of the 1979 referendum result.",
+    "۱۳۵۸", "1979",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · انقلاب ایران", "Encyclopaedia Britannica · Iranian Revolution",
+    "https://www.britannica.com/event/Iranian-Revolution"
+  ),
+  "1-13": entry(
+    1, 13,
+    "سیزده‌بدر، سیزدهمین روز نوروز، با رفتن به طبیعت و گذراندن روز در فضای باز گرامی داشته می‌شود.",
+    "Sizdah Bedar, the thirteenth day of Nowruz, is marked by going outdoors and spending the day in nature.",
+    "نوروز", "Nowruz",
+    "جشن و آیین", "Festival",
+    "یونسکو · نوروز", "UNESCO · Nowruz",
+    "https://ich.unesco.org/en/RL/nowruz-01161"
+  ),
+  "1-25": entry(
+    1, 25,
+    "۲۵ فروردین در ایران روز بزرگداشت عطار نیشابوری، شاعر و عارف قرن ششم و هفتم هجری، است.",
+    "25 Farvardin is observed in Iran as the commemoration day of Attar of Nishapur, the 12th–13th-century poet and mystic.",
+    "مناسبت ملی", "National observance",
+    "ادبیات و عرفان", "Literature and mysticism",
+    "دانشنامهٔ ایرانیکا · عطار", "Encyclopaedia Iranica · Attar",
+    "https://www.iranicaonline.org/articles/attar-farid-al-din-poet"
+  ),
+  "2-1": entry(
+    2, 1,
+    "۱ اردیبهشت در ایران روز بزرگداشت سعدی شیرازی، شاعر گلستان و بوستان، است.",
+    "1 Ordibehesht is observed in Iran as the commemoration day of Saadi of Shiraz, author of the Golestan and Bustan.",
+    "مناسبت ملی", "National observance",
+    "ادبیات", "Literature",
+    "دانشنامهٔ ایرانیکا · سعدی", "Encyclopaedia Iranica · Saadi",
+    "https://www.iranicaonline.org/articles/saadi"
+  ),
+  "2-7": entry(
+    2, 7,
+    "محمد مصدق در ۷ اردیبهشت ۱۳۳۰ به نخست‌وزیری ایران رسید.",
+    "Mohammad Mosaddegh became prime minister of Iran on 7 Ordibehesht 1330 (28 April 1951).",
+    "۱۳۳۰", "1951",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · محمد مصدق", "Encyclopaedia Britannica · Mohammad Mosaddegh",
+    "https://www.britannica.com/biography/Mohammad-Mosaddegh"
+  ),
   "2-25": entry(
     2, 25,
     "۲۵ اردیبهشت در ایران به بزرگداشت فردوسی، شاعر شاهنامه، اختصاص دارد.",
@@ -44,6 +98,15 @@ export const todayHistoryEntries = {
     "دانشنامهٔ بریتانیکا · خمینی", "Encyclopaedia Britannica · Khomeini",
     "https://www.britannica.com/biography/Ruhollah-Khomeini"
   ),
+  "3-15": entry(
+    3, 15,
+    "در ۱۵ خرداد ۱۳۴۲، آیت‌الله خمینی بازداشت شد و اعتراض‌های گسترده‌ای در ایران شکل گرفت.",
+    "On 15 Khordad 1342 (5 June 1963), Ayatollah Khomeini was arrested, triggering widespread protests in Iran.",
+    "۱۳۴۲", "1963",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · خمینی", "Encyclopaedia Britannica · Khomeini",
+    "https://www.britannica.com/biography/Ruhollah-Khomeini"
+  ),
   "4-2": entry(
     4, 2,
     "در ۲ تیر ۱۲۸۷، در جریان انقلاب مشروطه، مجلس شورای ملی به توپ بسته شد.",
@@ -52,6 +115,33 @@ export const todayHistoryEntries = {
     "تاریخ مشروطه", "Constitutional history",
     "دانشنامهٔ بریتانیکا · انقلاب مشروطه", "Encyclopaedia Britannica · Constitutional Revolution",
     "https://www.britannica.com/event/Iranian-Constitutional-Revolution"
+  ),
+  "4-11": entry(
+    4, 11,
+    "پاسارگاد، پایتخت کوروش بزرگ، در ۱۱ تیر ۱۳۸۳ در فهرست میراث جهانی یونسکو ثبت شد.",
+    "Pasargadae, the capital of Cyrus the Great, was inscribed on UNESCO's World Heritage List on 11 Tir 1383 (1 July 2004).",
+    "۱۳۸۳", "2004",
+    "میراث جهانی", "World heritage",
+    "مرکز میراث جهانی یونسکو · پاسارگاد", "UNESCO World Heritage Centre · Pasargadae",
+    "https://whc.unesco.org/en/list/1106/"
+  ),
+  "4-16": entry(
+    4, 16,
+    "جنگل‌های هیرکانی در ۱۶ تیر ۱۳۹۸ در فهرست میراث جهانی یونسکو ثبت شد.",
+    "The Hyrcanian forests were inscribed on UNESCO's World Heritage List on 16 Tir 1398 (7 July 2019).",
+    "۱۳۹۸", "2019",
+    "میراث طبیعی", "Natural heritage",
+    "مرکز میراث جهانی یونسکو · جنگل‌های هیرکانی", "UNESCO World Heritage Centre · Hyrcanian forests",
+    "https://whc.unesco.org/en/list/1584/"
+  ),
+  "4-18": entry(
+    4, 18,
+    "شهر تاریخی یزد در ۱۸ تیر ۱۳۹۶ در فهرست میراث جهانی یونسکو ثبت شد.",
+    "The historic city of Yazd was inscribed on UNESCO's World Heritage List on 18 Tir 1396 (9 July 2017).",
+    "۱۳۹۶", "2017",
+    "میراث جهانی", "World heritage",
+    "مرکز میراث جهانی یونسکو · یزد", "UNESCO World Heritage Centre · Yazd",
+    "https://whc.unesco.org/en/list/1544/"
   ),
   "5-14": entry(
     5, 14,
@@ -71,6 +161,33 @@ export const todayHistoryEntries = {
     "دانشنامهٔ بریتانیکا · محمد مصدق", "Encyclopaedia Britannica · Mohammad Mosaddegh",
     "https://www.britannica.com/biography/Mohammad-Mosaddegh"
   ),
+  "5-29": entry(
+    5, 29,
+    "در ۲۹ مرداد ۱۳۶۷، ایران قطعنامهٔ ۵۹۸ شورای امنیت را پذیرفت و جنگ ایران و عراق به پایان رسید.",
+    "On 29 Mordad 1367 (20 August 1988), Iran accepted UN Security Council Resolution 598, ending the Iran-Iraq War.",
+    "۱۳۶۷", "1988",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · جنگ ایران و عراق", "Encyclopaedia Britannica · Iran-Iraq War",
+    "https://www.britannica.com/event/Iran-Iraq-War"
+  ),
+  "6-17": entry(
+    6, 17,
+    "در ۱۷ شهریور ۱۳۵۷، که به «جمعهٔ سیاه» شناخته می‌شود، نیروهای امنیتی در تهران به تظاهرات‌کنندگان شلیک کردند.",
+    "On 17 Shahrivar 1357 (8 September 1978), known as Black Friday, security forces fired on protesters in Tehran.",
+    "۱۳۵۷", "1978",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · انقلاب ایران", "Encyclopaedia Britannica · Iranian Revolution",
+    "https://www.britannica.com/event/Iranian-Revolution"
+  ),
+  "6-31": entry(
+    6, 31,
+    "در ۳۱ شهریور ۱۳۵۹، عراق به ایران حمله کرد و جنگ هشت‌سالهٔ ایران و عراق آغاز شد.",
+    "On 31 Shahrivar 1359 (22 September 1980), Iraq invaded Iran, beginning the eight-year Iran-Iraq War.",
+    "۱۳۵۹", "1980",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · جنگ ایران و عراق", "Encyclopaedia Britannica · Iran-Iraq War",
+    "https://www.britannica.com/event/Iran-Iraq-War"
+  ),
   "7-8": entry(
     7, 8,
     "۸ مهر در ایران به بزرگداشت مولانا جلال‌الدین محمد بلخی، شاعر مثنوی، اختصاص دارد.",
@@ -88,6 +205,24 @@ export const todayHistoryEntries = {
     "ادبیات", "Literature",
     "دانشنامهٔ ایرانیکا · حافظ", "Encyclopaedia Iranica · Hafez",
     "https://iranicaonline.org/articles/hafez/"
+  ),
+  "8-4": entry(
+    8, 4,
+    "تخت‌جمشید، میدان نقش جهان اصفهان و چغازنبیل در ۴ آبان ۱۳۵۸ در فهرست نخستین میراث جهانی ایران ثبت شدند.",
+    "Persepolis, Naqsh-e Jahan Square in Isfahan, and Chogha Zanbil were inscribed among Iran's first World Heritage sites on 4 Aban 1358 (26 October 1979).",
+    "۱۳۵۸", "1979",
+    "میراث جهانی", "World heritage",
+    "مرکز میراث جهانی یونسکو · تخت‌جمشید", "UNESCO World Heritage Centre · Persepolis",
+    "https://whc.unesco.org/en/list/114/"
+  ),
+  "8-13": entry(
+    8, 13,
+    "در ۱۳ آبان ۱۳۵۸، سفارت آمریکا در تهران اشغال شد و بحران گروگان‌گیری آغاز شد.",
+    "On 13 Aban 1358 (4 November 1979), the U.S. embassy in Tehran was seized, beginning the hostage crisis.",
+    "۱۳۵۸", "1979",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · بحران گروگان‌گیری", "Encyclopaedia Britannica · Iran hostage crisis",
+    "https://www.britannica.com/event/Iran-hostage-crisis"
   ),
   "8-25": entry(
     8, 25,
@@ -116,6 +251,33 @@ export const todayHistoryEntries = {
     "دانشنامهٔ بریتانیکا · زمین‌لرزهٔ بم", "Encyclopaedia Britannica · Bam earthquake",
     "https://www.britannica.com/event/Bam-earthquake-of-2003"
   ),
+  "10-13": entry(
+    10, 13,
+    "قاسم سلیمانی، فرماندهٔ نیروی قدس سپاه پاسداران، در ۱۳ دی ۱۳۹۸ در بغداد کشته شد.",
+    "Qasem Soleimani, commander of the Islamic Revolutionary Guard Corps' Quds Force, was killed in Baghdad on 13 Dey 1398 (3 January 2020).",
+    "۱۳۹۸", "2020",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · قاسم سلیمانی", "Encyclopaedia Britannica · Qasem Soleimani",
+    "https://www.britannica.com/biography/Qasem-Soleimani"
+  ),
+  "10-26": entry(
+    10, 26,
+    "محمدرضا شاه پهلوی در ۲۶ دی ۱۳۵۷ ایران را ترک کرد.",
+    "Mohammad Reza Shah Pahlavi left Iran on 26 Dey 1357 (16 January 1979).",
+    "۱۳۵۷", "1979",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · محمدرضا شاه", "Encyclopaedia Britannica · Mohammad Reza Shah",
+    "https://www.britannica.com/biography/Mohammad-Reza-Shah-Pahlavi"
+  ),
+  "11-6": entry(
+    11, 6,
+    "در ۶ بهمن ۱۳۴۱، شاه اصلاحات موسوم به «انقلاب سفید» را به همه‌پرسی گذاشت.",
+    "On 6 Bahman 1341 (26 January 1963), the Shah put his White Revolution reforms to a referendum.",
+    "۱۳۴۱", "1963",
+    "تاریخ معاصر", "Modern history",
+    "دانشنامهٔ بریتانیکا · انقلاب سفید", "Encyclopaedia Britannica · White Revolution",
+    "https://www.britannica.com/event/White-Revolution"
+  ),
   "11-12": entry(
     11, 12,
     "آیت‌الله خمینی در ۱۲ بهمن ۱۳۵۷ پس از سال‌ها تبعید به ایران بازگشت.",
@@ -133,6 +295,15 @@ export const todayHistoryEntries = {
     "تاریخ معاصر", "Modern history",
     "دانشنامهٔ بریتانیکا · انقلاب ایران", "Encyclopaedia Britannica · Iranian Revolution",
     "https://www.britannica.com/event/Iranian-Revolution"
+  ),
+  "12-7": entry(
+    12, 7,
+    "اصغر فرهادی در ۷ اسفند ۱۳۹۰ برای فیلم «جدایی نادر از سیمین» جایزهٔ اسکار بهترین فیلم غیرانگلیسی‌زبان را دریافت کرد.",
+    "On 7 Esfand 1390 (26 February 2012), Asghar Farhadi won the Academy Award for Best Foreign Language Film for A Separation.",
+    "۱۳۹۰", "2012",
+    "سینما", "Cinema",
+    "دانشنامهٔ بریتانیکا · اصغر فرهادی", "Encyclopaedia Britannica · Asghar Farhadi",
+    "https://www.britannica.com/biography/Asghar-Farhadi"
   ),
   "12-29": entry(
     12, 29,

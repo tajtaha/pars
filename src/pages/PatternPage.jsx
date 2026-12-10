@@ -1,6 +1,7 @@
 import React, { useRef, useState } from "react";
 import "../../css/pattern.css";
 import PageHero from "../components/PageHero.jsx";
+import Icon from "../components/Icon.jsx";
 
 const presets = [
   { id: "turquoise", fa: "فیروزه‌ای", en: "Turquoise", color: "#3a8986" },
@@ -327,9 +328,9 @@ export default function PatternPage({ language }) {
             </div>
             <p className="pattern-status" role="status" aria-live="polite">{status}</p>
             <div className="pattern-downloads">
-              <button type="button" onClick={downloadSvg}>{text.downloadSvg}</button>
-              <button type="button" onClick={() => downloadPng(false)}>{text.downloadPng}</button>
-              <button type="button" onClick={() => downloadPng(true)}>{text.wallpaper}</button>
+              <button type="button" onClick={downloadSvg}><Icon name="download" size={16} className="btn-icon" />{text.downloadSvg}</button>
+              <button type="button" onClick={() => downloadPng(false)}><Icon name="download" size={16} className="btn-icon" />{text.downloadPng}</button>
+              <button type="button" onClick={() => downloadPng(true)}><Icon name="download" size={16} className="btn-icon" />{text.wallpaper}</button>
             </div>
           </section>
           <section className="pattern-controls" aria-label={isEnglish ? "Pattern controls" : "تنظیمات نقش"}>
