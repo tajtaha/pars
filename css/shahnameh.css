@@ -137,7 +137,7 @@
 .shahnameh-catalog-heading { max-width: 760px; margin-bottom: 20px; }
 .shahnameh-catalog-heading h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
 .shahnameh-catalog-heading p:last-child { margin: 0; color: var(--ink-soft); line-height: 1.9; }
-.shahnameh-catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 16px; }
+.shahnameh-catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; gap: 16px; }
 .shahnameh-catalog-group { min-width: 0; padding: 18px 18px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .shahnameh-catalog-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
 .shahnameh-catalog-group-heading h3 { margin: 0; font-size: 1rem; }

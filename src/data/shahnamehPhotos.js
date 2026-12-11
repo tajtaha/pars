@@ -3,10 +3,12 @@ import esfandiyar from "../../img/shahnameh/esfandiyar.jpg";
 import haftKhan from "../../img/shahnameh/haft-khan.jpg";
 import jamshid from "../../img/shahnameh/jamshid.jpg";
 import kayKhosrow from "../../img/shahnameh/kay-khosrow.jpg";
+import kayKavus from "../../img/shahnameh/kay-kavus.jpg";
 import rostamShaghad from "../../img/shahnameh/rostam-shaghad.jpg";
 import rostamSohrab from "../../img/shahnameh/rostam-sohrab.jpg";
 import siyavash from "../../img/shahnameh/siyavash.png";
 import zahhak from "../../img/shahnameh/zahhak.jpg";
+import zalRudabeh from "../../img/shahnameh/zal-rudabeh.jpg";
 
 const commons = (file) => `https://commons.wikimedia.org/wiki/File:${file}`;
 
@@ -99,6 +101,28 @@ export const shahnamehPhotos = {
     credit: "Unknown artist, Metropolitan Museum of Art",
     license: "Public domain",
     source: commons("Kai_Khusrau_Shahnameh_Met_34.24.5.jpg")
+  },
+  "kay-kavus": {
+    src: kayKavus,
+    alt: {
+      fa: "نگارهٔ کیکاوس که با تخت پرنده به آسمان می‌رود، از شاهنامهٔ شاه طهماسب",
+      en: "Kay Kavus ascending to the sky in the Shahnameh of Shah Tahmasp"
+    },
+    title: { fa: "کیکاوس به آسمان می‌رود؛ شاهنامهٔ شاه طهماسب", en: "Kay Kavus ascends to the sky, Shahnameh of Shah Tahmasp" },
+    credit: "Qadimi / Ferdowsi",
+    license: "CC0",
+    source: commons("%22Kai_Kavus_Ascends_to_the_Sky%22,_Folio_134r_from_the_Shahnama_(Book_of_Kings)_of_Shah_Tahmasp_MET_DP260206.jpg")
+  },
+  "zal-rudabeh": {
+    src: zalRudabeh,
+    alt: {
+      fa: "نگارهٔ مهراب کابل که از دلبستگی رودابه به زال آگاه می‌شود، سدهٔ نوزدهم",
+      en: "King Mihrab of Kabul learns of Rudabeh's affections for Zal, 19th century"
+    },
+    title: { fa: "مهراب از دلبستگی رودابه آگاه می‌شود", en: "Mihrab learns of Rudabeh's affection for Zal" },
+    credit: "San Diego Museum of Art",
+    license: "Public domain",
+    source: commons("King_Mihrab_of_Kabul_learns_of_Rudabeh%E2%80%99s_affections_for_Prince_Zal,_19th_century,_Iran.jpg")
   },
   "rostam-shaghad": {
     src: rostamShaghad,

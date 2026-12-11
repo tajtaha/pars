@@ -1295,6 +1295,289 @@ export const shahnamehStories = [
         ]
       }
     ]
+  },
+  {
+    id: "zal-rudabeh",
+    title: { fa: "زال و رودابه", en: "Zal and Rudabeh" },
+    intro: {
+      fa: "زال، پروردهٔ سیمرغ، آوازهٔ رودابه دختر مهراب کابل را می‌شنود. پیوند آن دو با مخالفت سام و بیم جنگ روبه‌رو می‌شود و تنها خرد و چاره‌جویی راه را باز می‌کند.",
+      en: "Zal, raised by the Simurgh, hears of Rudabeh, daughter of Mihrab of Kabul. Their union faces Sam's opposition and the threat of war; only counsel and care open a way."
+    },
+    startSceneId: "hearsay",
+    lesson: {
+      fa: "این داستان نشان می‌دهد عشق و پیوند خانوادگی چگونه با پیش‌داوری و سیاست درمی‌آمیزد؛ در روایت، سیمرغ راهنمای خرد است و جنگ با گفت‌وگو کنار می‌رود.",
+      en: "The story shows love and kinship entangled with prejudice and politics; in the account, the Simurgh guides the way and war gives place to counsel."
+    },
+    sources: [
+      { title: { fa: "گنجور · شاهنامه، سفر سام و زال به کابل", en: "Ganjoor · Shahnameh, Sam and Zal travel to Kabul" }, url: "https://ganjoor.net/ferdousi/shahname/manoochehr/sh4" },
+      { title: { fa: "گنجور · شاهنامه، زادن رستم", en: "Ganjoor · Shahnameh, the birth of Rostam" }, url: "https://ganjoor.net/ferdousi/shahname/manoochehr/sh25" }
+    ],
+    scenes: [
+      {
+        id: "hearsay", motif: "palace", title: { fa: "آوازهٔ رودابه", en: "Word of Rudabeh" },
+        text: {
+          fa: "زال، پسر سام و پروردهٔ سیمرغ، در سیستان زندگی می‌کند. آوازهٔ رودابه، دختر مهراب کابل، به گوش او می‌رسد و زال را به اندیشهٔ دیدار می‌کشاند.",
+          en: "Zal, Sam's son and the Simurgh's fosterling, lives in Sistan. Word of Rudabeh, Mihrab's daughter in Kabul, reaches him and draws him toward a meeting."
+        },
+        originalNote: {
+          fa: "در شاهنامه، داستان زال و رودابه در دورهٔ منوچهر و با سفر سام و زال به کابل آغاز می‌شود.",
+          en: "In the Shahnameh, the story of Zal and Rudabeh begins during Manuchehr's reign, when Sam and Zal travel to Kabul."
+        },
+        illustration: { fa: "نقش نمادین: کاخی در کابل", en: "Symbolic motif: a palace in Kabul" },
+        choices: [
+          { label: { fa: "به دیدار رودابه برو", en: "Go to meet Rudabeh" }, targetId: "meeting", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر زال خواستهٔ سام را می‌پذیرفت؟", en: "What if Zal had accepted Sam's wish?" }, targetId: "obey-sam", type: "what-if" }
+        ]
+      },
+      {
+        id: "meeting", motif: "palace", title: { fa: "دیدار بر بام", en: "A meeting on the roof" },
+        text: {
+          fa: "زال به کابل می‌رسد و رودابه را بر بام می‌بیند. رودابه گیسوانش را می‌آویزد، اما زال کمند می‌افکند و از آن بالا می‌رود؛ پیوندی که با یک نگاه آغاز می‌شود.",
+          en: "Zal reaches Kabul and sees Rudabeh on the roof. She lets down her hair, but Zal throws a lasso instead and climbs by it: a bond that begins with a glance."
+        },
+        originalNote: {
+          fa: "در روایت، رودابه پیشنهاد می‌کند گیسوانش را چون ریسمان به کار برد، ولی زال این را نمی‌پذیرد و از کمند استفاده می‌کند.",
+          en: "In the account, Rudabeh offers her hair as a rope, but Zal refuses and uses a lasso instead."
+        },
+        illustration: { fa: "نقش نمادین: بام و کمند", en: "Symbolic motif: a rooftop and a lasso" },
+        choices: [
+          { label: { fa: "مخالفت سام را دنبال کن", en: "Follow Sam's opposition" }, targetId: "counsel", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر پنهانی پیمان می‌بستند؟", en: "What if they had married in secret?" }, targetId: "secret", type: "what-if" }
+        ]
+      },
+      {
+        id: "counsel", motif: "gate", title: { fa: "مخالفت سام", en: "Sam's refusal" },
+        text: {
+          fa: "سام از پیوند با خاندان مهراب ناخشنود است، زیرا مهراب را از تبار ضحاک می‌داند. اخترشناسان نیز آینده‌ای دشوار پیش‌بینی می‌کنند. زال نامه می‌نویسد و از پدر می‌خواهد در داوری شتاب نکند.",
+          en: "Sam disapproves of a union with Mihrab's house, whom he regards as descended from Zahhak. Astrologers also foresee a difficult future. Zal writes to his father and asks him not to judge in haste."
+        },
+        originalNote: {
+          fa: "در شاهنامه، ناخشنودی سام و بیم جنگ، گرهٔ اصلی داستان است و با میانجی‌گری و چاره‌جویی گشوده می‌شود.",
+          en: "In the Shahnameh, Sam's displeasure and the fear of war form the story's central knot, which is loosened through mediation and counsel."
+        },
+        illustration: { fa: "نقش نمادین: نامه‌ای میان دو سپاه", en: "Symbolic motif: a letter between two camps" },
+        choices: [
+          { label: { fa: "سیمرغ را فرا بخوان", en: "Call on the Simurgh" }, targetId: "feather", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر پنهانی پیمان می‌بستند؟", en: "What if they had married in secret?" }, targetId: "secret", type: "what-if" }
+        ]
+      },
+      {
+        id: "feather", motif: "relic", title: { fa: "پر سیمرغ", en: "The Simurgh's feather" },
+        text: {
+          fa: "زال پر سیمرغ را می‌سوزاند. سیمرغ نمایان می‌شود و او را به خرد و میانه‌روی فرا می‌خواند. سرانجام سام به پیوند رضایت می‌دهد و کینهٔ قدیمی جای خود را به پیمان می‌دهد.",
+          en: "Zal burns the Simurgh's feather. The Simurgh appears and calls him to wisdom and moderation. At last Sam consents to the marriage, and an old feud gives way to a pact."
+        },
+        originalNote: {
+          fa: "در روایت، سیمرغ در گشودن اختلاف سام و مهراب و فراهم‌کردن پیوند زال و رودابه نقش دارد.",
+          en: "In the account, the Simurgh helps resolve the dispute between Sam and Mihrab and prepare Zal and Rudabeh's union."
+        },
+        illustration: { fa: "نقش نمادین: پری درخشان", en: "Symbolic motif: a glowing feather" },
+        choices: [
+          { label: { fa: "زادن رستم را ببین", en: "See the birth of Rostam" }, targetId: "birth", type: "traditional" }
+        ]
+      },
+      {
+        id: "birth", motif: "relic", title: { fa: "زادن رستم", en: "The birth of Rostam" },
+        text: {
+          fa: "زایمان رودابه دشوار می‌شود. زال دوباره سیمرغ را می‌خواند و سیمرغ شیوهٔ رهایی کودک را نشان می‌دهد. رستم زاده می‌شود و چرخهٔ پهلوانی سیستان با او ادامه می‌یابد.",
+          en: "Rudabeh's labour becomes difficult. Zal calls the Simurgh again, and the Simurgh shows how to deliver the child. Rostam is born, and Sistan's heroic cycle continues through him."
+        },
+        originalNote: {
+          fa: "در شاهنامه، سیمرغ به زال می‌آموزد چگونه رستم را از پهلوی مادر بیرون آورد؛ این روایت با جزئیات افسانه‌ای نقل می‌شود.",
+          en: "In the Shahnameh, the Simurgh teaches Zal how to deliver Rostam from his mother's side; the account is told with legendary detail."
+        },
+        illustration: { fa: "نقش نمادین: نوزاد و پر سیمرغ", en: "Symbolic motif: an infant and the Simurgh's feather" },
+        ending: true,
+        choices: [
+          { label: { fa: "داستان را از آغاز بخوان", en: "Read from the beginning" }, targetId: "hearsay", type: "traditional" },
+          { label: { fa: "به دیدار بر بام برگرد", en: "Return to the rooftop meeting" }, targetId: "meeting", type: "traditional" }
+        ]
+      },
+      {
+        id: "obey-sam", motif: "road", title: { fa: "چه می‌شد اگر زال فرمان می‌برد؟", en: "What if Zal had obeyed?" },
+        text: {
+          fa: "در این شاخهٔ خیالی، زال خواستهٔ سام را می‌پذیرد و از رودابه می‌گذرد. پیوندی شکل نمی‌گیرد و رستم زاده نمی‌شود؛ اما این پرسش جای روایت اصلی را نمی‌گیرد.",
+          en: "In this imagined branch, Zal accepts Sam's wish and turns away from Rudabeh. No union forms and Rostam is not born, but this prompt does not replace the traditional account."
+        },
+        originalNote: {
+          fa: "در روایت اصلی، زال و رودابه ازدواج می‌کنند و رستم زاده می‌شود.",
+          en: "In the traditional account, Zal and Rudabeh marry and Rostam is born."
+        },
+        illustration: { fa: "نقش نمادین: راهی به سوی سیستان", en: "Symbolic motif: a road back to Sistan" },
+        whatIf: true,
+        choices: [
+          { label: { fa: "به روایت اصلی برگرد", en: "Return to the traditional account" }, targetId: "meeting", type: "traditional" },
+          { label: { fa: "به مخالفت سام برگرد", en: "Return to Sam's refusal" }, targetId: "counsel", type: "traditional" }
+        ]
+      },
+      {
+        id: "secret", motif: "gate", title: { fa: "چه می‌شد اگر پنهانی پیمان می‌بستند؟", en: "What if they had married in secret?" },
+        text: {
+          fa: "زال و رودابه بی‌خبر سام پیمان می‌بندند. جنگ خونین رخ نمی‌دهد، اما پیوند از خرد و مشورت پدر محروم می‌ماند؛ شاخه‌ای اخلاقی، نه رویدادی از شاهنامه.",
+          en: "Zal and Rudabeh marry without Sam's knowledge. A bloody war is avoided, but the union is cut off from the counsel of the father: an ethical branch, not an event in the Shahnameh."
+        },
+        originalNote: {
+          fa: "در روایت اصلی، پیوند با رضایت سام و پس از چاره‌جویی سیمرغ به دست می‌آید.",
+          en: "In the traditional account, the marriage follows Sam's consent and the Simurgh's counsel."
+        },
+        illustration: { fa: "نقش نمادین: پیمانی بی‌شاهد", en: "Symbolic motif: a pact without witnesses" },
+        whatIf: true,
+        choices: [
+          { label: { fa: "به مخالفت سام برگرد", en: "Return to Sam's refusal" }, targetId: "counsel", type: "traditional" },
+          { label: { fa: "پایان اصلی را ببین", en: "See the traditional ending" }, targetId: "birth", type: "traditional" }
+        ]
+      }
+    ]
+  },
+  {
+    id: "kay-kavus",
+    title: { fa: "کیکاوس و پرواز", en: "Kay Kavus and the flight" },
+    intro: {
+      fa: "کیکاوس، پادشاه کیانی، در اوج قدرت راه مازندران را در پیش می‌گیرد و سپس آسمان را به چالش می‌خواند. این روایت به مرز میان اراده و غرور می‌پردازد.",
+      en: "Kay Kavus, the Kayanid king, marches on Mazandaran at the height of his power and then challenges the sky. The story explores the line between will and pride."
+    },
+    startSceneId: "glory",
+    lesson: {
+      fa: "پیروزی کیکاوس به یاری رستم به دست می‌آید، اما پرواز او نشان می‌دهد قدرتی که با غرور همراه شود، می‌تواند به فروافتادن بینجامد.",
+      en: "Kay Kavus is saved by Rostam, yet his flight shows how power joined to pride can end in a fall."
+    },
+    sources: [
+      { title: { fa: "گنجور · شاهنامه، پادشاهی کیکاوس", en: "Ganjoor · Shahnameh, the reign of Kay Kavus" }, url: "https://ganjoor.net/ferdousi/shahname/kkavoos" },
+      { title: { fa: "گنجور · شاهنامه، هفت‌خان رستم", en: "Ganjoor · Shahnameh, Rostam's seven trials" }, url: "https://ganjoor.net/ferdousi/shahname/kkavoos" }
+    ],
+    scenes: [
+      {
+        id: "glory", motif: "throne", title: { fa: "اوج قدرت", en: "The height of power" },
+        text: {
+          fa: "کیکاوس بر تخت کیانی می‌نشیند و ایران را آبادان می‌بیند. غرور قدرت او را به سوی مازندران می‌کشاند؛ سرزمینی که دیوان در آن پناه گرفته‌اند.",
+          en: "Kay Kavus takes the Kayanid throne and sees Iran flourishing. Pride draws him toward Mazandaran, where the demons have found refuge."
+        },
+        originalNote: {
+          fa: "در شاهنامه، لشکرکشی کیکاوس به مازندران سرآغاز گرفتاری او و هفت‌خان رستم است.",
+          en: "In the Shahnameh, Kay Kavus's campaign in Mazandaran begins his captivity and leads to Rostam's seven trials."
+        },
+        illustration: { fa: "نقش نمادین: تخت و سپاه", en: "Symbolic motif: a throne and an army" },
+        choices: [
+          { label: { fa: "به مازندران لشکر بکش", en: "March on Mazandaran" }, targetId: "campaign", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر به خرد بزرگان گوش می‌داد؟", en: "What if he had listened to his counsellors?" }, targetId: "counsel", type: "what-if" }
+        ]
+      },
+      {
+        id: "campaign", motif: "armies", title: { fa: "دام مازندران", en: "The trap of Mazandaran" },
+        text: {
+          fa: "سپاه ایران به مازندران می‌رود، اما نیرنگ دیوان راه را می‌بندد و سپاه گرفتار می‌شود. کیکاوس به بند می‌افتد و پیامی برای یاری به سیستان می‌فرستد.",
+          en: "The Iranian army enters Mazandaran, but the demons' sorcery closes the way and the force is trapped. Kay Kavus is taken and sends word to Sistan for help."
+        },
+        originalNote: {
+          fa: "در روایت، کیکاوس و سپاهش در مازندران به دام دیوان می‌افتند و رستم برای رهایی آنان فراخوانده می‌شود.",
+          en: "In the account, Kay Kavus and his army fall into the demons' trap in Mazandaran, and Rostam is called to free them."
+        },
+        illustration: { fa: "نقش نمادین: سپاهی در میان مه", en: "Symbolic motif: an army in mist" },
+        choices: [
+          { label: { fa: "آمدن رستم را دنبال کن", en: "Follow Rostam's arrival" }, targetId: "rescue", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر سپاه عقب می‌نشست؟", en: "What if the army had withdrawn?" }, targetId: "retreat", type: "what-if" }
+        ]
+      },
+      {
+        id: "rescue", motif: "duel", title: { fa: "رهایی به دست رستم", en: "Freed by Rostam" },
+        text: {
+          fa: "رستم راهی مازندران می‌شود و هفت‌خان را می‌گذراند. او دیو سپید را از میان برمی‌دارد و کیکاوس را آزاد می‌کند؛ پیروزی‌ای که ریشه در پایداری پهلوان دارد، نه در غرور شاه.",
+          en: "Rostam rides to Mazandaran and passes the seven trials. He defeats the White Demon and frees Kay Kavus: a victory rooted in the hero's endurance, not the king's pride."
+        },
+        originalNote: {
+          fa: "هفت‌خان رستم در شاهنامه برای آزادی کیکاوس روایت می‌شود.",
+          en: "Rostam's seven trials are told in the Shahnameh as the means of freeing Kay Kavus."
+        },
+        illustration: { fa: "نقش نمادین: دو سپر و شمشیر", en: "Symbolic motif: two shields and a sword" },
+        choices: [
+          { label: { fa: "پرواز کیکاوس را ببین", en: "See Kay Kavus's flight" }, targetId: "flight", type: "traditional" }
+        ]
+      },
+      {
+        id: "flight", motif: "traveler", title: { fa: "تخت پرنده", en: "The flying throne" },
+        text: {
+          fa: "کیکاوس پس از رهایی آرام نمی‌گیرد. او تختکی می‌سازد و عقاب‌ها را به آن می‌بندد تا به آسمان برود. تخت بالا می‌رود، اما بال‌ها خسته می‌شوند و شاه از آسمان فرو می‌افتد.",
+          en: "Freed, Kay Kavus does not settle. He has a throne built and harnesses eagles to it to reach the sky. The throne rises, but the wings tire and the king falls."
+        },
+        originalNote: {
+          fa: "در شاهنامه، پرواز کیکاوس با تخت و عقاب‌ها نمونه‌ای از غرور اوست و به فرود تلخ می‌انجامد.",
+          en: "In the Shahnameh, Kay Kavus's flight with the throne and eagles exemplifies his pride and ends in a bitter fall."
+        },
+        illustration: { fa: "نقش نمادین: تخت و بال‌ها", en: "Symbolic motif: a throne and wings" },
+        choices: [
+          { label: { fa: "فرود او را ببین", en: "See his fall" }, targetId: "fall", type: "traditional" },
+          { label: { fa: "چه می‌شد اگر از پرواز دست می‌کشید؟", en: "What if he had given up the flight?" }, targetId: "no-flight", type: "what-if" }
+        ]
+      },
+      {
+        id: "fall", motif: "town", title: { fa: "فرود در جنگل", en: "Falling into the forest" },
+        text: {
+          fa: "کیکاوس در جنگل فرود می‌آید، زنده اما خوار. داستان او یادآور مرزی است میان خواستن و توانستن؛ پادشاهی که آسمان را به چالش کشید، در زمین درس گرفت.",
+          en: "Kay Kavus lands in a forest, alive but humbled. His story recalls the boundary between wanting and being able: the king who challenged the sky learned his lesson on the ground."
+        },
+        originalNote: {
+          fa: "در روایت، این فرود پایان نمادین غرور کیکاوس است.",
+          en: "In the account, this fall is the symbolic close of Kay Kavus's pride."
+        },
+        illustration: { fa: "نقش نمادین: تخت افتاده در جنگل", en: "Symbolic motif: a fallen throne in a forest" },
+        ending: true,
+        choices: [
+          { label: { fa: "داستان را از آغاز بخوان", en: "Read from the beginning" }, targetId: "glory", type: "traditional" },
+          { label: { fa: "به رهایی کیکاوس برگرد", en: "Return to Kay Kavus's rescue" }, targetId: "rescue", type: "traditional" }
+        ]
+      },
+      {
+        id: "counsel", motif: "companions", title: { fa: "چه می‌شد اگر مشورت می‌کرد؟", en: "What if he had taken counsel?" },
+        text: {
+          fa: "در این شاخه، کیکاوس به خرد بزرگان گوش می‌دهد و از لشکرکشی به مازندران می‌گذرد. جنگی رخ نمی‌دهد، اما پرسش این است که بی‌آزمون، پهلوانان چگونه شناخته می‌شوند؟",
+          en: "In this branch, Kay Kavus heeds his counsellors and does not march on Mazandaran. No war follows, but the question remains: without trial, how are heroes known?"
+        },
+        originalNote: {
+          fa: "این مسیر در شاهنامه رخ نمی‌دهد؛ روایت اصلی با لشکرکشی و هفت‌خان پیش می‌رود.",
+          en: "This path does not occur in the Shahnameh; the traditional narrative proceeds through the campaign and the seven trials."
+        },
+        illustration: { fa: "نقش نمادین: حلقهٔ بزرگان", en: "Symbolic motif: a circle of counsellors" },
+        whatIf: true,
+        choices: [
+          { label: { fa: "به لشکرکشی برگرد", en: "Return to the campaign" }, targetId: "campaign", type: "traditional" },
+          { label: { fa: "پرواز را ببین", en: "See the flight" }, targetId: "flight", type: "traditional" }
+        ]
+      },
+      {
+        id: "retreat", motif: "road", title: { fa: "چه می‌شد اگر سپاه عقب می‌نشست؟", en: "What if the army had withdrawn?" },
+        text: {
+          fa: "سپاه ایران پیش از گرفتارشدن عقب می‌نشیند. کیکاوس شکست را می‌پذیرد و جان سربازان را نجات می‌دهد؛ شاخه‌ای خیالی دربارهٔ هزینهٔ غرور.",
+          en: "The Iranian army withdraws before it is trapped. Kay Kavus accepts the setback and saves his soldiers: an imagined branch about the cost of pride."
+        },
+        originalNote: {
+          fa: "در روایت اصلی، سپاه گرفتار می‌شود و رستم به یاری می‌آید.",
+          en: "In the traditional account, the army is trapped and Rostam comes to its aid."
+        },
+        illustration: { fa: "نقش نمادین: راه بازگشت", en: "Symbolic motif: the road back" },
+        whatIf: true,
+        choices: [
+          { label: { fa: "به لشکرکشی برگرد", en: "Return to the campaign" }, targetId: "campaign", type: "traditional" },
+          { label: { fa: "به خرد بزرگان برگرد", en: "Return to the counsellors" }, targetId: "counsel", type: "traditional" }
+        ]
+      },
+      {
+        id: "no-flight", motif: "palace", title: { fa: "چه می‌شد اگر پرواز نمی‌کرد؟", en: "What if he had not flown?" },
+        text: {
+          fa: "کیکاوس از ساختن تخت پرنده دست می‌کشد و قدرت خود را در اصلاح کشور به کار می‌گیرد. این پایان خیالی، جای درس روایت اصلی دربارهٔ غرور را نمی‌گیرد.",
+          en: "Kay Kavus gives up the flying throne and turns his power to governing the realm. This imagined ending does not replace the traditional story's lesson about pride."
+        },
+        originalNote: {
+          fa: "در روایت اصلی، پرواز و فرود کیکاوس بخشی از داستان اوست.",
+          en: "In the traditional account, Kay Kavus's flight and fall are part of his story."
+        },
+        illustration: { fa: "نقش نمادین: تخت بر زمین", en: "Symbolic motif: a throne on the ground" },
+        whatIf: true,
+        choices: [
+          { label: { fa: "به پرواز برگرد", en: "Return to the flight" }, targetId: "flight", type: "traditional" },
+          { label: { fa: "فرود اصلی را ببین", en: "See the traditional fall" }, targetId: "fall", type: "traditional" }
+        ]
+      }
+    ]
   }
 ];
 
@@ -1310,21 +1593,35 @@ export const shahnamehCatalog = [
       { title: { fa: "ضحاک", en: "Zahhak" }, note: { fa: "فرمانروای ستمگر که با خیزش کاوه و فریدون فرو می‌افتد.", en: "The tyrant whose rule ends with Kaveh's uprising and Fereydun." } },
       { title: { fa: "فریدون", en: "Fereydun" }, note: { fa: "پادشاهی که ضحاک را در دماوند به بند می‌کشد.", en: "The king who binds Zahhak in Damavand." } },
       { title: { fa: "ایرج، سلم و تور", en: "Iraj, Salm, and Tur" }, note: { fa: "داستان تقسیم جهان میان سه برادر و آغاز کین‌خواهی.", en: "The division of the world among three brothers and the beginning of vendetta." } },
-      { title: { fa: "منوچهر", en: "Manuchehr" }, note: { fa: "پادشاه کیانی‌پیش از دورهٔ کیانیان در روایت حماسی.", en: "A king before the Kayanid period in the epic narrative." } }
+      { title: { fa: "منوچهر", en: "Manuchehr" }, note: { fa: "پادشاه کیانی‌پیش از دورهٔ کیانیان در روایت حماسی.", en: "A king before the Kayanid period in the epic narrative." } },
+      { title: { fa: "نوذر", en: "Nowzar" }, note: { fa: "پادشاه پس از منوچهر که در نبرد با توران کشته می‌شود.", en: "The king after Manuchehr, killed in the war with Turan." } },
+      { title: { fa: "سام", en: "Sam" }, note: { fa: "پهلوان سیستان و پدر زال؛ فرزند سپیدموی خود را در آغاز رها می‌کند.", en: "The champion of Sistan and Zal's father, who at first abandons his white-haired son." } },
+      { title: { fa: "زال", en: "Zal" }, note: { fa: "پسر سام که در آشیانهٔ سیمرغ پرورش می‌یابد و پدر رستم می‌شود.", en: "Sam's son, raised in the Simurgh's nest, who becomes Rostam's father." } },
+      { title: { fa: "رودابه", en: "Rudabeh" }, note: { fa: "دختر مهراب کابل، همسر زال و مادر رستم.", en: "Mihrab of Kabul's daughter, Zal's wife, and Rostam's mother." } },
+      { title: { fa: "کیقباد", en: "Kay Kobad" }, note: { fa: "نخستین پادشاه سلسلهٔ کیانی در روایت شاهنامه.", en: "The first king of the Kayanid line in the Shahnameh." } },
+      { title: { fa: "افراسیاب", en: "Afrasiyab" }, note: { fa: "پادشاه توران و دشمن اصلی ایران در چرخهٔ پهلوانی.", en: "The king of Turan and Iran's main adversary in the heroic cycle." } }
     ]
   },
   {
     id: "heroic",
     title: { fa: "چرخهٔ پهلوانی", en: "The heroic cycle" },
     items: [
+      { title: { fa: "زال و رودابه", en: "Zal and Rudabeh" }, note: { fa: "پیوند زال و رودابه با مخالفت سام و میانجی‌گری سیمرغ.", en: "Zal and Rudabeh's union, opposed by Sam and aided by the Simurgh." }, storyId: "zal-rudabeh" },
+      { title: { fa: "زایش رستم", en: "The birth of Rostam" }, note: { fa: "زایمان دشوار رودابه و تولد رستم به یاری سیمرغ.", en: "Rudabeh's difficult labour and Rostam's birth with the Simurgh's help." }, storyId: "zal-rudabeh" },
       { title: { fa: "کاوه و درفش کاویانی", en: "Kaveh and the Kavian banner" }, note: { fa: "خیزش آهنگر در برابر ضحاک و برافراشتن درفش.", en: "The blacksmith's uprising against Zahhak and the raising of the banner." }, storyId: "zahhak-kaveh" },
+      { title: { fa: "کیکاوس", en: "Kay Kavus" }, note: { fa: "پادشاه کیانی که غرور او به لشکرکشی مازندران و پرواز به آسمان می‌انجامد.", en: "The Kayanid king whose pride leads to the Mazandaran campaign and a flight toward heaven." }, storyId: "kay-kavus" },
       { title: { fa: "هفت‌خان رستم", en: "Rostam's Seven Trials" }, note: { fa: "هفت آزمون دشوار برای آزادی کیکاوس در مازندران.", en: "Seven difficult trials to free Kay Kavus in Mazandaran." }, storyId: "haft-khan" },
       { title: { fa: "رستم و سهراب", en: "Rostam and Sohrab" }, note: { fa: "نبرد پدر و پسر بی‌آنکه یکدیگر را بشناسند.", en: "A father and son fight without recognizing one another." }, storyId: "rostam-sohrab" },
       { title: { fa: "سیاوش", en: "Siyavash" }, note: { fa: "آزمون آتش، تبعید به توران و تراژدی پاک‌دامنی.", en: "The fire ordeal, exile in Turan, and the tragedy of integrity." }, storyId: "siyavash" },
       { title: { fa: "کیخسرو", en: "Kay Khosrow" }, note: { fa: "پسر سیاوش و کین‌خواه او در نبرد با توران.", en: "Siyavash's son and his quest for justice against Turan." }, storyId: "kay-khosrow" },
       { title: { fa: "بیژن و منیژه", en: "Bizhan and Manizheh" }, note: { fa: "دل‌بستگی، زندان در چاه و رهایی به دست رستم.", en: "Attachment, imprisonment in a pit, and rescue by Rostam." }, storyId: "bijan-manijeh" },
       { title: { fa: "رستم و اسفندیار", en: "Rostam and Esfandiyar" }, note: { fa: "رویارویی دو پهلوان بزرگ و پایان تلخ آن.", en: "The confrontation of two great heroes and its bitter end." }, storyId: "esfandiyar" },
-      { title: { fa: "مرگ رستم", en: "The death of Rostam" }, note: { fa: "نیرنگ شغاد و پایان چرخهٔ پهلوانی سیستان.", en: "Shaghad's plot and the end of Sistan's heroic cycle." }, storyId: "rostam-shaghad" }
+      { title: { fa: "مرگ رستم", en: "The death of Rostam" }, note: { fa: "نیرنگ شغاد و پایان چرخهٔ پهلوانی سیستان.", en: "Shaghad's plot and the end of Sistan's heroic cycle." }, storyId: "rostam-shaghad" },
+      { title: { fa: "گشتاسپ", en: "Goshtasp" }, note: { fa: "پادشاه کیانی و پدر اسفندیار؛ در روایت با پذیرش دین زرتشت پیوند دارد.", en: "The Kayanid king and Esfandiyar's father, associated in the account with accepting Zoroaster's religion." } },
+      { title: { fa: "لهراسپ", en: "Lohrasp" }, note: { fa: "پدر گشتاسپ که پادشاهی را به او می‌سپارد.", en: "Goshtasp's father, who hands the kingship to him." } },
+      { title: { fa: "بهمن", en: "Bahman" }, note: { fa: "پسر اسفندیار که پس از او به پادشاهی می‌رسد و کین‌خواهی سیستان را دنبال می‌کند.", en: "Esfandiyar's son, who reigns after him and pursues the feud with Sistan." } },
+      { title: { fa: "همای", en: "Homay" }, note: { fa: "دختر و همسر بهمن که مدتی پادشاهی را در دست می‌گیرد.", en: "Bahman's daughter and wife, who rules for a time." } },
+      { title: { fa: "دارا", en: "Dara" }, note: { fa: "واپسین پادشاه کیانی در روایت که با اسکندر روبه‌رو می‌شود.", en: "The last Kayanid king in the account, who faces Alexander." } }
     ]
   },
   {
@@ -1341,8 +1638,29 @@ export const shahnamehCatalog = [
       { title: { fa: "نبرد رستم و دیو سپید", en: "Rostam and the White Demon" }, note: { fa: "خان هفتم هفت‌خان و یکی از مشهورترین نبردهای شاهنامه.", en: "The seventh trial and one of the Shahnameh's most famous battles." }, storyId: "haft-khan" },
       { title: { fa: "نبرد رستم و اشکبوس", en: "Rostam and Ashkbus" }, note: { fa: "رویارویی رستم با اشکبوس در چرخهٔ نبردهای کیخسرو.", en: "Rostam's encounter with Ashkbus in the Kay Khosrow war cycle." } },
       { title: { fa: "نبرد کاموس کشانی", en: "The battle of Kamus" }, note: { fa: "یکی از نبردهای چرخهٔ کیخسرو میان ایران و توران.", en: "One of the Iran–Turan battles in the Kay Khosrow cycle." } },
+      { title: { fa: "نبرد کاسه‌رود", en: "The battle of Kasa Rud" }, note: { fa: "رویارویی ایران و توران در ادامهٔ جنگ‌های کیخسرو.", en: "An Iran–Turan confrontation in the continuing wars of Kay Khosrow." } },
+      { title: { fa: "جنگ پایانی با افراسیاب", en: "The final campaign against Afrasiyab" }, note: { fa: "تعقیب افراسیاب و پایان کار او در چرخهٔ کیخسرو.", en: "The pursuit of Afrasiyab and the close of his story in the Kay Khosrow cycle." }, storyId: "kay-khosrow" },
       { title: { fa: "نبرد رستم و اسفندیار", en: "Rostam and Esfandiyar" }, note: { fa: "رویارویی پهلوان رویین‌تن با رستم.", en: "The invulnerable hero's confrontation with Rostam." }, storyId: "esfandiyar" },
       { title: { fa: "نبرد شغاد", en: "The trap of Shaghad" }, note: { fa: "چاه‌های پنهان و پایان رستم و رخش.", en: "The hidden pits and the end of Rostam and Rakhsh." }, storyId: "rostam-shaghad" }
+    ]
+  },
+  {
+    id: "historical",
+    title: { fa: "چرخهٔ تاریخی", en: "The historical cycle" },
+    items: [
+      { title: { fa: "اسکندر", en: "Alexander" }, note: { fa: "در شاهنامه، اسکندر پس از دارا می‌آید و میان دورهٔ کیانی و ساسانی قرار می‌گیرد.", en: "In the Shahnameh, Alexander follows Dara and stands between the Kayanid and Sasanian periods." } },
+      { title: { fa: "اشکانیان", en: "The Arsacids" }, note: { fa: "دورهٔ اشکانی در شاهنامه به‌کوتاهی و در گذار از کیانیان به ساسانیان روایت می‌شود.", en: "The Arsacid period is treated briefly in the Shahnameh as a transition from the Kayanids to the Sasanians." } },
+      { title: { fa: "اردشیر بابکان", en: "Ardashir I" }, note: { fa: "بنیان‌گذار سلسلهٔ ساسانی که اردوان را شکست می‌دهد.", en: "The founder of the Sasanian dynasty, who defeats Ardavan." } },
+      { title: { fa: "شاپور", en: "Shapur" }, note: { fa: "پسر اردشیر و پادشاه ساسانی پس از او در روایت.", en: "Ardashir's son and the Sasanian king after him in the account." } },
+      { title: { fa: "بهرام گور", en: "Bahram Gur" }, note: { fa: "پادشاه ساسانی که در شاهنامه با شکار، دادگری و داستان‌های درباری شناخته می‌شود.", en: "A Sasanian king associated in the Shahnameh with hunting, justice, and courtly tales." } },
+      { title: { fa: "قباد", en: "Kavadh" }, note: { fa: "پادشاه ساسانی و پدر خسرو انوشیروان.", en: "A Sasanian king and the father of Khosrow Anushirvan." } },
+      { title: { fa: "مزدک", en: "Mazdak" }, note: { fa: "چهرهٔ دینی و اجتماعی دورهٔ قباد که روایت شاهنامه به او و پیروانش می‌پردازد.", en: "A religious and social figure of Kavadh's reign whom the Shahnameh discusses along with his followers." } },
+      { title: { fa: "خسرو انوشیروان", en: "Khosrow Anushirvan" }, note: { fa: "پادشاه ساسانی مشهور به دادگری و اصلاحات در روایت تاریخی شاهنامه.", en: "The Sasanian king known in the Shahnameh's historical account for justice and reform." } },
+      { title: { fa: "هرمز", en: "Hormozd" }, note: { fa: "پسر انوشیروان و پدر خسرو پرویز در چرخهٔ ساسانی.", en: "Anushirvan's son and Khosrow Parviz's father in the Sasanian cycle." } },
+      { title: { fa: "بهرام چوبین", en: "Bahram Chubin" }, note: { fa: "سردار ساسانی که در روایت به پادشاهی طغیان می‌کند.", en: "A Sasanian general who rebels and claims kingship in the account." } },
+      { title: { fa: "خسرو پرویز", en: "Khosrow Parviz" }, note: { fa: "پادشاه ساسانی، همسر شیرین و روزگار جنگ با بهرام چوبین.", en: "The Sasanian king, Shirin's husband, whose reign includes the war with Bahram Chubin." } },
+      { title: { fa: "شیرین", en: "Shirin" }, note: { fa: "همسر خسرو پرویز و چهرهٔ برجستهٔ دربار در روایت ساسانی.", en: "Khosrow Parviz's wife and a prominent court figure in the Sasanian account." } },
+      { title: { fa: "یزدگرد سوم", en: "Yazdegerd III" }, note: { fa: "واپسین پادشاه ساسانی که با فروپاشی شاهنشاهی روبه‌رو می‌شود.", en: "The last Sasanian king, who faces the collapse of the empire." } }
     ]
   }
 ];
