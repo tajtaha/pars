@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import brandMark from "../../img/brand/mark.svg";
 import Icon from "./Icon.jsx";
 
 const groupNames = {
@@ -85,7 +86,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     <header className="site-header" ref={headerRef}>
       <div className="header-top">
         <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
-          <span className="brand-mark" aria-hidden="true"><Icon name="star" size={30} /></span>
+          <span className="brand-mark" aria-hidden="true"><img src={brandMark} alt="" width="38" height="38" /></span>
           <span className="brand-copy">
             <span className="brand-name">{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>

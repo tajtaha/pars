@@ -45,11 +45,19 @@ function htmlMetadata() {
         publisher: {
           "@type": "Organization",
           name: "Iran Negasht",
-          email: "tajprogram710@gmail.com"
+          email: "tajprogram710@gmail.com",
+          logo: {
+            "@type": "ImageObject",
+            url: `${canonicalBase}/brand/icon-512.png`,
+            width: 512,
+            height: 512
+          }
         }
       };
       const tags = [
         `<link rel="icon" type="image/svg+xml" href="${assetPrefix}favicon.svg">`,
+        `<link rel="icon" type="image/png" sizes="32x32" href="${assetPrefix}favicon-32.png">`,
+        `<link rel="apple-touch-icon" sizes="180x180" href="${assetPrefix}apple-touch-icon.png">`,
         ...(isNotFound ? [] : [`<link rel="canonical" href="${canonical}">`]),
         `<meta name="author" content="Taha (tajtaha)">`,
         `<meta name="designer" content="Taha (tajtaha)">`,
@@ -61,13 +69,17 @@ function htmlMetadata() {
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:description" content="${description}">`,
         `<meta property="og:url" content="${canonical}">`,
-        `<meta property="og:image" content="${canonicalBase}/img/persepolis.webp">`,
-        `<meta property="og:image:alt" content="Persepolis, Iran">`,
+        `<meta property="og:image" content="${canonicalBase}/brand/og-image.png">`,
+        `<meta property="og:image:type" content="image/png">`,
+        `<meta property="og:image:width" content="1200">`,
+        `<meta property="og:image:height" content="630">`,
+        `<meta property="og:image:alt" content="Iran Negasht — an Achaemenid gate with a snow-capped mountain">`,
         `<meta property="og:locale" content="fa_IR">`,
         `<meta property="og:locale:alternate" content="en_US">`,
         `<meta name="twitter:card" content="summary_large_image">`,
         `<meta name="twitter:title" content="${title}">`,
         `<meta name="twitter:description" content="${description}">`,
+        `<meta name="twitter:image" content="${canonicalBase}/brand/og-image.png">`,
         ...(isNotFound || aliasRoutes[sourcePath] ? [`<meta name="robots" content="noindex, follow">`] : [])
       ].join("\n  ");
       return html.replace("</head>", `  ${tags}\n</head>`);

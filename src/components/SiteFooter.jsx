@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import { eraHref } from "../data/eras.js";
+import brandMark from "../../img/brand/mark.svg";
 import Icon from "./Icon.jsx";
 
 const seasonLabels = {
@@ -54,7 +55,7 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
         <div className="footer-main">
           <div className="footer-brand-block">
             <a className="footer-brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
-              <Icon name="star" size={24} />{isEnglish ? "Iran Negasht" : "ایران نگاشت"}
+              <img src={brandMark} alt="" width="30" height="30" />{isEnglish ? "Iran Negasht" : "ایران نگاشت"}
             </a>
             <p>{isEnglish ? "Stories of Iran, a bridge to the world." : "روایتی از ایران، پلی به جهان."}</p>
             <div className="footer-meta-links">
