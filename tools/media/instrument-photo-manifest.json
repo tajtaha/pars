@@ -1,0 +1,42 @@
+[
+  {
+    "id": "instrument-tanbur",
+    "file": "Kurdish tanbur maker from Kermanshah, Iran.jpg",
+    "author": "DTH-BD-NVT",
+    "license": "CC BY-SA 4.0",
+    "path": "tools/media/instrument-candidates/instrument-tanbur.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kurdish_tanbur_maker_from_Kermanshah,_Iran.jpg"
+  },
+  {
+    "id": "instrument-dotar",
+    "file": "Dotar Iran.jpg",
+    "author": "Yas Irani",
+    "license": "CC BY-SA 4.0",
+    "path": "tools/media/instrument-candidates/instrument-dotar.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dotar_Iran.jpg"
+  },
+  {
+    "id": "instrument-sorna",
+    "file": "Surna, from Hamedan.jpg",
+    "author": "Hoseynqolipour",
+    "license": "Public domain",
+    "path": "tools/media/instrument-candidates/instrument-sorna.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Surna,_from_Hamedan.jpg"
+  },
+  {
+    "id": "instrument-dayereh",
+    "file": "DairaShahidi1.jpg",
+    "author": "Bertramz",
+    "license": "CC BY-SA 3.0",
+    "path": "tools/media/instrument-candidates/instrument-dayereh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:DairaShahidi1.jpg"
+  },
+  {
+    "id": "instrument-ney-anban",
+    "file": "نی انبان ساخته شده در آبپخش.jpg",
+    "author": "Rohalamin",
+    "license": "CC BY-SA 4.0",
+    "path": "tools/media/instrument-candidates/instrument-ney-anban.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D9%86%DB%8C_%D8%A7%D9%86%D8%A8%D8%A7%D9%86_%D8%B3%D8%A7%D8%AE%D8%AA%D9%87_%D8%B4%D8%AF%D9%87_%D8%AF%D8%B1_%D8%A2%D8%A8%D9%BE%D8%AE%D8%B4.jpg"
+  }
+]

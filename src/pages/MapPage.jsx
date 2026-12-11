@@ -6,6 +6,7 @@ import { sites } from "../../js/data/sites.js";
 import mapPlaces from "../../js/data/map-places.json";
 import PageHero from "../components/PageHero.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
+import { attachBasemap } from "../data/mapBasemap.js";
 
 const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
@@ -20,7 +21,6 @@ const translations = {
     search: "جست‌وجو در نام مکان‌ها", placeholder: "نام فارسی یا انگلیسی را بنویس…", era: "دوره تاریخی", category: "دسته‌بندی",
     allEras: "همه دوره‌ها", allCategories: "همه دسته‌ها", reset: "بازنشانی نمای نقشه", count: "مکان",
     list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
-    mapError: "نقشه بارگذاری نشد. اتصال اینترنت و دسترسی به سرویس نقشه را بررسی کن.",
     details: "جزئیات مکان", description: "درباره مکان", gallery: "تصاویر مکان",
     photoCredit: "اعتبار تصویر",     sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
     legendTitle: "رنگ نشانگرها نوع مکان را نشان می‌دهد", legendNote: "شمارهٔ هر نشانگر با شمارهٔ همان مکان در فهرست یکی است.",
@@ -34,7 +34,6 @@ const translations = {
     search: "Search site names", placeholder: "Enter a Persian or English name…", era: "Historical era", category: "Category",
     allEras: "All eras", allCategories: "All categories", reset: "Reset map view", count: "sites",
     list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
-    mapError: "The map could not load. Check your internet connection and access to the map service.",
     details: "Place details", description: "About this place", gallery: "Site photographs",
     photoCredit: "Photo credit",     sources: "Sources", zoom: "Zoom to site", close: "Close details",
     legendTitle: "Marker colours show the type of place", legendNote: "Each number matches the same place in the list.",
@@ -63,7 +62,6 @@ export default function MapPage({ language }) {
   const [era, setEra] = useState("all");
   const [category, setCategory] = useState("all");
   const [selectedId, setSelectedId] = useState(null);
-  const [mapError, setMapError] = useState(false);
   const [mapReady, setMapReady] = useState(false);
   const allSites = useMemo(() => [...sites, ...mapPlaces], []);
 
@@ -81,49 +79,31 @@ export default function MapPage({ language }) {
 
   useEffect(() => {
     if (!mapElement.current) return undefined;
-    let timer = 0;
-    let tileErrors = 0;
-    let firstTileLoaded = false;
     let map;
+    let basemap;
     try {
-      map = L.map(mapElement.current, { scrollWheelZoom: true, zoomControl: true }).setView(defaultView.center, defaultView.zoom);
+      map = L.map(mapElement.current, {
+        scrollWheelZoom: true,
+        zoomControl: true,
+        minZoom: 4,
+        maxZoom: 9
+      }).setView(defaultView.center, defaultView.zoom);
       mapRef.current = map;
+      basemap = attachBasemap(L, map, { language });
       markerLayer.current = L.layerGroup().addTo(map);
-      const tileLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-      });
-      tileLayer.on("tileload", (event) => {
-        event.tile.alt = "";
-        event.tile.width = 256;
-        event.tile.height = 256;
-        event.tile.setAttribute("aria-hidden", "true");
-        firstTileLoaded = true;
-        tileErrors = 0;
-        window.clearTimeout(timer);
-        setMapError(false);
-        setMapReady(true);
-      });
-      tileLayer.on("tileerror", () => {
-        tileErrors += 1;
-        if (tileErrors >= 3) setMapError(true);
-      });
-      tileLayer.addTo(map);
-      timer = window.setTimeout(() => {
-        if (!firstTileLoaded) setMapError(true);
-      }, 8000);
+      setMapReady(true);
+      window.setTimeout(() => map.invalidateSize(), 0);
     } catch (error) {
       console.error("Could not initialize the heritage map.", error);
-      setMapError(true);
     }
 
     return () => {
-      window.clearTimeout(timer);
+      basemap?.dispose();
       if (map) map.remove();
       mapRef.current = null;
       markerLayer.current = null;
     };
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     const layer = markerLayer.current;
@@ -174,7 +154,6 @@ export default function MapPage({ language }) {
       <PageHero language={language} pageId="map" title={text.title} description={text.intro} />
       <div className="map-page-container">
         <p className="map-data-notice" role="note"><span>{text.notice}</span></p>
-        {mapError && <div className="map-error" role="alert">{text.mapError}</div>}
         <div className="map-layout">
           <section className="map-column" aria-label={text.mapLabel}>
             <div className="map-frame"><div id="heritage-map" ref={mapElement} role="application" aria-label={text.mapLabel} /></div>

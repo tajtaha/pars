@@ -15,6 +15,14 @@
 .instrument-card small { color: var(--ink-soft); font-size: .68rem; }
 .instrument-card small a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; }
 .instrument-audio-note { margin: 12px 0; padding: 7px; border-inline-start-width: 2px; font-size: .72rem; }
+.instrument-knowledge { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
+.instrument-knowledge h2 { margin: 0 0 5px; font-size: 1.15rem; }
+.instrument-knowledge-intro { margin: 0 0 14px; color: var(--ink-soft); font-size: .84rem; }
+.instrument-knowledge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
+.instrument-knowledge-grid article { min-width: 0; padding: 17px 18px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 3px solid var(--gold); }
+.instrument-knowledge-grid h3 { margin: 0 0 8px; font-size: .98rem; }
+.instrument-knowledge-grid p { margin: 0 0 9px; color: var(--ink-soft); font-size: .82rem; line-height: 1.95; }
+.instrument-knowledge-grid a { color: var(--gold-ink); font-size: .72rem; text-decoration: underline; text-underline-offset: 2px; }
 .instrument-compare, .instrument-game { margin-top: 20px; padding: 18px; background: var(--surface); border: 1px solid var(--line); }
 .instrument-compare h2, .instrument-game h2 { margin: 0 0 12px; font-size: 1.1rem; }
 .instrument-compare > label { display: inline-grid; gap: 4px; margin-inline-end: 12px; font-size: .78rem; }
@@ -30,9 +38,9 @@
 .instrument-guess-options button[aria-pressed="true"] { border-color: var(--gold); background: var(--paper-2); }
 .instrument-game .is-correct { color: #287c49; }
 .instrument-game .is-wrong { color: #a53d32; }
-@media (max-width: 900px) { .instrument-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .instrument-grid, .instrument-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .instruments-main { width: min(100% - 28px, 560px); }
-  .instrument-grid, .instrument-comparison { grid-template-columns: 1fr; }
+  .instrument-grid, .instrument-comparison, .instrument-knowledge-grid { grid-template-columns: 1fr; }
   .instrument-card { padding: 14px; }
 }

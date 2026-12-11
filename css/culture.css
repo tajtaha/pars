@@ -24,6 +24,22 @@
 .culture-gallery-grid figcaption { display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 9px 11px; color: var(--ink-soft); font-size: .76rem; }
 .culture-gallery-grid figcaption a { color: var(--gold-ink); text-decoration: underline; }
 .culture-fact { margin: 25px 0; padding: 20px 22px; background: rgba(215,166,76,.12); border-inline-start: 4px solid var(--gold); border-radius: 4px; }
+.culture-fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.culture-fact-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; padding: 13px 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.culture-fact-card > span { display: grid; place-items: center; min-width: 28px; height: 28px; color: var(--deep); background: var(--gold-light); border-radius: 50%; font-size: .7rem; font-weight: 700; }
+.culture-fact-card p { margin: 0; color: var(--ink-soft); font-size: .86rem; line-height: 1.9; }
+.culture-poems { padding: 18px 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.culture-poems > h2 { margin: 0 0 6px; }
+.culture-poem-tabs .ant-tabs-nav { margin-bottom: 14px; }
+.culture-poem-tabs .ant-tabs-tab { font-family: inherit; font-size: .82rem; }
+.poem-panel { display: grid; gap: 13px; }
+.poem-verses { padding: 16px 18px; background: var(--paper); border-inline-start: 3px solid var(--gold); border-radius: 4px; }
+.poem-verses p { margin: 0 0 9px; color: var(--ink); font-size: clamp(1.05rem, 1.7vw, 1.28rem); line-height: 2.35; }
+.poem-verses p:last-child { margin-bottom: 0; }
+.poem-translation { display: grid; gap: 5px; color: var(--ink-soft); font-size: .86rem; line-height: 1.9; }
+.poem-translation p { margin: 0; }
+.poem-note { margin: 0; color: var(--ink-soft); font-size: .76rem; }
+.poem-source { width: fit-content; color: var(--gold-ink); font-size: .8rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .culture-quiz-link { display: inline-flex; margin: 0 0 30px; padding: 10px 15px; color: var(--deep); background: var(--gold-light); border-radius: 4px; font-weight: 700; }
 .culture-references { padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .culture-references ol { display: grid; gap: 6px; margin: 0; padding-inline-start: 25px; }
@@ -41,7 +57,7 @@
 }
 @media (max-width: 560px) {
   .culture-hub, .culture-article { width: min(100% - 28px, 520px); padding: 24px 0 58px; }
-  .culture-topic-grid, .culture-gallery-grid { grid-template-columns: 1fr; }
+  .culture-topic-grid, .culture-gallery-grid, .culture-fact-grid { grid-template-columns: 1fr; }
   .culture-lightbox { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 5px; padding-inline: 8px; }
   .culture-lightbox-previous, .culture-lightbox-next { width: 34px; height: 34px; font-size: 1.3rem; }
 }

@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Tabs } from "antd";
 import { cultureTopics } from "../../js/data/culture.js";
 import PageHero from "../components/PageHero.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
 
-const localImages = import.meta.glob("../../img/*.{webp,svg}", {
+const localImages = import.meta.glob("../../img/**/*.{webp,jpg,jpeg,png,svg}", {
   eager: true,
   import: "default",
   query: "?url"
@@ -18,7 +19,9 @@ const labels = {
     gallery: "گالری تصاویر", imageNote: "عکس‌ها از ویکی‌مدیا کامانز؛ نویسنده و مجوز هر عکس زیر آن آمده است.",
     didYouKnow: "آیا می‌دانستی؟", miniQuiz: "آزمون کوتاه این موضوع",
     videos: "ویدیوها", videoNote: "ویدیوها از ویکی‌مدیا کامانز؛ نام سازنده و مجوز هر ویدیو زیر آن آمده است.",
-    references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی"
+    references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی",
+    poems: "منتخب شعر", poemsNote: "متن‌های کلاسیک در مالکیت عمومی‌اند؛ ترجمه‌های انگلیسی آزاد و برای آشنایی‌اند. برای متن کامل به پیوند گنجور مراجعه کنید.",
+    facts: "دانستنی‌های کلیدی", factNote: "این نکته‌ها برای مرور سریع موضوع‌اند و جای منابع تفصیلی را نمی‌گیرند.", source: "متن کامل و منبع"
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
@@ -26,7 +29,9 @@ const labels = {
     gallery: "Image gallery", imageNote: "Photographs from Wikimedia Commons; each caption links to its author and licence.",
     didYouKnow: "Did you know?", miniQuiz: "Take a short quiz on this topic",
     videos: "Videos", videoNote: "Videos from Wikimedia Commons; each caption links to its author and licence.",
-    references: "References", close: "Close image", previous: "Previous image", next: "Next image"
+    references: "References", close: "Close image", previous: "Previous image", next: "Next image",
+    poems: "Selected poems", poemsNote: "The classical texts are in the public domain; the English versions are free translations for orientation. Open the Ganjoor link for the full text.",
+    facts: "Key facts", factNote: "These points are a quick review and do not replace the detailed references.", source: "Full text and source"
   }
 };
 
@@ -100,6 +105,45 @@ export default function CulturePage({ language, pageId }) {
               {topic.sections.map((section) => <section key={section.title.en}><h3>{section.title[language]}</h3><p>{section.text[language]}</p></section>)}
             </div>
           </section>
+          {topic.facts?.length > 0 && (
+            <section className="culture-facts" aria-labelledby="culture-facts-title">
+              <h2 id="culture-facts-title">{text.facts}</h2>
+              <p className="culture-image-note">{text.factNote}</p>
+              <div className="culture-fact-grid">
+                {topic.facts.map((fact, index) => (
+                  <article className="culture-fact-card" key={fact.en}>
+                    <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                    <p>{fact[language]}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+          {topic.poems?.length > 0 && (
+            <section className="culture-poems" aria-labelledby="culture-poems-title">
+              <h2 id="culture-poems-title">{text.poems}</h2>
+              <p className="culture-image-note">{text.poemsNote}</p>
+              <Tabs
+                className="culture-poem-tabs"
+                items={topic.poems.map((poem, index) => ({
+                  key: String(index),
+                  label: `${poem.poet[language]} · ${poem.title[language]}`,
+                  children: (
+                    <div className="poem-panel">
+                      <div className="poem-verses" lang="fa" dir="rtl">
+                        {poem.verses.map((verse) => <p key={verse.fa}>{verse.fa}</p>)}
+                      </div>
+                      <div className="poem-translation" lang="en" dir="ltr">
+                        {poem.verses.map((verse) => <p key={verse.en}>{verse.en}</p>)}
+                      </div>
+                      <p className="poem-note">{poem.note[language]}</p>
+                      <a className="poem-source" href={poem.source} target="_blank" rel="noreferrer">{text.source} ↗</a>
+                    </div>
+                  )
+                }))}
+              />
+            </section>
+          )}
           <section className="culture-gallery" aria-labelledby="culture-gallery-title">
             <h2 id="culture-gallery-title">{text.gallery}</h2>
             <p className="culture-image-note">{text.imageNote}</p>

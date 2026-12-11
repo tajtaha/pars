@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import PageHero from "../components/PageHero.jsx";
 import { recipes } from "../../js/data/recipes.js";
 import { recipePhotos } from "../data/recipePhotos.js";
+import { attachBasemap } from "../data/mapBasemap.js";
 import "../../css/map.css";
 import "../../css/cuisine.css";
 
@@ -12,8 +13,7 @@ const words = {
     title: "خوراک‌های ایران", intro: "دستورهای خانگی را بر پایهٔ منطقه، زمان و گونه کاوش کن؛ مقدارها را می‌توان با ذائقه تنظیم کرد.",
     search: "جست‌وجوی غذا", region: "منطقه", tag: "گونه", time: "حداکثر زمان", all: "همه", count: "دستور",
     noResults: "دستوری با این گزینه‌ها پیدا نشد.", map: "نقشهٔ منطقه‌ای خوراک", regionList: "فهرست منطقه‌ها",
-    mapError: "نقشه در دسترس نیست؛ فهرست منطقه‌ها همچنان قابل استفاده است.",
-    tags: { vegetarian: "گیاهی", dessert: "دسر", festive: "مناسبتی", main: "غذای اصلی", side: "پیش‌غذا", soup: "آش و سوپ" },
+    tags: { vegetarian: "گیاهی", dessert: "دسر", festive: "مناسبتی", main: "غذای اصلی", side: "پیش‌غذا", soup: "آش و سوپ", bread: "نان", drink: "نوشیدنی" },
     minutes: "دقیقه", prep: "آماده‌سازی", cook: "پخت", recipe: "دیدن دستور",
     verification: "مقدارها تقریبی‌اند و می‌توانند با ذائقه و شمار افراد تنظیم شوند."
   },
@@ -21,8 +21,7 @@ const words = {
     title: "Iranian Cuisine", intro: "Explore home-style recipes by region, time, and type; quantities can be adjusted to taste.",
     search: "Search dishes", region: "Region", tag: "Type", time: "Maximum time", all: "All", count: "recipes",
     noResults: "No recipes match these filters.", map: "Regional food map", regionList: "Regions",
-    mapError: "The map is unavailable; the region list remains usable.",
-    tags: { vegetarian: "Vegetarian", dessert: "Dessert", festive: "Festive", main: "Main", side: "Side", soup: "Soup" },
+    tags: { vegetarian: "Vegetarian", dessert: "Dessert", festive: "Festive", main: "Main", side: "Side", soup: "Soup", bread: "Bread", drink: "Drink" },
     minutes: "min", prep: "Prep", cook: "Cook", recipe: "View recipe",
     verification: "Quantities are approximate and can be adjusted to taste and serving size."
   }
@@ -31,7 +30,6 @@ const words = {
 function RecipeMap({ language, activeRegion, setActiveRegion }) {
   const mapRef = useRef(null);
   const elementRef = useRef(null);
-  const [failed, setFailed] = useState(false);
   const regions = useMemo(() => [...new Map(recipes.map((recipe) => [
     recipe.region.id,
     { ...recipe.region, coordinates: recipe.coordinates }
@@ -40,26 +38,15 @@ function RecipeMap({ language, activeRegion, setActiveRegion }) {
   useEffect(() => {
     if (!elementRef.current) return undefined;
     let map;
-    let timer = 0;
-    let firstTileLoaded = false;
-    let tileErrors = 0;
+    let basemap;
     try {
-      map = L.map(elementRef.current, { scrollWheelZoom: true, zoomControl: true }).setView([33, 53], 5);
-      const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 18,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-      });
-      tiles.on("tileload", () => {
-        firstTileLoaded = true;
-        tileErrors = 0;
-        window.clearTimeout(timer);
-        setFailed(false);
-      });
-      tiles.on("tileerror", () => {
-        tileErrors += 1;
-        if (tileErrors >= 3) setFailed(true);
-      });
-      tiles.addTo(map);
+      map = L.map(elementRef.current, {
+        scrollWheelZoom: true,
+        zoomControl: true,
+        minZoom: 4,
+        maxZoom: 8
+      }).setView([33, 53], 5);
+      basemap = attachBasemap(L, map, { language });
       regions.forEach((region) => {
         const marker = L.circleMarker(region.coordinates, {
           radius: 8, color: "#fffefa", weight: 2, fillColor: "#267d79", fillOpacity: 1
@@ -69,15 +56,11 @@ function RecipeMap({ language, activeRegion, setActiveRegion }) {
       });
       mapRef.current = map;
       window.setTimeout(() => map.invalidateSize(), 0);
-      timer = window.setTimeout(() => {
-        if (!firstTileLoaded) setFailed(true);
-      }, 8000);
     } catch (error) {
       console.error("Could not initialize the cuisine map.", error);
-      setFailed(true);
     }
     return () => {
-      window.clearTimeout(timer);
+      basemap?.dispose();
       map?.remove();
       mapRef.current = null;
     };
@@ -86,7 +69,6 @@ function RecipeMap({ language, activeRegion, setActiveRegion }) {
   return (
     <section className="cuisine-map-panel" aria-labelledby="cuisine-map-title">
       <h2 id="cuisine-map-title">{words[language].map}</h2>
-      {failed && <p className="cuisine-map-error" role="status">{words[language].mapError}</p>}
       <div className="cuisine-map" ref={elementRef} role="application" aria-label={words[language].map} />
       <ul className="cuisine-region-list" aria-label={words[language].regionList}>
         {regions.map((region) => (

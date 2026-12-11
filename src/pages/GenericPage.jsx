@@ -33,7 +33,7 @@ const faqEntries = [
   },
   {
     question: ["آیا نقشه بدون اینترنت کار می‌کند؟", "Does the map work offline?"],
-    answer: ["اطلاعات مکان‌ها همراه سایت بارگیری می‌شود، اما کاشی‌های نقشه از OpenStreetMap می‌آیند و برای نمایش نقشه به اینترنت نیاز است.", "Place records are bundled with the site, but map tiles come from OpenStreetMap and need an internet connection."]
+    answer: ["بله. مرزها، استان‌ها و اطلاعات مکان‌ها همراه سایت بارگیری می‌شوند و نقشه به سرویس کاشی بیرونی وابسته نیست.", "Yes. Boundaries, provinces, and place records are bundled with the site, and the map does not depend on an external tile service."]
   },
   {
     question: ["توضیحات مکان‌ها از کجا آمده‌اند؟", "Where do the place descriptions come from?"],
@@ -282,6 +282,7 @@ function CreditsContent({ language }) {
         <ul>
           <li>{isEnglish ? "Vazirmatn by Saber Rastikerdar — SIL Open Font License 1.1." : "وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1."}</li>
           <li>{isEnglish ? "Leaflet 1.9.4 — BSD 2-Clause License." : "Leaflet 1.9.4 — مجوز BSD 2-Clause."}</li>
+          <li>{isEnglish ? "Map boundaries: Natural Earth (public domain), bundled offline with the site. Place records: Wikidata and OpenStreetMap contributors (ODbL)." : "مرزهای نقشه: Natural Earth (مالکیت عمومی) که به‌صورت محلی همراه سایت عرضه می‌شود. داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)."}</li>
           <li>{isEnglish ? "React 19.1.0 and React DOM 19.1.0 — MIT License." : "React 19.1.0 و React DOM 19.1.0 — مجوز MIT."}</li>
           <li>{isEnglish ? "Vite 6.3.5 — MIT License." : "Vite 6.3.5 — مجوز MIT."}</li>
           <li>{isEnglish ? "Three.js 0.180.0 — MIT License." : "Three.js 0.180.0 — مجوز MIT."}</li>
@@ -342,7 +343,7 @@ export default function GenericPage({ page, language, pageId }) {
       <section className="page-card privacy-copy">
         <h2>{isEnglish ? "Stored on this device" : "ذخیره‌شده روی همین دستگاه"}</h2>
         <p>{isEnglish ? "Iran Negasht stores the selected language and theme, quiz progress, text-size preference, and optional page-feedback rating/comment in this browser's local storage. This information is not sent to an Iran Negasht server and can be removed by clearing this site's browser data." : "ایران نگاشت زبان و پوستهٔ انتخاب‌شده، پیشرفت آزمون، اندازهٔ متن و امتیاز یا دیدگاه اختیاری هر صفحه را در فضای ذخیره‌سازی محلی همین مرورگر نگه می‌دارد. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
-        <p>{isEnglish ? "The site does not operate an account system, analytics, public comment feed, or visitor counter. The map requests tiles from OpenStreetMap providers, the name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies." : "این سایت حساب کاربری، ابزار آمارگیری، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. نقشه کاشی‌ها را از ارائه‌دهندگان OpenStreetMap می‌گیرد، ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند."}</p>
+        <p>{isEnglish ? "The site does not operate an account system, analytics, public comment feed, or visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies." : "این سایت حساب کاربری، ابزار آمارگیری، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند."}</p>
       </section>
     );
   } else if (pageId === "sitemap") {

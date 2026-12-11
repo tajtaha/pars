@@ -67,7 +67,8 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
 ## Features and competition areas
 
 - **Heritage and history:** scroll-led timeline, bilingual local heritage
-  records, Leaflet/OpenStreetMap map, filters, search, and accessible place list
+  records, a Leaflet map with bundled offline Natural Earth boundaries, filters,
+  search, and an accessible place list
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
   pattern studio, interactive 3D Haft-Sin table, Persian alphabet, instrument
   explorer, and a licensed culture gallery
@@ -93,6 +94,8 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   [UNESCO](https://whc.unesco.org/), plus Britannica entries for modern-history
   dates
 - Place records: Wikidata and OpenStreetMap contributors (ODbL)
+- Map boundaries: [Natural Earth](https://www.naturalearthdata.com/) (public
+  domain), bundled as `src/data/iranMap.json`; no external tile service is used
 - Photographs: Wikimedia Commons, with author and licence credited beneath each
   image and on the Credits page
 - Video clips: Wikimedia Commons, downloaded at 480p, converted to MP4, and
@@ -122,16 +125,16 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   Yalda varies each year.
 - No account system, analytics, public comment feed, or visitor counter is
   operated. Language, theme, text size, quiz progress, and optional page
-  feedback stay in this browser's local storage. Map tiles come from
-  OpenStreetMap, the name tool may load calligraphy fonts from Google Fonts, and
-  Hafez readings may request public text from Ganjoor.
+  feedback stay in this browser's local storage. Map boundaries ship with the
+  site and make no tile requests; the name tool may load calligraphy fonts from
+  Google Fonts, and Hafez readings may request public text from Ganjoor.
 
 ## Lighthouse
 
 Build and preview the production output, then open Chrome DevTools â†’ Lighthouse.
 Run Accessibility, Best Practices, SEO, and Performance audits on the home, map,
 quiz, cuisine, and one culture detail page at both desktop and mobile sizes.
-Check map requests separately: Leaflet tiles need an internet connection.
+The heritage map is fully local: it loads bundled boundaries instead of tiles.
 
 Run `npm test` to check the poet-quiz scoring and Jalali calendar conversion.
 Site photographs are converted to WebP for display; total local downloads stay
@@ -247,16 +250,16 @@ npm run build
   می‌کند.
 - سایت حساب کاربری، ابزار آمار، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. زبان، پوسته،
   اندازهٔ متن، پیشرفت آزمون و بازخورد اختیاری فقط در حافظهٔ محلی همین مرورگر
-  می‌مانند. کاشی‌های نقشه از OpenStreetMap می‌آیند، ابزار نام ممکن است قلم‌های
-  خوش‌نویسی را از Google Fonts بارگیری کند و خوانش حافظ ممکن است متن عمومی را از
-  گنجور بخواند.
+  می‌مانند. مرزهای نقشه همراه سایت عرضه می‌شوند و درخواستی به سرویس کاشی
+  نمی‌فرستند؛ ابزار نام ممکن است قلم‌های خوش‌نویسی را از Google Fonts بارگیری کند و
+  خوانش حافظ ممکن است متن عمومی را از گنجور بخواند.
 
 ## Lighthouse
 
 خروجی production را بسازید و پیش‌نمایش کنید؛ سپس در Chrome DevTools → Lighthouse
 ممیزی‌های Accessibility، Best Practices، SEO و Performance را برای خانه، نقشه،
-آزمون و یک صفحهٔ جزئیات فرهنگ در اندازهٔ دسکتاپ و موبایل اجرا کنید. کاشی‌های نقشه
-به اتصال اینترنت نیاز دارند.
+آزمون و یک صفحهٔ جزئیات فرهنگ در اندازهٔ دسکتاپ و موبایل اجرا کنید. نقشهٔ میراث
+کاملاً محلی است و مرزهای همراه سایت را بارگیری می‌کند، نه کاشی‌های بیرونی.
 
 برای آزمون امتیازدهی شاعر و تبدیل تقویم جلالی، `npm test` را اجرا کنید. عکس‌های
 سایت برای نمایش به WebP تبدیل شده‌اند و مجموع بارگیری‌های محلی بسیار کمتر از ۵

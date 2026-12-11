@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { AutoComplete, Button, Drawer, Dropdown, Menu, Popover, Slider, Tooltip } from "antd";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import brandMark from "../../img/brand/mark.svg";
 import Icon from "./Icon.jsx";
@@ -8,23 +9,26 @@ const groupNames = {
   en: { culture: "Culture & Arts", learn: "Learn & Explore", more: "More" }
 };
 
+const groupOrder = ["culture", "learn", "more"];
+
+function homeHref(pageId) {
+  if (pageId === "home") return "#main-content";
+  if (pageId === "not-found") return "./index.html";
+  return "../index.html";
+}
+
 export default function SiteHeader({ language, setLanguage, theme, toggleTheme, fontSize, setFontSize, pageId }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
-  const [searchOpen, setSearchOpen] = useState(false);
-  const navRef = useRef(null);
-  const searchRef = useRef(null);
   const headerRef = useRef(null);
   const isEnglish = language === "en";
-  const groups = groupNames[language];
+  const labels = groupNames[language];
   const searchText = isEnglish ? "Search Iran Negasht" : "در ایران نگاشت جست‌وجو کن...";
   const resultsLabel = isEnglish ? "Search results" : "نتایج جست‌وجو";
   const emptyLabel = isEnglish ? "No matching pages found." : "نتیجه‌ای پیدا نشد.";
   const textSizeLabel = isEnglish ? "Text size" : "اندازهٔ متن";
-  const matches = query.trim()
-    ? pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`.toLocaleLowerCase(language).includes(query.trim().toLocaleLowerCase(language))).slice(0, 6)
-    : [];
+  const menuLabel = isEnglish ? "Menu" : "فهرست";
   const now = new Date();
   const jalaliDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-persian" : "fa-IR-u-ca-persian", {
     year: "numeric", month: "long", day: "numeric"
@@ -32,6 +36,31 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const gregorianDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-gregory" : "fa-IR-u-ca-gregory", {
     year: "numeric", month: "short", day: "numeric"
   }).format(now);
+
+  // The navigation is generated from the page registry, so adding a page to
+  // pages.js automatically adds it to the matching menu and the search index.
+  const groups = useMemo(() => groupOrder.map((groupId) => ({
+    id: groupId,
+    label: labels[groupId],
+    items: pages.filter((page) => page.group === groupId)
+  })), [labels]);
+
+  const matches = useMemo(() => {
+    const needle = query.trim().toLocaleLowerCase(language);
+    if (!needle) return [];
+    return pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`
+      .toLocaleLowerCase(language).includes(needle)).slice(0, 6);
+  }, [language, query]);
+
+  const searchOptions = matches.map((page) => ({
+    value: page.id,
+    label: (
+      <span className="search-option">
+        <strong>{pageTitle(page, language)}</strong>
+        <span>{isEnglish ? page.descEn : page.descFa}</span>
+      </span>
+    )
+  }));
 
   useEffect(() => {
     const header = headerRef.current;
@@ -52,127 +81,176 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }, []);
 
   useEffect(() => {
-    function dismiss(event) {
-      if (navRef.current && !navRef.current.contains(event.target)) {
-        setOpenGroup("");
-        setMenuOpen(false);
-      }
-      if (searchRef.current && !searchRef.current.contains(event.target)) setSearchOpen(false);
+    function onKey(event) {
       if (event.key === "Escape") {
         setOpenGroup("");
-        setSearchOpen(false);
         setMenuOpen(false);
       }
     }
-    document.addEventListener("pointerdown", dismiss);
-    document.addEventListener("keydown", dismiss);
-    return () => {
-      document.removeEventListener("pointerdown", dismiss);
-      document.removeEventListener("keydown", dismiss);
-    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  function navigateToFirst(event) {
-    event.preventDefault();
-    if (matches[0]) window.location.href = pageHref(matches[0], pageId);
-  }
-
-  function chooseLink() {
+  function goToPage(id) {
+    const page = pages.find((item) => item.id === id);
+    if (!page) return;
     setOpenGroup("");
     setMenuOpen(false);
+    setQuery("");
+    window.location.href = pageHref(page, pageId);
   }
+
+  function onSearchKeyDown(event) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    if (matches[0]) goToPage(matches[0].id);
+  }
+
+  const mobileItems = [
+    { key: "home", label: isEnglish ? "Home" : "خانه" },
+    ...groups.map((group) => ({
+      key: group.id,
+      label: group.label,
+      children: group.items.map((page) => ({ key: page.id, label: pageTitle(page, language) }))
+    }))
+  ];
 
   return (
     <header className="site-header" ref={headerRef}>
       <div className="header-top">
-        <a className="brand" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"}>
+        <a className="brand" href={homeHref(pageId)}>
           <span className="brand-mark" aria-hidden="true"><img src={brandMark} alt="" width="38" height="38" /></span>
           <span className="brand-copy">
             <span className="brand-name">{isEnglish ? "Iran Negasht" : "ایران نگاشت"}</span>
             <span className="brand-tagline">{isEnglish ? "Stories of Iran, a bridge to the world" : "روایتی از ایران، پلی به جهان"}</span>
           </span>
         </a>
-        <form className="search-wrap" role="search" autoComplete="off" ref={searchRef} onSubmit={navigateToFirst}>
-          <input
-            type="search"
-            aria-label={searchText}
-            placeholder={searchText}
+
+        <form className="search-wrap" role="search" autoComplete="off" onSubmit={(event) => { event.preventDefault(); if (matches[0]) goToPage(matches[0].id); }}>
+          <AutoComplete
+            className="header-search"
             value={query}
-            onChange={(event) => { setQuery(event.target.value); setSearchOpen(true); }}
-            onFocus={() => setSearchOpen(true)}
+            options={searchOptions}
+            onSearch={(value) => setQuery(value)}
+            onSelect={(id) => goToPage(id)}
+            onKeyDown={onSearchKeyDown}
+            notFoundContent={query.trim() ? <span className="search-empty">{emptyLabel}</span> : null}
+            popupMatchSelectWidth
+            placeholder={searchText}
+            aria-label={searchText}
+            allowClear
           />
-          <button className="search-button" type="submit" aria-label={resultsLabel}><Icon name="search" size={20} /></button>
-          <div className={`search-results${searchOpen ? " is-open" : ""}`} role="listbox" aria-label={resultsLabel}>
-            {matches.map((page) => (
-              <a className="search-result" role="option" key={page.id} href={pageHref(page, pageId)} onClick={() => setSearchOpen(false)}>
-                <strong>{pageTitle(page, language)}</strong>
-                <span>{isEnglish ? page.descEn : page.descFa}</span>
-              </a>
-            ))}
-            {searchOpen && query.trim() && matches.length === 0 && <p className="search-empty">{emptyLabel}</p>}
-          </div>
+          <Button className="search-button" type="text" htmlType="submit" aria-label={resultsLabel} icon={<Icon name="search" size={20} />} />
         </form>
+
         <div className="header-tools" aria-label={isEnglish ? "Display settings" : "تنظیمات نمایش"}>
-          <button className="tool-button" type="button" data-action="theme" onClick={toggleTheme} aria-label={isEnglish ? "Toggle light or dark theme" : "تغییر پوسته روشن یا تیره"} title={isEnglish ? "Toggle theme" : "تغییر پوسته"}>
-            <Icon name={theme === "dark" ? "moon" : "sun"} size={20} />
-          </button>
+          <Tooltip title={isEnglish ? "Light / dark theme" : "پوستهٔ روشن یا تیره"}>
+            <Button className="tool-button" type="text" data-action="theme" onClick={toggleTheme} aria-label={isEnglish ? "Toggle light or dark theme" : "تغییر پوسته روشن یا تیره"} icon={<Icon name={theme === "dark" ? "moon" : "sun"} size={20} />} />
+          </Tooltip>
           <span className="tool-divider" aria-hidden="true" />
-          <details className="font-size-tool">
-            <summary className="tool-button" data-tour="text-size" aria-label={textSizeLabel} title={textSizeLabel}><Icon name="text" size={20} /></summary>
-            <div className="font-size-popover">
-              <label htmlFor="font-size-control">{textSizeLabel}</label>
-              <input id="font-size-control" type="range" min="16" max="20" step="1" value={fontSize} onChange={(event) => setFontSize(Number(event.target.value))} aria-label={textSizeLabel} />
-              <output htmlFor="font-size-control">{fontSize}px</output>
-            </div>
-          </details>
+          <Popover
+            trigger="click"
+            placement="bottom"
+            title={textSizeLabel}
+            content={(
+              <div className="font-size-popover">
+                <Slider
+                  min={16}
+                  max={20}
+                  step={1}
+                  value={fontSize}
+                  onChange={(value) => setFontSize(Number(value))}
+                  tooltip={{ formatter: (value) => `${value}px` }}
+                  aria-label={textSizeLabel}
+                />
+                <output htmlFor="font-size-control">{fontSize}px</output>
+              </div>
+            )}
+          >
+            <Button className="tool-button" type="text" data-tour="text-size" aria-label={textSizeLabel} icon={<Icon name="text" size={20} />} />
+          </Popover>
           <span className="tool-divider" aria-hidden="true" />
-          <button className="tool-button tool-language" type="button" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
-            <Icon name="globe" size={18} />
-            <span>{isEnglish ? "فا" : "EN"}</span>
-          </button>
+          <Tooltip title={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
+            <Button className="tool-button tool-language" type="text" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"} icon={<Icon name="globe" size={18} />}>
+              <span>{isEnglish ? "فا" : "EN"}</span>
+            </Button>
+          </Tooltip>
         </div>
       </div>
+
       <div className="nav-bar">
-        <button className="mobile-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-nav" onClick={() => setMenuOpen((open) => !open)}>
-          <Icon name={menuOpen ? "close" : "menu"} size={20} />
-          <span>{isEnglish ? "Menu" : "فهرست"}</span>
-        </button>
-        <nav className={`primary-nav${menuOpen ? " is-open" : ""}`} id="primary-nav" aria-label={isEnglish ? "Main navigation" : "پیمایش اصلی"} ref={navRef}>
-          <a className="nav-link" href={pageId === "home" ? "#main-content" : pageId === "not-found" ? "./index.html" : "../index.html"} aria-current={pageId === "home" ? "page" : undefined} onClick={chooseLink}>
+        <Button className="mobile-toggle" type="text" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)} icon={<Icon name="menu" size={20} />}>
+          <span>{menuLabel}</span>
+        </Button>
+
+        <nav className="primary-nav" aria-label={isEnglish ? "Main navigation" : "پیمایش اصلی"}>
+          <a className="nav-link" href={homeHref(pageId)} aria-current={pageId === "home" ? "page" : undefined}>
             {isEnglish ? "Home" : "خانه"}
           </a>
-          {Object.entries(groups).map(([groupId, groupName]) => (
-            <div
-              className={`nav-menu${openGroup === groupId ? " is-open" : ""}`}
-              key={groupId}
-              onMouseEnter={() => setOpenGroup(groupId)}
-              onMouseLeave={() => setOpenGroup("")}
-            >
-              <button
-                className="nav-menu-trigger"
-                type="button"
-                aria-expanded={openGroup === groupId}
-                aria-controls={`mega-${groupId}`}
-                onClick={() => setOpenGroup((current) => (current === groupId ? "" : groupId))}
+          {groups.map((group) => {
+            const active = group.items.some((page) => page.id === pageId);
+            return (
+              <Dropdown
+                key={group.id}
+                trigger={["hover", "click"]}
+                open={openGroup === group.id}
+                onOpenChange={(open) => setOpenGroup(open ? group.id : "")}
+                menu={{
+                  items: group.items.map((page) => ({
+                    key: page.id,
+                    label: (
+                      <span className="nav-dropdown-item">
+                        <span>{pageTitle(page, language)}</span>
+                        <small>{isEnglish ? page.descEn : page.descFa}</small>
+                      </span>
+                    ),
+                    onClick: () => goToPage(page.id)
+                  })),
+                  selectable: true,
+                  selectedKeys: active ? [pageId] : [],
+                  className: "nav-dropdown"
+                }}
+                classNames={{ root: "nav-dropdown-overlay" }}
               >
-                {groupName}<Icon name="chevronDown" size={15} className="nav-chevron" />
-              </button>
-              <div className="mega-menu" id={`mega-${groupId}`} hidden={openGroup !== groupId}>
-                {pages.filter((page) => page.group === groupId).map((page) => (
-                  <a key={page.id} href={pageHref(page, pageId)} aria-current={pageId === page.id ? "page" : undefined} onClick={chooseLink}>
-                    {pageTitle(page, language)}
-                  </a>
-                ))}
-              </div>
-            </div>
-          ))}
+                <button className={`nav-menu-trigger${active ? " is-active" : ""}`} type="button" aria-haspopup="menu" aria-expanded={openGroup === group.id}>
+                  {group.label}
+                  <Icon name="chevronDown" size={15} className="nav-chevron" />
+                </button>
+              </Dropdown>
+            );
+          })}
         </nav>
+
         <time className="nav-date" lang={isEnglish ? "en" : "fa"} dir={isEnglish ? "ltr" : "rtl"} dateTime={now.toISOString().slice(0, 10)} aria-label={isEnglish ? `${jalaliDate} in the Persian calendar, ${gregorianDate} in the Gregorian calendar` : `${jalaliDate}، برابر با ${gregorianDate}`}>
           <span className="nav-date-jalali">{jalaliDate}</span>
           <span className="nav-date-divider" aria-hidden="true">·</span>
           <span className="nav-date-gregorian">{gregorianDate}</span>
         </time>
       </div>
+
+      <Drawer
+        className="mobile-nav-drawer"
+        title={isEnglish ? "Browse Iran Negasht" : "گشتن در ایران نگاشت"}
+        placement={isEnglish ? "left" : "right"}
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        size={320}
+        id="mobile-navigation"
+      >
+        <Menu
+          mode="inline"
+          selectedKeys={[pageId]}
+          items={mobileItems}
+          onClick={({ key }) => {
+            if (key === "home") {
+              setMenuOpen(false);
+              window.location.href = homeHref(pageId);
+              return;
+            }
+            if (pages.some((page) => page.id === key)) goToPage(key);
+          }}
+        />
+      </Drawer>
     </header>
   );
 }

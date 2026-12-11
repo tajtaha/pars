@@ -10,14 +10,16 @@ const text = {
     steps: "روش آماده‌سازی", check: "انتخاب همهٔ مواد", stepMode: "حالت مرحله‌به‌مرحله", previous: "مرحلهٔ پیشین",
     next: "مرحلهٔ بعد", print: "چاپ دستور", allergy: "یادداشت حساسیت: پیش از پخت، مواد و برچسب محصولات را بررسی کن.",
     missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "دستور خانگی",
-    reference: "مقدارها برای چهار نفر نوشته شده‌اند و با تغییر تعداد نفرات به‌طور خودکار مقیاس می‌شوند. برای نتیجهٔ دلخواه، چاشنی را به ذائقه تنظیم کن.", step: "مرحله", photoCredit: "عکس:"
+    reference: "مقدارها برای چهار نفر نوشته شده‌اند و با تغییر تعداد نفرات به‌طور خودکار مقیاس می‌شوند. برای نتیجهٔ دلخواه، چاشنی را به ذائقه تنظیم کن.", step: "مرحله", photoCredit: "عکس:",
+    tips: "نکته‌های آشپزی", variations: "گونه‌های محلی", variationNote: "دستورهای خانگی در شهرها و خانواده‌ها متفاوت‌اند؛ این نسخه یکی از شکل‌های رایج است."
   },
   en: {
     intro: "A home-style recipe; quantities are approximate and can be adjusted to taste.", servings: "Servings", ingredients: "Ingredients",
     steps: "Method", check: "Mark each ingredient", stepMode: "Step-by-step mode", previous: "Previous step",
     next: "Next step", print: "Print recipe", allergy: "Allergy note: check ingredients and product labels before cooking.",
     missing: "This recipe was not found.", back: "Back to cuisine", verify: "Home-style recipe",
-    reference: "Quantities are written for four servings and scale automatically with the serving count. Adjust seasoning to taste.", step: "Step", photoCredit: "Photo:"
+    reference: "Quantities are written for four servings and scale automatically with the serving count. Adjust seasoning to taste.", step: "Step", photoCredit: "Photo:",
+    tips: "Cooking notes", variations: "Local variations", variationNote: "Home recipes differ between cities and families; this is one common version."
   }
 };
 
@@ -94,6 +96,13 @@ export default function RecipePage({ language, recipeId }) {
             ) : <ol className="recipe-steps">{recipe.steps.map((item, index) => <li key={index}>{item[language]}</li>)}</ol>}
           </section>
         </div>
+        {recipe.tips?.length > 0 && (
+          <section className="recipe-tips" aria-labelledby="recipe-tips-heading">
+            <h2 id="recipe-tips-heading">{labels.tips}</h2>
+            <ul>{recipe.tips.map((tip) => <li key={tip.en}>{tip[language]}</li>)}</ul>
+          </section>
+        )}
+        <p className="recipe-variation">{labels.variationNote}</p>
         <p className="recipe-allergy">{labels.allergy}</p>
         <p className="recipe-source">{labels.reference}</p>
         <a className="recipe-back" href="./cuisine.html">{labels.back} ↗</a>

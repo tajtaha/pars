@@ -1,7 +1,8 @@
 import React, { useMemo, useState } from "react";
+import { Tag, Timeline } from "antd";
 import PageHero from "../components/PageHero.jsx";
 import { readShahnamehProgress, saveShahnamehProgress } from "../../js/shahnameh.js";
-import { shahnamehStories } from "../../js/data/shahnameh.js";
+import { shahnamehCatalog, shahnamehStories } from "../../js/data/shahnameh.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
 import "../../css/shahnameh.css";
 
@@ -20,7 +21,9 @@ const words = {
     saved: "آخرین صحنه روی همین دستگاه ذخیره شد.",
     saveError: "ذخیرهٔ پیشرفت در این مرورگر ممکن نشد؛ می‌توانی بدون ذخیره ادامه بدهی.",
     continueStory: "ادامهٔ داستان", nextScene: "صحنهٔ بعد", artwork: "نگارهٔ تاریخی",
-    noStory: "این صحنه پیدا نشد."
+    noStory: "این صحنه پیدا نشد.",
+    catalogTitle: "فهرست داستان‌ها و نبردها", catalogIntro: "چرخه‌های شاهنامه را یک‌جا ببین؛ هر مدخلی که روایت تعاملی دارد، مستقیم باز می‌شود.",
+    catalogOpen: "باز کردن روایت", catalogStory: "روایت تعاملی", catalogNote: "در فهرست"
   },
   en: {
     title: "Shahnameh Story Theater",
@@ -36,7 +39,9 @@ const words = {
     saved: "Your last scene was saved on this device.",
     saveError: "Progress could not be saved in this browser; you can continue without saving.",
     continueStory: "Continue the story", nextScene: "Next scene", artwork: "Historical painting",
-    noStory: "This scene could not be found."
+    noStory: "This scene could not be found.",
+    catalogTitle: "Stories and battles index", catalogIntro: "Browse the Shahnameh cycles in one place; entries with a story theatre open directly.",
+    catalogOpen: "Open story", catalogStory: "Story theatre", catalogNote: "Index entry"
   }
 };
 
@@ -44,8 +49,8 @@ function localizedNumber(value, language) {
   return new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(value);
 }
 
-function SceneIllustration({ sceneId }) {
-  const sceneKind = {
+function SceneIllustration({ sceneId, motif: motifName }) {
+  const sceneKind = motifName || {
     meeting: "gate",
     token: "relic",
     growing: "traveler",
@@ -276,6 +281,50 @@ export default function ShahnamehPage({ language }) {
                 );
               })}
             </div>
+
+            <section className="shahnameh-catalog" aria-labelledby="shahnameh-catalog-heading">
+              <div className="shahnameh-catalog-heading">
+                <p className="section-kicker">{language === "fa" ? "از اسطوره تا حماسه" : "From myth to epic"}</p>
+                <h2 id="shahnameh-catalog-heading">{text.catalogTitle}</h2>
+                <p>{text.catalogIntro}</p>
+              </div>
+              <div className="shahnameh-catalog-grid">
+                {shahnamehCatalog.map((group) => (
+                  <article className="shahnameh-catalog-group" key={group.id}>
+                    <div className="shahnameh-catalog-group-heading">
+                      <h3>{group.title[language]}</h3>
+                      <span>{localizedNumber(group.items.length, language)}</span>
+                    </div>
+                    <Timeline
+                      items={group.items.map((item) => {
+                        const linkedStory = item.storyId
+                          ? shahnamehStories.find((candidate) => candidate.id === item.storyId)
+                          : null;
+                        return {
+                          color: linkedStory ? "green" : "gray",
+                          content: (
+                            <div className="shahnameh-catalog-item">
+                              <div className="shahnameh-catalog-item-heading">
+                                <h4>{item.title[language]}</h4>
+                                <Tag color={linkedStory ? "gold" : undefined}>
+                                  {linkedStory ? text.catalogStory : text.catalogNote}
+                                </Tag>
+                              </div>
+                              <p>{item.note[language]}</p>
+                              {linkedStory && (
+                                <button type="button" className="shahnameh-catalog-open" onClick={() => openStory(linkedStory)}>
+                                  {text.catalogOpen} <span aria-hidden="true">{language === "fa" ? "←" : "→"}</span>
+                                </button>
+                              )}
+                            </div>
+                          )
+                        };
+                      })}
+                    />
+                  </article>
+                ))}
+              </div>
+            </section>
           </section>
         )}
 
@@ -316,7 +365,7 @@ export default function ShahnamehPage({ language }) {
                 </div>
                 <figure className="shahnameh-illustration" key={scene.id}>
                   <div className={`shahnameh-illustration-art${scene.whatIf ? " is-what-if" : ""}`}>
-                    <SceneIllustration sceneId={scene.id} />
+                    <SceneIllustration sceneId={scene.id} motif={scene.motif} />
                   </div>
                   <figcaption>{scene.illustration[language]}</figcaption>
                 </figure>

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
-import { instruments } from "../../js/data/instruments.js";
+import { instrumentKnowledge, instruments } from "../../js/data/instruments.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/instruments.css";
 
@@ -23,7 +23,9 @@ const words = {
     right: "درست حدس زدی!", wrong: "این بار نه؛ نام ساز را در کارت‌ها ببین.", next: "سرنخ بعدی",
     noAudio: "فایل صوتی دارای مجوز اضافه نشده است؛ بازی با سرنخ نوشتاری انجام می‌شود.",
     verification: "شرح‌ها مقدماتی‌اند و شکل و شیوهٔ نوازندگی در گونه‌های مختلف تفاوت دارد.",
-    diagram: "طرح نمایشی", missingAudio: "فایل صوتی در دسترس نیست."
+    diagram: "طرح نمایشی", missingAudio: "فایل صوتی در دسترس نیست.",
+    knowledgeTitle: "دفترچهٔ سازها", knowledgeIntro: "چند نوشتار کوتاه دربارهٔ خانواده‌ها، ردیف، موسیقی نواحی و ساخت ساز.",
+    sourceLabel: "منبع"
   },
   en: {
     title: "Iranian Instrument Explorer", intro: "Filter by family, compare instruments, and guess from written clues.",
@@ -33,7 +35,9 @@ const words = {
     right: "That is right!", wrong: "Not this time; review the instrument cards.", next: "Next clue",
     noAudio: "No licensed audio files have been added; the game uses written clues.",
     verification: "Descriptions are introductory; instrument forms and playing methods vary between traditions.",
-    diagram: "Diagram", missingAudio: "No audio file is available."
+    diagram: "Diagram", missingAudio: "No audio file is available.",
+    knowledgeTitle: "Instrument notes", knowledgeIntro: "Short readings on families, the radif, regional music, and instrument making.",
+    sourceLabel: "Source"
   }
 };
 
@@ -45,6 +49,7 @@ function InstrumentDiagram({ instrument, label, language = "en" }) {
   else if (instrument.diagram === "goblet-drum") shape = <><path d="M40 16h32c-1 16-6 21-7 27 0 7 11 15 16 28H31c5-13 16-21 16-28-1-6-6-11-7-27Z" {...common} /><ellipse cx="56" cy="17" rx="16" ry="5" {...common} /></>;
   else if (instrument.diagram === "flute") shape = <><path d="M19 54 94 24" {...common} /><path d="m22 48 9 23m5-31 9 23m5-30 9 23m5-30 9 23m5-30 9 23m5-30 9 23" {...common} /></>;
   else if (instrument.diagram === "bowed") shape = <><path d="M45 25c-18 4-24 34-4 43 23 10 34-10 19-23-9-8-15-6-15-20Zm15 20 24 12M37 21l38 58" {...common} /><circle cx="46" cy="47" r="2" fill="currentColor" /></>;
+  else if (instrument.diagram === "bagpipe") shape = <><path d="M37 47c-15 13-6 34 19 34s34-21 19-34c-4-4-9-6-19-6s-15 2-19 6Z" {...common} /><path d="M56 41V13m-7 3h14M56 23l-15-8m15 14 17-9M47 78l-7 13m18-13 7 13" {...common} /><circle cx="38" cy="53" r="2" fill="currentColor" /><circle cx="74" cy="53" r="2" fill="currentColor" /></>;
   else shape = <><path d="M56 12v72M52 17h8M52 30h8M52 43h8M52 56h8M52 69h8" {...common} /><path d="M36 81h40" {...common} />{instrument.id === "tar" && <><path d="M43 69c-15-11-14-31 0-35 7-2 12 3 13 10 1-7 6-12 13-10 14 4 15 24 0 35-8 7-18 7-26 0Z" {...common} /><path d="M56 14v68" {...common} /></>}</>;
   return <svg className="instrument-diagram" viewBox="0 0 112 96" role="img" aria-label={`${label}: ${instrument.name[language]}`} focusable="false">{shape}</svg>;
 }
@@ -96,6 +101,19 @@ export default function InstrumentsPage({ language }) {
             </article>
           ))}
         </div>
+        <section className="instrument-knowledge" aria-labelledby="instrument-knowledge-title">
+          <h2 id="instrument-knowledge-title">{text.knowledgeTitle}</h2>
+          <p className="instrument-knowledge-intro">{text.knowledgeIntro}</p>
+          <div className="instrument-knowledge-grid">
+            {instrumentKnowledge.map((note) => (
+              <article key={note.id}>
+                <h3>{note.title[language]}</h3>
+                {note.paragraphs[language].map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                <a href={note.source.url} target="_blank" rel="noreferrer">{text.sourceLabel}: {note.source.label} ↗</a>
+              </article>
+            ))}
+          </div>
+        </section>
         <section className="instrument-compare" aria-labelledby="instrument-compare-title">
           <h2 id="instrument-compare-title">{text.compare}</h2>
           {[0, 1].map((index) => (
