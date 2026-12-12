@@ -19,6 +19,8 @@ export const pages = [
   { id: "pattern", route: "pattern.html", group: "learn", fa: "استودیو نقش", en: "Pattern Studio", descFa: "نقش‌های هندسی را بساز، تغییر بده و بارگیری کن.", descEn: "Create, customize, and download geometric patterns." },
   { id: "quiz", route: "quiz.html", group: "learn", fa: "آزمون دانستنی‌ها", en: "Quiz", descFa: "آزمون تعاملی درباره تاریخ و فرهنگ ایران.", descEn: "Interactive quizzes about Iranian history and culture." },
   { id: "poet-quiz", route: "poet-quiz.html", group: "learn", fa: "تو کدام شاعر هستی؟", en: "Which Persian Poet Are You?", descFa: "آزمونی سرگرم‌کننده برای پیدا کردن هم‌نشین شاعرانه.", descEn: "A lighthearted quiz to find your poetic match." },
+  { id: "updates", route: "updates.html", group: "more", fa: "به‌روزرسانی‌ها", en: "Site Updates", descFa: "فهرست تاریخ‌دار تغییرهای دیده‌شدنی سایت.", descEn: "A dated record of visible changes to the site." },
+  { id: "downloads", route: "downloads.html", group: "more", fa: "مرکز بارگیری", en: "Downloads", descFa: "ویدیوها، دادهٔ نقشه و مجموعه‌های چاپی برای بارگیری.", descEn: "Videos, map data, and printable collections to download." },
   { id: "about", route: "about.html", group: "more", fa: "درباره ما", en: "About Us", descFa: "هدف و مسیر پروژه دانشجویی ایران نگاشت.", descEn: "The goals and direction of the Iran Negasht student project." },
   { id: "contact", route: "contact.html", group: "more", fa: "تماس با ما", en: "Contact", descFa: "اطلاعات مربوط به راه‌های ارتباط با گروه ایران نگاشت.", descEn: "Information about contacting the Iran Negasht team." },
   { id: "faq", route: "faq.html", group: "more", fa: "پرسش‌های متداول", en: "FAQ", descFa: "پاسخ به پرسش‌های رایج درباره محتوای سایت.", descEn: "Answers to common questions about this site." },

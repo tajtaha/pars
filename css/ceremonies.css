@@ -39,5 +39,7 @@
 .ceremony-gallery-grid img { width: 100%; height: clamp(170px, 26vw, 260px); display: block; object-fit: cover; }
 .ceremony-gallery-grid figcaption { display: flex; flex-wrap: wrap; gap: 3px 7px; padding: 9px 11px; color: var(--ink-soft); font-size: .75rem; }
 .ceremony-gallery-grid a { color: var(--gold-ink); text-decoration: underline; }
+.ceremony-related { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ceremony-related h2 { margin: 0 0 4px; font-size: 1.15rem; }
 @media (max-width: 860px) { .ceremony-knowledge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .ceremonies-main { width: min(100% - 28px, 560px); } .ceremony-list, .ceremony-gallery-grid, .ceremony-knowledge-grid { grid-template-columns: 1fr; } }

@@ -6,9 +6,9 @@ import { sites } from "../js/data/sites.js";
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const outputPath = resolve(root, "js/data/map-places.json");
 const typeDefinitions = [
-  { id: "Q839954", color: "#27847d", description: { fa: "محوطه باستانی", en: "archaeological site" } },
+  { id: "Q839954", color: "#23756f", description: { fa: "محوطه باستانی", en: "archaeological site" } },
   { id: "Q9259", color: "#3e6cb1", description: { fa: "محوطه میراث جهانی", en: "World Heritage site" } },
-  { id: "Q684740", color: "#b9822d", description: { fa: "دژ یا کاخ", en: "castle or palace" } },
+  { id: "Q684740", color: "#a06b1f", description: { fa: "دژ یا کاخ", en: "castle or palace" } },
   { id: "Q33506", color: "#a75372", description: { fa: "موزه", en: "museum" } },
   { id: "Q16560", color: "#43815f", description: { fa: "مسجد", en: "mosque" } }
 ];

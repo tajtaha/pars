@@ -11,6 +11,14 @@
 .video-card figcaption { display: grid; gap: 3px; padding: 10px 12px 12px; color: var(--ink-soft); font-size: .78rem; line-height: 1.75; }
 .video-card figcaption strong { color: var(--ink); font-size: .92rem; }
 .video-card figcaption a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.video-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 14px; margin-top: 4px; }
+.video-links > a { font-size: .78rem; }
+.video-transcript { flex: 1 1 100%; font-size: .78rem; }
+.video-transcript summary { width: fit-content; color: var(--gold-ink); cursor: pointer; font-weight: 700; }
+.video-transcript ol { max-height: 250px; overflow-y: auto; margin: 7px 0 0; padding-inline-start: 20px; color: var(--ink-soft); }
+.video-transcript li { margin-bottom: 5px; }
+.video-transcript time { display: inline-block; min-width: 38px; margin-inline-end: 6px; color: var(--turquoise); font-variant-numeric: tabular-nums; }
+.video-caption-note { margin: 8px 0 0; color: var(--ink-soft); font-size: .74rem; }
 @media (max-width: 700px) {
   .video-grid { grid-template-columns: 1fr; }
 }

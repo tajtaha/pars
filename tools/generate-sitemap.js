@@ -5,6 +5,7 @@ import { newsPosts } from "../js/data/news.js";
 import { recipes } from "../js/data/recipes.js";
 import { pages } from "../src/data/pages.js";
 import { eras } from "../src/data/eras.js";
+import { latestUpdateDate } from "../src/data/siteUpdates.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const siteUrl = (process.env.IRAN_NEGASHT_SITE_URL || process.env.PARS_SITE_URL || "https://irannegasht.ir").replace(/\/+$/, "");
@@ -16,7 +17,7 @@ const routes = [
   ...newsPosts.map((post) => `/pages/news-article.html?id=${encodeURIComponent(post.id)}`)
 ];
 const locations = [...new Set(routes)].map((route) => `${siteUrl}${route}`);
-const updated = "2026-12-10";
+const updated = latestUpdateDate;
 const articleDates = new Map(newsPosts.map((post) => [`/pages/news-article.html?id=${encodeURIComponent(post.id)}`, post.date.slice(0, 10)]));
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locations.map((location) => {
   const route = location.slice(siteUrl.length);

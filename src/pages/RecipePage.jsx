@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import PageHero from "../components/PageHero.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
 import { recipes } from "../../js/data/recipes.js";
 import { recipePhotos } from "../data/recipePhotos.js";
 import "../../css/cuisine.css";
@@ -11,7 +12,8 @@ const text = {
     next: "مرحلهٔ بعد", print: "چاپ دستور", allergy: "یادداشت حساسیت: پیش از پخت، مواد و برچسب محصولات را بررسی کن.",
     missing: "این دستور پیدا نشد.", back: "بازگشت به خوراک", verify: "دستور خانگی",
     reference: "مقدارها برای چهار نفر نوشته شده‌اند و با تغییر تعداد نفرات به‌طور خودکار مقیاس می‌شوند. برای نتیجهٔ دلخواه، چاشنی را به ذائقه تنظیم کن.", step: "مرحله", photoCredit: "عکس:",
-    tips: "نکته‌های آشپزی", variations: "گونه‌های محلی", variationNote: "دستورهای خانگی در شهرها و خانواده‌ها متفاوت‌اند؛ این نسخه یکی از شکل‌های رایج است."
+    tips: "نکته‌های آشپزی", variations: "گونه‌های محلی", variationNote: "دستورهای خانگی در شهرها و خانواده‌ها متفاوت‌اند؛ این نسخه یکی از شکل‌های رایج است.",
+    related: "بیشتر در همین زمینه"
   },
   en: {
     intro: "A home-style recipe; quantities are approximate and can be adjusted to taste.", servings: "Servings", ingredients: "Ingredients",
@@ -19,7 +21,8 @@ const text = {
     next: "Next step", print: "Print recipe", allergy: "Allergy note: check ingredients and product labels before cooking.",
     missing: "This recipe was not found.", back: "Back to cuisine", verify: "Home-style recipe",
     reference: "Quantities are written for four servings and scale automatically with the serving count. Adjust seasoning to taste.", step: "Step", photoCredit: "Photo:",
-    tips: "Cooking notes", variations: "Local variations", variationNote: "Home recipes differ between cities and families; this is one common version."
+    tips: "Cooking notes", variations: "Local variations", variationNote: "Home recipes differ between cities and families; this is one common version.",
+    related: "More in this section"
   }
 };
 
@@ -106,6 +109,10 @@ export default function RecipePage({ language, recipeId }) {
         <p className="recipe-allergy">{labels.allergy}</p>
         <p className="recipe-source">{labels.reference}</p>
         <a className="recipe-back" href="./cuisine.html">{labels.back} ↗</a>
+        <section className="recipe-related">
+          <h2>{labels.related}</h2>
+          <RelatedLinks language={language} pageId="recipe" ids={["cuisine", "map", "ceremonies", "crafts"]} />
+        </section>
       </article>
     </>
   );

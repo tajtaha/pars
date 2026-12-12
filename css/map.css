@@ -36,9 +36,9 @@
 .site-list-copy strong { font-size: .84rem; line-height: 1.55; }
 .site-list-copy > span { color: var(--ink-soft); font-size: .72rem; }
 .site-index { width: 30px; height: 30px; flex: 0 0 30px; display: grid; place-items: center; color: #fff; border-radius: 50%; font-size: .72rem; font-weight: 700; }
-.marker-palace { --marker-color: #b9822d; }
+.marker-palace { --marker-color: #a06b1f; }
 .marker-tomb { --marker-color: #3e6cb1; }
-.marker-city { --marker-color: #27847d; }
+.marker-city { --marker-color: #23756f; }
 .marker-monument { --marker-color: #644d8d; }
 .site-index[class*="marker-"] { background: var(--marker-color); }
 .site-empty { margin: 14px 0 6px; padding: 13px; color: var(--ink-soft); background: var(--paper); border-radius: 4px; font-size: .85rem; }
@@ -99,6 +99,11 @@ body.dark-mode .map-error { color: #ffcfbe; background: #462a2a; border-color: #
 body.dark-mode .leaflet-control-attribution { background: rgba(16,43,43,.9); color: #e8ede7; }
 body.dark-mode .leaflet-control-attribution a { color: #b9ddf0; }
 
+.site-detail-links { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 14px 0; }
+.site-detail-links a, .site-detail-links button { min-height: 36px; display: inline-flex; align-items: center; padding: 5px 11px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 5px; font: inherit; font-size: .78rem; cursor: pointer; }
+.site-detail-links a:hover, .site-detail-links button:hover { color: var(--gold-ink); border-color: currentColor; }
+.map-related { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
+.map-related h2 { margin: 0 0 4px; font-size: 1.15rem; }
 @media (max-width: 900px) {
   .map-layout { grid-template-columns: minmax(0, 1.2fr) minmax(275px, .8fr); gap: 14px; }
   .map-sidebar { padding: 14px; }

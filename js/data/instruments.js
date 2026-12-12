@@ -3,11 +3,16 @@ export const instruments = [
     id: "tar", name: { fa: "تار", en: "Tar" }, family: "string",
     howPlayed: { fa: "با مضراب نواخته می‌شود.", en: "Played with a plectrum." },
     description: { fa: "سازی زهی با کاسه‌ای دوبخشی و دستهٔ بلند؛ شکل و شیوهٔ اجرا در گونه‌های مختلف تغییر می‌کند.", en: "A long-necked string instrument with a double-bowl body; forms and performance practice vary." },
-    diagram: "long-neck", audioPath: null,
+    diagram: "long-neck", audioPath: "tar-kasparov.mp3",
     photo: "music-tar.webp",
     photoAlt: { fa: "نوازندهٔ تار در کنسرت", en: "Tar player in concert" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Semyon Kasparov · Public domain (78 rpm)",
+        source: "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D1%80%D0%B8_%D0%B3%D1%8F%D0%BB%D0%B8%D0%BD_(%D0%94%D0%B5%D0%B2%D1%83%D1%88%D0%BA%D0%B0_%D1%81_%D0%B3%D0%BE%D1%80)._%D0%90%D1%80%D0%BC%D1%8F%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%BC%D0%B5%D0%BB%D0%BE%D0%B4%D0%B8%D1%8F._%D0%A1%D0%B5%D0%BC%D1%91%D0%BD_%D0%9A%D0%B0%D1%81%D0%BF%D0%B0%D1%80%D0%BE%D0%B2_(%D1%81%D0%BE%D0%BB%D0%BE_%D0%BD%D0%B0_%D1%82%D0%B0%D1%80%D0%B5).ogg",
+        title: { fa: "«ساری گلین»، تارنوازی سیمون کاسپاروف", en: "“Sari Gelin”, tar solo by Semyon Kasparov" },
+        excerpt: true
+      },
       image: "Ahangarha · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Amir-sharifi-tar-01.jpg"
     }
@@ -16,11 +21,16 @@ export const instruments = [
     id: "setar", name: { fa: "سه‌تار", en: "Setar" }, family: "string",
     howPlayed: { fa: "با ناخن یا انگشت نواخته می‌شود.", en: "Played with a fingernail or fingertip." },
     description: { fa: "سازی زهی با کاسهٔ کوچک و دستهٔ بلند؛ نام آن به‌تنهایی شمار سیم‌های امروزی را مشخص نمی‌کند.", en: "A string instrument with a small body and long neck; its name alone does not describe every modern string arrangement." },
-    diagram: "long-neck", audioPath: null,
+    diagram: "long-neck", audioPath: "setar-segah.mp3",
     photo: "instrument-setar.webp",
     photoAlt: { fa: "نوازندهٔ سه‌تار، نگارهٔ دورهٔ قاجار", en: "Setar player in a Qajar-era painting" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Leyth · CC BY-SA 3.0",
+        source: "https://commons.wikimedia.org/wiki/File:Segah-Setar.ogg",
+        title: { fa: "سه‌تار در دستگاه سه‌گاه", en: "Setar in Dastgah-e Segah" },
+        excerpt: false
+      },
       image: "Public domain · Inalco",
       imageSource: "https://commons.wikimedia.org/wiki/File:Joueur_de_set%C3%A2r,_1830-1840,_Iran.jpg"
     }
@@ -29,11 +39,16 @@ export const instruments = [
     id: "santur", name: { fa: "سنتور", en: "Santur" }, family: "string",
     howPlayed: { fa: "با دو مضراب سبک روی سیم‌ها نواخته می‌شود.", en: "Played by striking the strings with two light beaters." },
     description: { fa: "سازی زهیِ ضربه‌ای با جعبهٔ تشدید ذوزنقه‌ای و چند ردیف سیم.", en: "A struck-string instrument with a trapezoidal sound box and multiple courses of strings." },
-    diagram: "trapezoid", audioPath: null,
+    diagram: "trapezoid", audioPath: "santur-azadehfar.mp3",
     photo: "instrument-santur.webp",
     photoAlt: { fa: "نوازندهٔ سنتور", en: "Santur player" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Mohammad R. Azadehfar · CC BY-SA 4.0",
+        source: "https://commons.wikimedia.org/wiki/File:Santur_by_Mohammad_R_Azadehfar.wav",
+        title: { fa: "سنتور، اجرای محمد آزاده‌فر", en: "Santur performance by Mohammad R. Azadehfar" },
+        excerpt: false
+      },
       image: "Ahmadsoltani7 · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Photo_of_Santur_Playing_-_Mehdi_Siadat.jpg"
     }
@@ -42,11 +57,16 @@ export const instruments = [
     id: "kamancheh", name: { fa: "کمانچه", en: "Kamancheh" }, family: "string",
     howPlayed: { fa: "با آرشه نواخته می‌شود و نوازنده ساز را می‌چرخاند تا به سیم‌های گوناگون برسد.", en: "Played with a bow; the player turns the instrument to reach different strings." },
     description: { fa: "سازی زهیِ آرشه‌ای با کاسهٔ کوچک و میلهٔ انتهایی.", en: "A bowed string instrument with a small body and an endpin." },
-    diagram: "bowed", audioPath: null,
+    diagram: "bowed", audioPath: "kamancheh-quchan.mp3",
     photo: "music-kamancheh.webp",
     photoAlt: { fa: "نوازندهٔ کمانچه", en: "Kamancheh player" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Arya Tabibzadeh · CC0",
+        source: "https://commons.wikimedia.org/wiki/File:Dokhtaran-e_Quchan-_%D8%AF%D8%AE%D8%AA%D8%B1%D8%A7%D9%86_%D9%82%D9%88%DA%86%D8%A7%D9%86.ogg",
+        title: { fa: "«دختران قوچان»، کمانچه و آواز", en: "“Dokhtaran-e Quchan”, kamancheh and voice" },
+        excerpt: true
+      },
       image: "NogolDalil · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Niusha_Barimani_Musician.jpg"
     }

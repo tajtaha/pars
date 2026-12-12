@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
-import { Tag, Timeline } from "antd";
+import React, { useEffect, useMemo, useState } from "react";
+import { Input, Segmented, Tag, Timeline } from "antd";
 import PageHero from "../components/PageHero.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
 import { readShahnamehProgress, saveShahnamehProgress } from "../../js/shahnameh.js";
 import { shahnamehCatalog, shahnamehStories } from "../../js/data/shahnameh.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
@@ -23,7 +24,9 @@ const words = {
     continueStory: "ادامهٔ داستان", nextScene: "صحنهٔ بعد", artwork: "نگارهٔ تاریخی",
     noStory: "این صحنه پیدا نشد.",
     catalogTitle: "فهرست داستان‌ها و نبردها", catalogIntro: "چرخه‌های شاهنامه را یک‌جا ببین؛ هر مدخلی که روایت تعاملی دارد، مستقیم باز می‌شود.",
-    catalogOpen: "باز کردن روایت", catalogStory: "روایت تعاملی", catalogNote: "در فهرست"
+    catalogOpen: "باز کردن روایت", catalogStory: "روایت تعاملی", catalogNote: "در فهرست",
+    catalogSearch: "جست‌وجو در نام و خلاصهٔ مدخل‌ها", catalogAll: "همه", catalogEmpty: "مدخلی با این جست‌وجو پیدا نشد.",
+    catalogResults: "مدخل", relatedTitle: "بیشتر در این بخش"
   },
   en: {
     title: "Shahnameh Story Theater",
@@ -41,12 +44,26 @@ const words = {
     continueStory: "Continue the story", nextScene: "Next scene", artwork: "Historical painting",
     noStory: "This scene could not be found.",
     catalogTitle: "Stories and battles index", catalogIntro: "Browse the Shahnameh cycles in one place; entries with a story theatre open directly.",
-    catalogOpen: "Open story", catalogStory: "Story theatre", catalogNote: "Index entry"
+    catalogOpen: "Open story", catalogStory: "Story theatre", catalogNote: "Index entry",
+    catalogSearch: "Search entry names and summaries", catalogAll: "All", catalogEmpty: "No entry matches this search.",
+    catalogResults: "entries", relatedTitle: "More in this section"
   }
 };
 
 function localizedNumber(value, language) {
   return new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(value);
+}
+
+function normalizeCatalog(value) {
+  return String(value ?? "")
+    .toLocaleLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u064A\u0649]/g, "ی")
+    .replace(/\u0643/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/\u200c/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function SceneIllustration({ sceneId, motif: motifName }) {
@@ -192,10 +209,23 @@ export default function ShahnamehPage({ language }) {
   const [sceneId, setSceneId] = useState("");
   const [visited, setVisited] = useState([]);
   const [status, setStatus] = useState("");
+  const [catalogQuery, setCatalogQuery] = useState("");
+  const [catalogGroup, setCatalogGroup] = useState("all");
   const story = shahnamehStories.find((item) => item.id === storyId);
   const scene = story?.scenes.find((item) => item.id === sceneId);
   const storyPhoto = story ? shahnamehPhotos[story.id] : null;
   const visitedSet = useMemo(() => new Set(visited), [visited]);
+  const catalogNeedle = normalizeCatalog(catalogQuery);
+  const filteredCatalog = useMemo(() => shahnamehCatalog
+    .filter((group) => catalogGroup === "all" || group.id === catalogGroup)
+    .map((group) => ({
+      ...group,
+      entries: group.items
+        .map((item, index) => ({ item, index }))
+        .filter(({ item }) => !catalogNeedle || normalizeCatalog(`${item.title.fa} ${item.title.en} ${item.note.fa} ${item.note.en}`).includes(catalogNeedle))
+    }))
+    .filter((group) => group.entries.length), [catalogGroup, catalogNeedle]);
+  const catalogTotal = filteredCatalog.reduce((sum, group) => sum + group.entries.length, 0);
 
   function persistProgress(activeStory, activeSceneId, nextVisited) {
     const saved = saveShahnamehProgress(activeStory.id, activeSceneId, nextVisited);
@@ -217,6 +247,9 @@ export default function ShahnamehPage({ language }) {
     setSceneId(nextSceneId);
     setVisited(nextVisited);
     persistProgress(activeStory, nextSceneId, nextVisited);
+    const url = new URL(window.location.href);
+    url.searchParams.set("story", activeStory.id);
+    window.history.replaceState({}, "", url);
   }
 
   function visitScene(nextSceneId) {
@@ -243,7 +276,18 @@ export default function ShahnamehPage({ language }) {
     setSceneId("");
     setVisited([]);
     setStatus("");
+    const url = new URL(window.location.href);
+    url.searchParams.delete("story");
+    window.history.replaceState({}, "", url);
   }
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("story");
+    const found = shahnamehStories.find((item) => item.id === requested);
+    if (found) openStory(found);
+    // The requested story is read once when the page opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <>
@@ -288,42 +332,67 @@ export default function ShahnamehPage({ language }) {
                 <h2 id="shahnameh-catalog-heading">{text.catalogTitle}</h2>
                 <p>{text.catalogIntro}</p>
               </div>
-              <div className="shahnameh-catalog-grid">
-                {shahnamehCatalog.map((group) => (
-                  <article className="shahnameh-catalog-group" key={group.id}>
-                    <div className="shahnameh-catalog-group-heading">
-                      <h3>{group.title[language]}</h3>
-                      <span>{localizedNumber(group.items.length, language)}</span>
-                    </div>
-                    <Timeline
-                      items={group.items.map((item) => {
-                        const linkedStory = item.storyId
-                          ? shahnamehStories.find((candidate) => candidate.id === item.storyId)
-                          : null;
-                        return {
-                          color: linkedStory ? "green" : "gray",
-                          content: (
-                            <div className="shahnameh-catalog-item">
-                              <div className="shahnameh-catalog-item-heading">
-                                <h4>{item.title[language]}</h4>
-                                <Tag color={linkedStory ? "gold" : undefined}>
-                                  {linkedStory ? text.catalogStory : text.catalogNote}
-                                </Tag>
-                              </div>
-                              <p>{item.note[language]}</p>
-                              {linkedStory && (
-                                <button type="button" className="shahnameh-catalog-open" onClick={() => openStory(linkedStory)}>
-                                  {text.catalogOpen} <span aria-hidden="true">{language === "fa" ? "←" : "→"}</span>
-                                </button>
-                              )}
-                            </div>
-                          )
-                        };
-                      })}
-                    />
-                  </article>
-                ))}
+              <div className="shahnameh-catalog-controls">
+                <Input
+                  allowClear
+                  className="shahnameh-catalog-search"
+                  value={catalogQuery}
+                  onChange={(event) => setCatalogQuery(event.target.value)}
+                  placeholder={text.catalogSearch}
+                  aria-label={text.catalogSearch}
+                />
+                <Segmented
+                  className="shahnameh-catalog-segments"
+                  value={catalogGroup}
+                  onChange={(value) => setCatalogGroup(value)}
+                  options={[
+                    { label: text.catalogAll, value: "all" },
+                    ...shahnamehCatalog.map((group) => ({ label: group.title[language], value: group.id }))
+                  ]}
+                />
+                <output className="shahnameh-catalog-count" aria-live="polite">
+                  {localizedNumber(catalogTotal, language)} {text.catalogResults}
+                </output>
               </div>
+              {catalogTotal === 0
+                ? <p className="shahnameh-catalog-empty">{text.catalogEmpty}</p>
+                : <div className="shahnameh-catalog-grid">
+                  {filteredCatalog.map((group) => (
+                    <article className="shahnameh-catalog-group" key={group.id}>
+                      <div className="shahnameh-catalog-group-heading">
+                        <h3>{group.title[language]}</h3>
+                        <span>{localizedNumber(group.entries.length, language)}</span>
+                      </div>
+                      <Timeline
+                        items={group.entries.map(({ item, index }) => {
+                          const linkedStory = item.storyId
+                            ? shahnamehStories.find((candidate) => candidate.id === item.storyId)
+                            : null;
+                          return {
+                            key: `${group.id}-${index}`,
+                            color: linkedStory ? "green" : "gray",
+                            content: (
+                              <div className="shahnameh-catalog-item" id={`catalog-${group.id}-${index}`}>
+                                <div className="shahnameh-catalog-item-heading">
+                                  <h4>{item.title[language]}</h4>
+                                  <Tag color={linkedStory ? "gold" : undefined}>
+                                    {linkedStory ? text.catalogStory : text.catalogNote}
+                                  </Tag>
+                                </div>
+                                <p>{item.note[language]}</p>
+                                {linkedStory && (
+                                  <button type="button" className="shahnameh-catalog-open" onClick={() => openStory(linkedStory)}>
+                                    {text.catalogOpen} <span aria-hidden="true">{language === "fa" ? "←" : "→"}</span>
+                                  </button>
+                                )}
+                              </div>
+                            )
+                          };
+                        })}
+                      />
+                    </article>
+                  ))}
+                </div>}
             </section>
           </section>
         )}
@@ -435,6 +504,10 @@ export default function ShahnamehPage({ language }) {
             </div>
           </>
         )}
+        <section className="shahnameh-related" aria-labelledby="shahnameh-related-title">
+          <h2 id="shahnameh-related-title">{text.relatedTitle}</h2>
+          <RelatedLinks language={language} pageId="shahnameh" ids={["map", "poetry", "culture", "quiz"]} />
+        </section>
       </section>
     </>
   );

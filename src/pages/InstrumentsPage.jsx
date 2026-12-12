@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
 import { instrumentKnowledge, instruments } from "../../js/data/instruments.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/instruments.css";
@@ -10,8 +11,18 @@ const localImages = import.meta.glob("../../img/*.webp", {
   query: "?url"
 });
 
+const localAudio = import.meta.glob("../../media/audio/*.mp3", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
+
 function imageUrl(file) {
   return localImages[`../../img/${file}`] || `../img/${file}`;
+}
+
+function audioUrl(file) {
+  return localAudio[`../../media/audio/${file}`] || `../media/audio/${file}`;
 }
 
 const words = {
@@ -21,11 +32,13 @@ const words = {
     play: "شیوهٔ نواختن", description: "دربارهٔ ساز", compare: "مقایسهٔ دو ساز", first: "ساز نخست", second: "ساز دوم",
     game: "حدس بزن", start: "شروع بازی", guess: "کدام ساز با این سرنخ جور است؟", check: "بررسی پاسخ",
     right: "درست حدس زدی!", wrong: "این بار نه؛ نام ساز را در کارت‌ها ببین.", next: "سرنخ بعدی",
-    noAudio: "فایل صوتی دارای مجوز اضافه نشده است؛ بازی با سرنخ نوشتاری انجام می‌شود.",
+    noAudio: "برای این ساز هنوز ضبط دارای مجوز تأییدشده‌ای پیدا نشده است؛ بازی با سرنخ نوشتاری انجام می‌شود.",
     verification: "شرح‌ها مقدماتی‌اند و شکل و شیوهٔ نوازندگی در گونه‌های مختلف تفاوت دارد.",
-    diagram: "طرح نمایشی", missingAudio: "فایل صوتی در دسترس نیست.",
+    diagram: "طرح نمایشی", missingAudio: "مرورگر شما این فایل صوتی را پخش نمی‌کند.",
     knowledgeTitle: "دفترچهٔ سازها", knowledgeIntro: "چند نوشتار کوتاه دربارهٔ خانواده‌ها، ردیف، موسیقی نواحی و ساخت ساز.",
-    sourceLabel: "منبع"
+    sourceLabel: "منبع", audio: "صدا", excerpt: "گزیدهٔ ۲ دقیقه‌ای",
+    relatedTitle: "بیشتر دربارهٔ موسیقی ایران",
+    audioSummary: (count, total) => `برای ${new Intl.NumberFormat("fa-IR").format(count)} ساز از ${new Intl.NumberFormat("fa-IR").format(total)} ساز، ضبط دارای مجوز و با نام سازنده در دسترس است.`
   },
   en: {
     title: "Iranian Instrument Explorer", intro: "Filter by family, compare instruments, and guess from written clues.",
@@ -33,11 +46,13 @@ const words = {
     play: "How it is played", description: "About the instrument", compare: "Compare two instruments", first: "First instrument", second: "Second instrument",
     game: "Guess the instrument", start: "Start game", guess: "Which instrument matches this clue?", check: "Check answer",
     right: "That is right!", wrong: "Not this time; review the instrument cards.", next: "Next clue",
-    noAudio: "No licensed audio files have been added; the game uses written clues.",
+    noAudio: "No verified licensed recording has been found for this instrument yet; the game uses written clues.",
     verification: "Descriptions are introductory; instrument forms and playing methods vary between traditions.",
-    diagram: "Diagram", missingAudio: "No audio file is available.",
+    diagram: "Diagram", missingAudio: "Your browser cannot play this audio file.",
     knowledgeTitle: "Instrument notes", knowledgeIntro: "Short readings on families, the radif, regional music, and instrument making.",
-    sourceLabel: "Source"
+    sourceLabel: "Source", audio: "Audio", excerpt: "two-minute excerpt",
+    relatedTitle: "More about Iranian music",
+    audioSummary: (count, total) => `${count} of ${total} instruments have a licensed recording with a named performer.`
   }
 };
 
@@ -64,6 +79,7 @@ export default function InstrumentsPage({ language }) {
   const filtered = instruments.filter((item) => family === "all" || item.family === family);
   const compareItems = compareIds.map((id) => instruments.find((item) => item.id === id)).filter(Boolean);
   const gameOptions = useMemo(() => instruments, []);
+  const audioCount = instruments.filter((instrument) => instrument.audioPath).length;
 
   function startGame() {
     const next = instruments[Math.floor(Math.random() * instruments.length)];
@@ -77,6 +93,7 @@ export default function InstrumentsPage({ language }) {
       <PageHero language={language} pageId="instruments" title={text.title} description={text.intro} />
       <div className="instruments-main">
         <p className="instrument-note" role="note">{text.verification}</p>
+        <p className="instrument-note instrument-audio-summary" role="note">{text.audioSummary(audioCount, instruments.length)}</p>
         <section className="instrument-filter" aria-label={text.family}>
           <label htmlFor="instrument-family">{text.family}</label>
           <select id="instrument-family" value={family} onChange={(event) => setFamily(event.target.value)}>
@@ -86,7 +103,7 @@ export default function InstrumentsPage({ language }) {
         </section>
         <div className="instrument-grid">
           {filtered.map((instrument) => (
-            <article className="instrument-card" key={instrument.id}>
+            <article className="instrument-card" id={`instrument-${instrument.id}`} key={instrument.id}>
               <figure className="instrument-photo">
                 <img {...getImageDimensions(instrument.photo)} src={imageUrl(instrument.photo)} alt={instrument.photoAlt[language]} loading="lazy" decoding="async" />
               </figure>
@@ -95,7 +112,17 @@ export default function InstrumentsPage({ language }) {
               <h3>{text.play}</h3><p>{instrument.howPlayed[language]}</p>
               <h3>{text.description}</h3><p>{instrument.description[language]}</p>
               {instrument.audioPath
-                ? <audio controls src={instrument.audioPath}>{text.missingAudio}</audio>
+                ? <div className="instrument-audio">
+                  <audio controls preload="none" src={audioUrl(instrument.audioPath)}>{text.missingAudio}</audio>
+                  {instrument.credits.audio && (
+                    <small className="instrument-audio-credit">
+                      <strong>{text.audio}:</strong>{" "}
+                      <a href={instrument.credits.audio.source} target="_blank" rel="noreferrer">{instrument.credits.audio.credit}</a>
+                      {instrument.credits.audio.excerpt ? ` · ${text.excerpt}` : ""}
+                      <span className="instrument-audio-title">{instrument.credits.audio.title[language]}</span>
+                    </small>
+                  )}
+                </div>
                 : <p className="instrument-audio-note">{text.noAudio}</p>}
               <small><a href={instrument.credits.imageSource} target="_blank" rel="noreferrer">{instrument.credits.image}</a></small>
             </article>
@@ -106,7 +133,7 @@ export default function InstrumentsPage({ language }) {
           <p className="instrument-knowledge-intro">{text.knowledgeIntro}</p>
           <div className="instrument-knowledge-grid">
             {instrumentKnowledge.map((note) => (
-              <article key={note.id}>
+              <article id={`instrument-knowledge-${note.id}`} key={note.id}>
                 <h3>{note.title[language]}</h3>
                 {note.paragraphs[language].map((paragraph, index) => <p key={index}>{paragraph}</p>)}
                 <a href={note.source.url} target="_blank" rel="noreferrer">{text.sourceLabel}: {note.source.label} ↗</a>
@@ -139,6 +166,10 @@ export default function InstrumentsPage({ language }) {
             {feedback && <p role="status" aria-live="polite" className={feedback === "right" ? "is-correct" : "is-wrong"}>{text[feedback]}</p>}
             {feedback && <button type="button" onClick={startGame}>{text.next}</button>}
           </>}
+        </section>
+        <section className="instrument-related" aria-labelledby="instrument-related-title">
+          <h2 id="instrument-related-title">{text.relatedTitle}</h2>
+          <RelatedLinks language={language} pageId="instruments" ids={["music", "crafts", "culture", "map"]} />
         </section>
       </div>
     </>

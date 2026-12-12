@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import { eraHref } from "../data/eras.js";
+import { latestUpdateDate } from "../data/siteUpdates.js";
 import brandMark from "../../img/brand/mark.svg";
 import Icon from "./Icon.jsx";
 
@@ -14,13 +15,13 @@ const footerGroups = {
     { title: "Explore", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
     { title: "Discover", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
     { title: "Create & Learn", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
-    { title: "Site", ids: ["today", "news", "about", "contact", "credits", "sitemap"] }
+    { title: "Site", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
   ],
   fa: [
     { title: "کاوش", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
     { title: "کشف", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
     { title: "بساز و بیاموز", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
-    { title: "سایت", ids: ["today", "news", "about", "contact", "credits", "sitemap"] }
+    { title: "سایت", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
   ]
 };
 
@@ -77,7 +78,9 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Iran Negasht</span>
-          <span>{isEnglish ? "Last updated: 10 December 2026" : "آخرین به‌روزرسانی: ۱۹ آذر ۱۴۰۵"}</span>
+          <span>{isEnglish ? "Last updated: " : "آخرین به‌روزرسانی: "}
+            <time dateTime={latestUpdateDate}>{new Intl.DateTimeFormat(isEnglish ? "en-GB" : "fa-IR-u-ca-persian", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${latestUpdateDate}T12:00:00Z`))}</time>
+          </span>
           <span>{isEnglish ? "Student project · Manager & designer: Taha · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها · ناظر: عباس آشفته"}</span>
           <a href="mailto:tajprogram710@gmail.com"><Icon name="mail" size={15} />tajprogram710@gmail.com</a>
           <a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer"><Icon name="github" size={15} />{isEnglish ? "Source code" : "کد منبع"}</a>

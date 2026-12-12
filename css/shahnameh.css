@@ -137,6 +137,14 @@
 .shahnameh-catalog-heading { max-width: 760px; margin-bottom: 20px; }
 .shahnameh-catalog-heading h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
 .shahnameh-catalog-heading p:last-child { margin: 0; color: var(--ink-soft); line-height: 1.9; }
+.shahnameh-catalog-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+.shahnameh-catalog-search { width: min(340px, 100%); }
+.shahnameh-catalog-segments { max-width: 100%; overflow-x: auto; }
+.shahnameh-catalog-count { color: var(--ink-soft); font-size: .86rem; }
+.shahnameh-catalog-empty { padding: 20px; background: var(--surface); border: 1px dashed var(--line); color: var(--ink-soft); text-align: center; }
+.shahnameh-catalog-item { scroll-margin-top: calc(var(--header-sticky, 96px) + 18px); }
+.shahnameh-related { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+.shahnameh-related h2 { margin: 0 0 4px; font-size: 1.2rem; }
 .shahnameh-catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; gap: 16px; }
 .shahnameh-catalog-group { min-width: 0; padding: 18px 18px 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .shahnameh-catalog-group-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }

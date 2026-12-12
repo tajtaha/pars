@@ -5,6 +5,8 @@ import "../../css/map.css";
 import { sites } from "../../js/data/sites.js";
 import mapPlaces from "../../js/data/map-places.json";
 import PageHero from "../components/PageHero.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
+import { eraHref } from "../data/eras.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import { attachBasemap } from "../data/mapBasemap.js";
 
@@ -23,7 +25,8 @@ const translations = {
     list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
     details: "جزئیات مکان", description: "درباره مکان", gallery: "تصاویر مکان",
     photoCredit: "اعتبار تصویر",     sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
-    popupOpen: "جزئیات کامل",
+    popupOpen: "جزئیات کامل", eraPage: "صفحهٔ این دوره", moreEra: "همهٔ مکان‌های این دوره",
+    relatedTitle: "بیشتر در تاریخ و میراث",
     legendTitle: "رنگ نشانگرها نوع مکان را نشان می‌دهد", legendNote: "شمارهٔ هر نشانگر با شمارهٔ همان مکان در فهرست یکی است.",
     noPhotos: "برای این رکورد عکس دارای منبع در دسترس نیست.", unknownEra: "نامشخص",
     categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
@@ -37,7 +40,8 @@ const translations = {
     list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
     details: "Place details", description: "About this place", gallery: "Site photographs",
     photoCredit: "Photo credit",     sources: "Sources", zoom: "Zoom to site", close: "Close details",
-    popupOpen: "Open full details",
+    popupOpen: "Open full details", eraPage: "Era page", moreEra: "All sites from this era",
+    relatedTitle: "More in history and heritage",
     legendTitle: "Marker colours show the type of place", legendNote: "Each number matches the same place in the list.",
     noPhotos: "No sourced photograph is available for this record.", unknownEra: "Unspecified",
     categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
@@ -46,7 +50,7 @@ const translations = {
 };
 
 const defaultView = { center: [32, 53], zoom: 5 };
-const categoryColors = { palace: "#b9822d", tomb: "#3e6cb1", city: "#27847d", monument: "#644d8d" };
+const categoryColors = { palace: "#a06b1f", tomb: "#3e6cb1", city: "#23756f", monument: "#644d8d" };
 const sourceLabelsFa = {
   "UNESCO World Heritage Centre": "مرکز میراث جهانی یونسکو",
   "Encyclopaedia Iranica — Hafez": "دانشنامهٔ ایرانیکا — حافظ",
@@ -73,6 +77,7 @@ export default function MapPage({ language }) {
   const markerLayer = useRef(null);
   const markersById = useRef(new Map());
   const detailsRef = useRef(null);
+  const deepLinkHandled = useRef(false);
   const [search, setSearch] = useState("");
   const [era, setEra] = useState("all");
   const [category, setCategory] = useState("all");
@@ -164,11 +169,43 @@ export default function MapPage({ language }) {
   }, [filteredSites, language, mapReady, text]);
 
   useEffect(() => {
-    if (selectedId && !filteredSites.some((site) => site.id === selectedId)) setSelectedId(null);
+    if (selectedId && !filteredSites.some((site) => site.id === selectedId)) {
+      setSelectedId(null);
+      syncSiteUrl(null);
+    }
   }, [filteredSites, selectedId]);
+
+  useEffect(() => {
+    if (!mapReady || deepLinkHandled.current) return;
+    deepLinkHandled.current = true;
+    const requested = new URLSearchParams(window.location.search).get("site");
+    if (!requested) return;
+    const site = allSites.find((item) => item.id === requested);
+    if (!site) return;
+    setSearch("");
+    setEra("all");
+    setCategory("all");
+    setSelectedId(site.id);
+    mapRef.current?.setView(site.coordinates, 8);
+    window.setTimeout(() => {
+      const marker = markersById.current.get(site.id);
+      if (marker) {
+        marker.openPopup();
+        mapRef.current?.panTo(site.coordinates);
+      }
+    }, 60);
+  }, [allSites, mapReady]);
+
+  function syncSiteUrl(id) {
+    const url = new URL(window.location.href);
+    if (id) url.searchParams.set("site", id);
+    else url.searchParams.delete("site");
+    window.history.replaceState({}, "", url);
+  }
 
   function chooseSite(id, focusDetails = false) {
     setSelectedId(id);
+    syncSiteUrl(id);
     const marker = markersById.current.get(id);
     if (marker && !marker.isPopupOpen()) marker.openPopup();
     if (focusDetails) {
@@ -184,6 +221,7 @@ export default function MapPage({ language }) {
     setEra("all");
     setCategory("all");
     setSelectedId(null);
+    syncSiteUrl(null);
     mapRef.current?.closePopup();
     if (mapRef.current) mapRef.current.setView(defaultView.center, defaultView.zoom);
   }
@@ -214,7 +252,7 @@ export default function MapPage({ language }) {
                 <>
                   <div className="detail-heading-row">
                     <div>                    <p className="detail-eyebrow">{text.eras[selectedSite.era] || text.unknownEra} · {text.categories[selectedSite.category]}</p><h2 id="detail-heading">{selectedSite.name[language]}</h2></div>
-                    <button className="detail-close" type="button" onClick={() => setSelectedId(null)} aria-label={text.close}>×</button>
+                    <button className="detail-close" type="button" onClick={() => { setSelectedId(null); syncSiteUrl(null); }} aria-label={text.close}>×</button>
                   </div>
                   <h3>{text.description}</h3>
                   <p className="site-description">{selectedSite.description[language]}</p>
@@ -232,6 +270,10 @@ export default function MapPage({ language }) {
                     </section>
                     : <p className="map-no-photos">{text.noPhotos}</p>}
                   <div className="site-sources"><strong>{text.sources}:</strong>{selectedSite.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{isEnglish ? source.label : sourceLabelsFa[source.label] || source.label}</a>)}</div>
+                  <div className="site-detail-links">
+                    <a href={eraHref(selectedSite.era, "map")}>{text.eraPage} ↗</a>
+                    <button type="button" onClick={() => { setEra(selectedSite.era); setCategory("all"); setSearch(""); }}>{text.moreEra}</button>
+                  </div>
                   <button className="zoom-site" type="button" onClick={() => zoomToSite(selectedSite)} disabled={!mapRef.current}>{text.zoom}</button>
                 </>
               )}
@@ -256,6 +298,10 @@ export default function MapPage({ language }) {
               ))}</ul>}
           </aside>
         </div>
+        <section className="map-related" aria-labelledby="map-related-title">
+          <h2 id="map-related-title">{text.relatedTitle}</h2>
+          <RelatedLinks language={language} pageId="map" ids={["today", "architecture", "shahnameh", "cuisine"]} />
+        </section>
       </div>
     </>
   );

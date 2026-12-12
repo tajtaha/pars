@@ -1,0 +1,248 @@
+.downloads-main {
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 46px 0 90px;
+}
+
+.downloads-main > section {
+  margin-top: 42px;
+}
+
+.downloads-main > section > h2 {
+  margin: 0 0 4px;
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+}
+
+.downloads-note {
+  max-width: 72ch;
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: .9rem;
+}
+
+.downloads-video-grid,
+.downloads-data-grid,
+.downloads-print-grid,
+.downloads-wallpaper-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.downloads-video-grid,
+.downloads-print-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.downloads-data-grid,
+.downloads-wallpaper-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.downloads-video-card {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.downloads-video-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 110px;
+  object-fit: cover;
+  background: var(--paper-2);
+  border-radius: 5px;
+}
+
+.downloads-video-card h3,
+.downloads-data-card h3,
+.downloads-print-card h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.downloads-video-card p,
+.downloads-data-card p,
+.downloads-print-card p {
+  margin: 0 0 8px;
+  color: var(--ink-soft);
+  font-size: .82rem;
+}
+
+.downloads-video-card small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-size: .7rem;
+}
+
+.downloads-video-card small a,
+.downloads-data-card a,
+.downloads-print-card a,
+.downloads-wallpaper-card a {
+  color: var(--gold-ink);
+}
+
+.downloads-data-card,
+.downloads-print-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.downloads-format {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  color: var(--gold-ink);
+  background: rgba(181, 138, 58, .14);
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.downloads-data-card h3 bdi,
+.downloads-data-card h3 {
+  overflow-wrap: anywhere;
+}
+
+.downloads-meta {
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: .76rem;
+}
+
+.download-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 6px 11px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.download-link:hover {
+  color: var(--gold-ink);
+  border-color: currentColor;
+}
+
+.downloads-print-card .downloads-print-icon {
+  color: var(--turquoise);
+}
+
+.downloads-wallpaper-card {
+  margin: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+.downloads-wallpaper-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: var(--paper-2);
+  object-fit: cover;
+}
+
+.downloads-wallpaper-card figcaption {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px 14px;
+}
+
+.downloads-wallpaper-card strong {
+  font-size: .9rem;
+}
+
+.downloads-wallpaper-card small {
+  color: var(--ink-soft);
+  font-size: .72rem;
+}
+
+.downloads-wallpaper-card .download-link {
+  width: fit-content;
+  margin-top: 4px;
+}
+
+.downloads-license {
+  padding: 18px 20px;
+  background: var(--paper-2);
+  border-inline-start: 3px solid var(--gold-ink);
+  border-radius: 4px;
+}
+
+.downloads-license p {
+  max-width: 80ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: .86rem;
+}
+
+.downloads-related {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.downloads-related h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .downloads-data-grid,
+  .downloads-wallpaper-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .downloads-main {
+    width: min(100% - 32px, 600px);
+    padding: 30px 0 66px;
+  }
+  .downloads-video-grid,
+  .downloads-print-grid,
+  .downloads-data-grid,
+  .downloads-wallpaper-grid {
+    grid-template-columns: 1fr;
+  }
+  .downloads-video-card {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .downloads-main {
+    width: 100%;
+    padding: 0;
+  }
+  .downloads-main > section {
+    break-inside: avoid;
+  }
+  .downloads-video-card,
+  .downloads-data-card,
+  .downloads-print-card,
+  .downloads-wallpaper-card {
+    background: #fff !important;
+    box-shadow: none;
+  }
+  .download-link {
+    display: none;
+  }
+}

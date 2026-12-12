@@ -1,0 +1,79 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Iran Negasht//Ceremony dates//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Iran Negasht ceremonies / آیین‌های ایران نگاشت
+BEGIN:VEVENT
+UID:yalda-20261221@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Yalda Night / شب یلدا
+DESCRIPTION:A gathering at the end of autumn\, marked in some families with food\, conversation\, and poetry. / گردهمایی شبانه در پایان پاییز که در برخی خانواده‌ها با خوراکی، گفت‌وگو و شعر همراه است. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sadeh-20270130@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Sadeh / سده
+DESCRIPTION:A winter festival associated with lighting a fire in some accounts. / جشنی زمستانی که در برخی روایت‌ها با روشن‌کردن آتش همراه است. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sepandarmazgan-20270224@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Sepandarmazgan / سپندارمذگان
+DESCRIPTION:A day in the Iranian calendar marked in recent years as an occasion to honour the earth\, women\, and family affection. / روزی در تقویم ایرانی که در سال‌های اخیر به‌عنوان فرصتی برای بزرگداشت زمین، زنان و مهر خانواده یاد می‌شود. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chaharshanbe-suri-20270316@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Chaharshanbe Suri / چهارشنبه‌سوری
+DESCRIPTION:A celebration before Nowruz\, observed with varied local and family traditions. / جشنی پیش از نوروز که با آیین‌های گوناگون در شهرها و خانواده‌ها برگزار می‌شود. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:nowruz-20270321@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Nowruz / نوروز
+DESCRIPTION:The new-year celebration in the Solar Hijri calendar\, associated with spring. / جشن آغاز سال در گاه‌شماری خورشیدی و پیوندخورده با بهار. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sizdah-bedar-20270402@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Sizdah Bedar / سیزده‌به‌در
+DESCRIPTION:The thirteenth day of Farvardin\, often spent outdoors by families. / روز سیزدهم فروردین که بسیاری از خانواده‌ها آن را در فضای باز می‌گذرانند. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tirgan-20270704@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Tirgan / تیرگان
+DESCRIPTION:An Iranian festival in Tir\, linked with water and rain in local accounts. / جشنی ایرانی در تیرماه که در روایت‌های محلی با آب و باران پیوند داده می‌شود. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:mehregan-20271008@irannegasht.ir
+DTSTAMP:20261212T104856Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:Mehregan / مهرگان
+DESCRIPTION:An Iranian-calendar festival associated by name with Mehr\, observed in different ways across regions. / جشنی در گاه‌شمار ایرانی که نام آن با مهر پیوند دارد و در روایت‌های منطقه‌ای شکل‌های گوناگون دارد. (Calendar date\; exact astronomical timing varies by year. / تاریخ تقویمی؛ زمان دقیق نجومی هر سال متفاوت است.)
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -15,6 +15,14 @@
 .instrument-card small { color: var(--ink-soft); font-size: .68rem; }
 .instrument-card small a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; }
 .instrument-audio-note { margin: 12px 0; padding: 7px; border-inline-start-width: 2px; font-size: .72rem; }
+.instrument-audio { display: grid; gap: 5px; margin: 12px 0 8px; }
+.instrument-audio audio { width: 100%; height: 38px; }
+.instrument-audio-credit { display: block; line-height: 1.7; }
+.instrument-audio-credit strong { color: var(--ink); }
+.instrument-audio-title { display: block; color: var(--ink-soft); }
+.instrument-audio-summary { color: var(--ink-soft); }
+.instrument-related { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.instrument-related h2 { margin: 0 0 4px; font-size: 1.15rem; }
 .instrument-knowledge { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line); }
 .instrument-knowledge h2 { margin: 0 0 5px; font-size: 1.15rem; }
 .instrument-knowledge-intro { margin: 0 0 14px; color: var(--ink-soft); font-size: .84rem; }

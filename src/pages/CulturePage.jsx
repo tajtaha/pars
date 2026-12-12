@@ -3,6 +3,8 @@ import { Tabs } from "antd";
 import { cultureTopics } from "../../js/data/culture.js";
 import PageHero from "../components/PageHero.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
+import { videos } from "../data/videos.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
 
@@ -21,7 +23,8 @@ const labels = {
     videos: "ویدیوها", videoNote: "ویدیوها از ویکی‌مدیا کامانز؛ نام سازنده و مجوز هر ویدیو زیر آن آمده است.",
     references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی",
     poems: "منتخب شعر", poemsNote: "متن‌های کلاسیک در مالکیت عمومی‌اند؛ ترجمه‌های انگلیسی آزاد و برای آشنایی‌اند. برای متن کامل به پیوند گنجور مراجعه کنید.",
-    facts: "دانستنی‌های کلیدی", factNote: "این نکته‌ها برای مرور سریع موضوع‌اند و جای منابع تفصیلی را نمی‌گیرند.", source: "متن کامل و منبع"
+    facts: "دانستنی‌های کلیدی", factNote: "این نکته‌ها برای مرور سریع موضوع‌اند و جای منابع تفصیلی را نمی‌گیرند.", source: "متن کامل و منبع",
+    contents: "در این صفحه", relatedTitle: "بیشتر در فرهنگ و هنر"
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
@@ -31,13 +34,23 @@ const labels = {
     videos: "Videos", videoNote: "Videos from Wikimedia Commons; each caption links to its author and licence.",
     references: "References", close: "Close image", previous: "Previous image", next: "Next image",
     poems: "Selected poems", poemsNote: "The classical texts are in the public domain; the English versions are free translations for orientation. Open the Ganjoor link for the full text.",
-    facts: "Key facts", factNote: "These points are a quick review and do not replace the detailed references.", source: "Full text and source"
+    facts: "Key facts", factNote: "These points are a quick review and do not replace the detailed references.", source: "Full text and source",
+    contents: "On this page", relatedTitle: "More in Culture & Arts"
   }
 };
 
 function imageUrl(file) {
   return localImages[`../../img/${file}`] || `../img/${file}`;
 }
+
+const relatedTopics = {
+  poetry: ["shahnameh", "hafez", "music", "culture"],
+  music: ["instruments", "poetry", "ceremonies", "culture"],
+  cuisine: ["map", "ceremonies", "crafts", "culture"],
+  architecture: ["map", "crafts", "today", "culture"],
+  festivals: ["ceremonies", "haftsin", "cuisine", "culture"],
+  crafts: ["instruments", "architecture", "map", "culture"]
+};
 
 export default function CulturePage({ language, pageId }) {
   const isEnglish = language === "en";
@@ -79,6 +92,18 @@ export default function CulturePage({ language, pageId }) {
 
   const title = hub ? text.title : topic.title[language];
   const description = hub ? text.intro : topic.intro[language];
+  const hasVideos = topic ? videos.some((video) => video.topics.includes(topic.id)) : false;
+  const tocItems = topic
+    ? [
+      ...topic.sections.map((section, index) => ({ href: `#section-${index + 1}`, label: section.title[language] })),
+      ...(topic.facts?.length ? [{ href: "#culture-facts-title", label: text.facts }] : []),
+      ...(topic.poems?.length ? [{ href: "#culture-poems-title", label: text.poems }] : []),
+      { href: "#culture-gallery-title", label: text.gallery },
+      ...(hasVideos ? [{ href: "#culture-videos-title", label: text.videos }] : []),
+      { href: "#culture-did-you-know", label: text.didYouKnow },
+      { href: "#culture-references-title", label: text.references }
+    ]
+    : [];
 
   return (
     <>
@@ -99,14 +124,18 @@ export default function CulturePage({ language, pageId }) {
           <VideoGallery language={language} heading={text.videos} note={text.videoNote} />
         </section>
         : <article className="culture-article">
+          <nav className="page-toc" aria-label={text.contents}>
+            <span className="page-toc-title">{text.contents}</span>
+            <ol>{tocItems.map((item) => <li key={item.href}><a href={item.href}>{item.label}</a></li>)}</ol>
+          </nav>
           <section aria-labelledby="culture-sections-title">
             <h2 id="culture-sections-title">{text.sections}</h2>
             <div className="culture-sections">
-              {topic.sections.map((section) => <section key={section.title.en}><h3>{section.title[language]}</h3><p>{section.text[language]}</p></section>)}
+              {topic.sections.map((section, index) => <section id={`section-${index + 1}`} key={section.title.en}><h3>{section.title[language]}</h3><p>{section.text[language]}</p></section>)}
             </div>
           </section>
           {topic.facts?.length > 0 && (
-            <section className="culture-facts" aria-labelledby="culture-facts-title">
+            <section className="culture-facts" id="culture-facts" aria-labelledby="culture-facts-title">
               <h2 id="culture-facts-title">{text.facts}</h2>
               <p className="culture-image-note">{text.factNote}</p>
               <div className="culture-fact-grid">
@@ -120,7 +149,7 @@ export default function CulturePage({ language, pageId }) {
             </section>
           )}
           {topic.poems?.length > 0 && (
-            <section className="culture-poems" aria-labelledby="culture-poems-title">
+            <section className="culture-poems" id="culture-poems" aria-labelledby="culture-poems-title">
               <h2 id="culture-poems-title">{text.poems}</h2>
               <p className="culture-image-note">{text.poemsNote}</p>
               <Tabs
@@ -144,7 +173,7 @@ export default function CulturePage({ language, pageId }) {
               />
             </section>
           )}
-          <section className="culture-gallery" aria-labelledby="culture-gallery-title">
+          <section className="culture-gallery" id="culture-gallery" aria-labelledby="culture-gallery-title">
             <h2 id="culture-gallery-title">{text.gallery}</h2>
             <p className="culture-image-note">{text.imageNote}</p>
             <div className="culture-gallery-grid">
@@ -161,12 +190,16 @@ export default function CulturePage({ language, pageId }) {
               ))}
             </div>
           </section>
-          <VideoGallery language={language} topic={topic.id} heading={text.videos} note={text.videoNote} />
-          <aside className="culture-fact"><h2>{text.didYouKnow}</h2><p>{topic.didYouKnow[language]}</p></aside>
+          <VideoGallery language={language} id="culture-videos" topic={topic.id} heading={text.videos} note={text.videoNote} />
+          <aside className="culture-fact" id="culture-did-you-know"><h2>{text.didYouKnow}</h2><p>{topic.didYouKnow[language]}</p></aside>
           <a className="culture-quiz-link" href={`./quiz.html?topic=${encodeURIComponent(topic.quizTopic)}`}>{text.miniQuiz} ↗</a>
-          <section className="culture-references" aria-labelledby="culture-references-title">
+          <section className="culture-references" id="culture-references" aria-labelledby="culture-references-title">
             <h2 id="culture-references-title">{text.references}</h2>
             <ol>{topic.references.map((reference, index) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">[{index + 1}] {reference.label} ↗</a></li>)}</ol>
+          </section>
+          <section className="culture-related" aria-labelledby="culture-related-title">
+            <h2 id="culture-related-title">{text.relatedTitle}</h2>
+            <RelatedLinks language={language} pageId={topic.id} ids={relatedTopics[topic.id] || ["culture", "map", "instruments", "cuisine"]} />
           </section>
           {lightboxIndex !== null && (
             <div className="culture-lightbox" role="dialog" aria-modal="true" aria-label={text.gallery} tabIndex={-1} ref={dialogRef} onClick={(event) => {

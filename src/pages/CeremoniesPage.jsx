@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
+import RelatedLinks from "../components/RelatedLinks.jsx";
 import { ceremonyKnowledge, ceremonies } from "../../js/data/ceremonies.js";
 import { createCeremonyIcs, getUpcomingCeremonies, isCeremonyToday } from "../../js/ceremonies.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
@@ -123,7 +124,7 @@ export default function CeremoniesPage({ language }) {
         <h2 className="ceremonies-list-title">{text.all}</h2>
         <div className="ceremony-list">
           {upcoming.map(({ event, date }) => (
-            <article key={event.id} className="ceremony-card">
+            <article key={event.id} id={`ceremony-${event.id}`} className="ceremony-card">
               <div className="ceremony-card-heading">
                 <div><h3>{event.name[language]}</h3><time dateTime={`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`}>{formatDate(date, language)}</time></div>
                 <button type="button" onClick={() => downloadCalendar(event, date)}><Icon name="download" size={16} className="btn-icon" />{text.add}</button>
@@ -165,6 +166,10 @@ export default function CeremoniesPage({ language }) {
               </figure>
             ))}
           </div>
+        </section>
+        <section className="ceremony-related" aria-labelledby="ceremony-related-title">
+          <h2 id="ceremony-related-title">{language === "fa" ? "بیشتر در آیین‌ها و زندگی ایرانی" : "More in ceremonies and living Iran"}</h2>
+          <RelatedLinks language={language} pageId="ceremonies" ids={["festivals", "haftsin", "cuisine", "today"]} />
         </section>
       </div>
     </>

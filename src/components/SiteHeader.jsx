@@ -23,6 +23,44 @@ const groupNames = {
 
 const groupOrder = ["explore", "culture", "living", "learn", "more"];
 
+const typeNames = {
+  fa: {
+    page: "صفحه", site: "مکان", recipe: "خوراک", news: "نوشتار", era: "دورهٔ تاریخی",
+    culture: "فرهنگ و هنر", story: "شاهنامه", instrument: "ساز", ceremony: "آیین",
+    hafez: "حافظ", haftsin: "هفت‌سین", video: "ویدیو"
+  },
+  en: {
+    page: "Page", site: "Place", recipe: "Recipe", news: "Feature", era: "Historical era",
+    culture: "Culture & Arts", story: "Shahnameh", instrument: "Instrument", ceremony: "Ceremony",
+    hafez: "Hafez", haftsin: "Haft-Sin", video: "Video"
+  }
+};
+
+function normalizeSearch(value) {
+  return String(value ?? "")
+    .toLocaleLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+    .replace(/[\u064A\u0649]/g, "ی")
+    .replace(/\u0643/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/\u200c/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+let searchIndexPromise = null;
+function loadSearchIndex() {
+  if (!searchIndexPromise) {
+    searchIndexPromise = import("../data/searchIndex.json")
+      .then((module) => module.default.entries || [])
+      .catch((error) => {
+        searchIndexPromise = null;
+        throw error;
+      });
+  }
+  return searchIndexPromise;
+}
+
 function homeHref(pageId) {
   if (pageId === "home") return "#main-content";
   if (pageId === "not-found") return "./index.html";
@@ -33,15 +71,22 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
+  const [indexEntries, setIndexEntries] = useState([]);
+  const [indexStatus, setIndexStatus] = useState("idle");
   const [compact, setCompact] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const headerRef = useRef(null);
+  const indexRequested = useRef(false);
   const isEnglish = language === "en";
   const labels = groupNames[language];
   const searchText = isEnglish ? "Search Iran Negasht" : "در ایران نگاشت جست‌وجو کن...";
   const resultsLabel = isEnglish ? "Search results" : "نتایج جست‌وجو";
   const emptyLabel = isEnglish ? "No matching pages found." : "نتیجه‌ای پیدا نشد.";
   const textSizeLabel = isEnglish ? "Text size" : "اندازهٔ متن";
+  const printLabel = isEnglish ? "Print this page" : "چاپ این صفحه";
+  const pagesGroupLabel = isEnglish ? "Pages" : "صفحه‌ها";
+  const contentGroupLabel = isEnglish ? "Content" : "درون مطالب";
+  const loadingLabel = isEnglish ? "Loading content search…" : "در حال بارگذاری جست‌وجوی محتوا…";
   const menuLabel = isEnglish ? "Menu" : "فهرست";
   const now = new Date();
   const jalaliDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-persian" : "fa-IR-u-ca-persian", {
@@ -60,21 +105,115 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   })), [labels]);
 
   const matches = useMemo(() => {
-    const needle = query.trim().toLocaleLowerCase(language);
+    const needle = normalizeSearch(query);
     if (!needle) return [];
-    return pages.filter((page) => `${page.fa} ${page.en} ${page.descFa} ${page.descEn}`
-      .toLocaleLowerCase(language).includes(needle)).slice(0, 6);
+    return pages.filter((page) => normalizeSearch(`${page.fa} ${page.en} ${page.descFa} ${page.descEn}`)
+      .includes(needle)).slice(0, 4);
   }, [language, query]);
 
-  const searchOptions = matches.map((page) => ({
-    value: page.id,
-    label: (
-      <span className="search-option">
-        <strong>{pageTitle(page, language)}</strong>
-        <span>{isEnglish ? page.descEn : page.descFa}</span>
-      </span>
-    )
-  }));
+  const normalizedIndex = useMemo(() => indexEntries.map((entry) => ({
+    entry,
+    title: normalizeSearch(entry.title[language]),
+    body: normalizeSearch(`${entry.title[language]} ${entry.text[language]}`)
+  })), [indexEntries, language]);
+
+  const contentMatches = useMemo(() => {
+    const needle = normalizeSearch(query);
+    if (!needle) return [];
+    const tokens = needle.split(" ").filter(Boolean);
+    if (!tokens.length) return [];
+    return normalizedIndex
+      .filter((item) => item.entry.type !== "page")
+      .map((item) => {
+        if (!tokens.every((token) => item.body.includes(token))) return null;
+        let score = 0;
+        if (item.title === needle) score += 220;
+        else if (item.title.startsWith(needle)) score += 140;
+        else if (item.title.includes(needle)) score += 100;
+        for (const token of tokens) if (item.title.includes(token)) score += 18;
+        return { entry: item.entry, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 9)
+      .map((item) => item.entry);
+  }, [normalizedIndex, query]);
+
+  const searchOptions = useMemo(() => {
+    const groups = [];
+    if (matches.length) {
+      groups.push({
+        label: <span className="search-group-label">{pagesGroupLabel}</span>,
+        options: matches.map((page) => ({
+          value: `page:${page.id}`,
+          label: (
+            <span className="search-option">
+              <strong>{pageTitle(page, language)}</strong>
+              <span>{isEnglish ? page.descEn : page.descFa}</span>
+            </span>
+          )
+        }))
+      });
+    }
+    if (contentMatches.length) {
+      groups.push({
+        label: <span className="search-group-label">{contentGroupLabel}</span>,
+        options: contentMatches.map((entry) => {
+          const raw = entry.text[language].trim();
+          const snippet = raw.length > 92 ? `${raw.slice(0, 92).trimEnd()}…` : raw;
+          return {
+            value: entry.id,
+            label: (
+              <span className="search-option">
+                <strong>{entry.title[language]}</strong>
+                <span><em>{typeNames[language][entry.type] || ""}</em>{snippet ? ` · ${snippet}` : ""}</span>
+              </span>
+            )
+          };
+        })
+      });
+    }
+    return groups;
+  }, [contentMatches, contentGroupLabel, isEnglish, language, matches, pagesGroupLabel]);
+
+  function ensureIndex() {
+    if (indexRequested.current) return;
+    indexRequested.current = true;
+    setIndexStatus("loading");
+    loadSearchIndex()
+      .then((entries) => {
+        setIndexEntries(entries);
+        setIndexStatus("ready");
+      })
+      .catch(() => setIndexStatus("error"));
+  }
+
+  useEffect(() => {
+    if (query.trim()) ensureIndex();
+  }, [query]);
+
+  function openSearchHref(href) {
+    setQuery("");
+    setOpenGroup("");
+    setMenuOpen(false);
+    const base = pageId === "home" || pageId === "not-found" ? "pages/" : "./";
+    const currentRoute = pages.find((item) => item.id === pageId)?.route;
+    const [path, hash] = href.split("#");
+    if (currentRoute && path.split("?")[0] === currentRoute && hash) {
+      window.location.hash = `#${hash}`;
+      return;
+    }
+    window.location.href = `${base}${href}`;
+  }
+
+  function onSearchSelect(value) {
+    if (value.startsWith("page:")) {
+      goToPage(value.slice(5));
+      return;
+    }
+    const entry = indexEntries.find((item) => item.id === value);
+    if (entry) openSearchHref(entry.href);
+  }
 
   useEffect(() => {
     const header = headerRef.current;
@@ -149,6 +288,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     if (event.key !== "Enter") return;
     event.preventDefault();
     if (matches[0]) goToPage(matches[0].id);
+    else if (contentMatches[0]) openSearchHref(contentMatches[0].href);
   }
 
   const mobileItems = [
@@ -175,15 +315,17 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
           </span>
         </a>
 
-        <form className="search-wrap" role="search" autoComplete="off" onSubmit={(event) => { event.preventDefault(); if (matches[0]) goToPage(matches[0].id); }}>
+        <form className="search-wrap" role="search" autoComplete="off" onSubmit={(event) => { event.preventDefault(); if (matches[0]) goToPage(matches[0].id); else if (contentMatches[0]) openSearchHref(contentMatches[0].href); }}>
           <AutoComplete
             className="header-search"
             value={query}
             options={searchOptions}
             onSearch={(value) => setQuery(value)}
-            onSelect={(id) => goToPage(id)}
+            onSelect={onSearchSelect}
             onKeyDown={onSearchKeyDown}
-            notFoundContent={query.trim() ? <span className="search-empty">{emptyLabel}</span> : null}
+            onFocus={ensureIndex}
+            filterOption={false}
+            notFoundContent={query.trim() ? <span className="search-empty">{indexStatus === "loading" ? loadingLabel : emptyLabel}</span> : null}
             popupMatchSelectWidth
             placeholder={searchText}
             aria-label={searchText}
@@ -193,6 +335,10 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
         </form>
 
         <div className="header-tools" aria-label={isEnglish ? "Display settings" : "تنظیمات نمایش"}>
+          <Tooltip title={printLabel}>
+            <Button className="tool-button" type="text" onClick={() => window.print()} aria-label={printLabel} icon={<Icon name="print" size={20} />} />
+          </Tooltip>
+          <span className="tool-divider" aria-hidden="true" />
           <Tooltip title={isEnglish ? "Light / dark theme" : "پوستهٔ روشن یا تیره"}>
             <Button className="tool-button" type="text" data-action="theme" onClick={toggleTheme} aria-label={isEnglish ? "Toggle light or dark theme" : "تغییر پوسته روشن یا تیره"} icon={<Icon name={theme === "dark" ? "moon" : "sun"} size={20} />} />
           </Tooltip>

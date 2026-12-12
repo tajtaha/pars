@@ -28,6 +28,8 @@ const RecipePage = lazy(() => import("./pages/RecipePage.jsx"));
 const InstrumentsPage = lazy(() => import("./pages/InstrumentsPage.jsx"));
 const CeremoniesPage = lazy(() => import("./pages/CeremoniesPage.jsx"));
 const EraPage = lazy(() => import("./pages/EraPage.jsx"));
+const UpdatesPage = lazy(() => import("./pages/UpdatesPage.jsx"));
+const DownloadsPage = lazy(() => import("./pages/DownloadsPage.jsx"));
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 const aliasCanonicalPaths = {
@@ -157,6 +159,8 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "shahnameh") content = <ShahnamehPage language={language} />;
   else if (pageId === "alphabet") content = <AlphabetPage language={language} />;
   else if (pageId === "today") content = <TodayPage language={language} />;
+  else if (pageId === "updates") content = <UpdatesPage language={language} />;
+  else if (pageId === "downloads") content = <DownloadsPage language={language} />;
   else if (pageId === "era") content = <EraPage language={language} eraId={new URLSearchParams(window.location.search).get("id")} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;

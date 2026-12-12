@@ -1,0 +1,118 @@
+.updates-main {
+  width: min(980px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 56px 0 96px;
+}
+
+.updates-summary {
+  max-width: 760px;
+  margin-bottom: 34px;
+}
+
+.updates-summary h2 {
+  margin: 6px 0 14px;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.updates-summary p {
+  color: var(--ink-soft);
+}
+
+.updates-note {
+  font-size: .92rem;
+}
+
+.updates-list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-inline-start: 2px solid var(--line, #ddd4c3);
+}
+
+.update-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 26px;
+  padding: 0 0 34px 0;
+  padding-inline-start: 28px;
+}
+
+.update-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -7px;
+  top: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold-ink, #805711);
+  border: 3px solid var(--paper, #fffdf8);
+  box-sizing: content-box;
+}
+
+.update-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-size: .92rem;
+}
+
+.update-latest {
+  width: fit-content;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(181, 138, 58, .16);
+  color: var(--gold-ink, #805711);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.update-copy h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+}
+
+.update-copy p {
+  margin: 0 0 10px;
+  color: var(--ink-soft);
+  max-width: 62ch;
+}
+
+.update-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.update-links a {
+  padding: 4px 10px;
+  background: var(--paper, #fffdf8);
+  border: 1px solid var(--line, #ddd4c3);
+  border-radius: 999px;
+  font-size: .86rem;
+}
+
+.update-links a:hover {
+  color: var(--gold-ink, #805711);
+  border-color: currentColor;
+}
+
+@media (max-width: 680px) {
+  .updates-main {
+    width: min(100% - 36px, 600px);
+    padding: 40px 0 70px;
+  }
+  .update-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-inline-start: 20px;
+  }
+  .update-date {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+}
