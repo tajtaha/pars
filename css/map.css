@@ -6,7 +6,7 @@
 .map-error[hidden] { display: none; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr); gap: 22px; align-items: start; }
 .map-column { min-width: 0; }
-.map-frame { position: relative; overflow: hidden; background: #dce7e2; border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
+.map-frame { position: relative; z-index: 0; isolation: isolate; overflow: hidden; background: #dce7e2; border: 1px solid var(--line); border-radius: 7px; box-shadow: var(--shadow); }
 .map-legend { margin-top: 12px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .map-legend-title { margin: 0 0 8px; font-size: .8rem; font-weight: 600; }
 .map-legend ul { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: .78rem; }
@@ -69,6 +69,17 @@
 .heritage-marker { background: transparent; border: 0; }
 .heritage-marker span { position: relative; width: 32px; height: 32px; display: grid; place-items: center; color: #fff; background: var(--marker-color); border: 2px solid #fff; border-radius: 50% 50% 50% 4px; box-shadow: 0 2px 8px rgba(0,0,0,.32); font: 700 11px/1 "Vazirmatn", sans-serif; transform: rotate(-45deg); }
 .heritage-marker b { display: block; font-weight: 700; transform: rotate(45deg); }
+.map-site-popup .leaflet-popup-content-wrapper { border-radius: 8px; box-shadow: 0 12px 30px rgba(9,45,45,.2); }
+.map-site-popup .leaflet-popup-content { margin: 13px 15px; }
+.map-popup { min-width: 190px; display: grid; gap: 5px; direction: inherit; text-align: start; }
+.map-popup strong { color: var(--ink); font-size: .9rem; line-height: 1.6; }
+.map-popup span { color: var(--gold-ink); font-size: .7rem; font-weight: 600; }
+.map-popup p { margin: 0; color: var(--ink-soft); font-size: .76rem; line-height: 1.8; }
+.map-popup a { color: var(--gold-ink); font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.map-popup a:hover { color: var(--deep); }
+body.dark-mode .map-site-popup .leaflet-popup-content-wrapper,
+body.dark-mode .map-site-popup .leaflet-popup-tip { color: var(--ink); background: #163638; }
+body.dark-mode .map-popup strong { color: #f4f1e6; }
 .leaflet-container { font-family: "Vazirmatn", Tahoma, sans-serif; background: #dce7e2; }
 .map-country { fill: #e5ddcc; stroke: #c8bca4; stroke-width: .9; }
 .map-province { fill: #f2ecdd; stroke: #c9bda3; stroke-width: .7; }

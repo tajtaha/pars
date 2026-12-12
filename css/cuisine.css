@@ -2,7 +2,7 @@
 .cuisine-verification { margin: 0 0 18px; padding: 10px 13px; color: var(--gold-ink); background: var(--surface); border-inline-start: 3px solid var(--gold); font-size: .82rem; }
 .cuisine-map-panel { margin-bottom: 20px; padding: 16px; background: var(--surface); border: 1px solid var(--line); }
 .cuisine-map-panel h2, .cuisine-results-heading h2 { margin: 0 0 10px; font-size: 1.05rem; }
-.cuisine-map { height: 300px; background: #dce7e2; }
+.cuisine-map { position: relative; z-index: 0; isolation: isolate; height: 300px; background: #dce7e2; }
 .cuisine-region-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
 .cuisine-region-list button { min-height: 36px; padding: 5px 10px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); font: inherit; font-size: .78rem; cursor: pointer; }
 .cuisine-region-list button[aria-pressed="true"], .cuisine-region-list button:hover { border-color: var(--gold); background: var(--paper-2); }

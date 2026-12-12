@@ -23,6 +23,7 @@ const translations = {
     list: "فهرست مکان‌ها", empty: "مکانی با این فیلترها پیدا نشد.", mapLabel: "نقشه تعاملی میراث ایران",
     details: "جزئیات مکان", description: "درباره مکان", gallery: "تصاویر مکان",
     photoCredit: "اعتبار تصویر",     sources: "منابع", zoom: "برو به مکان", close: "بستن جزئیات",
+    popupOpen: "جزئیات کامل",
     legendTitle: "رنگ نشانگرها نوع مکان را نشان می‌دهد", legendNote: "شمارهٔ هر نشانگر با شمارهٔ همان مکان در فهرست یکی است.",
     noPhotos: "برای این رکورد عکس دارای منبع در دسترس نیست.", unknownEra: "نامشخص",
     categories: { palace: "کاخ", tomb: "آرامگاه", city: "شهر / بافت تاریخی", monument: "یادمان" },
@@ -36,6 +37,7 @@ const translations = {
     list: "Places", empty: "No places match these filters.", mapLabel: "Interactive map of Iranian heritage",
     details: "Place details", description: "About this place", gallery: "Site photographs",
     photoCredit: "Photo credit",     sources: "Sources", zoom: "Zoom to site", close: "Close details",
+    popupOpen: "Open full details",
     legendTitle: "Marker colours show the type of place", legendNote: "Each number matches the same place in the list.",
     noPhotos: "No sourced photograph is available for this record.", unknownEra: "Unspecified",
     categories: { palace: "Palace", tomb: "Tomb", city: "City / historic fabric", monument: "Monument" },
@@ -51,12 +53,25 @@ const sourceLabelsFa = {
   "Encyclopaedia Iranica — Ferdowsi": "دانشنامهٔ ایرانیکا — فردوسی",
   Wikidata: "ویکی‌داده"
 };
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[character]));
+}
+
+function summarize(text, limit = 130) {
+  const clean = String(text ?? "").trim();
+  return clean.length > limit ? `${clean.slice(0, limit).trimEnd()}…` : clean;
+}
+
 export default function MapPage({ language }) {
   const text = translations[language];
   const isEnglish = language === "en";
   const mapElement = useRef(null);
   const mapRef = useRef(null);
   const markerLayer = useRef(null);
+  const markersById = useRef(new Map());
   const detailsRef = useRef(null);
   const [search, setSearch] = useState("");
   const [era, setEra] = useState("all");
@@ -91,6 +106,15 @@ export default function MapPage({ language }) {
       mapRef.current = map;
       basemap = attachBasemap(L, map, { language });
       markerLayer.current = L.layerGroup().addTo(map);
+      function onPopupOpen(event) {
+        const link = event.popup.getElement()?.querySelector("[data-site-detail]");
+        if (!link) return;
+        link.onclick = (clickEvent) => {
+          clickEvent.preventDefault();
+          chooseSite(link.getAttribute("data-site-detail"), true);
+        };
+      }
+      map.on("popupopen", onPopupOpen);
       setMapReady(true);
       window.setTimeout(() => map.invalidateSize(), 0);
     } catch (error) {
@@ -102,6 +126,7 @@ export default function MapPage({ language }) {
       if (map) map.remove();
       mapRef.current = null;
       markerLayer.current = null;
+      markersById.current.clear();
     };
   }, [language]);
 
@@ -109,6 +134,7 @@ export default function MapPage({ language }) {
     const layer = markerLayer.current;
     if (!layer) return;
     layer.clearLayers();
+    markersById.current.clear();
     filteredSites.forEach((site, index) => {
       const label = site.name[language];
       const markerColor = site.markerColor || categoryColors[site.category];
@@ -119,21 +145,37 @@ export default function MapPage({ language }) {
         iconSize: [34, 40],
         iconAnchor: [17, 36]
       });
+      const meta = `${text.eras[site.era] || text.unknownEra} · ${text.categories[site.category]}`;
+      const arrow = isEnglish ? "→" : "←";
+      const popup = `<div class="map-popup" dir="${isEnglish ? "ltr" : "rtl"}">
+        <strong>${escapeHtml(label)}</strong>
+        <span>${escapeHtml(meta)}</span>
+        <p>${escapeHtml(summarize(site.description[language]))}</p>
+        <a href="#site-detail" data-site-detail="${escapeHtml(site.id)}">${escapeHtml(text.popupOpen)} ${arrow}</a>
+      </div>`;
       const marker = L.marker(site.coordinates, {
         icon, title: label, alt: label, keyboard: true, riseOnHover: true
-      }).on("click", () => chooseSite(site.id));
+      })
+        .bindPopup(popup, { className: "map-site-popup", maxWidth: 280, minWidth: 215, autoPanPadding: [26, 26] })
+        .on("click", () => chooseSite(site.id));
       marker.addTo(layer);
+      markersById.current.set(site.id, marker);
     });
-  }, [filteredSites, language, mapReady]);
+  }, [filteredSites, language, mapReady, text]);
 
   useEffect(() => {
     if (selectedId && !filteredSites.some((site) => site.id === selectedId)) setSelectedId(null);
   }, [filteredSites, selectedId]);
 
-  function chooseSite(id) {
+  function chooseSite(id, focusDetails = false) {
     setSelectedId(id);
-    if (window.matchMedia("(max-width: 700px)").matches) {
-      window.requestAnimationFrame(() => detailsRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    const marker = markersById.current.get(id);
+    if (marker && !marker.isPopupOpen()) marker.openPopup();
+    if (focusDetails) {
+      window.requestAnimationFrame(() => {
+        detailsRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+        detailsRef.current?.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -142,6 +184,7 @@ export default function MapPage({ language }) {
     setEra("all");
     setCategory("all");
     setSelectedId(null);
+    mapRef.current?.closePopup();
     if (mapRef.current) mapRef.current.setView(defaultView.center, defaultView.zoom);
   }
 
@@ -206,7 +249,7 @@ export default function MapPage({ language }) {
             {filteredSites.length === 0
               ? <p className="site-empty">{text.empty}</p>
               : <ul className="site-list" aria-label={text.list}>{filteredSites.map((site, index) => (
-                <li key={site.id}><button className={`site-list-item${selectedId === site.id ? " is-selected" : ""}`} type="button" onClick={() => chooseSite(site.id)} aria-pressed={selectedId === site.id}>
+                <li key={site.id}><button className={`site-list-item${selectedId === site.id ? " is-selected" : ""}`} type="button" onClick={() => chooseSite(site.id, true)} aria-pressed={selectedId === site.id}>
                   <span className={`site-index marker-${site.category}`} aria-hidden="true" style={{ backgroundColor: site.markerColor || categoryColors[site.category] }}>{isEnglish ? index + 1 : new Intl.NumberFormat("fa-IR").format(index + 1)}</span>
                   <span className="site-list-copy"><strong>{site.name[language]}</strong><span>{text.eras[site.era]} · {text.categories[site.category]}</span></span>
                 </button></li>
