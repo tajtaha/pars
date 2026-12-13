@@ -1590,16 +1590,16 @@ export const shahnamehCatalog = [
       { title: { fa: "هوشنگ", en: "Hushang" }, note: { fa: "کشف آتش و بنیان‌گذاری جشن سده به او نسبت داده می‌شود.", en: "The discovery of fire and the founding of Sadeh are attributed to him." } },
       { title: { fa: "طهمورث", en: "Tahmuras" }, note: { fa: "پادشاهی که دیوان را به بند می‌کشد و نوشتن را می‌آموزد.", en: "A king who subdues the demons and is associated with writing." } },
       { title: { fa: "جمشید", en: "Jamshid" }, note: { fa: "پادشاه آبادان‌گر که با غرور فرّه را از دست می‌دهد.", en: "The builder-king who loses the farr through pride." }, storyId: "jamshid" },
-      { title: { fa: "ضحاک", en: "Zahhak" }, note: { fa: "فرمانروای ستمگر که با خیزش کاوه و فریدون فرو می‌افتد.", en: "The tyrant whose rule ends with Kaveh's uprising and Fereydun." } },
-      { title: { fa: "فریدون", en: "Fereydun" }, note: { fa: "پادشاهی که ضحاک را در دماوند به بند می‌کشد.", en: "The king who binds Zahhak in Damavand." } },
+      { title: { fa: "ضحاک", en: "Zahhak" }, note: { fa: "فرمانروای ستمگر که با خیزش کاوه و فریدون فرو می‌افتد.", en: "The tyrant whose rule ends with Kaveh's uprising and Fereydun." }, storyId: "zahhak-kaveh" },
+      { title: { fa: "فریدون", en: "Fereydun" }, note: { fa: "پادشاهی که ضحاک را در دماوند به بند می‌کشد.", en: "The king who binds Zahhak in Damavand." }, storyId: "zahhak-kaveh" },
       { title: { fa: "ایرج، سلم و تور", en: "Iraj, Salm, and Tur" }, note: { fa: "داستان تقسیم جهان میان سه برادر و آغاز کین‌خواهی.", en: "The division of the world among three brothers and the beginning of vendetta." } },
       { title: { fa: "منوچهر", en: "Manuchehr" }, note: { fa: "پادشاه کیانی‌پیش از دورهٔ کیانیان در روایت حماسی.", en: "A king before the Kayanid period in the epic narrative." } },
       { title: { fa: "نوذر", en: "Nowzar" }, note: { fa: "پادشاه پس از منوچهر که در نبرد با توران کشته می‌شود.", en: "The king after Manuchehr, killed in the war with Turan." } },
-      { title: { fa: "سام", en: "Sam" }, note: { fa: "پهلوان سیستان و پدر زال؛ فرزند سپیدموی خود را در آغاز رها می‌کند.", en: "The champion of Sistan and Zal's father, who at first abandons his white-haired son." } },
-      { title: { fa: "زال", en: "Zal" }, note: { fa: "پسر سام که در آشیانهٔ سیمرغ پرورش می‌یابد و پدر رستم می‌شود.", en: "Sam's son, raised in the Simurgh's nest, who becomes Rostam's father." } },
-      { title: { fa: "رودابه", en: "Rudabeh" }, note: { fa: "دختر مهراب کابل، همسر زال و مادر رستم.", en: "Mihrab of Kabul's daughter, Zal's wife, and Rostam's mother." } },
+      { title: { fa: "سام", en: "Sam" }, note: { fa: "پهلوان سیستان و پدر زال؛ فرزند سپیدموی خود را در آغاز رها می‌کند.", en: "The champion of Sistan and Zal's father, who at first abandons his white-haired son." }, storyId: "zal-rudabeh" },
+      { title: { fa: "زال", en: "Zal" }, note: { fa: "پسر سام که در آشیانهٔ سیمرغ پرورش می‌یابد و پدر رستم می‌شود.", en: "Sam's son, raised in the Simurgh's nest, who becomes Rostam's father." }, storyId: "zal-rudabeh" },
+      { title: { fa: "رودابه", en: "Rudabeh" }, note: { fa: "دختر مهراب کابل، همسر زال و مادر رستم.", en: "Mihrab of Kabul's daughter, Zal's wife, and Rostam's mother." }, storyId: "zal-rudabeh" },
       { title: { fa: "کیقباد", en: "Kay Kobad" }, note: { fa: "نخستین پادشاه سلسلهٔ کیانی در روایت شاهنامه.", en: "The first king of the Kayanid line in the Shahnameh." } },
-      { title: { fa: "افراسیاب", en: "Afrasiyab" }, note: { fa: "پادشاه توران و دشمن اصلی ایران در چرخهٔ پهلوانی.", en: "The king of Turan and Iran's main adversary in the heroic cycle." } }
+      { title: { fa: "افراسیاب", en: "Afrasiyab" }, note: { fa: "پادشاه توران و دشمن اصلی ایران در چرخهٔ پهلوانی.", en: "The king of Turan and Iran's main adversary in the heroic cycle." }, storyId: "kay-khosrow" }
     ]
   },
   {
@@ -1617,8 +1617,8 @@ export const shahnamehCatalog = [
       { title: { fa: "بیژن و منیژه", en: "Bizhan and Manizheh" }, note: { fa: "دل‌بستگی، زندان در چاه و رهایی به دست رستم.", en: "Attachment, imprisonment in a pit, and rescue by Rostam." }, storyId: "bijan-manijeh" },
       { title: { fa: "رستم و اسفندیار", en: "Rostam and Esfandiyar" }, note: { fa: "رویارویی دو پهلوان بزرگ و پایان تلخ آن.", en: "The confrontation of two great heroes and its bitter end." }, storyId: "esfandiyar" },
       { title: { fa: "مرگ رستم", en: "The death of Rostam" }, note: { fa: "نیرنگ شغاد و پایان چرخهٔ پهلوانی سیستان.", en: "Shaghad's plot and the end of Sistan's heroic cycle." }, storyId: "rostam-shaghad" },
-      { title: { fa: "گشتاسپ", en: "Goshtasp" }, note: { fa: "پادشاه کیانی و پدر اسفندیار؛ در روایت با پذیرش دین زرتشت پیوند دارد.", en: "The Kayanid king and Esfandiyar's father, associated in the account with accepting Zoroaster's religion." } },
-      { title: { fa: "لهراسپ", en: "Lohrasp" }, note: { fa: "پدر گشتاسپ که پادشاهی را به او می‌سپارد.", en: "Goshtasp's father, who hands the kingship to him." } },
+      { title: { fa: "گشتاسپ", en: "Goshtasp" }, note: { fa: "پادشاه کیانی و پدر اسفندیار؛ در روایت با پذیرش دین زرتشت پیوند دارد.", en: "The Kayanid king and Esfandiyar's father, associated in the account with accepting Zoroaster's religion." }, storyId: "esfandiyar" },
+      { title: { fa: "لهراسپ", en: "Lohrasp" }, note: { fa: "پدر گشتاسپ که پادشاهی را به او می‌سپارد.", en: "Goshtasp's father, who hands the kingship to him." }, storyId: "esfandiyar" },
       { title: { fa: "بهمن", en: "Bahman" }, note: { fa: "پسر اسفندیار که پس از او به پادشاهی می‌رسد و کین‌خواهی سیستان را دنبال می‌کند.", en: "Esfandiyar's son, who reigns after him and pursues the feud with Sistan." } },
       { title: { fa: "همای", en: "Homay" }, note: { fa: "دختر و همسر بهمن که مدتی پادشاهی را در دست می‌گیرد.", en: "Bahman's daughter and wife, who rules for a time." } },
       { title: { fa: "دارا", en: "Dara" }, note: { fa: "واپسین پادشاه کیانی در روایت که با اسکندر روبه‌رو می‌شود.", en: "The last Kayanid king in the account, who faces Alexander." } }
@@ -1632,7 +1632,7 @@ export const shahnamehCatalog = [
       { title: { fa: "نبرد رستم و سهراب", en: "Rostam and Sohrab" }, note: { fa: "رویارویی پدر و پسر در دشت، بی‌آنکه یکدیگر را بشناسند.", en: "A father and son meet on the plain without recognizing one another." }, storyId: "rostam-sohrab" },
       { title: { fa: "نبرد گردآفرید", en: "Rostam and Gordafarid" }, note: { fa: "رویارویی رستم با گردآفرید در چرخهٔ داستان سهراب.", en: "Rostam's encounter with Gordafarid in the Sohrab cycle." }, storyId: "rostam-sohrab" },
       { title: { fa: "نبرد پشنگ", en: "The battle of Pashan" }, note: { fa: "رویارویی ایران و توران در چرخهٔ کیخسرو.", en: "An Iran–Turan confrontation in the Kay Khosrow cycle." } },
-      { title: { fa: "نبرد دوازده رخ", en: "The battle of Davazdah Rokh" }, note: { fa: "رویارویی برگزیدگان دو سپاه در چرخهٔ کیخسرو.", en: "A battle of chosen champions from both armies in the Kay Khosrow cycle." } },
+      { title: { fa: "نبرد دوازده رخ", en: "The battle of Davazdah Rokh" }, note: { fa: "رویارویی برگزیدگان دو سپاه در چرخهٔ کیخسرو.", en: "A battle of chosen champions from both armies in the Kay Khosrow cycle." }, storyId: "kay-khosrow" },
       { title: { fa: "نبرد هماون", en: "The battle of Hamavaran" }, note: { fa: "کیکاوس در هماون گرفتار می‌شود و رستم به یاری می‌آید.", en: "Kay Kavus is trapped in Hamavaran and Rostam comes to help." } },
       { title: { fa: "نبرد رستم و اکوان دیو", en: "Rostam and Akvan Div" }, note: { fa: "نیرنگ دیو و ماجرای پرتاب‌شدن رستم به دریا.", en: "The demon's trick and Rostam being thrown into the sea." } },
       { title: { fa: "نبرد رستم و دیو سپید", en: "Rostam and the White Demon" }, note: { fa: "خان هفتم هفت‌خان و یکی از مشهورترین نبردهای شاهنامه.", en: "The seventh trial and one of the Shahnameh's most famous battles." }, storyId: "haft-khan" },

@@ -1,13 +1,16 @@
 # Brand assets
 
 The Iran Negasht mark is an Achaemenid-style stone gate with a snow-capped mountain
-seen through the opening, drawn in cream and stone tones on deep teal. It is original
-artwork created for this project.
+seen through the opening. The detailed emblem in the header and footer is the original
+artwork supplied for this project, trimmed and resized without redrawing it. The small
+SVG glyph is a simplified, original redraw used where the detailed artwork would be
+illegible, such as the favicon.
 
 ## Files
 
-- `img/brand/mark.svg` — master badge: gate and mountain on a rounded teal plate.
-- `img/brand/glyph.svg` — the gate and mountain without the plate, for app icons.
+- `img/brand/emblem.png` — supplied gate-and-mountain artwork, transparent, 240 px wide.
+- `img/brand/mark.svg` — simplified badge: gate and mountain on a rounded teal plate.
+- `img/brand/glyph.svg` — the simplified gate and mountain without the plate, for app icons.
 - `public/favicon.svg` — browser favicon; a copy of `mark.svg`.
 - `public/brand/icon-512.png` — 512 × 512 app icon, also used as the structured-data logo.
 - `public/apple-touch-icon.png` — 180 × 180 Apple touch icon.

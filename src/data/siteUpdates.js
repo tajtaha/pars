@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "emblem-story-links",
+    date: "2026-12-13",
+    title: {
+      fa: "نشان تازه، پیوند داستان‌ها و بارگذاری سبک‌تر",
+      en: "New emblem, story links, and lighter loading"
+    },
+    summary: {
+      fa: "سربرگ و پانوشت اکنون نشان دروازهٔ هخامنشی را که برای پروژه در اختیار گذاشته شده است نمایش می‌دهند. مدخل‌های فهرست شاهنامه که روایت تعاملی دارند به همان داستان پیوند شدند. کتابخانه‌های مشترک به بسته‌های جداگانه تقسیم شدند تا با تغییر یک بخش، مرورگر ناچار به بارگیری دوبارهٔ کل برنامه نشود؛ پرونده‌های بی‌استفادهٔ صحنهٔ سه‌بعدی نیز حذف شدند.",
+      en: "The header and footer now show the supplied Achaemenid gateway emblem. Shahnameh index entries with an interactive retelling now link to that story. Shared libraries were split into separate cacheable bundles, so changing one part no longer forces a full re-download; unused 3D scene files were removed as well."
+    },
+    links: ["shahnameh", "credits"]
+  },
+  {
     id: "haftsin-navigation-polish",
     date: "2026-12-13",
     title: {

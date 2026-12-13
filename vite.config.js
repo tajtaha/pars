@@ -99,6 +99,25 @@ export default defineConfig({
         home: resolve(root, "index.html"),
         notFound: resolve(root, "404.html"),
         ...pages
+      },
+      output: {
+        // The page components already load on demand. Keep the shared runtime,
+        // Ant Design, and Leaflet in separate cacheable vendor chunks so a
+        // content change does not invalidate the whole application bundle.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/](react|react-dom|scheduler)[\\/]/.test(id)) return "react-vendor";
+          if (/[\\/]node_modules[\\/]leaflet[\\/]/.test(id)) return "leaflet-vendor";
+
+          const antdComponent = id.match(/[\\/]node_modules[\\/]antd[\\/]es[\\/]([^\\/]+)/)?.[1];
+          if (antdComponent) {
+            // Tabs, tags, and timelines are only used by lazy page components,
+            // so keep them out of the shell that every page loads.
+            return ["tabs", "tag", "timeline"].includes(antdComponent) ? "antd-content" : "antd-shell";
+          }
+          if (/[\\/]node_modules[\\/](antd|@ant-design|rc-[^\\/]+|@rc-component)[\\/]/.test(id)) return "antd-foundation";
+          return "vendor";
+        }
       }
     }
   }

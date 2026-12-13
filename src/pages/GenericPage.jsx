@@ -266,14 +266,15 @@ function CreditsContent({ language }) {
       </section>
       <CreditList language={language} />
       <section className="page-card credits-tools">
-        <h2>{isEnglish ? "Fonts, libraries, and tools" : "قلم‌ها، کتابخانه‌ها و ابزارها"}</h2>
+        <h2>{isEnglish ? "Artwork, fonts, libraries, and tools" : "هنر، قلم‌ها، کتابخانه‌ها و ابزارها"}</h2>
         <ul>
+          <li>{isEnglish ? "Site emblem: an Achaemenid gateway and mountain, original artwork supplied for this project." : "نشان سایت: دروازه و کوه هخامنشی، اثر اصلی که برای این پروژه در اختیار قرار گرفته است."}</li>
           <li>{isEnglish ? "Vazirmatn by Saber Rastikerdar — SIL Open Font License 1.1." : "وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1."}</li>
           <li>{isEnglish ? "Leaflet 1.9.4 — BSD 2-Clause License." : "Leaflet 1.9.4 — مجوز BSD 2-Clause."}</li>
           <li>{isEnglish ? "Map boundaries: Natural Earth (public domain), bundled offline with the site. Place records: Wikidata and OpenStreetMap contributors (ODbL)." : "مرزهای نقشه: Natural Earth (مالکیت عمومی) که به‌صورت محلی همراه سایت عرضه می‌شود. داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)."}</li>
-          <li>{isEnglish ? "React 19.1.0 and React DOM 19.1.0 — MIT License." : "React 19.1.0 و React DOM 19.1.0 — مجوز MIT."}</li>
-          <li>{isEnglish ? "Vite 6.3.5 — MIT License." : "Vite 6.3.5 — مجوز MIT."}</li>
-          <li>{isEnglish ? "Three.js 0.180.0 — MIT License." : "Three.js 0.180.0 — مجوز MIT."}</li>
+          <li>{isEnglish ? "React and React DOM — MIT License." : "React و React DOM — مجوز MIT."}</li>
+          <li>{isEnglish ? "Ant Design and Ant Design Icons — MIT License." : "Ant Design و Ant Design Icons — مجوز MIT."}</li>
+          <li>{isEnglish ? "Vite — MIT License." : "Vite — مجوز MIT."}</li>
           <li>{isEnglish ? "Hafez text: Ganjoor. Place records: Wikidata and OpenStreetMap contributors (ODbL)." : "متن حافظ: گنجور. داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)."}</li>
         </ul>
       </section>

@@ -8,11 +8,14 @@ import { videos } from "../data/videos.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
 
-const localImages = import.meta.glob("../../img/**/*.{webp,jpg,jpeg,png,svg}", {
-  eager: true,
-  import: "default",
-  query: "?url"
-});
+const localImages = import.meta.glob(
+  ["../../img/**/*.{webp,jpg,jpeg,png,svg}", "!../../img/brand/**"],
+  {
+    eager: true,
+    import: "default",
+    query: "?url"
+  }
+);
 
 const labels = {
   fa: {

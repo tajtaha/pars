@@ -35,7 +35,6 @@ static web server.
 - `css/` — shared design system and page-specific styles
 - `js/data/` — site, culture, quizzes, news, Haft-Sin, Shahnameh, recipes,
   instruments, ceremonies, alphabet, and Today-in-History content
-- `src/assets/haftsin/` — locally bundled CC0 FBX models for the Haft-Sin scene
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
@@ -70,12 +69,12 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   records, a Leaflet map with bundled offline Natural Earth boundaries, filters,
   search, and an accessible place list
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
-  pattern studio, interactive 3D Haft-Sin table, Persian alphabet, instrument
+  pattern studio, interactive Haft-Sin table builder, Persian alphabet, instrument
   explorer, and a licensed culture gallery
 - **Daily history:** Jalali/Gregorian date navigation, 15 sourced entries for the
   Persian year, and reference-linked facts for dates without an entry
 - **Storytelling and access:** branching Shahnameh retellings with labeled
-  what-if paths, keyboard-friendly controls, and a seasonal theme selector
+  what-if paths, keyboard-friendly controls, and a seasonal theme that follows the date
 - **Learning:** four-topic quiz, local progress, and a clearly non-official
   participation certificate; a weighted, for-fun poet quiz
 - **Food and calendar:** home-style recipes with scalable ingredients and a
@@ -102,10 +101,10 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   credited beneath each clip and on the Credits page. The four clips cover
   Persepolis, sprouting greens for Haft-Sin, bread baking in Isfahan, and
   Tehran's bazaar, with poster frames stored in `media/`
+- Site emblem: an Achaemenid gateway and mountain, original artwork supplied for
+  this project
 - Vazirmatn by Saber Rastikerdar — SIL Open Font License 1.1
-- Leaflet 1.9.4 — BSD 2-Clause; React 19.1.0 — MIT; Vite 6.3.5 — MIT;
-  Three.js 0.180.0 — MIT
-- Haft-Sin scene models: Kenney Food Kit (CC0)
+- Leaflet 1.9.4 — BSD 2-Clause; React — MIT; Ant Design — MIT; Vite — MIT
 
 ## Content notes
 
@@ -177,7 +176,6 @@ npm run dev
 - `css/` — نظام طراحی مشترک و سبک‌های اختصاصی صفحه‌ها
 - `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون‌ها، تازه‌ها، هفت‌سین، دستورها،
   سازها، آیین‌ها، الفبا و داستان‌های شاهنامه
-- `src/assets/haftsin/` — مدل‌های FBX محلی با مجوز CC0 برای سفرهٔ هفت‌سین
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
@@ -208,12 +206,12 @@ npm run build
 
 - **میراث و تاریخ:** خط زمانی پیمایشی، رکوردهای دوزبانه، نقشهٔ Leaflet با داده‌های
   محلی، فیلتر و جست‌وجو و فهرست دسترس‌پذیر مکان‌ها
-- **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی، سفرهٔ سه‌بعدی
+- **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی، سازندهٔ تعاملی
   هفت‌سین، کاوشگر الفبا، کاوشگر سازها و گالری تصاویر دارای مجوز
 - **تاریخ روزانه:** پیمایش تاریخ شمسی و میلادی، ۱۵ مدخل دارای منبع برای سال شمسی و
   واقعیت‌های ارجاع‌دار برای تاریخ‌های بدون مدخل
 - **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر»،
-  کنترل‌های صفحه‌کلیدی و انتخاب پوستهٔ فصلی
+  کنترل‌های صفحه‌کلیدی و پوستهٔ فصلی هم‌خوان با تاریخ
 - **یادگیری:** آزمون چهارموضوعی، ذخیرهٔ محلی پیشرفت و گواهی مشارکتِ غیررسمی
 - **خوراک و گاه‌شمار:** دستورهای خانگی با اندازهٔ قابل تغییر و نقشهٔ منطقه‌ای؛
   شمارش آیین‌ها و دریافت رویداد تقویمی
@@ -230,10 +228,9 @@ npm run build
   [یونسکو](https://whc.unesco.org/)، به‌همراه مدخل‌های بریتانیکا برای تاریخ معاصر
 - داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)
 - عکس‌ها: ویکی‌مدیا کامانز، با ذکر نویسنده و مجوز زیر هر تصویر
+- نشان سایت: دروازه و کوه هخامنشی، اثر اصلی که برای این پروژه در اختیار قرار گرفته است
 - وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1
-- Leaflet 1.9.4 — BSD 2-Clause؛ React 19.1.0 — MIT؛ Vite 6.3.5 — MIT؛
-  Three.js 0.180.0 — MIT
-- مدل‌های صحنهٔ هفت‌سین: Kenney Food Kit (CC0)
+- Leaflet 1.9.4 — BSD 2-Clause؛ React — MIT؛ Ant Design — MIT؛ Vite — MIT
 
 ## یادداشت‌های محتوا
 
