@@ -5,30 +5,24 @@ import { latestUpdateDate } from "../data/siteUpdates.js";
 import brandMark from "../../img/brand/mark.svg";
 import Icon from "./Icon.jsx";
 
-const seasonLabels = {
-  fa: { label: "فصل", auto: "خودکار", spring: "بهار", summer: "تابستان", autumn: "پاییز", winter: "زمستان", nowruz: "نوروز", yalda: "یلدا", error: "ذخیرهٔ انتخاب فصل ممکن نیست." },
-  en: { label: "Season", auto: "Automatic", spring: "Spring", summer: "Summer", autumn: "Autumn", winter: "Winter", nowruz: "Nowruz", yalda: "Yalda", error: "The season preference could not be saved." }
-};
-
 const footerGroups = {
   en: [
     { title: "Explore", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
     { title: "Discover", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
-    { title: "Create & Learn", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
+    { title: "Learn & Create", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
     { title: "Site", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
   ],
   fa: [
     { title: "کاوش", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
     { title: "کشف", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
-    { title: "بساز و بیاموز", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
+    { title: "آموزش و ساخت", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
     { title: "سایت", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
   ]
 };
 
-export default function SiteFooter({ language, pageId, seasonOverride, onSeasonChange, seasonSaveError }) {
+export default function SiteFooter({ language, pageId }) {
   const [showTop, setShowTop] = useState(false);
   const isEnglish = language === "en";
-  const seasonText = seasonLabels[language];
   const groups = footerGroups[language];
 
   useEffect(() => {
@@ -81,16 +75,9 @@ export default function SiteFooter({ language, pageId, seasonOverride, onSeasonC
           <span>{isEnglish ? "Last updated: " : "آخرین به‌روزرسانی: "}
             <time dateTime={latestUpdateDate}>{new Intl.DateTimeFormat(isEnglish ? "en-GB" : "fa-IR-u-ca-persian", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${latestUpdateDate}T12:00:00Z`))}</time>
           </span>
-          <span>{isEnglish ? "Student project · Manager & designer: Taha · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها · ناظر: عباس آشفته"}</span>
+          <span>{isEnglish ? "Student project · Manager & designer: Taha Farzaneh · Supervisor: Abbas Ashofteh" : "پروژهٔ دانش‌آموزی · مدیر و طراح: طاها فرزان · ناظر: عباس آشفته"}</span>
           <a href="mailto:tajprogram710@gmail.com"><Icon name="mail" size={15} />tajprogram710@gmail.com</a>
           <a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer"><Icon name="github" size={15} />{isEnglish ? "Source code" : "کد منبع"}</a>
-          <label className="footer-season-control" htmlFor="season-override">
-            {seasonText.label}
-            <select id="season-override" value={seasonOverride} onChange={(event) => onSeasonChange(event.target.value)}>
-              {["auto", "spring", "summer", "autumn", "winter", "nowruz", "yalda"].map((season) => <option value={season} key={season}>{seasonText[season]}</option>)}
-            </select>
-          </label>
-          {seasonSaveError && <span className="footer-season-error" role="status">{seasonText.error}</span>}
         </div>
       </footer>
       <button

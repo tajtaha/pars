@@ -1,10 +1,8 @@
 import { getJalaliDateParts } from "./today.js";
-import { readStorageWithLegacy } from "./storage.js";
 
-const storageKey = "irannegasht-season-override";
-const legacyStorageKey = "pars-season-override";
-const allowedOverrides = new Set(["auto", "spring", "summer", "autumn", "winter", "nowruz", "yalda"]);
-
+// The site follows the real season and the two seasonal festivals. There is no
+// manual override: the greeting and accent colour match the date a visitor is
+// actually browsing, so the page cannot show a misleading season.
 export function getSeasonForDate(date = new Date()) {
   const { month, day } = getJalaliDateParts(date);
   if (month === 1 && day <= 13) return "nowruz";
@@ -13,23 +11,4 @@ export function getSeasonForDate(date = new Date()) {
   if (month <= 6) return "summer";
   if (month <= 9) return "autumn";
   return "winter";
-}
-
-export function readSeasonOverride() {
-  try {
-    const stored = readStorageWithLegacy(storageKey, legacyStorageKey);
-    return allowedOverrides.has(stored) ? stored : "auto";
-  } catch {
-    return "auto";
-  }
-}
-
-export function saveSeasonOverride(value) {
-  if (!allowedOverrides.has(value)) return false;
-  try {
-    window.localStorage.setItem(storageKey, value);
-    return true;
-  } catch {
-    return false;
-  }
 }

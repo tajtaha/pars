@@ -1,228 +1,276 @@
-import React, { lazy, Suspense, useMemo, useReducer, useState } from "react";
+import React, { useState } from "react";
+import { Button } from "antd";
 import { haftsinItems } from "../../js/data/haftsin.js";
 import "../../css/haftsin.css";
 import HaftsinObject from "../components/HaftsinObject.jsx";
+import Icon from "../components/Icon.jsx";
 import PageHero from "../components/PageHero.jsx";
 
-const HaftsinModelsLayer = lazy(() => import("../components/HaftsinModelsLayer.jsx"));
+const essentialItems = haftsinItems.filter((item) => item.isS);
+const extraItems = haftsinItems.filter((item) => !item.isS);
 
 const words = {
   fa: {
-    title: "سفره هفت‌سین", intro: "اقلام را با کشیدن یا انتخاب و جای‌گذاری روی سفره بچین.",
-    scene: "چیدمان سفرهٔ نوروز", items: "اقلام سفره", selected: "انتخاب‌شده",
-    selectHint: "یک قلم را انتخاب کن، سپس جای آن را روی سفره بزن؛ برای افزودن سریع با صفحه‌کلید Enter بزن.",
-    place: "جای‌گذاری در این نقطه",
-    clear: "پاک‌کردن سفره", progress: "اقلام چیده‌شده روی سفره", essentialProgress: "پیشرفت هفت‌سین اصلی", meaning: "دربارهٔ این قلم",
-    source: "منبع", placedLabel: "چیده‌شده", notPlacedLabel: "چیده‌نشده",
-    modelFallback: "نمایش سه‌بعدی در دسترس نبود؛ تصویر جایگزین نشان داده می‌شود.",
-    full: "همهٔ جایگاه‌ها پر شده‌اند؛ ابتدا یکی را خالی کن.",
-    duplicate: "این قلم از قبل روی سفره است.",
-    slotNames: ["بالا، راست", "بالا، میانه", "بالا، چپ", "میانه، راست", "میانه", "میانه، چپ", "پایین، راست", "پایین، میانه", "پایین، چپ"]
+    title: "سفره هفت‌سین",
+    intro: "اقلام را انتخاب کن و سفرهٔ نوروز خودت را بچین.",
+    summaryLabel: "هفت قلم اصلی",
+    summaryHint: "هر قلم را می‌توانی اضافه یا حذف کنی؛ تغییرها همین‌جا روی سفره دیده می‌شوند.",
+    progressLabel: "تعداد اقلام اصلی چیده‌شده",
+    addEssentials: "چیدن هفت قلم اصلی",
+    clear: "خالی کردن سفره",
+    tableHeading: "سفرهٔ تو",
+    tableHint: "روی هر قلم روی سفره بزن تا توضیحش را بخوانی.",
+    empty: "سفره هنوز خالی است؛ از فهرست کنار یکی را انتخاب کن.",
+    countSuffix: "قلم روی سفره",
+    centerTitle: "هفت‌سین",
+    centerHint: "از هفت قلم اصلی",
+    library: "اقلام سفره",
+    essentialGroup: "هفت سین",
+    essentialHint: "نامشان با «س» آغاز می‌شود",
+    extraGroup: "افزودنی‌های رایج",
+    extraHint: "بخشی از سفره‌های نوروز",
+    add: "افزودن",
+    remove: "برداشتن",
+    added: "به سفره اضافه شد",
+    removed: "از سفره برداشته شد",
+    allAdded: "هفت قلم اصلی روی سفره چیده شد.",
+    cleared: "سفره خالی شد.",
+    meaning: "دربارهٔ این قلم",
+    meaningEmpty: "یک قلم را انتخاب کن تا معنی و منبعش را ببینی.",
+    source: "منبع",
+    sourceName: "دانشنامهٔ ایرانیکا"
   },
   en: {
-    title: "Haft-Sin Builder", intro: "Drag items or select one and choose a place on the table.",
-    scene: "Nowruz table layout", items: "Table items", selected: "Selected",
-    selectHint: "Select an item, then choose a table position; press Enter on an item to add it to the next open place.",
-    place: "Place item here", empty: "No item has been placed here.",
-    clear: "Clear table", progress: "Items placed on the table", essentialProgress: "Seven essential S items", meaning: "About this item",
-    source: "Source", placedLabel: "Placed", notPlacedLabel: "Not placed",
-    modelFallback: "3D models are unavailable; illustrated fallbacks are shown.",
-    full: "All table places are occupied; remove an item first.",
-    duplicate: "That item is already on the table.",
-    slotNames: ["Upper left", "Upper center", "Upper right", "Middle left", "Center", "Middle right", "Lower left", "Lower center", "Lower right"]
+    title: "Haft-Sin Table",
+    intro: "Pick the items and lay out your own Nowruz table.",
+    summaryLabel: "Seven essential S items",
+    summaryHint: "Add or remove any item; the table updates as you go.",
+    progressLabel: "Essential S items placed",
+    addEssentials: "Set the seven essentials",
+    clear: "Clear the table",
+    tableHeading: "Your table",
+    tableHint: "Select an item on the table to read about it.",
+    empty: "The table is still empty; choose an item from the list.",
+    countSuffix: "items on the table",
+    centerTitle: "Haft-Sin",
+    centerHint: "of seven essentials",
+    library: "Table items",
+    essentialGroup: "Seven S items",
+    essentialHint: "their names begin with S",
+    extraGroup: "Common additions",
+    extraHint: "found on many Nowruz tables",
+    add: "Add",
+    remove: "Remove",
+    added: "added to the table",
+    removed: "removed from the table",
+    allAdded: "The seven essential S items are on the table.",
+    cleared: "The table has been cleared.",
+    meaning: "About this item",
+    meaningEmpty: "Select an item to read a short description and its source.",
+    source: "Source",
+    sourceName: "Encyclopaedia Iranica"
   }
 };
 
-const positions = Array.from({ length: 9 }, (_, index) => `slot-${index + 1}`);
-
-function placementReducer(state, action) {
-  if (action.type === "clear") return { placed: {}, status: "" };
-
-  if (action.type === "remove") {
-    const placed = { ...state.placed };
-    delete placed[action.positionId];
-    return { placed, status: "" };
-  }
-
-  if (action.type === "place" || action.type === "place-next") {
-    if (Object.values(state.placed).includes(action.itemId)) {
-      return { ...state, status: action.duplicate };
-    }
-
-    const positionId = action.type === "place"
-      ? action.positionId
-      : action.positions.find((position) => !state.placed[position]);
-    if (!positionId || state.placed[positionId]) {
-      return { ...state, status: action.full };
-    }
-    return {
-      placed: { ...state.placed, [positionId]: action.itemId },
-      status: ""
-    };
-  }
-
-  return state;
+function tablePosition(index, total) {
+  const angle = (-90 + (360 * index) / total) * (Math.PI / 180);
+  const radius = total > 8 ? 40 : 36;
+  return {
+    "--haftsin-x": `${50 + Math.cos(angle) * radius}%`,
+    "--haftsin-y": `${50 + Math.sin(angle) * radius}%`
+  };
 }
 
 export default function HaftsinPage({ language }) {
   const text = words[language];
   const isEnglish = language === "en";
-  const [scene, dispatch] = useReducer(placementReducer, { placed: {}, status: "" });
-  const { placed, status } = scene;
-  const [selectedId, setSelectedId] = useState("");
-  const [detailItem, setDetailItem] = useState(null);
-  const [modelsReady, setModelsReady] = useState(false);
-  const [modelError, setModelError] = useState(false);
-  const placedIds = useMemo(() => new Set(Object.values(placed)), [placed]);
-  const availableItems = haftsinItems.filter((item) => !placedIds.has(item.id));
-  const sevenItems = haftsinItems.filter((item) => item.isS);
-  const sevenCount = sevenItems.filter((item) => placedIds.has(item.id)).length;
-  const placedCount = Object.keys(placed).length;
-  const totalItems = positions.length;
-  const percent = Math.round((placedCount / totalItems) * 100);
-  const has3DModels = placedCount > 0 && modelsReady;
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [detailId, setDetailId] = useState("");
+  const [announcement, setAnnouncement] = useState("");
   const formatNumber = (value) => new Intl.NumberFormat(isEnglish ? "en-US" : "fa-IR").format(value);
-  const progressText = isEnglish
-    ? `${placedCount} of ${totalItems} table places filled`
-    : `${formatNumber(placedCount)} مورد از ${formatNumber(totalItems)} جایگاه سفره پر شده`;
   const itemName = (item) => item.name[language];
-  const selectedItem = haftsinItems.find((item) => item.id === selectedId);
+  const selectedItems = selectedIds
+    .map((id) => haftsinItems.find((item) => item.id === id))
+    .filter(Boolean);
+  const detailItem = haftsinItems.find((item) => item.id === detailId);
+  const essentialCount = essentialItems.filter((item) => selectedIds.includes(item.id)).length;
+  const progressText = isEnglish
+    ? `${essentialCount} of ${essentialItems.length} essential S items placed`
+    : `${formatNumber(essentialCount)} مورد از ${formatNumber(essentialItems.length)} قلم اصلی چیده شده`;
 
-  function placeAt(positionId, itemId = selectedId) {
-    if (!itemId) return;
-    dispatch({
-      type: "place",
-      positionId,
-      itemId,
-      full: text.full,
-      duplicate: text.duplicate
-    });
-    setSelectedId("");
+  function toggleItem(item) {
+    const wasSelected = selectedIds.includes(item.id);
+    setSelectedIds((current) => current.includes(item.id)
+      ? current.filter((id) => id !== item.id)
+      : [...current, item.id]);
+    if (wasSelected) {
+      if (detailId === item.id) setDetailId("");
+      setAnnouncement(`${itemName(item)} — ${text.removed}`);
+    } else {
+      setDetailId(item.id);
+      setAnnouncement(`${itemName(item)} — ${text.added}`);
+    }
   }
 
-  function addToNextPlace(itemId) {
-    dispatch({
-      type: "place-next",
-      positions,
-      itemId,
-      full: text.full,
-      duplicate: text.duplicate
-    });
-    setSelectedId("");
-  }
-
-  function removeFrom(positionId) {
-    const itemId = placed[positionId];
-    dispatch({ type: "remove", positionId });
-    if (detailItem?.id === itemId) setDetailItem(null);
-  }
-
-  function handleDrop(event, positionId) {
-    event.preventDefault();
-    const itemId = event.dataTransfer.getData("text/plain");
-    if (itemId) placeAt(positionId, itemId);
-  }
-
-  function selectItem(item) {
-    setSelectedId(item.id);
-    setDetailItem(item);
+  function addEssentials() {
+    const essentials = essentialItems.map((item) => item.id);
+    const extras = selectedIds.filter((id) => !essentials.includes(id));
+    setSelectedIds([...essentials, ...extras]);
+    setAnnouncement(text.allAdded);
   }
 
   function clearTable() {
-    dispatch({ type: "clear" });
-    setSelectedId("");
-    setDetailItem(null);
+    setSelectedIds([]);
+    setDetailId("");
+    setAnnouncement(text.cleared);
   }
 
   return (
     <>
       <PageHero language={language} pageId="haftsin" title={text.title} description={text.intro} />
       <section className="haftsin-main">
-        <div className="haftsin-progress-card">
-          <div className="haftsin-progress-heading"><h2>{text.progress}</h2><output dir="ltr">{formatNumber(placedCount)} / {formatNumber(totalItems)}</output></div>
-          <div className="haftsin-progress-track">
-            <progress max={totalItems} value={placedCount} aria-label={text.progress} aria-valuetext={progressText}>{percent}%</progress>
+        <div className="haftsin-summary">
+          <div className="haftsin-summary-text">
+            <strong>{text.summaryLabel}</strong>
+            <span>{text.summaryHint}</span>
           </div>
-          <div className="haftsin-essential-progress">
-            <span>{text.essentialProgress}</span>
-            <output dir="ltr">{formatNumber(sevenCount)} / {formatNumber(sevenItems.length)}</output>
+          <div className="haftsin-summary-progress" role="group" aria-label={text.progressLabel}>
+            <progress
+              max={essentialItems.length}
+              value={essentialCount}
+              aria-label={text.progressLabel}
+              aria-valuetext={progressText}
+            >
+              {essentialCount}
+            </progress>
+            <output dir="ltr">{formatNumber(essentialCount)} / {formatNumber(essentialItems.length)}</output>
           </div>
-          <ol className="haftsin-progress-items" aria-label={text.essentialProgress}>
-            {sevenItems.map((item, index) => <li className={placedIds.has(item.id) ? "is-placed" : ""} key={item.id} aria-label={`${formatNumber(index + 1)} — ${itemName(item)}: ${placedIds.has(item.id) ? text.placedLabel : text.notPlacedLabel}`}>{formatNumber(index + 1)}</li>)}
-          </ol>
+          <div className="haftsin-summary-actions">
+            <Button
+              className="haftsin-btn is-primary"
+              onClick={addEssentials}
+              disabled={essentialCount === essentialItems.length}
+              icon={<Icon name="sparkle" size={16} />}
+            >
+              {text.addEssentials}
+            </Button>
+            <Button
+              className="haftsin-btn"
+              onClick={clearTable}
+              disabled={selectedItems.length === 0}
+              icon={<Icon name="close" size={15} />}
+            >
+              {text.clear}
+            </Button>
+          </div>
         </div>
+
         <div className="haftsin-layout">
-          <section className="haftsin-scene-card" aria-labelledby="haftsin-scene-heading">
-            <div className="haftsin-scene-heading"><h2 id="haftsin-scene-heading">{text.scene}</h2><button className="haftsin-clear" type="button" onClick={clearTable} disabled={Object.keys(placed).length === 0}>{text.clear}</button></div>
-            <div className="haftsin-scene">
-              <div className={`haftsin-table-surface${has3DModels ? " has-3d-models" : ""}`} role="group" aria-label={text.scene}>
-                {placedCount > 0 && <Suspense fallback={null}><HaftsinModelsLayer placed={placed} onReady={() => setModelsReady(true)} onFailure={() => setModelError(true)} /></Suspense>}
-                {positions.map((position, index) => {
-                  const item = haftsinItems.find((candidate) => candidate.id === placed[position]);
-                  return (
-                    <div className={`haftsin-slot${selectedId ? " has-selection" : ""}${item ? " is-occupied" : ""}`} key={position} data-position-id={position} onDragOver={(event) => event.preventDefault()} onDrop={(event) => handleDrop(event, position)}>
-                      {item ? (
-                        <div className="haftsin-placed">
-                          <button className="haftsin-placed-item" type="button" onClick={() => setDetailItem(item)} aria-label={`${itemName(item)} — ${text.meaning}`}>
-                            <HaftsinObject id={item.id} /><span>{itemName(item)}</span>
-                          </button>
-                          <button className="haftsin-remove" type="button" onClick={() => removeFrom(position)} aria-label={`${isEnglish ? "Remove" : "برداشتن"} ${itemName(item)}`}>×</button>
-                        </div>
-                      ) : (
-                        <button className="haftsin-place-button" type="button" onClick={() => placeAt(position)} disabled={!selectedId} aria-label={`${text.place}: ${text.slotNames[index]}`}>
-                          <span aria-hidden="true">＋</span><span>{text.slotNames[index]}</span>
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
+          <section className="haftsin-table-card" aria-labelledby="haftsin-table-heading">
+            <div className="haftsin-table-head">
+              <div>
+                <h2 id="haftsin-table-heading">{text.tableHeading}</h2>
+                <p>{text.tableHint}</p>
               </div>
-              <span className="haftsin-table-caption" aria-hidden="true">✦　{isEnglish ? "NOWRUZ" : "نوروز"}　✦</span>
+              <span className="haftsin-table-count">
+                <strong>{formatNumber(selectedItems.length)}</strong> {text.countSuffix}
+              </span>
             </div>
-            {modelError && <p className="haftsin-model-error" role="status">{text.modelFallback}</p>}
-          </section>
-          <aside className="haftsin-item-panel">
-            <section className="haftsin-library" aria-labelledby="haftsin-items-heading">
-              <div className="haftsin-items-heading"><h2 id="haftsin-items-heading">{text.items}</h2><span>{availableItems.length}</span></div>
-              <p>{text.selectHint}</p>
-              <div className="haftsin-item-list">
-                {availableItems.map((item) => (
-                  <button
-                    className={`haftsin-item-option${selectedId === item.id ? " is-selected" : ""}`}
-                    type="button"
-                    key={item.id}
-                    draggable
-                    aria-pressed={selectedId === item.id}
-                    onClick={() => selectItem(item)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter") {
-                        event.preventDefault();
-                        addToNextPlace(item.id);
-                      }
-                    }}
-                    onDragStart={(event) => {
-                      event.dataTransfer.setData("text/plain", item.id);
-                      event.dataTransfer.effectAllowed = "move";
-                      setSelectedId(item.id);
-                    }}
-                  >
-                    <HaftsinObject id={item.id} /><span>{itemName(item)}</span>{item.isS && <span className="haftsin-s-badge" aria-label={isEnglish ? "One of the seven S items" : "یکی از هفت‌سین"}>S</span>}
-                  </button>
-                ))}
+            <div className={`haftsin-table-wrap${selectedItems.length > 8 ? " is-crowded" : ""}`}>
+              <div
+                className={`haftsin-table${selectedItems.length === 0 ? " is-empty" : ""}`}
+                role="group"
+                aria-label={text.tableHeading}
+              >
+                <div className="haftsin-center" aria-hidden={selectedItems.length > 0 ? "true" : undefined}>
+                  <span className="haftsin-center-title">{text.centerTitle}</span>
+                  <output dir="ltr">{formatNumber(essentialCount)} / {formatNumber(essentialItems.length)}</output>
+                  <small>{text.centerHint}</small>
+                </div>
+                <p className="haftsin-empty">{text.empty}</p>
+                <ul className="haftsin-table-items">
+                  {selectedItems.map((item, index) => (
+                    <li
+                      className="haftsin-table-item"
+                      key={item.id}
+                      style={tablePosition(index, selectedItems.length)}
+                    >
+                      <button
+                        className="haftsin-table-item-card"
+                        type="button"
+                        onClick={() => setDetailId(item.id)}
+                        aria-label={`${itemName(item)} — ${text.meaning}`}
+                      >
+                        <HaftsinObject id={item.id} />
+                        <span>{itemName(item)}</span>
+                      </button>
+                      <button
+                        className="haftsin-table-remove"
+                        type="button"
+                        onClick={() => toggleItem(item)}
+                        aria-label={`${text.remove} ${itemName(item)}`}
+                        title={`${text.remove} ${itemName(item)}`}
+                      >
+                        <Icon name="close" size={13} />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            </div>
+            <p className="haftsin-feedback" role="status" aria-live="polite">{announcement}</p>
+          </section>
+
+          <aside className="haftsin-side">
+            <section className="haftsin-library" aria-labelledby="haftsin-library-heading">
+              <div className="haftsin-library-heading">
+                <h2 id="haftsin-library-heading">{text.library}</h2>
+                <span>{formatNumber(selectedItems.length)} / {formatNumber(haftsinItems.length)}</span>
+              </div>
+              {[
+                { label: text.essentialGroup, hint: text.essentialHint, items: essentialItems },
+                { label: text.extraGroup, hint: text.extraHint, items: extraItems }
+              ].map((group) => (
+                <div className="haftsin-library-group" key={group.label}>
+                  <h3>{group.label}<small>{group.hint}</small></h3>
+                  <div className="haftsin-item-grid">
+                    {group.items.map((item) => {
+                      const active = selectedIds.includes(item.id);
+                      return (
+                        <button
+                          className={`haftsin-item-option${active ? " is-active" : ""}`}
+                          type="button"
+                          key={item.id}
+                          aria-pressed={active}
+                          onClick={() => toggleItem(item)}
+                        >
+                          <HaftsinObject id={item.id} />
+                          <span className="haftsin-item-name">{itemName(item)}</span>
+                          <span className="haftsin-item-action" aria-hidden="true">
+                            <Icon name={active ? "check" : "plus"} size={15} />
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </section>
+
             <section className="haftsin-meaning" aria-live="polite">
               <h2>{text.meaning}</h2>
-              {detailItem
-                ? <>
+              {detailItem ? (
+                <>
                   <h3><HaftsinObject id={detailItem.id} /> {itemName(detailItem)}</h3>
                   <p>{detailItem.meaning[language]}</p>
-                  <a href={detailItem.source} target="_blank" rel="noreferrer">{text.source}: {isEnglish ? "Encyclopaedia Iranica" : "دانشنامهٔ ایرانیکا"} ↗</a>
+                  <a href={detailItem.source} target="_blank" rel="noreferrer">
+                    {text.source}: {text.sourceName} ↗
+                  </a>
                 </>
-                : <p>{isEnglish ? "Select an item to read a short description." : "برای خواندن توضیح کوتاه، یکی از اقلام را انتخاب کن."}</p>}
+              ) : (
+                <p>{text.meaningEmpty}</p>
+              )}
             </section>
-            <p className="haftsin-placement-feedback" role="status" aria-live="polite">{status}</p>
-            <p className="haftsin-status" aria-label={selectedItem ? `${text.selected}: ${itemName(selectedItem)}` : undefined}>{selectedItem ? itemName(selectedItem) : ""}</p>
           </aside>
         </div>
       </section>

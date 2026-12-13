@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "haftsin-navigation-polish",
+    date: "2026-12-13",
+    title: {
+      fa: "سفرهٔ هفت‌سین تازه و پیمایش پایدار",
+      en: "New Haft-Sin builder and steadier navigation"
+    },
+    summary: {
+      fa: "چیدمان هفت‌سین بازطراحی شد: سفرهٔ گرد با چیدمان خودکار، کتابخانهٔ چهارده قلم، شمارندهٔ هفت قلم اصلی، معنی هر قلم و دکمه‌های روشن برای افزودن و خالی کردن. نوار پیمایش هنگام اسکرول پایدار ماند و سفر دوره‌ها تمام صفحهٔ نمایش را پر می‌کند. دکمهٔ بازگشت به بالا با نشانگر روشن و شکل درست بازسازی شد و فصل سایت خودکار و هم‌خوان با تاریخ شد.",
+      en: "The Haft-Sin layout was rebuilt: a round table with automatic placement, a library of fourteen items, an essential-seven counter, each item's meaning, and clear add and clear actions. The navigation bar now stays steady while scrolling and the era journey fills the viewport. The back-to-top button was rebuilt with a visible arrow, and the site season now follows the real date automatically."
+    },
+    links: ["haftsin", "about"]
+  },
+  {
     id: "search-downloads",
     date: "2026-12-12",
     title: {
@@ -19,12 +32,12 @@ export const siteUpdates = [
     id: "navigation-map",
     date: "2026-12-12",
     title: {
-      fa: "منوی تازه، سربرگ هوشمند و جزئیات روی نقشه",
-      en: "New navigation, a scroll-aware header, and map details"
+      fa: "منوی تازه و جزئیات روی نقشه",
+      en: "New navigation and map details"
     },
     summary: {
-      fa: "پیمایش به پنج گروه روشن تقسیم شد. سربرگ هنگام خواندن پایین صفحه کنار می‌رود و با بازگشت به بالا برمی‌گردد. کلیک روی نشانگرهای نقشه اکنون پنجرهٔ اطلاعات و پیوند جزئیات کامل دارد.",
-      en: "Navigation was split into five clear groups. The header slides away while reading down and returns on the way up. Map markers now open an information popup with a link to the full record."
+      fa: "پیمایش به پنج گروه روشن تقسیم شد و کلیک روی نشانگرهای نقشه اکنون پنجرهٔ اطلاعات و پیوند جزئیات کامل دارد.",
+      en: "Navigation was split into five clear groups, and map markers now open an information popup with a link to the full record."
     },
     links: ["map", "about"]
   },

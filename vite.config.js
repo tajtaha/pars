@@ -38,7 +38,7 @@ function htmlMetadata() {
         description: description,
         author: {
           "@type": "Person",
-          name: "Taha",
+          name: "Taha Farzaneh",
           alternateName: "tajtaha",
           url: "https://github.com/tajtaha"
         },
@@ -59,8 +59,8 @@ function htmlMetadata() {
         `<link rel="icon" type="image/png" sizes="32x32" href="${assetPrefix}favicon-32.png">`,
         `<link rel="apple-touch-icon" sizes="180x180" href="${assetPrefix}apple-touch-icon.png">`,
         ...(isNotFound ? [] : [`<link rel="canonical" href="${canonical}">`]),
-        `<meta name="author" content="Taha (tajtaha)">`,
-        `<meta name="designer" content="Taha (tajtaha)">`,
+        `<meta name="author" content="Taha Farzaneh (tajtaha)">`,
+        `<meta name="designer" content="Taha Farzaneh (tajtaha)">`,
         `<meta name="contact" content="tajprogram710@gmail.com">`,
         `<link rel="alternate" type="application/rss+xml" title="Iran Negasht — News &amp; Stories" href="${assetPrefix}feed.xml">`,
         `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`,

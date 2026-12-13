@@ -4,7 +4,7 @@ import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
 import { notFoundPage, pages } from "./data/pages.js";
-import { getSeasonForDate, readSeasonOverride, saveSeasonOverride } from "../js/seasonal.js";
+import { getSeasonForDate } from "../js/seasonal.js";
 import { readStorageWithLegacy } from "../js/storage.js";
 import { recipes } from "../js/data/recipes.js";
 import "../css/seasonal.css";
@@ -59,11 +59,9 @@ export default function App({ pageId: initialPageId }) {
     const stored = Number(readPreference("irannegasht-font-size", "16"));
     return Number.isInteger(stored) && stored >= 16 && stored <= 20 ? stored : 16;
   });
-  const [seasonOverride, setSeasonOverride] = useState(readSeasonOverride);
-  const [seasonSaveError, setSeasonSaveError] = useState(false);
   const [currentDate, setCurrentDate] = useState(() => new Date());
   const isEnglish = language === "en";
-  const activeSeason = seasonOverride === "auto" ? getSeasonForDate(currentDate) : seasonOverride;
+  const activeSeason = getSeasonForDate(currentDate);
   const page = pages.find((item) => item.id === pageId);
   const recipe = pageId === "recipe" ? recipes.find((item) => item.id === new URLSearchParams(window.location.search).get("id")) : null;
   const resolvedPageId = page || ["home", "news-article", "era"].includes(pageId) || recipe ? pageId : "not-found";
@@ -138,11 +136,6 @@ export default function App({ pageId: initialPageId }) {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
 
-  function changeSeason(value) {
-    setSeasonOverride(value);
-    setSeasonSaveError(!saveSeasonOverride(value));
-  }
-
   let content;
   if (pageId === "home") content = <HomePage language={language} season={activeSeason} />;
   else if (pageId === "map") content = <MapPage language={language} />;
@@ -181,7 +174,8 @@ export default function App({ pageId: initialPageId }) {
           colorBgElevated: theme === "dark" ? "#164544" : "#fffdf8",
           colorText: theme === "dark" ? "#f3ead9" : "#232323",
           colorTextSecondary: theme === "dark" ? "#c7bcab" : "#5d5a52",
-          colorBorder: theme === "dark" ? "#2b5a57" : "#ddd4c3"
+          colorBorder: theme === "dark" ? "#2b5a57" : "#ddd4c3",
+          zIndexPopupBase: 1200
         }
       }}
     >
@@ -191,7 +185,7 @@ export default function App({ pageId: initialPageId }) {
         <Suspense fallback={<p className="route-loading" role="status">{isEnglish ? "Loading page…" : "در حال بارگذاری صفحه…"}</p>}>{content}</Suspense>
         <PageFeedback language={language} pageId={resolvedPageId} />
       </main>
-      <SiteFooter language={language} pageId={resolvedPageId} seasonOverride={seasonOverride} onSeasonChange={changeSeason} seasonSaveError={seasonSaveError} />
+      <SiteFooter language={language} pageId={resolvedPageId} />
     </ConfigProvider>
   );
 }

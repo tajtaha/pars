@@ -66,7 +66,7 @@ const text = {
 export default function EraPage({ language, eraId }) {
   const isEnglish = language === "en";
   const words = text[language];
-  const era = eraById[eraId];
+  const era = eraById[eraId] || (eraId ? null : eras[0]);
   const asset = (filename) => localImages[`../../img/${filename}`] || `../img/${filename}`;
 
   useEffect(() => {
@@ -77,13 +77,18 @@ export default function EraPage({ language, eraId }) {
       document.title = isEnglish ? "Era not found | Iran Negasht" : "دوره پیدا نشد | ایران نگاشت";
       return;
     }
+    if (!eraId) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", era.id);
+      window.history.replaceState({}, "", url);
+    }
     const title = `${era[language]} | Iran Negasht`;
     const summary = era[isEnglish ? "textEn" : "textFa"];
     document.title = title;
     if (description) description.content = summary;
     if (socialTitle) socialTitle.content = title;
     if (socialDescription) socialDescription.content = summary;
-  }, [era, isEnglish, language]);
+  }, [era, eraId, isEnglish, language]);
 
   if (!era) {
     return (
@@ -112,7 +117,7 @@ export default function EraPage({ language, eraId }) {
             <Timeline
               items={era.events[language].map((event) => ({
                 color: "var(--gold, #b58a3a)",
-                children: <span>{event}</span>
+                content: <span>{event}</span>
               }))}
             />
           </div>

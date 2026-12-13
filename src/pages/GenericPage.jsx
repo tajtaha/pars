@@ -180,25 +180,25 @@ function AboutContent({ language }) {
       ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages, interactive learning tools, and source-linked features."],
       ["Audience", "Students, educators, families, and curious readers. Iran Negasht is a school web-design project, not an official heritage authority."],
       ["Creation date", "4 December 2026. The first project commit was recorded on that date."],
-      ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was rebranded as Iran Negasht, reviewed, and expanded through 12 December 2026; the dated record is on the Site Updates page."],
-      ["How it was built", "Iran Negasht uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, Three.js renders the Haft-Sin scene, and the complete Divan of Hafez is bundled locally."],
+      ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was rebranded as Iran Negasht, reviewed, and expanded through 13 December 2026; the dated record is on the Site Updates page."],
+      ["How it was built", "Iran Negasht uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, and the complete Divan of Hafez is bundled locally."],
       ["Data and sources", "Hafez's text comes from Ganjoor, place records from Wikidata and OpenStreetMap, and photographs from Wikimedia Commons. Text references include Encyclopaedia Iranica and UNESCO."]
     ]
     : [
       ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر، ابزارهای تعاملی یادگیری و نوشته‌های دارای منبع."],
       ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. ایران نگاشت یک پروژهٔ دانش‌آموزی طراحی وب است، نه مرجع رسمی میراث."],
       ["تاریخ ایجاد", "۴ دسامبر ۲۰۲۶. نخستین commit پروژه در همین تاریخ ثبت شد."],
-      ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت با نام ایران نگاشت بازبینی و تا ۱۲ دسامبر ۲۰۲۶ گسترش یافت؛ فهرست تاریخ‌دار در صفحهٔ به‌روزرسانی‌ها آمده است."],
-      ["شیوهٔ ساخت", "ایران نگاشت با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 و صحنهٔ هفت‌سین از Three.js استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
+      ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت با نام ایران نگاشت بازبینی و تا ۱۳ دسامبر ۲۰۲۶ گسترش یافت؛ فهرست تاریخ‌دار در صفحهٔ به‌روزرسانی‌ها آمده است."],
+      ["شیوهٔ ساخت", "ایران نگاشت با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
       ["داده‌ها و منابع", "متن حافظ از گنجور، داده‌های مکانی از ویکی‌داده و OpenStreetMap، و عکس‌ها از ویکی‌مدیا کامانز گرفته شده‌اند. منابع متنی شامل دانشنامهٔ ایرانیکا و یونسکو است."]
     ];
   const team = isEnglish
     ? [
-      ["Manager, author, and designer", "Taha"],
+      ["Manager, author, and designer", "Taha Farzaneh"],
       ["Teacher and project supervisor", "Abbas Ashofteh"]
     ]
     : [
-      ["مدیر، نویسنده و طراح", "طاها"],
+      ["مدیر، نویسنده و طراح", "طاها فرزان"],
       ["آموزگار و ناظر پروژه", "عباس آشفته"]
     ];
   return (
@@ -214,7 +214,7 @@ function AboutContent({ language }) {
         <h2>{isEnglish ? "Project links" : "پیوندهای پروژه"}</h2>
         <ul className="about-team-list">
           <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
-          <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha on GitHub (@tajtaha)" : "طاها در GitHub (@tajtaha)"}</a></li>
+          <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha Farzaneh on GitHub (@tajtaha)" : "طاها فرزان در GitHub (@tajtaha)"}</a></li>
           <li><a href="https://irannegasht.ir" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.ir" : "سایت منتشرشده: irannegasht.ir"}</a></li>
           <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
         </ul>
@@ -232,7 +232,7 @@ function ContactContent({ language }) {
         <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></p>
         <p>{isEnglish ? "Phone: " : "تلفن: "}<a href="tel:+989387597786" dir="ltr">+98 938 759 7786</a></p>
         <p>{isEnglish ? "Location: Iran. A postal address is available on request by email." : "موقعیت: ایران. نشانی پستی در صورت نیاز از طریق ایمیل در دسترس است."}</p>
-        <p>{isEnglish ? "Project manager and designer: Taha (" : "مدیر و طراح پروژه: طاها ("}<a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">@tajtaha</a>)</p>
+        <p>{isEnglish ? "Project manager and designer: Taha Farzaneh (" : "مدیر و طراح پروژه: طاها فرزان ("}<a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">@tajtaha</a>)</p>
         <p>{isEnglish ? "Teacher and supervisor: Abbas Ashofteh" : "آموزگار و ناظر پروژه: عباس آشفته"}</p>
       </section>
       <section className="page-card">

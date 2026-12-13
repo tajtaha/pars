@@ -9,14 +9,14 @@ const groupNames = {
     explore: "کاوش",
     culture: "فرهنگ و هنر",
     living: "زندگی و آیین",
-    learn: "بیاموز و بازی کن",
+    learn: "آموزش و ساخت",
     more: "بیشتر"
   },
   en: {
     explore: "Explore",
     culture: "Culture & Arts",
     living: "Living Iran",
-    learn: "Learn & Play",
+    learn: "Learn & Create",
     more: "More"
   }
 };
@@ -73,9 +73,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const [query, setQuery] = useState("");
   const [indexEntries, setIndexEntries] = useState([]);
   const [indexStatus, setIndexStatus] = useState("idle");
-  const [compact, setCompact] = useState(false);
-  const [headerHidden, setHeaderHidden] = useState(false);
-  const headerRef = useRef(null);
+  const navRef = useRef(null);
   const indexRequested = useRef(false);
   const isEnglish = language === "en";
   const labels = groupNames[language];
@@ -216,16 +214,16 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }
 
   useEffect(() => {
-    const header = headerRef.current;
-    if (!header) return undefined;
+    const nav = navRef.current;
+    if (!nav) return undefined;
     function measure() {
-      const height = `${Math.ceil(header.getBoundingClientRect().height)}px`;
+      const height = `${Math.ceil(nav.getBoundingClientRect().height)}px`;
       document.documentElement.style.setProperty("--header-sticky", height);
       document.documentElement.style.setProperty("--header-offset", height);
     }
     measure();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(measure) : null;
-    observer?.observe(header);
+    observer?.observe(nav);
     window.addEventListener("resize", measure, { passive: true });
     return () => {
       observer?.disconnect();
@@ -242,37 +240,6 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     }
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  // Partially persistent header: leave while reading downward, return as soon
-  // as the reader scrolls up. It also condenses to a slimmer bar after the
-  // first screen so the page keeps as much vertical room as possible.
-  useEffect(() => {
-    let lastY = window.scrollY;
-    let frame = 0;
-    function update() {
-      frame = 0;
-      const y = window.scrollY;
-      const delta = y - lastY;
-      if (Math.abs(delta) < 6) return;
-      if (y < 32) {
-        setHeaderHidden(false);
-        setCompact(false);
-      } else {
-        setCompact(true);
-        if (delta > 0 && y > 180) setHeaderHidden(true);
-        else if (delta < 0) setHeaderHidden(false);
-      }
-      lastY = y;
-    }
-    function onScroll() {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
   }, []);
 
   function goToPage(id) {
@@ -301,12 +268,9 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   ];
 
   return (
-    <header
-      className={`site-header${compact ? " is-compact" : ""}${headerHidden && !menuOpen && !openGroup ? " is-hidden" : ""}`}
-      ref={headerRef}
-      onFocusCapture={() => setHeaderHidden(false)}
-    >
-      <div className="header-top">
+    <>
+      <header className="site-header">
+        <div className="header-top">
         <a className="brand" href={homeHref(pageId)}>
           <span className="brand-mark" aria-hidden="true"><img src={brandMark} alt="" width="38" height="38" /></span>
           <span className="brand-copy">
@@ -327,6 +291,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             filterOption={false}
             notFoundContent={query.trim() ? <span className="search-empty">{indexStatus === "loading" ? loadingLabel : emptyLabel}</span> : null}
             popupMatchSelectWidth
+            classNames={{ popup: { root: "header-search-dropdown" } }}
             placeholder={searchText}
             aria-label={searchText}
             allowClear
@@ -371,9 +336,10 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             </Button>
           </Tooltip>
         </div>
-      </div>
+        </div>
+      </header>
 
-      <div className="nav-bar">
+      <div className="nav-bar" ref={navRef}>
         <Button className="mobile-toggle" type="text" aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(true)} icon={<Icon name="menu" size={20} />}>
           <span>{menuLabel}</span>
         </Button>
@@ -446,6 +412,6 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
           }}
         />
       </Drawer>
-    </header>
+    </>
   );
 }

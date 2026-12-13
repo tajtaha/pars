@@ -5,7 +5,7 @@ Iranian culture and history through accessible stories, interactive tools, and
 source-linked features. The interface is built with React, Vite, semantic HTML,
 CSS, and JavaScript.
 
-- **Manager, author, and designer:** Taha (tajtaha)
+- **Manager, author, and designer:** Taha Farzaneh (tajtaha)
 - **Teacher and project supervisor:** Abbas Ashofteh
 - **Email:** tajprogram710@gmail.com
 - **Phone:** +98 938 759 7786
@@ -14,7 +14,7 @@ CSS, and JavaScript.
 - **First commit:** 4 December 2026
 
 Iran Negasht has no backend: search, quizzes, local progress, the name tool, the pattern
-studio, and the Haft-Sin scene all run in the browser. The contact form opens the
+studio, and the Haft-Sin table all run in the browser. The contact form opens the
 visitor's email application; it does not submit data to a server.
 
 ## Run locally
