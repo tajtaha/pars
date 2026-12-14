@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "gallery-archive-account",
+    date: "2026-12-14",
+    title: {
+      fa: "گالری، آرشیو، نمایهٔ محلی و مسیرهای یادگیری",
+      en: "Gallery, archive, local profile, and learning paths"
+    },
+    summary: {
+      fa: "گالری جست‌وجوپذیر تصاویر با دسته‌بندی و اعتبار منبع، آرشیو نوشته‌ها و تغییرها با صافی سال و بارگیری JSON، و صفحهٔ «ایران نگاشت من» با نمایهٔ محلی، گذرواژهٔ درهم‌سازی‌شده، عضویت و لغو عضویت، بارگیری داده و حذف کامل افزوده شد. رنگ تأکید قابل انتخاب، آمار بازدید محلی، ارسال بازخورد با ایمیل، ارجاع درون‌متنی نوشته‌ها، استانداردهای تحریریه، پیوند سایت‌های مرتبط و چهار مسیر یادگیری برای آموزگاران و خانواده‌ها هم اضافه شدند.",
+      en: "A searchable image gallery with categories and source credits, a searchable archive of features and changes with year filters and JSON export, and a My Iran Negasht page with a local profile, hashed passphrase, subscribe/unsubscribe controls, data export, and full deletion were added. The update also brings an accent-colour choice, local visit statistics, emailed feedback, in-text citations for features, editorial standards, related-site links, and four learning paths for teachers and families."
+    },
+    links: ["gallery", "archive", "account", "guide", "about", "privacy"]
+  },
+  {
     id: "emblem-story-links",
     date: "2026-12-13",
     title: {

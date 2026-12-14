@@ -67,7 +67,14 @@ function homeHref(pageId) {
   return "../index.html";
 }
 
-export default function SiteHeader({ language, setLanguage, theme, toggleTheme, fontSize, setFontSize, pageId }) {
+const accentNames = {
+  fa: { gold: "زرّین", turquoise: "فیروزه‌ای", pomegranate: "اناری", saffron: "زعفرانی" },
+  en: { gold: "Gold", turquoise: "Turquoise", pomegranate: "Pomegranate", saffron: "Saffron" }
+};
+
+const accentOrder = ["gold", "turquoise", "pomegranate", "saffron"];
+
+export default function SiteHeader({ language, setLanguage, theme, toggleTheme, accent, setAccent, fontSize, setFontSize, pageId }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openGroup, setOpenGroup] = useState("");
   const [query, setQuery] = useState("");
@@ -82,6 +89,9 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const emptyLabel = isEnglish ? "No matching pages found." : "نتیجه‌ای پیدا نشد.";
   const textSizeLabel = isEnglish ? "Text size" : "اندازهٔ متن";
   const printLabel = isEnglish ? "Print this page" : "چاپ این صفحه";
+  const accentLabel = isEnglish ? "Accent colour" : "رنگ تأکید";
+  const accountLabel = isEnglish ? "My Iran Negasht" : "ایران نگاشت من";
+  const accountPage = pages.find((page) => page.id === "account");
   const pagesGroupLabel = isEnglish ? "Pages" : "صفحه‌ها";
   const contentGroupLabel = isEnglish ? "Content" : "درون مطالب";
   const loadingLabel = isEnglish ? "Loading content search…" : "در حال بارگذاری جست‌وجوی محتوا…";
@@ -330,10 +340,44 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             <Button className="tool-button" type="text" data-tour="text-size" aria-label={textSizeLabel} icon={<Icon name="text" size={20} />} />
           </Popover>
           <span className="tool-divider" aria-hidden="true" />
+          <Popover
+            trigger="click"
+            placement="bottom"
+            title={accentLabel}
+            content={(
+              <div className="accent-palette" role="group" aria-label={accentLabel}>
+                {accentOrder.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={`accent-swatch is-${id}${accent === id ? " is-active" : ""}`}
+                    aria-pressed={accent === id}
+                    onClick={() => setAccent(id)}
+                  >
+                    <span className="accent-dot" aria-hidden="true" />
+                    {accentNames[language][id]}
+                  </button>
+                ))}
+              </div>
+            )}
+          >
+            <Button className="tool-button" type="text" aria-label={accentLabel} icon={<Icon name="palette" size={20} />} />
+          </Popover>
+          <span className="tool-divider" aria-hidden="true" />
           <Tooltip title={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>
             <Button className="tool-button tool-language" type="text" data-action="language" onClick={() => setLanguage(isEnglish ? "fa" : "en")} aria-label={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"} icon={<Icon name="globe" size={18} />}>
               <span>{isEnglish ? "فا" : "EN"}</span>
             </Button>
+          </Tooltip>
+          <span className="tool-divider" aria-hidden="true" />
+          <Tooltip title={accountLabel}>
+            <Button
+              className="tool-button"
+              type="text"
+              href={accountPage ? pageHref(accountPage, pageId) : undefined}
+              aria-label={accountLabel}
+              icon={<Icon name="user" size={20} />}
+            />
           </Tooltip>
         </div>
         </div>

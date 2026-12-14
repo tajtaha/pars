@@ -30,6 +30,16 @@ const CeremoniesPage = lazy(() => import("./pages/CeremoniesPage.jsx"));
 const EraPage = lazy(() => import("./pages/EraPage.jsx"));
 const UpdatesPage = lazy(() => import("./pages/UpdatesPage.jsx"));
 const DownloadsPage = lazy(() => import("./pages/DownloadsPage.jsx"));
+const GalleryPage = lazy(() => import("./pages/GalleryPage.jsx"));
+const ArchivePage = lazy(() => import("./pages/ArchivePage.jsx"));
+const AccountPage = lazy(() => import("./pages/AccountPage.jsx"));
+
+const accents = {
+  gold: { primary: "#b58a3a", link: "#805711", linkDark: "#f0c77b" },
+  turquoise: { primary: "#2f7c79", link: "#1f5f5d", linkDark: "#8fd8d3" },
+  pomegranate: { primary: "#a83f39", link: "#7a2320", linkDark: "#f0a49e" },
+  saffron: { primary: "#b97018", link: "#7a4708", linkDark: "#f3c078" }
+};
 
 const aliases = { "pattern-studio": "pattern", "haft-sin": "haftsin" };
 const aliasCanonicalPaths = {
@@ -55,6 +65,10 @@ export default function App({ pageId: initialPageId }) {
   const pageId = aliases[initialPageId] || initialPageId;
   const [language, setLanguage] = useState(() => readPreference("irannegasht-language", "fa"));
   const [theme, setTheme] = useState(() => readPreference("irannegasht-theme", "light"));
+  const [accent, setAccent] = useState(() => {
+    const stored = readPreference("irannegasht-accent", "gold");
+    return Object.hasOwn(accents, stored) ? stored : "gold";
+  });
   const [fontSize, setFontSize] = useState(() => {
     const stored = Number(readPreference("irannegasht-font-size", "16"));
     return Number.isInteger(stored) && stored >= 16 && stored <= 20 ? stored : 16;
@@ -73,11 +87,13 @@ export default function App({ pageId: initialPageId }) {
     document.body.dir = isEnglish ? "ltr" : "rtl";
     document.body.classList.toggle("dark-mode", theme === "dark");
     document.body.dataset.season = activeSeason;
+    document.body.dataset.accent = accent;
     document.documentElement.style.setProperty("--site-font-size", `${fontSize}px`);
     writePreference("irannegasht-language", language);
     writePreference("irannegasht-theme", theme);
+    writePreference("irannegasht-accent", accent);
     writePreference("irannegasht-font-size", String(fontSize));
-  }, [language, theme, isEnglish, fontSize, activeSeason]);
+  }, [language, theme, isEnglish, fontSize, activeSeason, accent]);
 
   useEffect(() => {
     const timer = window.setInterval(() => setCurrentDate(new Date()), 60000);
@@ -132,6 +148,32 @@ export default function App({ pageId: initialPageId }) {
     if (descriptionMeta) descriptionMeta.content = summary;
   }, [isEnglish, page, pageId, recipe]);
 
+  // Deep links such as updates.html#gallery-archive-account arrive before the
+  // lazy page has rendered, so wait briefly for the target to exist.
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    let cancelled = false;
+    let tries = 0;
+    const jump = () => {
+      if (cancelled) return;
+      let id = "";
+      try {
+        id = decodeURIComponent(window.location.hash.slice(1));
+      } catch {
+        id = window.location.hash.slice(1);
+      }
+      const target = id ? document.getElementById(id) : null;
+      if (target) {
+        target.scrollIntoView({ block: "start" });
+        return;
+      }
+      tries += 1;
+      if (tries < 20) window.setTimeout(jump, 80);
+    };
+    jump();
+    return () => { cancelled = true; };
+  }, [pageId, isEnglish]);
+
   function toggleTheme() {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
@@ -154,6 +196,9 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "today") content = <TodayPage language={language} />;
   else if (pageId === "updates") content = <UpdatesPage language={language} />;
   else if (pageId === "downloads") content = <DownloadsPage language={language} />;
+  else if (pageId === "gallery") content = <GalleryPage language={language} />;
+  else if (pageId === "archive") content = <ArchivePage language={language} />;
+  else if (pageId === "account") content = <AccountPage language={language} />;
   else if (pageId === "era") content = <EraPage language={language} eraId={new URLSearchParams(window.location.search).get("id")} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
@@ -166,8 +211,8 @@ export default function App({ pageId: initialPageId }) {
       theme={{
         algorithm: theme === "dark" ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: {
-          colorPrimary: "#b58a3a",
-          colorLink: "#805711",
+          colorPrimary: accents[accent].primary,
+          colorLink: theme === "dark" ? accents[accent].linkDark : accents[accent].link,
           borderRadius: 8,
           fontFamily: '"Vazirmatn", Tahoma, sans-serif',
           colorBgContainer: theme === "dark" ? "#143d3c" : "#fffdf8",
@@ -180,7 +225,7 @@ export default function App({ pageId: initialPageId }) {
       }}
     >
       <a className="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "رفتن به محتوای اصلی"}</a>
-      <SiteHeader language={language} setLanguage={setLanguage} theme={theme} toggleTheme={toggleTheme} fontSize={fontSize} setFontSize={setFontSize} pageId={resolvedPageId} />
+      <SiteHeader language={language} setLanguage={setLanguage} theme={theme} toggleTheme={toggleTheme} accent={accent} setAccent={setAccent} fontSize={fontSize} setFontSize={setFontSize} pageId={resolvedPageId} />
       <main id="main-content">
         <Suspense fallback={<p className="route-loading" role="status">{isEnglish ? "Loading page…" : "در حال بارگذاری صفحه…"}</p>}>{content}</Suspense>
         <PageFeedback language={language} pageId={resolvedPageId} />

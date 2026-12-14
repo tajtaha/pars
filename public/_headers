@@ -1,0 +1,8 @@
+# Security headers for static hosts that read Netlify/Cloudflare-style
+# _headers files (for example Netlify and Cloudflare Pages). GitHub Pages
+# ignores this file, so the same values should be set at the host if possible.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()

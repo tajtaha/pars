@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";
+import ShareButton from "../components/ShareButton.jsx";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/news.css";
 
@@ -19,6 +20,8 @@ const labels = {
     category: "دسته", all: "همه دسته‌ها", empty: "نوشته‌ای با این جست‌وجو پیدا نشد.",
     rss: "دریافت خوراک RSS",
     author: "نویسنده", sources: "منابع", back: "بازگشت به تازه‌ها",
+    citation: "ارجاع", citeTitle: "نقل این نوشته", citeNote: "برای پژوهش، این نوشته را با تاریخ و نشانی آن نقل کن.",
+    contactAuthor: "تماس با تحریریه دربارهٔ این نوشته", share: "اشتراک‌گذاری این نوشته",
     missing: "این نوشته پیدا نشد یا شناسه آن معتبر نیست.", read: "خواندن نوشته",
     latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "عکس از ویکی‌مدیا کامانز؛ پیوند نویسنده و مجوز:",
     categories: { traditions: "آیین‌ها", literature: "ادبیات", heritage: "میراث" }
@@ -30,6 +33,8 @@ const labels = {
     category: "Category", all: "All categories", empty: "No posts match this search.",
     rss: "Subscribe to RSS",
     author: "Author", sources: "Sources", back: "Back to news",
+    citation: "Citation", citeTitle: "Cite this article", citeNote: "For research, cite this article with its date and address.",
+    contactAuthor: "Contact the editorial team about this article", share: "Share this article",
     missing: "This article could not be found or has an invalid id.", read: "Read story",
     latest: "Latest stories", more: "All stories", imageNote: "Photograph from Wikimedia Commons; author and licence:",
     categories: { traditions: "Traditions", literature: "Literature", heritage: "Heritage" }
@@ -123,19 +128,36 @@ export default function NewsPage({ language, pageId }) {
           <a className="news-back" href="./news.html">← {text.back}</a>
           <div className="news-article-meta">
             <time dateTime={article.date}>{formatDate(article.date, language)}</time>
-            <span>{text.author}: {article.author[language]}</span>
+            <span>{text.author}: <a href={`mailto:tajprogram710@gmail.com?subject=${encodeURIComponent(`${text.contactAuthor}: ${article.title.en}`)}`}>{article.author[language]}</a></span>
             <span>{text.categories[article.category]}</span>
+            <ShareButton language={language} title={article.title[language]} text={article.summary[language]} />
           </div>
           <figure className="news-article-figure">
             <img {...getImageDimensions(article.image)} src={postImage(article)} alt={article.imageAlt[language]} loading="lazy" decoding="async" />
             <figcaption>{text.imageNote} · <a href={article.imageSource} target="_blank" rel="noreferrer">{article.imageCredit}</a></figcaption>
           </figure>
           <div className="news-article-body" lang={language} dir={isEnglish ? "ltr" : "rtl"}>
-            {article.body[language].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            {article.body[language].map((paragraph, index) => (
+              <p key={paragraph}>
+                {paragraph}
+                {(article.citations?.[index] || []).map((number) => (
+                  <sup className="news-citation-marker" key={number}>
+                    <a href={`#news-source-${number}`} aria-label={`${text.citation} ${number}`}>[{number}]</a>
+                  </sup>
+                ))}
+              </p>
+            ))}
           </div>
           <section className="news-references">
             <h2>{text.sources}</h2>
-            <ul>{article.sources.map((source) => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul>
+            <ul>{article.sources.map((source, index) => <li id={`news-source-${index + 1}`} key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul>
+          </section>
+          <section className="news-citation">
+            <h2>{text.citeTitle}</h2>
+            <p className="news-cite-note">{text.citeNote}</p>
+            <p className="news-cite-text" dir={isEnglish ? "ltr" : "rtl"}>
+              Iran Negasht. ({new Date(article.date).getFullYear()}). “{article.title[language]}.” <span dir="ltr">{window.location.href}</span>
+            </p>
           </section>
         </article>
       </>

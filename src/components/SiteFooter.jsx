@@ -8,15 +8,15 @@ import Icon from "./Icon.jsx";
 const footerGroups = {
   en: [
     { title: "Explore", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
-    { title: "Discover", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
+    { title: "Discover", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh", "gallery"] },
     { title: "Learn & Create", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
-    { title: "Site", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
+    { title: "Site", ids: ["today", "news", "archive", "updates", "downloads", "about", "contact", "credits", "sitemap", "account"] }
   ],
   fa: [
     { title: "کاوش", ids: ["map", "culture", "poetry", "music", "cuisine", "architecture"] },
-    { title: "کشف", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh"] },
+    { title: "کشف", ids: ["festivals", "crafts", "hafez", "instruments", "ceremonies", "shahnameh", "gallery"] },
     { title: "آموزش و ساخت", ids: ["alphabet", "name", "pattern", "haftsin", "quiz", "poet-quiz"] },
-    { title: "سایت", ids: ["today", "news", "updates", "downloads", "about", "contact", "credits", "sitemap"] }
+    { title: "سایت", ids: ["today", "news", "archive", "updates", "downloads", "about", "contact", "credits", "sitemap", "account"] }
   ]
 };
 

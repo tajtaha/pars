@@ -178,6 +178,34 @@ const paths = {
       <rect x="3" y="5" width="13" height="14" rx="2" />
       <path d="m16 10 5-3v10l-5-3" />
     </>
+  ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H12a2 2 0 0 1 0-4h4a5 5 0 0 0 0-10Z" />
+      <circle cx="7.5" cy="10.5" r="1" />
+      <circle cx="9.5" cy="6.5" r="1" />
+      <circle cx="14.5" cy="6.5" r="1" />
+    </>
+  ),
+  share: (
+    <>
+      <circle cx="18" cy="5" r="3" />
+      <circle cx="6" cy="12" r="3" />
+      <circle cx="18" cy="19" r="3" />
+      <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
+    </>
+  ),
+  archive: (
+    <>
+      <rect x="3" y="4" width="18" height="4" rx="1" />
+      <path d="M5 8v12h14V8M9 12h6" />
+    </>
   )
 };
 

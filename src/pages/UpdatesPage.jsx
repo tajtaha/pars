@@ -46,7 +46,7 @@ export default function UpdatesPage({ language }) {
         </div>
         <ol className="updates-list">
           {siteUpdates.map((update, index) => (
-            <li className="update-item" key={update.id}>
+            <li className="update-item" key={update.id} id={update.id}>
               <div className="update-date">
                 <time dateTime={update.date}>{formatDate(update.date, language)}</time>
                 {index === 0 && <span className="update-latest">{text.latest}</span>}

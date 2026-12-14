@@ -13,9 +13,11 @@ CSS, and JavaScript.
 - **Site URL:** https://irannegasht.ir
 - **First commit:** 4 December 2026
 
-Iran Negasht has no backend: search, quizzes, local progress, the name tool, the pattern
-studio, and the Haft-Sin table all run in the browser. The contact form opens the
-visitor's email application; it does not submit data to a server.
+Iran Negasht has no backend: search, quizzes, local progress, the optional local
+profile, the name tool, the pattern studio, the gallery filters, and the Haft-Sin
+table all run in the browser. The contact and feedback buttons open the visitor's
+email application; they do not submit data to a server. The profile passphrase is
+salted and hashed with SHA-256 in the browser and is never stored in plain text.
 
 ## Run locally
 
@@ -79,12 +81,20 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   participation certificate; a weighted, for-fun poet quiz
 - **Food and calendar:** home-style recipes with scalable ingredients and a
   regional map; ceremony countdowns with downloadable all-day calendar entries
-- **Publishing:** five sourced news features, an RSS 2.0 feed, and culture topic
-  pages with Wikimedia Commons photography, short locally hosted video clips,
-  and attribution
+- **Publishing:** five sourced news features with in-text citation markers, an
+  RSS 2.0 feed, and culture topic pages with Wikimedia Commons photography,
+  short locally hosted video clips, and attribution
+- **Gallery and archive:** a searchable, categorised gallery of every licensed
+  photograph and video still, and a dated archive of features and site changes
+  with year/type filters and JSON export
+- **Local profile and preferences:** an optional device-local profile with a
+  hashed passphrase, sign-in/sign-out, subscribe/unsubscribe controls, data
+  export and deletion, an accent-colour palette, and local visit statistics
+- **Learning and support:** four source-linked learning paths for teachers and
+  families, a guided site tour, and printable collections
 - **Information and access:** About, Contact, FAQ, guided site tour, privacy,
-  credits, sitemap, 404 page, theme/language/text-size controls, and local page
-  feedback
+  editorial standards, credits, sitemap, 404 page, theme/language/text-size
+  controls, sharing, and local page feedback
 
 ## Sources, credits, and licences
 
@@ -122,11 +132,17 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   of a specific historical design.
 - Countdowns use calendar dates; the exact astronomical moment of Nowruz and
   Yalda varies each year.
-- No account system, analytics, public comment feed, or visitor counter is
-  operated. Language, theme, text size, quiz progress, and optional page
-  feedback stay in this browser's local storage. Map boundaries ship with the
-  site and make no tile requests; the name tool may load calligraphy fonts from
-  Google Fonts, and Hafez readings may request public text from Ganjoor.
+- There is no online account system, server analytics, public comment feed, or
+  shared visitor counter. The optional My Iran Negasht profile, its hashed
+  passphrase, language/theme/accent/text-size choices, quiz progress, page
+  feedback, update-note preference, and local visit counts stay in this browser.
+  Map boundaries ship with the site and make no tile requests; the name tool may
+  load calligraphy fonts from Google Fonts, and Hafez readings may request public
+  text from Ganjoor.
+- Security headers are provided in `public/_headers` for hosts that support
+  Netlify/Cloudflare-style header files, and `public/.well-known/security.txt`
+  gives a contact for security reports. Set the same headers at the host when the
+  host ignores `_headers`.
 
 ## Lighthouse
 
@@ -155,9 +171,10 @@ well below 5 GB.
 - **نشانی سایت:** https://irannegasht.ir
 - **نخستین commit:** ۴ دسامبر ۲۰۲۶
 
-ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، ابزار نام، استودیو نقش و صحنهٔ
-هفت‌سین همه در مرورگر اجرا می‌شوند. فرم تماس برنامهٔ ایمیل بازدیدکننده را باز
-می‌کند و چیزی به سرور نمی‌فرستد.
+ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ محلی اختیاری، ابزار
+نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر اجرا می‌شوند. دکمه‌های
+تماس و بازخورد برنامهٔ ایمیل بازدیدکننده را باز می‌کنند و چیزی به سرور نمی‌فرستند.
+گذرواژهٔ نمایه با نمک و SHA-256 در مرورگر درهم‌سازی می‌شود و به‌صورت ساده ذخیره نمی‌شود.
 
 ## اجرای محلی
 
@@ -216,10 +233,17 @@ npm run build
 - **خوراک و گاه‌شمار:** دستورهای خانگی با اندازهٔ قابل تغییر و نقشهٔ منطقه‌ای؛
   شمارش آیین‌ها و دریافت رویداد تقویمی
 - **سرگرمی:** آزمون شاعر فارسی با امتیازدهی وزنی و نتیجهٔ قابل بارگیری
-- **انتشار:** پنج نوشتهٔ مستند، خوراک RSS 2.0 و صفحه‌های موضوعی فرهنگ همراه با
-  عکس‌های ویکی‌مدیا کامانز، ویدیوهای کوتاه محلی و اعتباردهی
+- **انتشار:** پنج نوشتهٔ مستند با نشانگر ارجاع درون‌متنی، خوراک RSS 2.0 و صفحه‌های
+  موضوعی فرهنگ همراه با عکس‌های ویکی‌مدیا کامانز، ویدیوهای کوتاه محلی و اعتباردهی
+- **گالری و آرشیو:** گالری جست‌وجوپذیر و دسته‌بندی‌شدهٔ همهٔ عکس‌ها و تصاویر ویدیو،
+  و آرشیو تاریخ‌دار نوشته‌ها و تغییرها با صافی سال و نوع و بارگیری JSON
+- **نمایه و ترجیح‌های محلی:** نمایهٔ اختیاری روی دستگاه با گذرواژهٔ درهم‌سازی‌شده،
+  ورود و خروج، عضویت و لغو عضویت، بارگیری و حذف داده، پالت رنگ تأکید و آمار بازدید محلی
+- **یادگیری و پشتیبانی:** چهار مسیر یادگیری دارای منبع برای آموزگاران و خانواده‌ها،
+  تور راهنمای سایت و مجموعه‌های چاپی
 - **اطلاعات و دسترس‌پذیری:** درباره، تماس، پرسش‌های متداول، تور راهنما، حریم خصوصی،
-  منابع، نقشهٔ سایت، صفحهٔ 404، تنظیمات پوسته/زبان/اندازهٔ متن و بازخورد محلی
+  استانداردهای تحریریه، منابع، نقشهٔ سایت، صفحهٔ 404، تنظیمات پوسته/زبان/رنگ/اندازهٔ
+  متن، اشتراک‌گذاری و بازخورد محلی
 
 ## منابع، اعتبارها و مجوزها
 
@@ -245,11 +269,16 @@ npm run build
 - استودیو نقش یک تمرین هندسی امروزی است، نه بازسازی یک نقش تاریخی مشخص.
 - شمارش‌ها بر پایهٔ تاریخ تقویمی‌اند؛ لحظهٔ نجومی دقیق نوروز و یلدا هر سال تغییر
   می‌کند.
-- سایت حساب کاربری، ابزار آمار، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. زبان، پوسته،
-  اندازهٔ متن، پیشرفت آزمون و بازخورد اختیاری فقط در حافظهٔ محلی همین مرورگر
-  می‌مانند. مرزهای نقشه همراه سایت عرضه می‌شوند و درخواستی به سرویس کاشی
-  نمی‌فرستند؛ ابزار نام ممکن است قلم‌های خوش‌نویسی را از Google Fonts بارگیری کند و
-  خوانش حافظ ممکن است متن عمومی را از گنجور بخواند.
+- حساب آنلاین، ابزار آمار سروری، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد.
+  نمایهٔ اختیاری «ایران نگاشت من»، گذرواژهٔ درهم‌سازی‌شدهٔ آن، زبان، پوسته، رنگ تأکید،
+  اندازهٔ متن، پیشرفت آزمون، بازخورد صفحه، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید
+  محلی فقط در حافظهٔ همین مرورگر می‌مانند. مرزهای نقشه همراه سایت عرضه می‌شوند و
+  درخواستی به سرویس کاشی نمی‌فرستند؛ ابزار نام ممکن است قلم‌های خوش‌نویسی را از
+  Google Fonts بارگیری کند و خوانش حافظ ممکن است متن عمومی را از گنجور بخواند.
+- سرصفحه‌های امنیتی در `public/_headers` برای میزبان‌هایی که پروندهٔ سرصفحهٔ
+  Netlify/Cloudflare را می‌خوانند آمده‌اند و `public/.well-known/security.txt`
+  نشانی گزارش امنیتی را می‌دهد. اگر میزبان `_headers` را نادیده می‌گیرد، همین
+  سرصفحه‌ها را در میزبان تنظیم کنید.
 
 ## Lighthouse
 

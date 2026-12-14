@@ -7,7 +7,9 @@ import { instruments } from "../../js/data/instruments.js";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";
+import SiteStats from "../components/SiteStats.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import { learningPaths } from "../data/learningPaths.js";
 import { recipePhotos } from "../data/recipePhotos.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
 import { videos } from "../data/videos.js";
@@ -26,6 +28,16 @@ const sourceLinks = {
   iranica: { fa: "دانشنامه ایرانیکا", en: "Encyclopaedia Iranica", href: "https://iranicaonline.org/" },
   unesco: { fa: "مرکز میراث جهانی یونسکو", en: "UNESCO World Heritage Centre", href: "https://whc.unesco.org/" }
 };
+
+const relatedSites = [
+  { fa: "میراث فرهنگی ناملموس یونسکو", en: "UNESCO Intangible Cultural Heritage", href: "https://ich.unesco.org/", note: { fa: "پرونده‌های نوروز و یلدا", en: "Nowruz and Yalda files" } },
+  { fa: "دانشنامهٔ ایرانیکا", en: "Encyclopaedia Iranica", href: "https://iranicaonline.org/", note: { fa: "پژوهش تاریخ و ادب ایران", en: "Reference works on Iranian history and literature" } },
+  { fa: "گنجور", en: "Ganjoor", href: "https://ganjoor.net/", note: { fa: "متن شعر فارسی", en: "Persian poetry texts" } },
+  { fa: "ویکی‌مدیا کامانز", en: "Wikimedia Commons", href: "https://commons.wikimedia.org/", note: { fa: "منبع عکس‌های دارای مجوز", en: "Source of the licensed photographs" } },
+  { fa: "ویکی‌داده", en: "Wikidata", href: "https://www.wikidata.org/", note: { fa: "داده‌های باز مکان‌ها", en: "Open place data" } },
+  { fa: "OpenStreetMap", en: "OpenStreetMap", href: "https://www.openstreetmap.org/", note: { fa: "داده‌های جغرافیایی مشارکتی", en: "Collaborative geographic data" } },
+  { fa: "Natural Earth", en: "Natural Earth", href: "https://www.naturalearthdata.com/", note: { fa: "مرزهای عمومی نقشه", en: "Public-domain map boundaries" } }
+];
 
 const faqEntries = [
   {
@@ -63,6 +75,14 @@ const faqEntries = [
   {
     question: ["آیا فرم تماس پیام را به سرور می‌فرستد؟", "Does the contact form send data to a server?"],
     answer: ["خیر. فرم فقط برنامهٔ ایمیل دستگاه را با پیام آماده باز می‌کند و چیزی به سرور ایران نگاشت ارسال نمی‌کند.", "No. The form only opens your device's email app with a prepared message; it does not send anything to an Iran Negasht server."]
+  },
+  {
+    question: ["آیا حساب کاربری آنلاین دارید؟", "Is there an online account?"],
+    answer: ["خیر. «ایران نگاشت من» یک نمایهٔ اختیاری و محلی است که فقط در همین مرورگر می‌ماند؛ گذرواژهٔ آن با SHA-256 درهم‌سازی می‌شود و به سرور نمی‌رود. برای حذف کامل، از همان صفحه «حذف نمایه و داده‌های محلی» را بزن.", "No. My Iran Negasht is an optional local profile that stays in this browser; its passphrase is hashed with SHA-256 and is not sent anywhere. To remove everything, use Delete profile and local data on that page."]
+  },
+  {
+    question: ["آمار بازدید از کجا می‌آید؟", "Where do the visit statistics come from?"],
+    answer: ["شمار بازدید فقط روی همین دستگاه و در حافظهٔ مرورگر ثبت می‌شود. ایران نگاشت ابزار آمار سروری، کوکی تبلیغاتی یا شمارندهٔ مشترک ندارد.", "The visit count is recorded only on this device in browser storage. Iran Negasht has no server analytics, advertising cookies, or shared visitor counter."]
   }
 ];
 
@@ -180,17 +200,25 @@ function AboutContent({ language }) {
       ["Goals", "Introduce Iranian culture and history through bilingual, accessible pages, interactive learning tools, and source-linked features."],
       ["Audience", "Students, educators, families, and curious readers. Iran Negasht is a school web-design project, not an official heritage authority."],
       ["Creation date", "4 December 2026. The first project commit was recorded on that date."],
-      ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was rebranded as Iran Negasht, reviewed, and expanded through 13 December 2026; the dated record is on the Site Updates page."],
+      ["Project history", "The first pages were created on 4 December 2026. Heritage records, recipe photographs, and Shahnameh illustrations were added on 6 December 2026. The site was rebranded as Iran Negasht, reviewed, and expanded through 14 December 2026; the dated record is on the Site Updates page."],
       ["How it was built", "Iran Negasht uses React 19, Vite 6, semantic HTML, CSS, and JavaScript. Leaflet 1.9 powers the heritage map, and the complete Divan of Hafez is bundled locally."],
-      ["Data and sources", "Hafez's text comes from Ganjoor, place records from Wikidata and OpenStreetMap, and photographs from Wikimedia Commons. Text references include Encyclopaedia Iranica and UNESCO."]
+      ["Data and sources", "Hafez's text comes from Ganjoor, place records from Wikidata and OpenStreetMap, and photographs from Wikimedia Commons. Text references include Encyclopaedia Iranica and UNESCO."],
+      ["Editorial standards", "Every factual page names its source. Original creative tools are labelled as original work, and the Shahnameh what-if branches are marked as fiction. Corrections are recorded on the Site Updates page, and readers can email the editorial team."],
+      ["Browser support", "The site is tested in current versions of Chrome, Edge, Firefox, and Safari with JavaScript enabled. Layouts adapt from small phones to wide screens, and printing uses a dedicated print stylesheet."],
+      ["Accessibility", "Pages use semantic headings, a skip link, visible keyboard focus, reduced-motion support, adjustable text size, and controls that work without a mouse."],
+      ["Support and independence", "Iran Negasht is a free, non-commercial school project with no advertising or paid tier. Support is provided by email and through the public GitHub issue tracker; corrections and accessibility reports are handled first."]
     ]
     : [
       ["هدف‌ها", "معرفی فرهنگ و تاریخ ایران با صفحه‌های دوزبانه و دسترس‌پذیر، ابزارهای تعاملی یادگیری و نوشته‌های دارای منبع."],
       ["مخاطبان", "دانش‌آموزان، آموزگاران، خانواده‌ها و خوانندگان کنجکاو. ایران نگاشت یک پروژهٔ دانش‌آموزی طراحی وب است، نه مرجع رسمی میراث."],
       ["تاریخ ایجاد", "۴ دسامبر ۲۰۲۶. نخستین commit پروژه در همین تاریخ ثبت شد."],
-      ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت با نام ایران نگاشت بازبینی و تا ۱۳ دسامبر ۲۰۲۶ گسترش یافت؛ فهرست تاریخ‌دار در صفحهٔ به‌روزرسانی‌ها آمده است."],
+      ["پیشینهٔ پروژه", "صفحه‌های نخست در ۴ دسامبر ۲۰۲۶ ساخته شدند. داده‌های میراثی، عکس‌های خوراک و نگاره‌های شاهنامه در ۶ دسامبر ۲۰۲۶ افزوده شدند. سایت با نام ایران نگاشت بازبینی و تا ۱۴ دسامبر ۲۰۲۶ گسترش یافت؛ فهرست تاریخ‌دار در صفحهٔ به‌روزرسانی‌ها آمده است."],
       ["شیوهٔ ساخت", "ایران نگاشت با React 19، Vite 6، HTML معنایی، CSS و JavaScript ساخته شده است. نقشه از Leaflet 1.9 استفاده می‌کند. متن کامل دیوان حافظ به‌صورت محلی همراه سایت عرضه می‌شود."],
-      ["داده‌ها و منابع", "متن حافظ از گنجور، داده‌های مکانی از ویکی‌داده و OpenStreetMap، و عکس‌ها از ویکی‌مدیا کامانز گرفته شده‌اند. منابع متنی شامل دانشنامهٔ ایرانیکا و یونسکو است."]
+      ["داده‌ها و منابع", "متن حافظ از گنجور، داده‌های مکانی از ویکی‌داده و OpenStreetMap، و عکس‌ها از ویکی‌مدیا کامانز گرفته شده‌اند. منابع متنی شامل دانشنامهٔ ایرانیکا و یونسکو است."],
+      ["استانداردهای تحریریه", "هر صفحهٔ واقعیت‌محور منبع خود را نام می‌برد. ابزارهای خلاقانهٔ اصلی به‌عنوان اثر این پروژه معرفی می‌شوند و شاخه‌های «چه می‌شد اگر» شاهنامه آشکارا خیالی‌اند. اصلاح‌ها در صفحهٔ به‌روزرسانی‌ها ثبت می‌شوند و خواننده می‌تواند به تحریریه ایمیل بزند."],
+      ["پشتیبانی مرورگر", "سایت در نسخه‌های کنونی Chrome، Edge، Firefox و Safari با JavaScript فعال آزموده می‌شود. چیدمان از گوشی کوچک تا نمایشگر پهن تغییر می‌کند و چاپ از شیوه‌نامهٔ اختصاصی چاپ استفاده می‌کند."],
+      ["دسترس‌پذیری", "صفحه‌ها از سرتیترهای معنایی، پیوند پرش به محتوا، نشانگر فوکوس دیدنی، احترام به کاهش حرکت، اندازهٔ متن قابل تنظیم و کنترل‌های بدون ماوس استفاده می‌کنند."],
+      ["پشتیبانی و استقلال", "ایران نگاشت پروژه‌ای دانش‌آموزی، رایگان و غیرتجاری است و آگهی یا نسخهٔ پرداختی ندارد. پشتیبانی با ایمیل و پیگیر مسائل عمومی GitHub انجام می‌شود؛ اصلاح‌ها و گزارش‌های دسترس‌پذیری اولویت دارند."]
     ];
   const team = isEnglish
     ? [
@@ -202,24 +230,39 @@ function AboutContent({ language }) {
       ["آموزگار و ناظر پروژه", "عباس آشفته"]
     ];
   return (
-    <div className="info-card-grid">
-      {blocks.map(([title, text]) => <section className="page-card" key={title}><h2>{title}</h2><p>{text}</p></section>)}
-      <section className="page-card">
-        <h2>{isEnglish ? "Project team" : "گروه پروژه"}</h2>
-        <ul className="about-team-list">
-          {team.map(([role, name]) => <li key={role}><strong>{role}:</strong> {name}</li>)}
+    <>
+      <div className="info-card-grid">
+        {blocks.map(([title, text]) => <section className="page-card" key={title}><h2>{title}</h2><p>{text}</p></section>)}
+        <section className="page-card">
+          <h2>{isEnglish ? "Project team" : "گروه پروژه"}</h2>
+          <ul className="about-team-list">
+            {team.map(([role, name]) => <li key={role}><strong>{role}:</strong> {name}</li>)}
+          </ul>
+        </section>
+        <section className="page-card">
+          <h2>{isEnglish ? "Project links" : "پیوندهای پروژه"}</h2>
+          <ul className="about-team-list">
+            <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
+            <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha Farzaneh on GitHub (@tajtaha)" : "طاها فرزان در GitHub (@tajtaha)"}</a></li>
+            <li><a href="https://irannegasht.ir" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.ir" : "سایت منتشرشده: irannegasht.ir"}</a></li>
+            <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
+          </ul>
+        </section>
+      </div>
+      <SiteStats language={language} />
+      <section className="page-card related-site-list">
+        <h2>{isEnglish ? "Related sites and references" : "سایت‌ها و منابع مرتبط"}</h2>
+        <p>{isEnglish ? "These independent organisations provide the source material and further reading behind Iran Negasht." : "این سازمان‌های مستقل مواد منبع و مطالعهٔ بیشتر پشت ایران نگاشت را فراهم می‌کنند."}</p>
+        <ul>
+          {relatedSites.map((site) => (
+            <li key={site.href}>
+              <a href={site.href} target="_blank" rel="noreferrer">{isEnglish ? site.en : site.fa} ↗</a>
+              <span>{isEnglish ? site.note.en : site.note.fa}</span>
+            </li>
+          ))}
         </ul>
       </section>
-      <section className="page-card">
-        <h2>{isEnglish ? "Project links" : "پیوندهای پروژه"}</h2>
-        <ul className="about-team-list">
-          <li><a href="https://github.com/tajtaha/pars" target="_blank" rel="noreferrer">{isEnglish ? "Source code on GitHub" : "کد منبع در GitHub"}</a></li>
-          <li><a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">{isEnglish ? "Taha Farzaneh on GitHub (@tajtaha)" : "طاها فرزان در GitHub (@tajtaha)"}</a></li>
-          <li><a href="https://irannegasht.ir" target="_blank" rel="noreferrer">{isEnglish ? "Live site: irannegasht.ir" : "سایت منتشرشده: irannegasht.ir"}</a></li>
-          <li><a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></li>
-        </ul>
-      </section>
-    </div>
+    </>
   );
 }
 
@@ -232,9 +275,22 @@ function ContactContent({ language }) {
         <p>{isEnglish ? "Email: " : "ایمیل: "}<a href="mailto:tajprogram710@gmail.com">tajprogram710@gmail.com</a></p>
         <p>{isEnglish ? "Phone: " : "تلفن: "}<a href="tel:+989387597786" dir="ltr">+98 938 759 7786</a></p>
         <p>{isEnglish ? "Location: Iran. A postal address is available on request by email." : "موقعیت: ایران. نشانی پستی در صورت نیاز از طریق ایمیل در دسترس است."}</p>
-        <p>{isEnglish ? "Project manager and designer: Taha Farzaneh (" : "مدیر و طراح پروژه: طاها فرزان ("}<a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">@tajtaha</a>)</p>
+        <p>{isEnglish ? "Project manager, author, and designer: Taha Farzaneh (" : "مدیر، نویسنده و طراح پروژه: طاها فرزان ("}<a href="https://github.com/tajtaha" target="_blank" rel="noreferrer">@tajtaha</a>)</p>
         <p>{isEnglish ? "Teacher and supervisor: Abbas Ashofteh" : "آموزگار و ناظر پروژه: عباس آشفته"}</p>
       </section>
+
+      <section className="page-card contact-channels">
+        <h2>{isEnglish ? "Response and other channels" : "پاسخ‌گویی و راه‌های دیگر"}</h2>
+        <p>{isEnglish ? "Iran Negasht is maintained alongside school lessons, so please allow a few school days for a reply. For a factual correction or a privacy concern, write “Correction” or “Privacy” in the subject so the message is handled first." : "ایران نگاشت در کنار درس‌های مدرسه نگه‌داری می‌شود؛ لطفاً برای پاسخ چند روز مدرسه فرصت بده. برای اصلاح یک واقعیت یا نگرانی حریم خصوصی، در موضوع ایمیل «اصلاح» یا «حریم خصوصی» بنویس تا پیام زودتر دیده شود."}</p>
+        <ul className="about-team-list">
+          <li><a href="https://github.com/tajtaha/pars/issues" target="_blank" rel="noreferrer">{isEnglish ? "Report a technical issue on GitHub" : "گزارش مشکل فنی در GitHub"}</a></li>
+          <li><a href="../feed.xml" type="application/rss+xml">{isEnglish ? "Follow changes with the RSS feed" : "دنبال‌کردن تغییرها با خوراک RSS"}</a></li>
+          <li><a href={pageHref(pages.find((page) => page.id === "updates"), "contact")}>{isEnglish ? "Read the dated changelog" : "خواندن دفتر تاریخ‌دار تغییرها"}</a></li>
+          <li><a href={pageHref(pages.find((page) => page.id === "account"), "contact")}>{isEnglish ? "Manage update notes in My Iran Negasht" : "مدیریت یادداشت‌های به‌روزرسانی در ایران نگاشت من"}</a></li>
+        </ul>
+        <p><a href={`mailto:tajprogram710@gmail.com?subject=${encodeURIComponent(isEnglish ? "Correction request: Iran Negasht article" : "درخواست اصلاح: نوشتهٔ ایران نگاشت")}`}>{isEnglish ? "Send an article correction" : "ارسال اصلاح برای یک نوشته"}</a></p>
+      </section>
+
       <section className="page-card">
         <h2>{isEnglish ? "Prepare an email" : "آماده‌سازی ایمیل"}</h2>
         <p>{isEnglish ? "This form opens your email application with a prepared message; it does not submit data to a server. You can also write directly to the address above." : "این فرم برنامهٔ ایمیل شما را با پیامی آماده باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. می‌توانید مستقیم هم به نشانی بالا بنویسید."}</p>
@@ -254,6 +310,13 @@ function CreditsContent({ language }) {
   return (
     <>
       <p className="credits-note">{isEnglish ? "Text sources and image licences are listed below for independent checking." : "منابع متن و مجوز تصاویر برای بررسی مستقل در ادامه آمده‌اند."}</p>
+      <section className="page-card editorial-standards">
+        <h2>{isEnglish ? "Editorial standards and corrections" : "استانداردهای تحریریه و اصلاح‌ها"}</h2>
+        <p>{isEnglish ? "Factual pages name the source used for each claim and link to it. Original tools are labelled as original project work, and fictional Shahnameh branches are marked in the interface. When a mistake is found, the correction is recorded on the Site Updates page and the affected page is changed." : "صفحه‌های واقعیت‌محور منبع هر ادعا را نام می‌برند و به آن پیوند می‌دهند. ابزارهای اصلی به‌عنوان اثر این پروژه معرفی می‌شوند و شاخه‌های خیالی شاهنامه در رابط مشخص‌اند. هنگام یافتن خطا، اصلاح در صفحهٔ به‌روزرسانی‌ها ثبت و صفحهٔ مربوط به‌روز می‌شود."}</p>
+        <p>{isEnglish ? "To report a correction or a security concern, email tajprogram710@gmail.com. The site also publishes a security contact file at /.well-known/security.txt." : "برای گزارش اصلاح یا نگرانی امنیتی به tajprogram710@gmail.com ایمیل بزن. سایت یک پروندهٔ تماس امنیتی هم در ‎/.well-known/security.txt منتشر می‌کند."}</p>
+        <h3>{isEnglish ? "How to cite this site" : "شیوهٔ ارجاع به این سایت"}</h3>
+        <p dir="ltr" className="cite-example">Iran Negasht. “Page title.” https://irannegasht.ir/pages/&lt;page&gt;.html, accessed 14 December 2026.</p>
+      </section>
       <section className="page-card source-list">
         <h2>{isEnglish ? "Text sources" : "منابع متن"}</h2>
         <ul>
@@ -323,6 +386,30 @@ export default function GenericPage({ page, language, pageId }) {
           <p>{isEnglish ? "Take a short tour of the main interface controls." : "در یک تور کوتاه با کنترل‌های اصلی رابط آشنا شو."}</p>
           <GuideTour language={language} />
         </section>
+        <section className="page-card learning-paths">
+          <h2>{isEnglish ? "Learning paths" : "مسیرهای یادگیری"}</h2>
+          <p>{isEnglish ? "Four short routes connect a tool to its context and end with a simple check. They are suggestions, not a formal curriculum." : "چهار مسیر کوتاه، یک ابزار را به زمینه‌اش پیوند می‌دهد و با یک تمرین ساده پایان می‌یابد. این‌ها پیشنهادند، نه برنامهٔ درسی رسمی."}</p>
+          <div className="learning-path-grid">
+            {learningPaths.map((path) => (
+              <article className="learning-path" key={path.id}>
+                <h3>{path.title[language]}</h3>
+                <p className="learning-path-meta">
+                  <span>{path.audience[language]}</span>
+                  <span>{path.time[language]}</span>
+                </p>
+                <p>{path.goal[language]}</p>
+                <ol>
+                  {path.steps.map((id) => {
+                    const item = pages.find((page) => page.id === id);
+                    return item ? <li key={id}><a href={pageHref(item, pageId)}>{pageTitle(item, language)}</a></li> : null;
+                  })}
+                </ol>
+                <p className="learning-path-check"><strong>{isEnglish ? "Check:" : "تمرین:"}</strong> {path.check[language]}</p>
+              </article>
+            ))}
+          </div>
+          <p className="learning-paths-note">{isEnglish ? "For teachers and families: every path uses pages with visible sources, needs no account, and can be printed. The Downloads page also offers printable recipe and Shahnameh collections." : "برای آموزگاران و خانواده‌ها: هر مسیر از صفحه‌های دارای منبع دیدنی استفاده می‌کند، به حساب کاربری نیاز ندارد و قابل چاپ است. صفحهٔ بارگیری مجموعه‌های چاپی خوراک و شاهنامه را هم عرضه می‌کند."}</p>
+        </section>
       </>
     );
   } else if (pageId === "credits") {
@@ -331,8 +418,8 @@ export default function GenericPage({ page, language, pageId }) {
     content = (
       <section className="page-card privacy-copy">
         <h2>{isEnglish ? "Stored on this device" : "ذخیره‌شده روی همین دستگاه"}</h2>
-        <p>{isEnglish ? "Iran Negasht stores the selected language and theme, quiz progress, text-size preference, and optional page-feedback rating/comment in this browser's local storage. This information is not sent to an Iran Negasht server and can be removed by clearing this site's browser data." : "ایران نگاشت زبان و پوستهٔ انتخاب‌شده، پیشرفت آزمون، اندازهٔ متن و امتیاز یا دیدگاه اختیاری هر صفحه را در فضای ذخیره‌سازی محلی همین مرورگر نگه می‌دارد. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
-        <p>{isEnglish ? "The site does not operate an account system, analytics, public comment feed, or visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies." : "این سایت حساب کاربری، ابزار آمارگیری، دیدگاه عمومی یا شمارندهٔ بازدید ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند."}</p>
+        <p>{isEnglish ? "Iran Negasht stores the selected language, theme, accent colour, text size, quiz progress, quiz scores, optional page-feedback rating/comment, an optional local profile, its update-note preference, and local page-view counts in this browser. A profile passphrase is salted and hashed with SHA-256 in this browser; the passphrase itself is never stored. This information is not sent to an Iran Negasht server and can be removed from My Iran Negasht or by clearing this site's browser data." : "ایران نگاشت زبان، پوسته، رنگ تأکید، اندازهٔ متن، پیشرفت و امتیاز آزمون، امتیاز یا دیدگاه اختیاری هر صفحه، نمایهٔ محلی اختیاری، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید صفحه‌ها را در همین مرورگر نگه می‌دارد. گذرواژهٔ نمایه با نمک و SHA-256 در همین مرورگر درهم‌سازی می‌شود و خود گذرواژه ذخیره نمی‌شود. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و از صفحهٔ «ایران نگاشت من» یا با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
+        <p>{isEnglish ? "The local profile is not an online account, and there is no server-side analytics, advertising cookie, public comment feed, or shared visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies. Emails and feedback are sent only when you choose to open your email application." : "نمایهٔ محلی حساب آنلاین نیست و ابزار آمار سروری، کوکی تبلیغاتی، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند. ایمیل و بازخورد فقط زمانی فرستاده می‌شوند که خودت برنامهٔ ایمیل را باز کنی."}</p>
       </section>
     );
   } else if (pageId === "sitemap") {

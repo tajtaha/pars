@@ -28,10 +28,19 @@
 .news-article-figure figcaption a { color: var(--gold-ink); text-decoration: underline; }
 .news-article-body { font-size: 1rem; line-height: 2.15; }
 .news-article-body p { margin: 0 0 18px; }
+.news-citation-marker { margin-inline-start: 3px; font-size: .72em; line-height: 0; }
+.news-citation-marker a { color: var(--gold-ink); font-weight: 700; text-decoration: none; }
+.news-article-meta .share-wrap { margin-inline-start: auto; }
+.news-article-meta .share-button { min-height: 30px; padding: 2px 9px; font-size: .74rem; }
+.news-citation { margin-top: 18px; padding: 16px 18px; background: var(--paper-2); border-radius: 6px; }
+.news-citation h2 { margin: 0 0 6px; font-size: 1rem; }
+.news-cite-note { margin: 0 0 8px; color: var(--ink-soft); font-size: .8rem; }
+.news-cite-text { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; line-height: 1.8; overflow-wrap: anywhere; }
 .news-references { margin-top: 30px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 .news-references h2 { margin: 0 0 8px; font-size: 1.1rem; }
 .news-references ul { margin: 0; padding-inline-start: 20px; }
 .news-references a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 3px; }
+.news-references li { scroll-margin-top: calc(var(--header-sticky, 96px) + 18px); }
 .news-article-missing .news-back { display: block; width: fit-content; margin: 24px auto 50px; }
 .latest-news { padding-block: 35px 75px; }
 .news-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 15px; margin-bottom: 18px; }

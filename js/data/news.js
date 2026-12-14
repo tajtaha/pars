@@ -20,6 +20,8 @@ export const newsPosts = [
         "UNESCO's file highlights the transmission of Nowruz between generations and its connection with cultural diversity. The official file is linked in the sources below."
       ]
     },
+    // One-based indexes into `sources`, shown as in-text citation markers.
+    citations: [[1], [1], [1]],
     author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
     image: "festival-haftsin.webp",
     imageAlt: { fa: "سفرهٔ هفت‌سین نوروز", en: "A Haft-Sin table arranged for Nowruz" },
@@ -48,6 +50,7 @@ export const newsPosts = [
         "UNESCO's file treats Yalda as part of communities' living heritage. The official entry is available through the source link below."
       ]
     },
+    citations: [[1], [1], [1]],
     author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
     image: "festival-yalda.webp",
     imageAlt: { fa: "سفرهٔ شب یلدا با میوه و خوراکی", en: "A Yalda night table with fruit and refreshments" },
@@ -76,6 +79,7 @@ export const newsPosts = [
         "In Iran, 25 Ordibehesht is observed as Ferdowsi Commemoration Day. The occasion is an opportunity to read the Shahnameh and explore the storytelling and illustration traditions connected with it."
       ]
     },
+    citations: [[1], [1, 2], []],
     author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
     image: "map-ferdowsi.webp",
     imageAlt: { fa: "آرامگاه فردوسی در توس", en: "Tomb of Ferdowsi in Tus" },
@@ -107,6 +111,7 @@ export const newsPosts = [
         "In Iran, 20 Mehr is observed as Hafez Commemoration Day. Reading a ghazal, listening to musical settings, and visiting his tomb in Shiraz are familiar ways to engage with his work."
       ]
     },
+    citations: [[1], [2], []],
     author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
     image: "map-hafez.webp",
     imageAlt: { fa: "آرامگاه حافظ در شیراز", en: "Tomb of Hafez in Shiraz" },
@@ -138,6 +143,7 @@ export const newsPosts = [
         "Protecting stone monuments from environmental damage and mass tourism is an ongoing challenge. Responsible visits and reliance on official references support a better understanding of the site."
       ]
     },
+    citations: [[1], [1], [1]],
     author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
     image: "persepolis.webp",
     imageAlt: { fa: "ستون‌ها و کاخ‌های تخت‌جمشید", en: "Columns and palaces at Persepolis" },

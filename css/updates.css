@@ -32,6 +32,7 @@
 
 .update-item {
   position: relative;
+  scroll-margin-top: calc(var(--header-sticky, 96px) + 18px);
   display: grid;
   grid-template-columns: 190px minmax(0, 1fr);
   gap: 26px;
