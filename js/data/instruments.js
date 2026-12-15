@@ -75,11 +75,17 @@ export const instruments = [
     id: "ney", name: { fa: "نی", en: "Ney" }, family: "wind",
     howPlayed: { fa: "با دمیدن هوا از لبهٔ ساز نواخته می‌شود.", en: "Played by directing air across the instrument's edge." },
     description: { fa: "سازی بادیِ لوله‌ای با سوراخ‌هایی برای تغییر زیرایی.", en: "A tubular wind instrument with holes used to change pitch." },
-    diagram: "flute", audioPath: null,
+    diagram: "flute", audioPath: "ney-xserra.mp3",
     photo: "instrument-ney.webp",
     photoAlt: { fa: "نی ایرانی", en: "Persian ney" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Hamza Zeytinoglu, recorded by xserra · CC BY 4.0",
+        source: "https://freesound.org/s/115398/",
+        title: { fa: "نی، نوازندگی حمزه زیتین‌اوغلو", en: "Ney played by Hamza Zeytinoglu" },
+        context: { fa: "نی ترکی، ضبط‌شده در استانبول (۲۰۱۱)", en: "Turkish ney, recorded in Istanbul (2011)" },
+        excerpt: false
+      },
       image: "Zimbricchio · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Persian_ney_with_6_holes.jpg"
     }
@@ -88,11 +94,16 @@ export const instruments = [
     id: "daf", name: { fa: "دف", en: "Daf" }, family: "percussion",
     howPlayed: { fa: "با دست و انگشتان روی پوست و کنارهٔ ساز ضربه می‌زنند.", en: "Played by striking the membrane and rim with hands and fingers." },
     description: { fa: "سازی کوبه‌ایِ قاب‌دار با پوست و حلقه‌های فلزی درون قاب.", en: "A frame drum with a membrane and metal rings set inside its frame." },
-    diagram: "frame-drum", audioPath: null,
+    diagram: "frame-drum", audioPath: "daf-ajneye.mp3",
     photo: "instrument-daf.webp",
     photoAlt: { fa: "دو دف", en: "Pair of dafs" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "ajneye · CC0",
+        source: "https://freesound.org/s/17889/",
+        title: { fa: "ضرب دف در وزن ۴/۴", en: "Daf rhythm in 4/4" },
+        excerpt: false
+      },
       image: "Olaf · CC BY-SA 2.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Pair_of_dafs.jpg"
     }
@@ -101,11 +112,17 @@ export const instruments = [
     id: "tombak", name: { fa: "تنبک", en: "Tombak" }, family: "percussion",
     howPlayed: { fa: "با انگشتان و کف دست روی پوست نواخته می‌شود.", en: "Played with fingers and palms on the membrane." },
     description: { fa: "طبل جام‌شکلِ یک‌روپوست که در گروه‌نوازی و تکنوازی به کار می‌رود.", en: "A goblet-shaped, single-headed drum used in ensemble and solo playing." },
-    diagram: "goblet-drum", audioPath: null,
+    diagram: "goblet-drum", audioPath: "tombak-sons.mp3",
     photo: "instrument-tombak.webp",
     photoAlt: { fa: "تنبک", en: "Tombak" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Iman Hadjar, recorded by Sons de Barcelona · CC BY 3.0",
+        source: "https://freesound.org/s/256123/",
+        title: { fa: "تنبک‌نوازی ایمان هجر", en: "Tombak improvisation by Iman Hadjar" },
+        context: { fa: "ضبط کارگاه «صداهای بارسلون میان‌فرهنگی» (۲۰۱۴)", en: "Recorded at the Sons de Barcelona intercultural workshop (2014)" },
+        excerpt: false
+      },
       image: "dynamosquito · CC BY-SA 2.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:TOM.BAK.jpg"
     }
@@ -114,11 +131,17 @@ export const instruments = [
     id: "tanbur", name: { fa: "تنبور", en: "Tanbur" }, family: "string",
     howPlayed: { fa: "با مضراب یا انگشتان نواخته می‌شود و دستهٔ بلند آن جایگاه دست را مشخص می‌کند.", en: "Played with a plectrum or fingers; its long neck guides the hand." },
     description: { fa: "سازی زهی با دستهٔ بلند و کاسهٔ کوچک که در کردستان و بخش‌هایی از غرب ایران شناخته می‌شود.", en: "A long-necked string instrument with a small body, known in Kurdistan and parts of western Iran." },
-    diagram: "long-neck", audioPath: null,
+    diagram: "long-neck", audioPath: "tanbur-xserra.mp3",
     photo: "instrument-tanbur.webp",
     photoAlt: { fa: "تنبورها در کارگاه سازندهٔ تنبور در کرمانشاه", en: "Tanburs in a maker's workshop in Kermanshah" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Hamza Zeytinoglu, recorded by xserra · CC BY 4.0",
+        source: "https://freesound.org/s/115400/",
+        title: { fa: "تنبور، نوازندگی حمزه زیتین‌اوغلو", en: "Tanbur played by Hamza Zeytinoglu" },
+        relation: { fa: "تنبور ترکی (استانبول)، نه تنبور کردی", en: "Turkish tanbur (Istanbul), not the Kurdish tanbur" },
+        excerpt: false
+      },
       image: "DTH-BD-NVT · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:Kurdish_tanbur_maker_from_Kermanshah,_Iran.jpg"
     }
@@ -127,6 +150,10 @@ export const instruments = [
     id: "dotar", name: { fa: "دوتار", en: "Dotar" }, family: "string",
     howPlayed: { fa: "با ناخن یا مضراب روی سیم‌ها نواخته می‌شود.", en: "Played with a fingernail or plectrum across the strings." },
     description: { fa: "سازی زهی با دستهٔ بلند و کاسهٔ گلابی‌شکل که در خراسان و مناطق شمال شرق ایران جایگاه دارد.", en: "A long-necked string instrument with a pear-shaped body, associated with Khorasan and northeastern Iran." },
+    audioNote: {
+      fa: "برای دوتار هنوز ضبطی با مجوز روشن و نام نوازندهٔ مشخص تأیید نشده است؛ پرونده‌های موجود یا مجوز ندارند یا نام سازی دیگر روی آن‌هاست.",
+      en: "No dotar recording with a clear licence and a named player has been verified; available files either lack a licence or are labelled as another instrument."
+    },
     diagram: "long-neck", audioPath: null,
     photo: "instrument-dotar.webp",
     photoAlt: { fa: "چهار دوتار در کنار هم", en: "Four dotars standing together" },
@@ -140,11 +167,17 @@ export const instruments = [
     id: "sorna", name: { fa: "سرنا", en: "Sorna" }, family: "wind",
     howPlayed: { fa: "با دمیدن در دهنی و کنترل سوراخ‌ها نواخته می‌شود.", en: "Played by blowing into the mouthpiece and controlling the finger holes." },
     description: { fa: "سازی بادی با بدنهٔ چوبی و دهانهٔ گشاد که در موسیقی مجالس و نواحی ایران به کار می‌رود.", en: "A wind instrument with a wooden body and flared bell, used in Iranian regional and ceremonial music." },
-    diagram: "flute", audioPath: null,
+    diagram: "flute", audioPath: "zurna-emin-efendi.mp3",
     photo: "instrument-sorna.webp",
     photoAlt: { fa: "سرنای ایرانی از همدان", en: "An Iranian sorna from Hamedan" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "Emin Efendi · Public domain (Polydor, 1930)",
+        source: "https://commons.wikimedia.org/wiki/File:Hale_Makame_(1930).ogg",
+        title: { fa: "«حاله مقامه»، سرنای امین افندی", en: "“Hale Makame”, zurna by Emin Efendi" },
+        relation: { fa: "سرنای ترکی (زورنا)، نه سرنای ایرانی", en: "Turkish zurna, not the Iranian sorna" },
+        excerpt: true
+      },
       image: "Hoseynqolipour · Public domain",
       imageSource: "https://commons.wikimedia.org/wiki/File:Surna,_from_Hamedan.jpg"
     }
@@ -153,11 +186,17 @@ export const instruments = [
     id: "dayereh", name: { fa: "دایره", en: "Dayereh" }, family: "percussion",
     howPlayed: { fa: "با انگشتان و کف دست روی پوست و کنارهٔ قاب نواخته می‌شود.", en: "Played with fingers and palms on the membrane and frame." },
     description: { fa: "سازی کوبه‌ای قاب‌دار و سبک که در موسیقی نواحی و مجالس ایران شناخته می‌شود.", en: "A light frame drum known in Iranian regional music and gatherings." },
-    diagram: "frame-drum", audioPath: null,
+    diagram: "frame-drum", audioPath: "daf-impro-ajneye.mp3",
     photo: "instrument-dayereh.webp",
     photoAlt: { fa: "دایره با پوست و حلقه‌های فلزی", en: "A dayereh with membrane and metal rings" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "ajneye · CC0",
+        source: "https://freesound.org/s/17890/",
+        title: { fa: "بداهه‌نوازی دف", en: "Daf improvisation" },
+        relation: { fa: "دف، سازی قاب‌دار و نزدیک به دایره", en: "Daf, a related Iranian frame drum" },
+        excerpt: false
+      },
       image: "Bertramz · CC BY-SA 3.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:DairaShahidi1.jpg"
     }
@@ -166,11 +205,17 @@ export const instruments = [
     id: "ney-anban", name: { fa: "نی‌انبان", en: "Ney-anban" }, family: "wind",
     howPlayed: { fa: "با دمیدن در لوله و فشردن کیسهٔ هوا نواخته می‌شود.", en: "Played by blowing into the pipe and squeezing the air bag." },
     description: { fa: "سازی بادی با کیسهٔ هوا و چند لوله که در جنوب ایران، به‌ویژه بوشهر، شناخته می‌شود.", en: "A bagpipe with an air bag and pipes, known in southern Iran, especially Bushehr." },
-    diagram: "bagpipe", audioPath: null,
+    diagram: "bagpipe", audioPath: "neyanban-bushehr.mp3",
     photo: "instrument-ney-anban.webp",
     photoAlt: { fa: "نی‌انبان ساخته‌شده در آبپخش", en: "A ney-anban made in Abpakhsh" },
     credits: {
-      audio: null,
+      audio: {
+        credit: "neyhamban · CC BY-NC-SA 3.0",
+        source: "https://archive.org/details/jamendo-115109",
+        title: { fa: "«نی‌انبان»، از آلبوم «بوشهر»", en: "“Ney hamban”, from the album Boushehr" },
+        context: { fa: "گزیدهٔ ۲ دقیقه‌ای از یک ضبط ۱۲۸ ثانیه‌ای؛ اثر غیرتجاری", en: "Two-minute excerpt of a 128-second recording; non-commercial licence" },
+        excerpt: true
+      },
       image: "Rohalamin · CC BY-SA 4.0",
       imageSource: "https://commons.wikimedia.org/wiki/File:%D9%86%DB%8C_%D8%A7%D9%86%D8%A8%D8%A7%D9%86_%D8%B3%D8%A7%D8%AE%D8%AA%D9%87_%D8%B4%D8%AF%D9%87_%D8%AF%D8%B1_%D8%A2%D8%A8%D9%BE%D8%AE%D8%B4.jpg"
     }

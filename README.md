@@ -17,7 +17,8 @@ Iran Negasht has no backend: search, quizzes, local progress, the optional local
 profile, the name tool, the pattern studio, the gallery filters, and the Haft-Sin
 table all run in the browser. The contact and feedback buttons open the visitor's
 email application; they do not submit data to a server. The profile passphrase is
-salted and hashed with SHA-256 in the browser and is never stored in plain text.
+salted and hashed with PBKDF2-SHA-256 (600,000 iterations) in the browser and is
+never stored in plain text.
 
 ## Run locally
 
@@ -40,6 +41,7 @@ static web server.
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
+- `docs/` — audio credit table and verification evidence
 - `tools/` — RSS and sitemap generation
 
 Map records are bundled in `js/data/map-places.json` for offline access and are
@@ -72,7 +74,8 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   search, and an accessible place list
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
   pattern studio, interactive Haft-Sin table builder, Persian alphabet, instrument
-  explorer, and a licensed culture gallery
+  explorer with 11 licensed recordings and labelled related-instrument clips, and
+  a licensed culture gallery
 - **Daily history:** Jalali/Gregorian date navigation, 15 sourced entries for the
   Persian year, and reference-linked facts for dates without an entry
 - **Storytelling and access:** branching Shahnameh retellings with labeled
@@ -107,6 +110,14 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   domain), bundled as `src/data/iranMap.json`; no external tile service is used
 - Photographs: Wikimedia Commons, with author and licence credited beneath each
   image and on the Credits page
+- Instrument audio: eleven clips in `media/audio/`, each trimmed and re-encoded
+  to 128 kbps MP3 with the performer, licence, and source shown beside the player.
+  Eight come from Freesound (CC0, CC BY 3.0, or CC BY 4.0), one from Wikimedia
+  Commons (public domain, 1930), one from the Internet Archive (CC BY-NC-SA 3.0),
+  and four were already in the project. Clips of a related instrument are labelled
+  as such: the tanbur page uses a Turkish tanbur, the sorna page a Turkish zurna,
+  and the dayereh page a daf. The dotar has no verified recording and says so.
+  Full table: [`docs/audio-credits.md`](docs/audio-credits.md).
 - Video clips: Wikimedia Commons, downloaded at 480p, converted to MP4, and
   credited beneath each clip and on the Credits page. The four clips cover
   Persepolis, sprouting greens for Haft-Sin, bread baking in Isfahan, and
@@ -151,9 +162,11 @@ Run Accessibility, Best Practices, SEO, and Performance audits on the home, map,
 quiz, cuisine, and one culture detail page at both desktop and mobile sizes.
 The heritage map is fully local: it loads bundled boundaries instead of tiles.
 
-Run `npm test` to check the poet-quiz scoring and Jalali calendar conversion.
-Site photographs are converted to WebP for display; total local downloads stay
-well below 5 GB.
+Run `npm test` to check the poet-quiz scoring, Jalali calendar conversion, ceremony
+dates, and local-profile hashing. Site photographs are converted to WebP for display;
+total local downloads stay well below 5 GB.
+
+Verification evidence is recorded in [`docs/verification.md`](docs/verification.md).
 
 ---
 
@@ -174,7 +187,8 @@ well below 5 GB.
 ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ محلی اختیاری، ابزار
 نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر اجرا می‌شوند. دکمه‌های
 تماس و بازخورد برنامهٔ ایمیل بازدیدکننده را باز می‌کنند و چیزی به سرور نمی‌فرستند.
-گذرواژهٔ نمایه با نمک و SHA-256 در مرورگر درهم‌سازی می‌شود و به‌صورت ساده ذخیره نمی‌شود.
+گذرواژهٔ نمایه با نمک و PBKDF2-SHA-256 (۶۰۰٬۰۰۰ دور) در مرورگر درهم‌سازی می‌شود و
+به‌صورت ساده ذخیره نمی‌شود.
 
 ## اجرای محلی
 
@@ -196,6 +210,7 @@ npm run dev
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
+- `docs/` — جدول اعتبار صداها و سند شواهد بررسی
 - `tools/` — ساخت خوراک RSS و نقشهٔ سایت
 
 رکوردهای نقشه برای استفادهٔ محلی در `js/data/map-places.json` قرار دارند و از
@@ -224,7 +239,8 @@ npm run build
 - **میراث و تاریخ:** خط زمانی پیمایشی، رکوردهای دوزبانه، نقشهٔ Leaflet با داده‌های
   محلی، فیلتر و جست‌وجو و فهرست دسترس‌پذیر مکان‌ها
 - **فرهنگ و خلاقیت:** خوانش حافظ، نوشتن نام فارسی، استودیو نقش هندسی، سازندهٔ تعاملی
-  هفت‌سین، کاوشگر الفبا، کاوشگر سازها و گالری تصاویر دارای مجوز
+  هفت‌سین، کاوشگر الفبا، کاوشگر سازها با ۱۱ ضبط دارای مجوز و برچسب ساز مرتبط، و
+  گالری تصاویر دارای مجوز
 - **تاریخ روزانه:** پیمایش تاریخ شمسی و میلادی، ۱۵ مدخل دارای منبع برای سال شمسی و
   واقعیت‌های ارجاع‌دار برای تاریخ‌های بدون مدخل
 - **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر»،
@@ -252,6 +268,14 @@ npm run build
   [یونسکو](https://whc.unesco.org/)، به‌همراه مدخل‌های بریتانیکا برای تاریخ معاصر
 - داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)
 - عکس‌ها: ویکی‌مدیا کامانز، با ذکر نویسنده و مجوز زیر هر تصویر
+- صدای سازها: یازده قطعه در `media/audio/`، هرکدام برش‌خورده و با ۱۲۸ کیلوبیت بر
+  ثانیه به MP3 تبدیل شده، با نام نوازنده، مجوز و منبع کنار پخش‌کننده. هشت قطعه از
+  فری‌ساند (CC0، CC BY 3.0 یا CC BY 4.0)، یکی از ویکی‌مدیا کامانز (پابلیک دامن،
+  ۱۹۳۰)، یکی از بایگانی اینترنت (CC BY-NC-SA 3.0) و چهار قطعه از پیش در پروژه
+  بودند. قطعه‌های ساز مرتبط آشکارا برچسب خورده‌اند: صفحهٔ تنبور از تنبور ترکی، صفحهٔ
+  سرنا از سرنای ترکی و صفحهٔ دایره از دف استفاده می‌کند. برای دوتار ضبط تأییدشده‌ای
+  پیدا نشد و همین نکته در صفحه ذکر شده است. جدول کامل:
+  [`docs/audio-credits.md`](docs/audio-credits.md).
 - نشان سایت: دروازه و کوه هخامنشی، اثر اصلی که برای این پروژه در اختیار قرار گرفته است
 - وزیرمتن، ساختهٔ صابر راستی‌کردار — مجوز SIL Open Font License 1.1
 - Leaflet 1.9.4 — BSD 2-Clause؛ React — MIT؛ Ant Design — MIT؛ Vite — MIT
@@ -287,6 +311,8 @@ npm run build
 آزمون و یک صفحهٔ جزئیات فرهنگ در اندازهٔ دسکتاپ و موبایل اجرا کنید. نقشهٔ میراث
 کاملاً محلی است و مرزهای همراه سایت را بارگیری می‌کند، نه کاشی‌های بیرونی.
 
-برای آزمون امتیازدهی شاعر و تبدیل تقویم جلالی، `npm test` را اجرا کنید. عکس‌های
+برای آزمون امتیازدهی شاعر، تبدیل تقویم جلالی، تاریخ آیین‌ها و درهم‌سازی نمایهٔ
+محلی، `npm test` را اجرا کنید. سند شواهد بررسی در
+[`docs/verification.md`](docs/verification.md) آمده است. عکس‌های
 سایت برای نمایش به WebP تبدیل شده‌اند و مجموع بارگیری‌های محلی بسیار کمتر از ۵
 گیگابایت است.

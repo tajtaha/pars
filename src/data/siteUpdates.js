@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "instrument-audio-pbkdf2",
+    date: "2026-12-15",
+    title: {
+      fa: "صدای هفت ساز تازه، درهم‌سازی قوی‌تر و سند بررسی",
+      en: "Audio for seven more instruments, stronger hashing, and verification notes"
+    },
+    summary: {
+      fa: "هفت ضبط دارای مجوز برای نی، دف، تنبک، تنبور، سرنا، دایره و نی‌انبان افزوده شد و شمار سازهای دارای صدا به یازده از دوازده رسید. هر قطعه نام پدیدآورنده، مجوز و منبع را کنار پخش‌کننده نشان می‌دهد و قطعه‌های ساز مرتبط (تنبور ترکی، سرنای ترکی و دف برای دایره) آشکارا برچسب خورده‌اند. برای دوتار ضبط تأییدشده‌ای پیدا نشد و همان‌جا توضیح داده شده است. گذرواژهٔ نمایهٔ محلی اکنون با PBKDF2-SHA-256 و ۶۰۰٬۰۰۰ دور درهم‌سازی می‌شود و نمایه‌های قدیمی هنگام ورود به‌طور خودکار ارتقا می‌یابند.",
+      en: "Seven licensed recordings were added for the ney, daf, tombak, tanbur, sorna, dayereh, and ney-anban, bringing the instrument explorer to eleven of twelve with audio. Each clip shows its creator, licence, and source beside the player, and related-instrument clips (Turkish tanbur, Turkish zurna, and a daf on the dayereh page) are labelled explicitly. No verified dotar recording was found, and the card says so. The local profile now hashes its passphrase with PBKDF2-SHA-256 at 600,000 iterations, and older profiles upgrade automatically at sign-in."
+    },
+    links: ["instruments", "account", "credits", "privacy"]
+  },
+  {
     id: "gallery-archive-account",
     date: "2026-12-14",
     title: {

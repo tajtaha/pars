@@ -7,6 +7,11 @@ import { resetVisitStats } from "./localStats.js";
 const PROFILE_KEY = "irannegasht-profile";
 const SESSION_KEY = "irannegasht-session";
 const SUBSCRIPTION_KEY = "irannegasht-update-notes";
+const HASH_ALGORITHM = "PBKDF2-SHA-256";
+// OWASP's 2023 floor for PBKDF2-HMAC-SHA-256. Stored with each profile so a
+// later increase can be applied without locking anyone out.
+const HASH_ITERATIONS = 600000;
+const HASH_BITS = 256;
 
 function bytesToHex(buffer) {
   return [...new Uint8Array(buffer)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -18,10 +23,44 @@ function randomSalt() {
   return bytesToHex(bytes);
 }
 
-async function hashPassphrase(passphrase, salt) {
+async function hashPassphrase(passphrase, salt, iterations = HASH_ITERATIONS) {
+  if (!globalThis.crypto?.subtle) throw new Error("secure-context-required");
+  const key = await globalThis.crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(passphrase),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await globalThis.crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: new TextEncoder().encode(salt), iterations },
+    key,
+    HASH_BITS
+  );
+  return bytesToHex(bits);
+}
+
+// Profiles created before the PBKDF2 upgrade used one salted SHA-256 digest.
+// Verification stays available so an existing local profile is not lost.
+async function legacyHashPassphrase(passphrase, salt) {
   if (!globalThis.crypto?.subtle) throw new Error("secure-context-required");
   const data = new TextEncoder().encode(`${salt}:${passphrase}`);
   return bytesToHex(await globalThis.crypto.subtle.digest("SHA-256", data));
+}
+
+function sameHash(left, right) {
+  if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
+  let mismatch = 0;
+  for (let index = 0; index < left.length; index += 1) {
+    mismatch |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return mismatch === 0;
+}
+
+function safeIterations(value) {
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return HASH_ITERATIONS;
+  return Math.min(Math.max(Math.round(parsed), 10000), 2000000);
 }
 
 export function readProfile() {
@@ -69,7 +108,9 @@ export async function createProfile({ name, email = "", passphrase, subscribed =
   const hash = await hashPassphrase(passphrase, salt);
   const now = new Date().toISOString();
   const profile = {
-    version: 1,
+    version: 2,
+    algo: HASH_ALGORITHM,
+    iterations: HASH_ITERATIONS,
     name: cleanName,
     email: String(email || "").trim(),
     salt,
@@ -87,8 +128,29 @@ export async function createProfile({ name, email = "", passphrase, subscribed =
 export async function signIn(passphrase) {
   const profile = readProfile();
   if (!profile) throw new Error("profile-missing");
-  const hash = await hashPassphrase(passphrase, profile.salt);
-  if (hash !== profile.hash) return false;
+  const isPbkdf2 = profile.algo === HASH_ALGORITHM && profile.version >= 2;
+  const hash = isPbkdf2
+    ? await hashPassphrase(passphrase, profile.salt, safeIterations(profile.iterations))
+    : await legacyHashPassphrase(passphrase, profile.salt);
+  if (!sameHash(hash, profile.hash)) return false;
+  if (!isPbkdf2) {
+    // Transparently re-hash an older salted SHA-256 profile with PBKDF2.
+    const salt = randomSalt();
+    const upgraded = {
+      ...profile,
+      version: 2,
+      algo: HASH_ALGORITHM,
+      iterations: HASH_ITERATIONS,
+      salt,
+      hash: await hashPassphrase(passphrase, salt),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      window.localStorage.setItem(PROFILE_KEY, JSON.stringify(upgraded));
+    } catch {
+      // Sign-in still succeeds; the upgrade can be retried next time.
+    }
+  }
   rememberSession();
   return true;
 }

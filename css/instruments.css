@@ -13,13 +13,15 @@
 .instrument-card h3 { margin: 13px 0 3px; font-size: .8rem; }
 .instrument-card p { margin: 4px 0; color: var(--ink-soft); font-size: .82rem; }
 .instrument-card small { color: var(--ink-soft); font-size: .68rem; }
-.instrument-card small a { color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; }
+.instrument-card small a { display: inline-flex; align-items: center; min-height: 24px; color: var(--gold-ink); text-decoration: underline; text-underline-offset: 2px; }
 .instrument-audio-note { margin: 12px 0; padding: 7px; border-inline-start-width: 2px; font-size: .72rem; }
 .instrument-audio { display: grid; gap: 5px; margin: 12px 0 8px; }
 .instrument-audio audio { width: 100%; height: 38px; }
 .instrument-audio-credit { display: block; line-height: 1.7; }
 .instrument-audio-credit strong { color: var(--ink); }
 .instrument-audio-title { display: block; color: var(--ink-soft); }
+.instrument-audio-relation, .instrument-audio-context { display: block; margin-top: 2px; }
+.instrument-audio-relation { color: var(--gold-ink); font-weight: 600; }
 .instrument-audio-summary { color: var(--ink-soft); }
 .instrument-related { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
 .instrument-related h2 { margin: 0 0 4px; font-size: 1.15rem; }

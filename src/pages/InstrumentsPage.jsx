@@ -36,9 +36,10 @@ const words = {
     verification: "شرح‌ها مقدماتی‌اند و شکل و شیوهٔ نوازندگی در گونه‌های مختلف تفاوت دارد.",
     diagram: "طرح نمایشی", missingAudio: "مرورگر شما این فایل صوتی را پخش نمی‌کند.",
     knowledgeTitle: "دفترچهٔ سازها", knowledgeIntro: "چند نوشتار کوتاه دربارهٔ خانواده‌ها، ردیف، موسیقی نواحی و ساخت ساز.",
-    sourceLabel: "منبع", audio: "صدا", excerpt: "گزیدهٔ ۲ دقیقه‌ای",
+    sourceLabel: "منبع", audio: "صدا", excerpt: "گزیده",
+    related: "ساز مرتبط", context: "زمینه",
     relatedTitle: "بیشتر دربارهٔ موسیقی ایران",
-    audioSummary: (count, total) => `برای ${new Intl.NumberFormat("fa-IR").format(count)} ساز از ${new Intl.NumberFormat("fa-IR").format(total)} ساز، ضبط دارای مجوز و با نام سازنده در دسترس است.`
+    audioSummary: (count, total) => `برای ${new Intl.NumberFormat("fa-IR").format(count)} ساز از ${new Intl.NumberFormat("fa-IR").format(total)} ساز، ضبط دارای مجوز با نام پدیدآورنده و منبع در دسترس است؛ قطعه‌های ساز مرتبط برچسب خورده‌اند.`
   },
   en: {
     title: "Iranian Instrument Explorer", intro: "Filter by family, compare instruments, and guess from written clues.",
@@ -50,9 +51,10 @@ const words = {
     verification: "Descriptions are introductory; instrument forms and playing methods vary between traditions.",
     diagram: "Diagram", missingAudio: "Your browser cannot play this audio file.",
     knowledgeTitle: "Instrument notes", knowledgeIntro: "Short readings on families, the radif, regional music, and instrument making.",
-    sourceLabel: "Source", audio: "Audio", excerpt: "two-minute excerpt",
+    sourceLabel: "Source", audio: "Audio", excerpt: "excerpt",
+    related: "Related instrument", context: "Context",
     relatedTitle: "More about Iranian music",
-    audioSummary: (count, total) => `${count} of ${total} instruments have a licensed recording with a named performer.`
+    audioSummary: (count, total) => `${count} of ${total} instruments have a licensed recording with credit and source; related-instrument clips are labelled.`
   }
 };
 
@@ -120,10 +122,16 @@ export default function InstrumentsPage({ language }) {
                       <a href={instrument.credits.audio.source} target="_blank" rel="noreferrer">{instrument.credits.audio.credit}</a>
                       {instrument.credits.audio.excerpt ? ` · ${text.excerpt}` : ""}
                       <span className="instrument-audio-title">{instrument.credits.audio.title[language]}</span>
+                      {instrument.credits.audio.relation && (
+                        <span className="instrument-audio-relation">{text.related}: {instrument.credits.audio.relation[language]}</span>
+                      )}
+                      {instrument.credits.audio.context && (
+                        <span className="instrument-audio-context">{text.context}: {instrument.credits.audio.context[language]}</span>
+                      )}
                     </small>
                   )}
                 </div>
-                : <p className="instrument-audio-note">{text.noAudio}</p>}
+                : <p className="instrument-audio-note">{instrument.audioNote ? instrument.audioNote[language] : text.noAudio}</p>}
               <small><a href={instrument.credits.imageSource} target="_blank" rel="noreferrer">{instrument.credits.image}</a></small>
             </article>
           ))}

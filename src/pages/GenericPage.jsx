@@ -78,7 +78,7 @@ const faqEntries = [
   },
   {
     question: ["آیا حساب کاربری آنلاین دارید؟", "Is there an online account?"],
-    answer: ["خیر. «ایران نگاشت من» یک نمایهٔ اختیاری و محلی است که فقط در همین مرورگر می‌ماند؛ گذرواژهٔ آن با SHA-256 درهم‌سازی می‌شود و به سرور نمی‌رود. برای حذف کامل، از همان صفحه «حذف نمایه و داده‌های محلی» را بزن.", "No. My Iran Negasht is an optional local profile that stays in this browser; its passphrase is hashed with SHA-256 and is not sent anywhere. To remove everything, use Delete profile and local data on that page."]
+    answer: ["خیر. «ایران نگاشت من» یک نمایهٔ اختیاری و محلی است که فقط در همین مرورگر می‌ماند؛ گذرواژهٔ آن با PBKDF2-SHA-256 درهم‌سازی می‌شود و به سرور نمی‌رود. برای حذف کامل، از همان صفحه «حذف نمایه و داده‌های محلی» را بزن.", "No. My Iran Negasht is an optional local profile that stays in this browser; its passphrase is hashed with PBKDF2-SHA-256 and is not sent anywhere. To remove everything, use Delete profile and local data on that page."]
   },
   {
     question: ["آمار بازدید از کجا می‌آید؟", "Where do the visit statistics come from?"],
@@ -118,6 +118,11 @@ function CreditList({ language }) {
       source: instrument.credits.imageSource,
       credit: instrument.credits.image
     })),
+    ...instruments.filter((instrument) => instrument.audioPath && instrument.credits.audio).map((instrument) => ({
+      title: `${instrument.name[language]} — ${instrument.credits.audio.title[language]}`,
+      source: instrument.credits.audio.source,
+      credit: `${instrument.credits.audio.credit}${instrument.credits.audio.relation ? ` · ${language === "fa" ? "ساز مرتبط" : "related instrument"}: ${instrument.credits.audio.relation[language]}` : ""}`
+    })),
     ...newsPosts.map((post) => ({
       title: post.imageAlt[language],
       source: post.imageSource,
@@ -132,8 +137,8 @@ function CreditList({ language }) {
 
   return (
     <section className="page-card photo-credits">
-      <h2>{language === "fa" ? "اعتبار تصاویر و ویدیوها" : "Image and video credits"}</h2>
-      <p>{language === "fa" ? "پیوند هر منبع را برای دیدن نویسنده و مجوز باز کنید." : "Open each source link to review its author and license."}</p>
+      <h2>{language === "fa" ? "اعتبار تصاویر، ویدیوها و صداها" : "Image, video, and audio credits"}</h2>
+      <p>{language === "fa" ? "پیوند هر منبع را برای دیدن نویسنده و مجوز باز کنید. قطعه‌های صوتی سازها برش خورده و به MP3 تبدیل شده‌اند و ضبط ساز مرتبط در همان‌جا برچسب خورده است." : "Open each source link to review its author and license. Instrument clips are trimmed and re-encoded to MP3, and related-instrument recordings are labelled."}</p>
       <ul>{entries.map((item) => <li key={item.source}><a href={item.source} target="_blank" rel="noreferrer">{item.title}</a><span>{item.credit}</span></li>)}</ul>
     </section>
   );
@@ -418,7 +423,7 @@ export default function GenericPage({ page, language, pageId }) {
     content = (
       <section className="page-card privacy-copy">
         <h2>{isEnglish ? "Stored on this device" : "ذخیره‌شده روی همین دستگاه"}</h2>
-        <p>{isEnglish ? "Iran Negasht stores the selected language, theme, accent colour, text size, quiz progress, quiz scores, optional page-feedback rating/comment, an optional local profile, its update-note preference, and local page-view counts in this browser. A profile passphrase is salted and hashed with SHA-256 in this browser; the passphrase itself is never stored. This information is not sent to an Iran Negasht server and can be removed from My Iran Negasht or by clearing this site's browser data." : "ایران نگاشت زبان، پوسته، رنگ تأکید، اندازهٔ متن، پیشرفت و امتیاز آزمون، امتیاز یا دیدگاه اختیاری هر صفحه، نمایهٔ محلی اختیاری، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید صفحه‌ها را در همین مرورگر نگه می‌دارد. گذرواژهٔ نمایه با نمک و SHA-256 در همین مرورگر درهم‌سازی می‌شود و خود گذرواژه ذخیره نمی‌شود. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و از صفحهٔ «ایران نگاشت من» یا با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
+        <p>{isEnglish ? "Iran Negasht stores the selected language, theme, accent colour, text size, quiz progress, quiz scores, optional page-feedback rating/comment, an optional local profile, its update-note preference, and local page-view counts in this browser. A profile passphrase is salted and hashed with PBKDF2-SHA-256 in this browser; the passphrase itself is never stored. This information is not sent to an Iran Negasht server and can be removed from My Iran Negasht or by clearing this site's browser data." : "ایران نگاشت زبان، پوسته، رنگ تأکید، اندازهٔ متن، پیشرفت و امتیاز آزمون، امتیاز یا دیدگاه اختیاری هر صفحه، نمایهٔ محلی اختیاری، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید صفحه‌ها را در همین مرورگر نگه می‌دارد. گذرواژهٔ نمایه با نمک و PBKDF2-SHA-256 در همین مرورگر درهم‌سازی می‌شود و خود گذرواژه ذخیره نمی‌شود. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و از صفحهٔ «ایران نگاشت من» یا با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
         <p>{isEnglish ? "The local profile is not an online account, and there is no server-side analytics, advertising cookie, public comment feed, or shared visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies. Emails and feedback are sent only when you choose to open your email application." : "نمایهٔ محلی حساب آنلاین نیست و ابزار آمار سروری، کوکی تبلیغاتی، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند. ایمیل و بازخورد فقط زمانی فرستاده می‌شوند که خودت برنامهٔ ایمیل را باز کنی."}</p>
       </section>
     );
