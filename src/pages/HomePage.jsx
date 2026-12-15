@@ -5,9 +5,11 @@ import { LatestNews } from "./NewsPage.jsx";
 import TodayInHistory from "../components/TodayInHistory.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
+import DailyChallenge from "../components/DailyChallenge.jsx";
 import Icon from "../components/Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import { eras as eraData, eraHref } from "../data/eras.js";
+import { learningPaths } from "../data/learningPaths.js";
 
 const localImages = import.meta.glob("../../img/*.webp", {
   eager: true,
@@ -55,6 +57,7 @@ export default function HomePage({ language, season = "spring" }) {
   const intro = isEnglish
     ? "The past lives beyond books: in a tile's pattern, a familiar melody, and traditions carried across generations."
     : "اینجا گذشته فقط در کتاب‌ها نیست؛ در نقش یک کاشی، در نغمه‌ای آشنا و در رسم‌هایی که نسل به نسل مانده‌اند، جاری است.";
+  const pathCount = isEnglish ? learningPaths.length : new Intl.NumberFormat("fa-IR").format(learningPaths.length);
   const featureIds = ["map", "hafez", "name", "alphabet", "pattern", "haftsin", "quiz"];
   const featureIcons = ["map", "book", "pen", "letters", "pattern", "bowl", "quiz"];
   const featureCopy = isEnglish
@@ -81,7 +84,7 @@ export default function HomePage({ language, season = "spring" }) {
     <>
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-art" aria-hidden="true">
-          <img key={hero.image} style={hero.imagePosition ? { objectPosition: hero.imagePosition } : undefined} src={asset(hero.image)} alt="" loading="eager" decoding="async" />
+          <img key={hero.image} style={hero.imagePosition ? { objectPosition: hero.imagePosition } : undefined} src={asset(hero.image)} alt="" loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <div className="hero-pattern" aria-hidden="true" />
         <div className="hero-content">
@@ -151,6 +154,27 @@ export default function HomePage({ language, season = "spring" }) {
           <span className="teaser-arrow" aria-hidden="true"><Icon name="arrowUp" size={20} /></span>
         </a>
       </section>
+
+      <section className="paths-teaser section-wrap" aria-labelledby="paths-teaser-title">
+        <div className="paths-teaser-head">
+          <div>
+            <p className="section-kicker">{isEnglish ? "Learn by doing" : "با انجام دادن بیاموز"}</p>
+            <h2 id="paths-teaser-title">{isEnglish ? "Start with a path, not a page" : "با یک مسیر شروع کن، نه یک صفحه"}</h2>
+          </div>
+          <a className="text-link" href={pageHref(pages.find((page) => page.id === "paths"), "home")}>
+            {isEnglish ? `All ${pathCount} paths` : `هر ${pathCount} مسیر`} <Icon name={isEnglish ? "arrowRight" : "arrowLeft"} size={16} />
+          </a>
+        </div>
+        <div className="paths-teaser-grid">
+          {learningPaths.slice(0, 3).map((path) => (
+            <a key={path.id} href={`${pageHref(pages.find((page) => page.id === "paths"), "home")}#${path.id}`}>
+              <strong>{path.title[language]}</strong>
+              <span>{path.goal[language]}</span>
+              <small>{path.time[language]}</small>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="journey" id="journey" aria-labelledby="journey-title">
         <div className="journey-sticky" id="journey-stage" style={{ "--era-color": era.color, "--era-accent": era.accent, "--era-image": `url("${asset(era.image)}")` }}>
           <div className="journey-ornament" aria-hidden="true" />
@@ -212,6 +236,7 @@ export default function HomePage({ language, season = "spring" }) {
         </div>
       </section>
       <TodayInHistory language={language} compact />
+      <DailyChallenge language={language} pageId="home" />
       <VideoGallery
         language={language}
         heading={isEnglish ? "Iran in motion" : "ایران در حرکت"}

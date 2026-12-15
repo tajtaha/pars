@@ -39,6 +39,9 @@ const words = {
     sourceLabel: "منبع", audio: "صدا", excerpt: "گزیده",
     related: "ساز مرتبط", context: "زمینه",
     relatedTitle: "بیشتر دربارهٔ موسیقی ایران",
+    indexTitle: "فهرست کوتاه سازها", indexIntro: "برای دیدن کارت کامل، نام ساز را باز کن.",
+    indexName: "ساز", indexFamily: "خانواده", indexRecording: "ضبط",
+    recorded: "دارد", notRecorded: "ندارد",
     audioSummary: (count, total) => `برای ${new Intl.NumberFormat("fa-IR").format(count)} ساز از ${new Intl.NumberFormat("fa-IR").format(total)} ساز، ضبط دارای مجوز با نام پدیدآورنده و منبع در دسترس است؛ قطعه‌های ساز مرتبط برچسب خورده‌اند.`
   },
   en: {
@@ -54,6 +57,9 @@ const words = {
     sourceLabel: "Source", audio: "Audio", excerpt: "excerpt",
     related: "Related instrument", context: "Context",
     relatedTitle: "More about Iranian music",
+    indexTitle: "Instrument quick reference", indexIntro: "Open an instrument name to reach its full card.",
+    indexName: "Instrument", indexFamily: "Family", indexRecording: "Recording",
+    recorded: "Yes", notRecorded: "No",
     audioSummary: (count, total) => `${count} of ${total} instruments have a licensed recording with credit and source; related-instrument clips are labelled.`
   }
 };
@@ -102,6 +108,34 @@ export default function InstrumentsPage({ language }) {
             <option value="all">{text.all}</option>
             {Object.entries(text.families).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </select>
+        </section>
+        <section className="instrument-table-wrap" aria-labelledby="instrument-table-title">
+          <h2 id="instrument-table-title">{text.indexTitle}</h2>
+          <p className="instrument-table-intro">{text.indexIntro}</p>
+          <div className="instrument-table-scroll">
+            <table className="instrument-table">
+              <thead>
+                <tr>
+                  <th scope="col">{text.indexName}</th>
+                  <th scope="col">{text.indexFamily}</th>
+                  <th scope="col">{text.indexRecording}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtered.map((instrument) => (
+                  <tr key={instrument.id}>
+                    <th scope="row"><a href={`#instrument-${instrument.id}`}>{instrument.name[language]}</a></th>
+                    <td>{text.families[instrument.family]}</td>
+                    <td>
+                      <span className={instrument.audioPath ? "is-recorded" : "is-missing"}>
+                        {instrument.audioPath ? `${text.recorded} ♪` : text.notRecorded}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
         <div className="instrument-grid">
           {filtered.map((instrument) => (

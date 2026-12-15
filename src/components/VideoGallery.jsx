@@ -50,7 +50,7 @@ export default function VideoGallery({ language, topic, ids, heading, note, clas
       <div className="video-grid">
         {list.map((video) => (
           <figure className="video-card" key={video.id}>
-            <video controls preload="metadata" playsInline width={video.width} height={video.height} poster={mediaUrl(video.poster)}>
+            <video controls preload="none" playsInline width={video.width} height={video.height} poster={mediaUrl(video.poster)}>
               <source src={mediaUrl(video.file)} type="video/mp4" />
               {video.captions && Object.entries(video.captions).map(([languageCode, file]) => (
                 <track

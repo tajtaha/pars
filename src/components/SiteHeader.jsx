@@ -311,7 +311,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
 
         <div className="header-tools" aria-label={isEnglish ? "Display settings" : "تنظیمات نمایش"}>
           <Tooltip title={printLabel}>
-            <Button className="tool-button" type="text" onClick={() => window.print()} aria-label={printLabel} icon={<Icon name="print" size={20} />} />
+            <Button className="tool-button tool-print" type="text" onClick={() => window.print()} aria-label={printLabel} icon={<Icon name="print" size={20} />} />
           </Tooltip>
           <span className="tool-divider" aria-hidden="true" />
           <Tooltip title={isEnglish ? "Light / dark theme" : "پوستهٔ روشن یا تیره"}>
@@ -325,8 +325,8 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             content={(
               <div className="font-size-popover">
                 <Slider
-                  min={16}
-                  max={20}
+                  min={17}
+                  max={21}
                   step={1}
                   value={fontSize}
                   onChange={(value) => setFontSize(Number(value))}
@@ -361,7 +361,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
               </div>
             )}
           >
-            <Button className="tool-button" type="text" aria-label={accentLabel} icon={<Icon name="palette" size={20} />} />
+            <Button className="tool-button tool-accent" type="text" aria-label={accentLabel} icon={<Icon name="palette" size={20} />} />
           </Popover>
           <span className="tool-divider" aria-hidden="true" />
           <Tooltip title={isEnglish ? "تغییر زبان به فارسی" : "Switch to English"}>

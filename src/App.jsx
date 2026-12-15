@@ -32,6 +32,7 @@ const UpdatesPage = lazy(() => import("./pages/UpdatesPage.jsx"));
 const DownloadsPage = lazy(() => import("./pages/DownloadsPage.jsx"));
 const GalleryPage = lazy(() => import("./pages/GalleryPage.jsx"));
 const ArchivePage = lazy(() => import("./pages/ArchivePage.jsx"));
+const PathsPage = lazy(() => import("./pages/PathsPage.jsx"));
 const AccountPage = lazy(() => import("./pages/AccountPage.jsx"));
 
 const accents = {
@@ -70,8 +71,8 @@ export default function App({ pageId: initialPageId }) {
     return Object.hasOwn(accents, stored) ? stored : "gold";
   });
   const [fontSize, setFontSize] = useState(() => {
-    const stored = Number(readPreference("irannegasht-font-size", "16"));
-    return Number.isInteger(stored) && stored >= 16 && stored <= 20 ? stored : 16;
+    const stored = Number(readPreference("irannegasht-font-size", "17"));
+    return Number.isInteger(stored) && stored >= 17 && stored <= 21 ? stored : 17;
   });
   const [currentDate, setCurrentDate] = useState(() => new Date());
   const isEnglish = language === "en";
@@ -193,6 +194,7 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "ceremonies") content = <CeremoniesPage language={language} />;
   else if (pageId === "shahnameh") content = <ShahnamehPage language={language} />;
   else if (pageId === "alphabet") content = <AlphabetPage language={language} />;
+  else if (pageId === "paths") content = <PathsPage language={language} />;
   else if (pageId === "today") content = <TodayPage language={language} />;
   else if (pageId === "updates") content = <UpdatesPage language={language} />;
   else if (pageId === "downloads") content = <DownloadsPage language={language} />;

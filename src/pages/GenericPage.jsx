@@ -393,7 +393,8 @@ export default function GenericPage({ page, language, pageId }) {
         </section>
         <section className="page-card learning-paths">
           <h2>{isEnglish ? "Learning paths" : "مسیرهای یادگیری"}</h2>
-          <p>{isEnglish ? "Four short routes connect a tool to its context and end with a simple check. They are suggestions, not a formal curriculum." : "چهار مسیر کوتاه، یک ابزار را به زمینه‌اش پیوند می‌دهد و با یک تمرین ساده پایان می‌یابد. این‌ها پیشنهادند، نه برنامهٔ درسی رسمی."}</p>
+          <p>{isEnglish ? `${learningPaths.length} short routes connect a tool to its context and end with a simple check. They are suggestions, not a formal curriculum.` : `${new Intl.NumberFormat("fa-IR").format(learningPaths.length)} مسیر کوتاه، یک ابزار را به زمینه‌اش پیوند می‌دهد و با یک تمرین ساده پایان می‌یابد. این‌ها پیشنهادند، نه برنامهٔ درسی رسمی.`}</p>
+          <p className="learning-paths-note"><a href={pageHref(pages.find((page) => page.id === "paths"), pageId)}>{isEnglish ? "Open Learning Paths to tick steps and keep local progress" : "صفحهٔ مسیرهای یادگیری را باز کنید تا گام‌ها را تیک بزنید و پیشرفت محلی را نگه دارید"}</a></p>
           <div className="learning-path-grid">
             {learningPaths.map((path) => (
               <article className="learning-path" key={path.id}>

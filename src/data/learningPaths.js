@@ -60,5 +60,35 @@ export const learningPaths = [
       fa: "یک مکان را روی نقشه پیدا کن، دورهٔ آن را بگو و منبع صفحهٔ مربوط را باز کن.",
       en: "Locate a place on the map, name its era, and open the source linked from its page."
     }
+  },
+  {
+    id: "listen-identify",
+    title: { fa: "گوش کن و ساز را بشناس", en: "Listen and identify" },
+    audience: { fa: "شنوندگان تازه‌کار، ۹ سال به بالا", en: "New listeners, aged 9+" },
+    time: { fa: "۲۵ دقیقه", en: "25 minutes" },
+    goal: {
+      fa: "جدا کردن خانواده‌های زهی، بادی و کوبه‌ای، شنیدن یک ضبط دارای مجوز و شناسایی ساز از روی توصیف.",
+      en: "Tell string, wind, and percussion families apart, hear one licensed recording, and identify an instrument from a description."
+    },
+    steps: ["music", "instruments", "crafts"],
+    check: {
+      fa: "سه ساز را نام ببر، خانوادهٔ هر کدام را بگو و یکی را با پخش صدا از دو ساز دیگر جدا کن.",
+      en: "Name three instruments, give each one's family, and use the audio player to tell one apart from two others."
+    }
+  },
+  {
+    id: "hafez-voice",
+    title: { fa: "صدای حافظ را بشنو", en: "Hear Hafez's voice" },
+    audience: { fa: "دانش‌آموزان ۱۲ سال به بالا", en: "Learners aged 12+" },
+    time: { fa: "۳۰ دقیقه", en: "30 minutes" },
+    goal: {
+      fa: "خواندن یک بیت با ارجاع به گنجور، درک ساختار غزل و پیوند دادن آن با یک شاعر دیگر.",
+      en: "Read a couplet with its Ganjoor reference, understand the shape of a ghazal, and connect it with another poet."
+    },
+    steps: ["poetry", "hafez", "poet-quiz"],
+    check: {
+      fa: "یک بیت را با شمارهٔ غزل پیدا کن، معنی دو واژه را بگو و بگو چرا فال حافظ با غزل خواندن تفاوت دارد.",
+      en: "Find one couplet with its ghazal number, explain two words, and say how a Fal reading differs from reading a ghazal."
+    }
   }
 ];

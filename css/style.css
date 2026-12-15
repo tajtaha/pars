@@ -27,7 +27,7 @@
   --footer-accent: #805711;
   --footer-line: rgba(20,59,60,.14);
   --header-height: 78px;
-  --site-font-size: 16px;
+  --site-font-size: 17px;
   font-family: "Vazirmatn", Tahoma, sans-serif;
 }
 
@@ -99,7 +99,7 @@ body[lang="en"] .brand-copy, body[lang="en"] .search-wrap { direction: ltr; }
 .nav-date { display: inline-flex; align-items: center; gap: 5px; color: var(--ink-soft); font-size: .78rem; white-space: nowrap; }
 .nav-date-jalali { color: var(--ink); font-weight: 600; }
 .nav-date-divider { color: var(--gold-ink); }
-.nav-dropdown-overlay .ant-dropdown-menu { min-width: 300px; max-width: min(430px, 90vw); padding: 7px; }
+.nav-dropdown-overlay .ant-dropdown-menu { min-width: 300px; max-width: min(430px, 90vw); max-height: min(72vh, 560px); overflow-y: auto; padding: 7px; }
 .nav-dropdown-overlay .ant-dropdown-menu-item { padding: 8px 10px !important; border-radius: 5px; }
 .nav-dropdown-item { display: grid; gap: 0; max-width: 360px; }
 .nav-dropdown-item > span { color: var(--ink); font-size: .86rem; font-weight: 600; }
@@ -401,6 +401,149 @@ body.dark-mode .feedback-status.is-error { color: #ffb8ad; }
   .nav-date { display: none; }
   .primary-nav { gap: 12px; }
 }
+/* Smallest text — captions, dates, credits, and metadata. The body prefix
+   keeps the floor above page stylesheets that load after this file. */
+body .brand-tagline,
+body .nav-dropdown-item small,
+body .hero-credit-strip,
+body .fact-card > span,
+body .era-highlight,
+body .era-link-period,
+body .related-site-list li span,
+body .learning-path-meta,
+body .page-last-updated,
+body .feedback-comment > span,
+body .feedback-send small,
+body .footer-bottom,
+body .nav-date,
+body .journey-visual figcaption,
+body .search-group-label,
+body .today-computus-note,
+body .today-date-controls label,
+body .today-dates p > span,
+body .today-calendar-weekday,
+body .today-entry-kicker,
+body .today-entry-meta dt,
+body .today-entry-meta dd,
+body .today-fallback > a,
+body .today-archive-list time,
+body .today-archive-list a,
+body .alphabet-tile-name,
+body .alphabet-legend,
+body .alphabet-form > span,
+body .alphabet-example-transliteration,
+body .alphabet-voice-note,
+body .alphabet-storage-status,
+body .ceremony-card time,
+body .ceremony-verify-tag,
+body .ceremony-source,
+body .ceremony-notes summary,
+body .ceremony-knowledge-grid a,
+body .ceremony-gallery-grid figcaption,
+body .gallery-group,
+body .gallery-card small,
+body .archive-type,
+body .share-status,
+body .stat-tile dt,
+body .stats-summary dt,
+body .recipe-card-copy .section-kicker,
+body .recipe-tags span,
+body .recipe-time,
+body .recipe-photo-credit,
+body .recipe-verify,
+body .culture-topic-number,
+body .culture-gallery-grid figcaption,
+body .poem-note,
+body .era-hero-media figcaption,
+body .era-highlight span,
+body .era-fact-number,
+body .era-gallery-card figcaption,
+body .era-pager span,
+body .hafez-portrait figcaption,
+body .hafez-attribution,
+body .haftsin-table-head p,
+body .haftsin-table-count,
+body .haftsin-center small,
+body .haftsin-feedback,
+body .haftsin-library-group h3 small,
+body .haftsin-meaning a,
+body .map-legend-note,
+body .map-community-status,
+body .map-community-error,
+body .map-no-photos,
+body .site-list-copy > span,
+body .verify-flag,
+body .site-gallery figcaption,
+body .site-photo-credits,
+body .map-popup p,
+body .map-popup a,
+body .name-preview-note,
+body .news-card-image > span,
+body .news-card-meta,
+body .news-sample-badge,
+body .news-article-figure figcaption,
+body .quiz-completed,
+body .quiz-verification,
+body .shahnameh-story-card-art figcaption,
+body .shahnameh-story-banner figcaption,
+body .shahnameh-story-banner figcaption span,
+body .shahnameh-story-card .section-kicker,
+body .shahnameh-scene-top,
+body .shahnameh-illustration figcaption,
+body .shahnameh-choice > span,
+body .shahnameh-status,
+body .shahnameh-catalog-item p,
+body .shahnameh-catalog-open,
+body .video-caption-note,
+body .downloads-format,
+body .downloads-meta,
+body .downloads-video-card small,
+body .downloads-wallpaper-card small,
+body .update-tag,
+body .path-step-number { font-size: .84rem; }
+
+/* Counters and badges that sit inside fixed-size circles. */
+body .site-index,
+body .gallery-badge,
+body .quiz-chapter-stamps span,
+body .quiz-option-letter,
+body .shahnameh-node-tag,
+body .shahnameh-story-map li button > span:first-child,
+body .shahnameh-catalog-item-heading .ant-tag,
+body .shahnameh-catalog-group-heading span,
+body .haftsin-table-item-card { font-size: .78rem; }
+
+/* Cartographic labels around the local map: 12px is the floor for legibility
+   without crowding the small viewport. */
+body .map-basemap-label span { font-size: 12px; }
+
+/* Small controls get both larger labels and a 44-pixel target. */
+body .today-date-controls .today-text-button,
+body .today-date-controls input,
+body .ceremony-card-heading button,
+body .alphabet-sound-button,
+body .alphabet-word-audio,
+body .alphabet-practice-controls button,
+body .alphabet-test-start,
+body .shahnameh-story-map li button,
+body .news-article-meta .share-button {
+  min-height: 44px;
+  font-size: .88rem;
+}
+
+
+@media (max-width: 560px) {
+  /* The tagline is decorative; dropping it keeps the header compact while the
+     name and the controls stay on one row. It returns above this width. */
+  body .brand-tagline { display: none; }
+}
+@media (max-width: 460px) {
+  /* Two display tools move off a narrow phone header so the brand and the
+     remaining controls fit a 360-pixel screen without horizontal scrolling.
+     Print stays available from the browser menu; the accent palette stays
+     available on wider screens. */
+  .tool-print, .tool-accent { display: none !important; }
+}
 @media (max-width: 760px) {
   :root { --header-height: 66px; }
   .header-top { grid-template-columns: 1fr auto; gap: 8px 12px; padding: 9px 16px; }
@@ -538,13 +681,108 @@ body.dark-mode[data-accent="saffron"] { --gold-ink: #f3c078; }
 .accent-swatch.is-pomegranate .accent-dot { background: #a83f39; }
 .accent-swatch.is-saffron .accent-dot { background: #b97018; }
 
+/* ------------------------------------------------------------------
+   Reading comfort and interaction pass.
+   The site started with a 16px base and many 0.7rem labels; this layer
+   raises the floor for small text, strengthens contrast and focus rings,
+   and gives standalone links a comfortable hit area. It is intentionally
+   last in the cascade so it wins over the earlier component rules.
+   ------------------------------------------------------------------ */
+:root {
+  --ink-soft: #3f5b59;
+  --focus-ring: #6f4705;
+}
+html { font-size: var(--site-font-size, 17px); }
+body { line-height: 1.85; }
+p, li, dd, figcaption, td, th { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+body.dark-mode :focus-visible { outline-color: var(--gold-light); }
+
+.section-kicker { font-size: .9rem; }
+.brand-tagline { font-size: .8rem; }
+.hero-credit-strip { font-size: .8rem; }
+.nav-link, .nav-menu-trigger { font-size: .98rem; padding-block: 15px; }
+.nav-dropdown-item > span { font-size: .92rem; }
+.nav-dropdown-item small { font-size: .78rem; }
+.nav-date { font-size: .82rem; }
+.header-search-dropdown .search-option strong { font-size: .92rem; }
+.header-search-dropdown .search-option span { font-size: .8rem; }
+.search-group-label { font-size: .76rem; }
+.breadcrumbs { font-size: .88rem; }
+.hero-copy { line-height: 2.1; }
+.fact-card p { font-size: .98rem; }
+.fact-card a { font-size: .84rem; }
+.page-main p { max-width: 68ch; }
+.page-content-intro p { max-width: 66ch; }
+.credits-note { font-size: .88rem; }
+.photo-credits li { font-size: .9rem; }
+.related-site-list li span { font-size: .82rem; }
+.learning-path p { font-size: .9rem; }
+.learning-path-meta { font-size: .8rem !important; }
+.learning-path ol { font-size: .9rem; }
+.page-last-updated,
+.feedback-comment > span,
+.feedback-send small { font-size: .82rem; }
+.footer-column a { font-size: .88rem; padding-block: 3px; }
+.footer-column strong { font-size: .9rem; }
+.footer-meta-links a { font-size: .82rem; padding-block: 4px; }
+.footer-bottom { font-size: .8rem; }
+.journey-visual figcaption { font-size: .78rem; }
+.era-link-period { font-size: .8rem; }
+.era-link-more { font-size: .84rem; }
+.era-progress { font-size: .84rem; }
+
+.tool-button { min-width: 44px; height: 44px; }
+.nav-link, .footer-column a, .footer-meta-links a, .page-toc a, .closing-links a { min-height: 40px; }
+.closing-links a, .page-toc a { display: inline-flex; align-items: center; }
+.closing-links a { justify-content: center; }
+
+/* Home learning-path teaser */
+.paths-teaser { padding-block: 0 78px; }
+.paths-teaser-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 26px;
+  margin-bottom: 20px;
+}
+.paths-teaser-head h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.5; }
+.paths-teaser-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.paths-teaser-grid a {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--gold);
+  border-radius: 8px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.paths-teaser-grid a:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.paths-teaser-grid strong { font-size: 1rem; line-height: 1.6; }
+.paths-teaser-grid span { color: var(--ink-soft); font-size: .9rem; line-height: 1.75; }
+.paths-teaser-grid small { color: var(--gold-ink); font-size: .82rem; font-weight: 650; }
+
+@media (max-width: 860px) {
+  .paths-teaser-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .paths-teaser { padding-bottom: 56px; }
+}
+
 @media print {
-  body { color: #111 !important; background: #fff !important; font-size: 12pt; }
-  .site-header, .site-footer, .back-to-top, .page-feedback, .guide-tour, .button, .search-wrap, .hero-scroll { display: none !important; }
+  body { color: #111 !important; background: #fff !important; font-size: 11.5pt; line-height: 1.6; }
+  .site-header, .site-footer, .back-to-top, .page-feedback, .guide-tour, .button, .search-wrap,
+  .hero-scroll, .hero-slides, .nav-bar, .daily, .paths-teaser, .page-engagement { display: none !important; }
   .page-hero { min-height: 0; color: #111 !important; background: #fff !important; border-bottom: 1px solid #777; }
-  .page-hero-inner, .page-main, .page-engagement, .section-wrap { width: 100%; max-width: none; padding: 12mm 0; }
-  .page-hero p, .page-main p, .page-content-intro p { color: #222 !important; }
+  .page-hero-inner, .page-main, .section-wrap { width: 100%; max-width: none; padding: 10mm 0; }
+  .page-hero p, .page-main p, .page-content-intro p { color: #222 !important; max-width: none; }
   .page-card, .info-card-grid .page-card { break-inside: avoid; background: #fff !important; box-shadow: none; }
+  h1, h2, h3 { break-after: avoid; }
+  img { max-width: 100% !important; }
   a { color: #111 !important; text-decoration: underline; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
 }

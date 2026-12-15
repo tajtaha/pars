@@ -1,4 +1,4 @@
-﻿# Iran Negasht
+# Iran Negasht
 
 Iran Negasht (ایران نگاشت) is a bilingual (Persian RTL / English LTR) school project exploring
 Iranian culture and history through accessible stories, interactive tools, and
@@ -41,7 +41,7 @@ static web server.
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
-- `docs/` — audio credit table and verification evidence
+- `docs/` — audio credit table, verification evidence, judges' map, and demo script
 - `tools/` — RSS and sitemap generation
 
 Map records are bundled in `js/data/map-places.json` for offline access and are
@@ -80,8 +80,9 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   Persian year, and reference-linked facts for dates without an entry
 - **Storytelling and access:** branching Shahnameh retellings with labeled
   what-if paths, keyboard-friendly controls, and a seasonal theme that follows the date
-- **Learning:** four-topic quiz, local progress, and a clearly non-official
-  participation certificate; a weighted, for-fun poet quiz
+- **Learning:** six guided paths with local progress, a four-topic quiz, a daily
+  challenge, and a clearly non-official participation certificate; a weighted,
+  for-fun poet quiz
 - **Food and calendar:** home-style recipes with scalable ingredients and a
   regional map; ceremony countdowns with downloadable all-day calendar entries
 - **Publishing:** five sourced news features with in-text citation markers, an
@@ -93,7 +94,7 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
 - **Local profile and preferences:** an optional device-local profile with a
   hashed passphrase, sign-in/sign-out, subscribe/unsubscribe controls, data
   export and deletion, an accent-colour palette, and local visit statistics
-- **Learning and support:** four source-linked learning paths for teachers and
+- **Learning and support:** six source-linked learning paths for teachers and
   families, a guided site tour, and printable collections
 - **Information and access:** About, Contact, FAQ, guided site tour, privacy,
   editorial standards, credits, sitemap, 404 page, theme/language/text-size
@@ -112,7 +113,7 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   image and on the Credits page
 - Instrument audio: eleven clips in `media/audio/`, each trimmed and re-encoded
   to 128 kbps MP3 with the performer, licence, and source shown beside the player.
-  Eight come from Freesound (CC0, CC BY 3.0, or CC BY 4.0), one from Wikimedia
+  Five come from Freesound (CC0, CC BY 3.0, or CC BY 4.0), one from Wikimedia
   Commons (public domain, 1930), one from the Internet Archive (CC BY-NC-SA 3.0),
   and four were already in the project. Clips of a related instrument are labelled
   as such: the tanbur page uses a Turkish tanbur, the sorna page a Turkish zurna,
@@ -163,10 +164,13 @@ quiz, cuisine, and one culture detail page at both desktop and mobile sizes.
 The heritage map is fully local: it loads bundled boundaries instead of tiles.
 
 Run `npm test` to check the poet-quiz scoring, Jalali calendar conversion, ceremony
-dates, and local-profile hashing. Site photographs are converted to WebP for display;
+dates, learning progress, the daily question, audio credits, and local-profile
+hashing. Site photographs are converted to WebP for display;
 total local downloads stay well below 5 GB.
 
 Verification evidence is recorded in [`docs/verification.md`](docs/verification.md).
+Reviewers can start from the rubric map in [`docs/judges.md`](docs/judges.md) or
+the three-minute walkthrough in [`docs/demo.md`](docs/demo.md).
 
 ---
 
@@ -210,7 +214,7 @@ npm run dev
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
-- `docs/` — جدول اعتبار صداها و سند شواهد بررسی
+- `docs/` — جدول اعتبار صداها، سند شواهد بررسی، نقشهٔ داوری و متن نمایش سه‌دقیقه‌ای
 - `tools/` — ساخت خوراک RSS و نقشهٔ سایت
 
 رکوردهای نقشه برای استفادهٔ محلی در `js/data/map-places.json` قرار دارند و از
@@ -245,7 +249,8 @@ npm run build
   واقعیت‌های ارجاع‌دار برای تاریخ‌های بدون مدخل
 - **روایت و دسترس‌پذیری:** روایت‌های انتخابی شاهنامه با شاخه‌های «چه می‌شد اگر»،
   کنترل‌های صفحه‌کلیدی و پوستهٔ فصلی هم‌خوان با تاریخ
-- **یادگیری:** آزمون چهارموضوعی، ذخیرهٔ محلی پیشرفت و گواهی مشارکتِ غیررسمی
+- **یادگیری:** شش مسیر یادگیری با پیشرفت محلی، آزمون چهارموضوعی، چالش روزانه و
+  گواهی مشارکتِ غیررسمی
 - **خوراک و گاه‌شمار:** دستورهای خانگی با اندازهٔ قابل تغییر و نقشهٔ منطقه‌ای؛
   شمارش آیین‌ها و دریافت رویداد تقویمی
 - **سرگرمی:** آزمون شاعر فارسی با امتیازدهی وزنی و نتیجهٔ قابل بارگیری
@@ -255,7 +260,7 @@ npm run build
   و آرشیو تاریخ‌دار نوشته‌ها و تغییرها با صافی سال و نوع و بارگیری JSON
 - **نمایه و ترجیح‌های محلی:** نمایهٔ اختیاری روی دستگاه با گذرواژهٔ درهم‌سازی‌شده،
   ورود و خروج، عضویت و لغو عضویت، بارگیری و حذف داده، پالت رنگ تأکید و آمار بازدید محلی
-- **یادگیری و پشتیبانی:** چهار مسیر یادگیری دارای منبع برای آموزگاران و خانواده‌ها،
+- **یادگیری و پشتیبانی:** شش مسیر یادگیری دارای منبع برای آموزگاران و خانواده‌ها،
   تور راهنمای سایت و مجموعه‌های چاپی
 - **اطلاعات و دسترس‌پذیری:** درباره، تماس، پرسش‌های متداول، تور راهنما، حریم خصوصی،
   استانداردهای تحریریه، منابع، نقشهٔ سایت، صفحهٔ 404، تنظیمات پوسته/زبان/رنگ/اندازهٔ
@@ -269,7 +274,7 @@ npm run build
 - داده‌های مکان: ویکی‌داده و مشارکت‌کنندگان OpenStreetMap (ODbL)
 - عکس‌ها: ویکی‌مدیا کامانز، با ذکر نویسنده و مجوز زیر هر تصویر
 - صدای سازها: یازده قطعه در `media/audio/`، هرکدام برش‌خورده و با ۱۲۸ کیلوبیت بر
-  ثانیه به MP3 تبدیل شده، با نام نوازنده، مجوز و منبع کنار پخش‌کننده. هشت قطعه از
+  ثانیه به MP3 تبدیل شده، با نام نوازنده، مجوز و منبع کنار پخش‌کننده. پنج قطعه از
   فری‌ساند (CC0، CC BY 3.0 یا CC BY 4.0)، یکی از ویکی‌مدیا کامانز (پابلیک دامن،
   ۱۹۳۰)، یکی از بایگانی اینترنت (CC BY-NC-SA 3.0) و چهار قطعه از پیش در پروژه
   بودند. قطعه‌های ساز مرتبط آشکارا برچسب خورده‌اند: صفحهٔ تنبور از تنبور ترکی، صفحهٔ
@@ -311,8 +316,10 @@ npm run build
 آزمون و یک صفحهٔ جزئیات فرهنگ در اندازهٔ دسکتاپ و موبایل اجرا کنید. نقشهٔ میراث
 کاملاً محلی است و مرزهای همراه سایت را بارگیری می‌کند، نه کاشی‌های بیرونی.
 
-برای آزمون امتیازدهی شاعر، تبدیل تقویم جلالی، تاریخ آیین‌ها و درهم‌سازی نمایهٔ
-محلی، `npm test` را اجرا کنید. سند شواهد بررسی در
-[`docs/verification.md`](docs/verification.md) آمده است. عکس‌های
+برای آزمون امتیازدهی شاعر، تبدیل تقویم جلالی، تاریخ آیین‌ها، پیشرفت مسیرهای
+یادگیری، پرسش روزانه، اعتبار صداها و درهم‌سازی نمایهٔ محلی، `npm test` را اجرا کنید.
+سند شواهد بررسی در [`docs/verification.md`](docs/verification.md)، نقشهٔ داوری در
+[`docs/judges.md`](docs/judges.md) و متن نمایش در
+[`docs/demo.md`](docs/demo.md) آمده است. عکس‌های
 سایت برای نمایش به WebP تبدیل شده‌اند و مجموع بارگیری‌های محلی بسیار کمتر از ۵
 گیگابایت است.

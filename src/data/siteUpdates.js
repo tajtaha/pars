@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "learning-paths-daily-reading-pass",
+    date: "2026-12-15",
+    title: {
+      fa: "مسیرهای یادگیری با پیشرفت، چالش روزانه و خوانایی بهتر",
+      en: "Learning paths with progress, a daily challenge, and a reading pass"
+    },
+    summary: {
+      fa: "صفحهٔ تازهٔ «مسیرهای یادگیری» شش مسیر کوتاه را با مخاطب، زمان، هدف، گام‌های پیوسته و تمرین پایانی یک‌جا نشان می‌دهد؛ می‌توانی گام‌ها را تیک بزنی و پیشرفت فقط در همین مرورگر می‌ماند. «چالش امروز» در خانه هر روز یک پرسش از بانک آزمون را با پاسخ و توضیح نشان می‌دهد و زنجیرهٔ روزهای پیاپی را محلی نگه می‌دارد. متن پایه به ۱۷ پیکسل رسید، اندازهٔ نوشته‌های ریز بالا رفت، کنتراست و حلقهٔ تمرکز تقویت شد، فهرست کوتاه سازها افزوده شد و ویدیوها دیگر پیش از پخش بارگیری نمی‌شوند.",
+      en: "A new Learning Paths page gathers six short paths with audience, time, goal, ordered steps, and a final check; you can tick steps and the progress stays in this browser. The daily challenge on Home shows one question from the quiz bank each day with its answer and explanation, and keeps the streak locally. The base text size is now 17 pixels, small labels are larger, contrast and focus rings are stronger, instruments gained a quick-reference table, and videos no longer preload before play."
+    },
+    links: ["paths", "home", "instruments", "updates", "guide"]
+  },
+  {
     id: "instrument-audio-pbkdf2",
     date: "2026-12-15",
     title: {
