@@ -7,6 +7,55 @@ This page records what was actually checked, how it was checked, and what remain
 outside the scope of a browser-only student project. It is evidence, not a claim
 of formal certification.
 
+## Full regression sweep (pre-server, 16 December 2026)
+
+Run against the final static build before the server/database phase:
+
+- `npm test` → 34 passed, 0 failed. `npm run build` → 45 HTML files in `dist/`;
+  `dist/sw.js` regenerated with 145 precache files.
+- **All pages, both languages:** 41 URLs (home, 38 routes, `offline.html`,
+  `404.html`) × 2 languages (Persian RTL, English LTR) rendered an `<h1>` with the
+  expected `lang`/`dir`, no broken loaded images, no horizontal overflow, and zero
+  console errors.
+- **Responsive sweep:** 41 pages in same-origin iframes at 360 px and 768 px
+  (82 loads): all rendered and none overflowed horizontally. The earlier 320 px
+  probe for key pages also passed.
+- **Internal references:** 337 unique same-origin links and asset URLs collected
+  from the rendered pages all returned HTTP 200 (HEAD checks).
+- **Feeds and manifest:** `sitemap.xml` lists 73 URLs and `feed.xml` links 6 pages;
+  every target exists in `dist/`. Manifest icons (192, 512, maskable 512, Apple
+  touch 180) and the 1200×630 OG image exist with matching PNG dimensions; all 4
+  shortcuts exist. The two alias routes (`haft-sin.html`, `pattern-studio.html`)
+  intentionally declare the canonical URL of their main route and `noindex`.
+- **Search:** `Hafiz` in the Persian interface returned 4 options (Hafez page,
+  feature, place, topic); `تخت جمشید` in the English interface returned 5
+  options; a nonsense query showed the empty message with 4 suggestion chips.
+- **Contact form:** empty submit in Persian and English produced 3 inline errors
+  with focus on the name field; a 5-character message produced the short-message
+  error; a valid message produced the prepared `mailto:` link and the honest
+  fallback note with no fake server success state.
+- **Local profile:** creating a profile, signing out, signing back in with the
+  correct passphrase, and deleting the profile and local data all worked; the
+  stored key is `irannegasht-profile` and the delete action removes it.
+- **Tools:** 11 instrument clips loaded with `readyState 4` and durations; the map
+  rendered with Leaflet from the 191 bundled place records (213 marker elements on
+  screen); the pattern studio rendered 41 vector elements across 20 SVGs; the name
+  tool rendered its canvas and keyboard buttons; the daily challenge accepted an
+  answer and showed feedback; recipe and news deep links (`?id=fesenjan`,
+  `?id=persepolis-heritage`) showed their article headings; gallery images loaded
+  without broken sources (lazy images beyond the viewport were not requested).
+- **Service worker:** registration active and controlling the page after a visit;
+  the new precache cache holds 145 entries (the previous cache remains until the
+  visitor accepts the update chip, which is expected).
+- **Lighthouse** on Home, Contact, Account, Learning Paths, Instruments, Map, and
+  Updates: **100** accessibility, best practices, and SEO on each.
+- **Packaging script:** dry run with Persian digits normalized the national code
+  and produced `<code>.zip`; a ZIP contained `01_source` without `node_modules`/
+  `dist` and `04_docs/docs/images` with the 8 screenshots; a run without
+  `-AllowIncomplete` refused to package while items were missing (exit 1); a
+  malformed national code was rejected (exit 2). Temporary test output was
+  removed.
+
 ## Automated checks
 
 | Check | Command | Result |
@@ -66,6 +115,7 @@ the categories the browser tool reports; this is not a performance benchmark.
 | Page | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- |
 | Home | 100 | 100 | 100 |
+| Contact (after validation pass) | 100 | 100 | 100 |
 | Instruments (Persian, after the audio change) | 100 | 100 | 100 |
 | Learning Paths | 100 | 100 | 100 |
 | Map | 100 | 100 | 100 |
