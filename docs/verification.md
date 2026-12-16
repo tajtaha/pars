@@ -38,6 +38,9 @@ the categories the browser tool reports; this is not a performance benchmark.
 | Home | 100 | 100 | 100 |
 | Instruments (Persian, after the audio change) | 100 | 100 | 100 |
 | Learning Paths | 100 | 100 | 100 |
+| Map | 100 | 100 | 100 |
+| Quiz | 100 | 100 | 100 |
+| Credits | 100 | 100 | 100 |
 | Account | 100 | 100 | 100 |
 | Privacy | 100 | 100 | 100 |
 | Updates | 100 | 100 | 100 |
@@ -117,11 +120,11 @@ spelling is mapped to two different canonical tokens.
   text computes at 17 pixels. No page has horizontal overflow at 1366 pixels.
 - **Console:** the Instruments page produced no console errors during loading,
   language switching, or audio metadata loading. The Learning Paths page produced
-  no console errors while ticking steps or reloading. A sweep of 32 registered
-  pages (Persian and English routes, map, quiz, gallery, archive, credits) found
-  no console errors and no horizontal overflow at desktop width. The same pages
-  were rechecked after the search and offline pass, together with the static
-  `offline.html`, with no console errors.
+  no console errors while ticking steps or reloading. A sweep of all 38 HTML
+  routes (Persian and English, map, quiz, gallery, archive, credits, updates)
+  found no console errors and no horizontal overflow at desktop width. The same
+  pages were rechecked after the search and offline pass, together with the
+  static `offline.html`, with no console errors.
 - **Narrow screens:** an iframe probe loaded Home and Learning Paths at 320, 360,
   390, 440, 470, 560, and 760 CSS pixels. None reported horizontal overflow and the
   header stayed between 112 and 123 pixels tall. Below 560 pixels the decorative
