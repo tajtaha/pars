@@ -1,3 +1,6 @@
+/**
+ * Greeting that follows the current season and date.
+ */
 import React from "react";
 
 const greetings = {

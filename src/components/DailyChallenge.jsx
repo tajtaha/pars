@@ -1,3 +1,6 @@
+/**
+ * Deterministic daily question card with a locally stored streak.
+ */
 import React, { useMemo, useState } from "react";
 import { dateKey, optionOrderForDate, previousDateKey, questionForDate } from "../../js/daily.js";
 import Icon from "./Icon.jsx";

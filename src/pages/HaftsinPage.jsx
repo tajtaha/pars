@@ -1,3 +1,6 @@
+/**
+ * Interactive Haft-Sin table: draggable objects, explanations, and a reset.
+ */
 import React, { useState } from "react";
 import { Button } from "antd";
 import { haftsinItems } from "../../js/data/haftsin.js";
@@ -72,6 +75,8 @@ const words = {
   }
 };
 
+// Place items evenly on a circle. With more than eight items the ring is
+// widened slightly (36% → 40% of the table) so labels do not collide.
 function tablePosition(index, total) {
   const angle = (-90 + (360 * index) / total) * (Math.PI / 180);
   const radius = total > 8 ? 40 : 36;
@@ -98,6 +103,8 @@ export default function HaftsinPage({ language }) {
     ? `${essentialCount} of ${essentialItems.length} essential S items placed`
     : `${formatNumber(essentialCount)} مورد از ${formatNumber(essentialItems.length)} قلم اصلی چیده شده`;
 
+  // Only the seven essential "S" items count toward the progress indicator;
+  // the common additions are optional and are never required to finish.
   function toggleItem(item) {
     const wasSelected = selectedIds.includes(item.id);
     setSelectedIds((current) => current.includes(item.id)

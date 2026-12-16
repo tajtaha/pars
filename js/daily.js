@@ -1,3 +1,6 @@
+/**
+ * Deterministic daily-question selection and option rotation.
+ */
 import { quizTopics } from "./data/quiz.js";
 
 // A single question is chosen per calendar day from the existing quiz bank.

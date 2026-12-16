@@ -1,3 +1,6 @@
+/**
+ * Web Share button with a copy-link fallback.
+ */
 import React, { useState } from "react";
 import Icon from "./Icon.jsx";
 

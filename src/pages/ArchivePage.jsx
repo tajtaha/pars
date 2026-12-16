@@ -1,3 +1,6 @@
+/**
+ * Dated archive of features and site changes with year and type filters.
+ */
 import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";

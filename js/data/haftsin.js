@@ -1,3 +1,6 @@
+/**
+ * Haft-Sin object records and explanations.
+ */
 const encyclopedia = "https://www.iranicaonline.org/articles/haft-sin/";
 
 export const haftsinItems = [

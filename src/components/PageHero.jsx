@@ -1,3 +1,6 @@
+/**
+ * Shared page title, intro, and optional action area.
+ */
 import React from "react";
 
 export default function PageHero({ language, pageId, title, description }) {

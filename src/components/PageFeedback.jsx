@@ -1,3 +1,6 @@
+/**
+ * Per-page rating and optional comment, stored locally with an email hand-off.
+ */
 import React, { useId, useState } from "react";
 import { latestUpdateDate as updatedDate } from "../data/siteUpdates.js";
 

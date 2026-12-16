@@ -1,3 +1,6 @@
+/**
+ * Heritage-quiz question bank.
+ */
 const question = (id, fa, en, optionsFa, optionsEn, correct, explanationFa, explanationEn) => ({
   id, question: { fa, en }, options: { fa: optionsFa, en: optionsEn }, correct,
   explanation: { fa: explanationFa, en: explanationEn }

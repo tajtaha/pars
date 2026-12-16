@@ -1,3 +1,6 @@
+/**
+ * Season detection used by the theme and greeting.
+ */
 import { getJalaliDateParts } from "./today.js";
 
 // The site follows the real season and the two seasonal festivals. There is no

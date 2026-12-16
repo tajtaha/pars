@@ -1,3 +1,6 @@
+/**
+ * Recipe photo credits and sources.
+ */
 import ashReshteh from "../../img/recipes/ash-reshteh.jpg";
 import baghaliPolo from "../../img/recipes/baghali-polo.jpg";
 import barbari from "../../img/recipes/barbari.jpg";

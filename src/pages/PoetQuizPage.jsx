@@ -1,3 +1,6 @@
+/**
+ * Weighted 'which poet?' quiz with deterministic tie-breaking and reachability guarantees.
+ */
 import React, { useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";

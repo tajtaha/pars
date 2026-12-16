@@ -1,3 +1,6 @@
+/**
+ * Licensed photo and video gallery with filters and per-item credits.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";

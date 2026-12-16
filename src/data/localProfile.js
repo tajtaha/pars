@@ -1,3 +1,6 @@
+/**
+ * Local profile storage: salted PBKDF2-SHA-256 passphrase hashing, legacy upgrade, export, and deletion.
+ */
 import { resetVisitStats } from "./localStats.js";
 
 // This is an optional, device-local profile. It has no server side and no
@@ -23,6 +26,8 @@ function randomSalt() {
   return bytesToHex(bytes);
 }
 
+// Derive a 256-bit key with WebCrypto. Only the salt and the derived hash are
+// stored; the passphrase itself never touches storage.
 async function hashPassphrase(passphrase, salt, iterations = HASH_ITERATIONS) {
   if (!globalThis.crypto?.subtle) throw new Error("secure-context-required");
   const key = await globalThis.crypto.subtle.importKey(
@@ -48,6 +53,8 @@ async function legacyHashPassphrase(passphrase, salt) {
   return bytesToHex(await globalThis.crypto.subtle.digest("SHA-256", data));
 }
 
+// Compare two hex digests without stopping at the first differing character,
+// so the check does not leak how much of a guess was correct.
 function sameHash(left, right) {
   if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
   let mismatch = 0;

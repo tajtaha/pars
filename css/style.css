@@ -791,3 +791,97 @@ body.dark-mode :focus-visible { outline-color: var(--gold-light); }
   a { color: #111 !important; text-decoration: underline; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; overflow-wrap: anywhere; }
 }
+
+/* --- Form validation, status messages, and the render-error fallback ------ */
+/* Shared by the contact form and the local profile. Errors sit directly under
+   the field they belong to, so a keyboard or screen-reader user meets the
+   explanation in the same place as the input. */
+.field-error {
+  display: block;
+  margin-top: 2px;
+  color: #a53d32;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+.field-hint {
+  display: block;
+  color: var(--ink-soft);
+  font-size: .8rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+.contact-form [aria-invalid="true"],
+.account-form [aria-invalid="true"] {
+  border-color: #a83f39;
+  box-shadow: 0 0 0 1px #a83f39;
+}
+body.dark-mode .field-error { color: #ffb8ad; }
+body.dark-mode .contact-form [aria-invalid="true"],
+body.dark-mode .account-form [aria-invalid="true"] { border-color: #ffb8ad; box-shadow: 0 0 0 1px #ffb8ad; }
+
+.form-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: #236449;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+.form-status.is-error { color: #a53d32; }
+.form-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+body.dark-mode .form-status { color: #9bd4b0; }
+body.dark-mode .form-status.is-error { color: #ffb8ad; }
+
+.app-status-item.is-notice { border-inline-start-color: #2f7c79; }
+.app-status-item.is-notice .icon { color: #2f7c79; }
+.app-status-item.is-error { border-inline-start-color: #a83f39; }
+.app-status-item.is-error .icon { color: #a83f39; }
+
+/* Shown only when a render error escapes every page. It deliberately does not
+   depend on the header, React state, or a successful data load. */
+.error-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--paper);
+}
+.error-fallback-card {
+  width: min(620px, 100%);
+  padding: clamp(22px, 5vw, 40px);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.error-fallback-kicker {
+  margin: 0 0 6px;
+  color: var(--gold-ink);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+.error-fallback h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 4vw, 2rem); }
+.error-fallback p { max-width: 60ch; line-height: 1.8; }
+.error-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 10px;
+}
+.error-fallback-help { margin-top: 14px; color: var(--ink-soft); font-size: .9rem; }
+.error-fallback-help a { color: inherit; }
+.link-button {
+  min-height: 32px;
+  padding: 2px 4px;
+  color: inherit;
+  background: none;
+  border: 0;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.link-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

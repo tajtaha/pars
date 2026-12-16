@@ -1,3 +1,6 @@
+/**
+ * Ceremony date calculation, countdowns, and all-day calendar generation.
+ */
 import { ceremonies, astronomicalMomentOverrides } from "./data/ceremonies.js";
 import { getJalaliDateParts } from "./today.js";
 

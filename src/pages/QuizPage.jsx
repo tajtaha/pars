@@ -1,3 +1,6 @@
+/**
+ * Four-topic heritage quiz with local scoring and an explanation after each answer.
+ */
 import React, { useState } from "react";
 import { quizTopics } from "../../js/data/quiz.js";
 import PageHero from "../components/PageHero.jsx";
@@ -9,6 +12,8 @@ const storageKey = "irannegasht-quiz-progress";
 const legacyStorageKey = "pars-quiz-progress";
 const emptyProgress = { best: {}, completedTopics: [], attempts: 0 };
 
+// Saved progress is untrusted input: read it once, shape it back into the
+// expected fields, and surface a storage flag instead of throwing on bad JSON.
 function readProgress() {
   try {
     const saved = JSON.parse(readStorageWithLegacy(storageKey, legacyStorageKey) || "null");
@@ -31,6 +36,8 @@ function localizedNumber(value, language) {
   return new Intl.NumberFormat(language === "fa" ? "fa-IR" : "en-US").format(value);
 }
 
+// The certificate is drawn on a 2400×1500 canvas so the PNG stays crisp when
+// printed. It is labelled as participation only, never as an official award.
 function drawCertificate(name, language, completedCount) {
   const canvas = document.createElement("canvas");
   canvas.width = 2400;
@@ -113,6 +120,8 @@ export default function QuizPage({ language }) {
   const [stored] = useState(readProgress);
   const [progress, setProgress] = useState(stored.value);
   const [storageError, setStorageError] = useState(stored.failed);
+  // A topic can be preselected with ?topic=id; unknown ids fall back to the
+  // topic chooser so a stale link never breaks the page.
   const requestedTopic = new URLSearchParams(window.location.search).get("topic");
   const initialTopic = quizTopics.find((topic) => topic.id === requestedTopic)?.id || "";
   const [topicId, setTopicId] = useState(initialTopic);

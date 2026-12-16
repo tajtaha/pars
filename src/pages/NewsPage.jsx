@@ -1,3 +1,6 @@
+/**
+ * Sourced feature index and article view with in-text citation markers.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import { newsPosts } from "../../js/data/news.js";
 import PageHero from "../components/PageHero.jsx";

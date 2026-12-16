@@ -1,3 +1,6 @@
+/**
+ * Jalali/Gregorian date view, today in history, and ceremony countdowns.
+ */
 import React from "react";
 import PageHero from "../components/PageHero.jsx";
 import TodayInHistory from "../components/TodayInHistory.jsx";

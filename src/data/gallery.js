@@ -1,3 +1,6 @@
+/**
+ * Gallery items, captions, creators, licences, and source URLs.
+ */
 import { cultureTopics } from "../../js/data/culture.js";
 import { newsPosts } from "../../js/data/news.js";
 import { recipes } from "../../js/data/recipes.js";

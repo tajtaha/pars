@@ -1,3 +1,6 @@
+/**
+ * Procedural Persian pattern studio: seeds, palettes, symmetry, and SVG/PNG export.
+ */
 import React, { useRef, useState } from "react";
 import "../../css/pattern.css";
 import PageHero from "../components/PageHero.jsx";
@@ -48,6 +51,8 @@ const words = {
   }
 };
 
+// Regular polygon as an SVG path string on a 200×200 canvas. The first vertex
+// sits at the top (rotation -90°), matching the star polygons below.
 function polygonPath(n, radius, rotation = -Math.PI / 2) {
   return Array.from({ length: n }, (_, index) => {
     const angle = rotation + (2 * Math.PI * index) / n;
@@ -57,6 +62,9 @@ function polygonPath(n, radius, rotation = -Math.PI / 2) {
   }).join(" ") + " Z";
 }
 
+// A {n/k} star polygon can split into several separate strokes when n and k
+// share a factor. `seen` visits each vertex once per stroke and skips strokes
+// already drawn, which is why the output is an array of paths, not one path.
 function starPolygonPaths(n, step, radius) {
   const paths = [];
   const seen = new Set();
@@ -75,6 +83,8 @@ function starPolygonPaths(n, step, radius) {
   return paths;
 }
 
+// Emit the motif as SVG strokes only (no bitmap data): the same tree feeds the
+// live preview, the 3×3 seamless tile, and the SVG/PNG exports.
 function PatternMotif({ settings }) {
   const n = settings.symmetry;
   const palette = settings.colors.slice(0, settings.colorCount);

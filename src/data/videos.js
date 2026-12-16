@@ -1,3 +1,6 @@
+/**
+ * Local video records, posters, captions, and credits.
+ */
 export const videos = [
   {
     id: "persepolis",

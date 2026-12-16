@@ -1,3 +1,6 @@
+/**
+ * Six guided learning paths with local progress, badges, and printable checklists.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";

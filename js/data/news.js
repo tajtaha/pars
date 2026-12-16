@@ -1,3 +1,6 @@
+/**
+ * Sourced feature articles with citation markers.
+ */
 export const newsPosts = [
   {
     id: "nowruz-heritage",

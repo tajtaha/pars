@@ -1,3 +1,6 @@
+/**
+ * Application shell: route registry, language/theme/accent/text-size preferences, lazy page loading, and canonical/Open Graph metadata updates.
+ */
 import React, { lazy, Suspense, useEffect, useState } from "react";
 import { ConfigProvider, Select, theme as antdTheme } from "antd";
 import SiteHeader from "./components/SiteHeader.jsx";
@@ -83,6 +86,9 @@ export default function App({ pageId: initialPageId }) {
   const recipe = pageId === "recipe" ? recipes.find((item) => item.id === new URLSearchParams(window.location.search).get("id")) : null;
   const resolvedPageId = page || ["home", "news-article", "era"].includes(pageId) || recipe ? pageId : "not-found";
 
+  // Apply the four preferences to the document once, then persist them. Doing
+  // this on <html>/<body> keeps CSS and the reading direction correct before a
+  // lazy page has finished loading.
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = isEnglish ? "ltr" : "rtl";
@@ -103,6 +109,8 @@ export default function App({ pageId: initialPageId }) {
     return () => window.clearInterval(timer);
   }, []);
 
+  // Keep the document head in step with client-side navigation: canonical URL,
+  // Open Graph locale/title/description, and a noindex marker for unknown ids.
   useEffect(() => {
     const titleMeta = document.querySelector('meta[property="og:title"]');
     const description = document.querySelector('meta[name="description"]');
@@ -181,6 +189,8 @@ export default function App({ pageId: initialPageId }) {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
 
+  // One route table for the whole site. Each page is a lazy chunk, so the home
+  // page does not download the map, the quiz, or the pattern studio up front.
   let content;
   if (pageId === "home") content = <HomePage language={language} season={activeSeason} />;
   else if (pageId === "map") content = <MapPage language={language} />;
@@ -209,6 +219,8 @@ export default function App({ pageId: initialPageId }) {
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={notFoundPage} language={language} pageId="not-found" />;
 
+  // Only the few AntD controls (search, menu, tabs) read these tokens; the
+  // site's own CSS uses the same accent variables, so both themes stay in sync.
   return (
     <ConfigProvider
       direction={isEnglish ? "ltr" : "rtl"}

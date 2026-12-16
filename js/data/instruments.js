@@ -1,3 +1,6 @@
+/**
+ * Instrument records, audio paths, licences, and related-instrument notes.
+ */
 export const instruments = [
   {
     id: "tar", name: { fa: "تار", en: "Tar" }, family: "string",

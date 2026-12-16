@@ -1,3 +1,6 @@
+/**
+ * Instrument explorer with licensed recordings, credit lines, related-instrument labels, and the documented dotar gap.
+ */
 import React, { useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";
@@ -64,6 +67,9 @@ const words = {
   }
 };
 
+// Small self-drawn line diagram per instrument family. It is decorative and
+// schematic, with a bilingual aria-label, so the page still works if a photo
+// is slow to load or unavailable.
 function InstrumentDiagram({ instrument, label, language = "en" }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 4, strokeLinecap: "round", strokeLinejoin: "round" };
   let shape;
@@ -84,11 +90,15 @@ export default function InstrumentsPage({ language }) {
   const [gameInstrument, setGameInstrument] = useState(null);
   const [guess, setGuess] = useState("");
   const [feedback, setFeedback] = useState("");
+  // Filtering and comparison derive from the bundled records; the quiz helper
+  // and audio count are computed from the same list so new instruments need no edits.
   const filtered = instruments.filter((item) => family === "all" || item.family === family);
   const compareItems = compareIds.map((id) => instruments.find((item) => item.id === id)).filter(Boolean);
   const gameOptions = useMemo(() => instruments, []);
   const audioCount = instruments.filter((instrument) => instrument.audioPath).length;
 
+  // Instrument "listen and guess" game: pick a random instrument and reset the
+  // guess and feedback; the check compares the chosen id with the answer.
   function startGame() {
     const next = instruments[Math.floor(Math.random() * instruments.length)];
     setGameInstrument(next);

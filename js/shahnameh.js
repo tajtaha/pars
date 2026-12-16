@@ -1,3 +1,6 @@
+/**
+ * Shahnameh story graph: scenes, choices, endings, and validation helpers.
+ */
 import { readStorageWithLegacy } from "./storage.js";
 
 const storageKey = "irannegasht-shahnameh-progress";

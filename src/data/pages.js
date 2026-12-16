@@ -1,3 +1,6 @@
+/**
+ * Route registry: ids, HTML files, bilingual titles, descriptions, and navigation groups.
+ */
 export const pages = [
   { id: "map", route: "map.html", group: "explore", fa: "نقشه ایران", en: "Map of Iran", descFa: "کاوش مکان‌های تاریخی ایران روی نقشه.", descEn: "Explore historic places in Iran on an interactive map." },
   { id: "today", route: "today.html", group: "explore", fa: "امروز در تاریخ", en: "Today in History", descFa: "تاریخ شمسی و میلادی با مدخل‌های دارای منبع و واقعیت‌های ارجاع‌دار.", descEn: "Persian and Gregorian dates with sourced entries and reference facts." },

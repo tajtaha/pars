@@ -1,3 +1,6 @@
+/**
+ * Local page-visit counters and reset. No analytics server is involved.
+ */
 import { pages } from "./pages.js";
 
 // Visit counts are kept on the visitor's own device. There is no server,

@@ -1,3 +1,6 @@
+/**
+ * Today's sourced history entry.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import { pageHref, pages } from "../data/pages.js";
 import Icon from "./Icon.jsx";

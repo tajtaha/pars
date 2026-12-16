@@ -1,3 +1,6 @@
+/**
+ * Ceremony records and their sourced descriptions.
+ */
 export const ceremonies = [
   {
     id: "nowruz", name: { fa: "نوروز", en: "Nowruz" },

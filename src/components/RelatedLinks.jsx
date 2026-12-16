@@ -1,3 +1,6 @@
+/**
+ * Cross-links to related pages at the end of a page.
+ */
 import React from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 

@@ -1,3 +1,6 @@
+/**
+ * Build-time generator for feed.xml from the news and update records.
+ */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

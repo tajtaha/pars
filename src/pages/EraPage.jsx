@@ -1,3 +1,6 @@
+/**
+ * Timeline of Iranian eras with sourced stops and per-era detail.
+ */
 import React, { useEffect } from "react";
 import { Tabs, Tag, Timeline } from "antd";
 import PageHero from "../components/PageHero.jsx";

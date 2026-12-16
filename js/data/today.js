@@ -1,3 +1,6 @@
+/**
+ * Dated history entries for the Persian year.
+ */
 const entry = (month, day, textFa, textEn, yearFa, yearEn, categoryFa, categoryEn, sourceFa, sourceEn, url) => ({
   month,
   day,

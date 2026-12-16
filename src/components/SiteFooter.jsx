@@ -1,3 +1,6 @@
+/**
+ * Footer navigation, credits, contact details, and the last-updated date.
+ */
 import React, { useEffect, useState } from "react";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
 import { eraHref } from "../data/eras.js";

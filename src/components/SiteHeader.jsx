@@ -1,3 +1,6 @@
+/**
+ * Header: brand, responsive navigation, cross-script search, language, theme, accent, and text size.
+ */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AutoComplete, Button, Drawer, Dropdown, Menu, Popover, Slider, Tooltip } from "antd";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
@@ -37,6 +40,9 @@ const typeNames = {
   }
 };
 
+// The content index is a separate chunk (about 300 kB). It is loaded on the
+// first focus of the search box, never on page load, and the promise is reused
+// so typing does not trigger another download.
 let searchIndexPromise = null;
 function loadSearchIndex() {
   if (!searchIndexPromise) {
@@ -105,6 +111,8 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     items: pages.filter((page) => page.group === groupId)
   })), [labels]);
 
+  // Page titles and descriptions are already in memory, so these matches are
+  // shown first and need no network request.
   const matches = useMemo(() => {
     const needle = normalizeSearch(query);
     if (!needle) return [];
@@ -118,6 +126,8 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
     body: normalizeSearch(`${entry.title[language]} ${entry.text[language]}`)
   })), [indexEntries, language]);
 
+  // Body matches are ranked: an exact title beats a prefix, which beats a
+  // substring, and each matching token adds a little. Ties keep index order.
   const contentMatches = useMemo(() => {
     const needle = normalizeSearch(query);
     if (!needle) return [];

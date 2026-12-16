@@ -1,3 +1,6 @@
+/**
+ * Poet-quiz question bank.
+ */
 const option = (fa, en, poet, whyFa, whyEn, weight = 1) => ({
   text: { fa, en },
   weights: { [poet]: weight },

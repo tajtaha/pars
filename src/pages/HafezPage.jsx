@@ -1,3 +1,6 @@
+/**
+ * Fal-e Hafez and the ghazal catalogue. Couplets link to Ganjoor references; no poem text is invented.
+ */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { hafezEntries } from "../../js/data/hafez.js";
 import "../../css/hafez.css";
@@ -110,6 +113,10 @@ export default function HafezPage({ language }) {
   const cache = useRef(new Map());
   const localPoems = useRef(null);
 
+  // The Divan catalog is fetched once with an 18 s timeout. The bundled local
+  // copy is tried first (offline-friendly); on failure the live Ganjoor API is
+  // read section by section, and only a real network/empty response shows the
+  // error state. A poem already opened is reused from the in-memory cache.
   useEffect(() => {
     const controller = new AbortController();
     let timedOut = false;

@@ -1,3 +1,6 @@
+/**
+ * Single recipe view with scalable ingredient quantities and a print layout.
+ */
 import React, { useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";

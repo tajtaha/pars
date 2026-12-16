@@ -1,3 +1,6 @@
+/**
+ * Hafez ghazal references used by Fal-e Hafez.
+ */
 export const hafezEntries = [
   {
     id: "ghazal-1",

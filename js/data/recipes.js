@@ -1,3 +1,6 @@
+/**
+ * Recipe content, ingredients, steps, and regional metadata.
+ */
 const ingredient = (id, nameFa, nameEn, amount, unitFa, unitEn) => ({
   id, name: { fa: nameFa, en: nameEn }, amount, unit: { fa: unitFa, en: unitEn }
 });

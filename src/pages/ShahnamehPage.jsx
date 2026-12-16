@@ -1,3 +1,6 @@
+/**
+ * Branching Shahnameh retellings with clearly labelled fictional paths and keyboard controls.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import { Input, Segmented, Tag, Timeline } from "antd";
 import PageHero from "../components/PageHero.jsx";

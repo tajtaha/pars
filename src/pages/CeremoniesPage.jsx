@@ -1,3 +1,6 @@
+/**
+ * Ceremony dates, countdowns, and downloadable all-day calendar entries.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import Icon from "../components/Icon.jsx";

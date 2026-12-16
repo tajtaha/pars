@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "form-validation-error-handling-docs-package",
+    date: "2026-12-16",
+    title: {
+      fa: "اعتبارسنجی فرم‌ها، مدیریت خطا و بستهٔ مستندات",
+      en: "Form validation, error handling, and the documentation package"
+    },
+    summary: {
+      fa: "فرم تماس و نمایهٔ محلی حالا ورودی‌ها را در مرورگر با قواعد مشترک بررسی می‌کنند و پیام‌های فارسی یا انگلیسی را کنار همان کادر با فوکوس روی اولین خطا نشان می‌دهند. خطای رندر صفحه به‌جای صفحهٔ سفید یک صفحهٔ جایگزین دوزبانه دارد و خطاهای سراسری در نوار وضعیت سایت با پیام قابل‌بستن نمایش داده می‌شوند. کد آمادهٔ اتصال به سرور آینده نیز اضافه شده؛ تا وقتی سرور راه‌اندازی نشود، فرم تماس همان پیام آماده در برنامهٔ ایمیل را باز می‌کند و چیزی جایی فرستاده نمی‌شود. همهٔ فایل‌های کد سرصفحهٔ توضیحی دارند و راهنمای نصب با تصویر، طرح توسعه، گزارش هوش مصنوعی، متن فیلم و راهنمای دفاع در پوشهٔ مستندات آمده است.",
+      en: "The contact form and local profile now check their fields in the browser with shared rules and show Persian or English messages beside each field, moving focus to the first problem. A page that fails to render gets a bilingual fallback instead of a blank screen, and uncaught errors appear as dismissible notices in the site's status bar. A client for a future server is also included; until a server exists the contact form keeps opening a prepared message in the visitor's email app and sends nothing away. Every source file now starts with an explanatory header, and an illustrated install guide, development plan, AI usage report, film script, and defence guide are in the documentation folder."
+    },
+    links: ["contact", "account", "guide", "privacy", "updates"]
+  },
+  {
     id: "installable-offline-search-variants",
     date: "2026-12-16",
     title: {

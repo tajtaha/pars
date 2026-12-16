@@ -1,3 +1,6 @@
+/**
+ * Build-time helper that downloads and normalises map place data. Not part of the shipped site.
+ */
 import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";

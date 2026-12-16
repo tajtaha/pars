@@ -1,3 +1,6 @@
+/**
+ * Shahnameh illustration credits and sources.
+ */
 import bijanManijeh from "../../img/shahnameh/bijan-manijeh.jpg";
 import esfandiyar from "../../img/shahnameh/esfandiyar.jpg";
 import haftKhan from "../../img/shahnameh/haft-khan.jpg";

@@ -1,3 +1,6 @@
+/**
+ * Culture tabs (music, crafts, architecture, and more) built from content modules.
+ */
 import React, { useEffect, useRef, useState } from "react";
 import { Tabs } from "antd";
 import { cultureTopics } from "../../js/data/culture.js";

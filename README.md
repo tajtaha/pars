@@ -13,37 +13,57 @@ CSS, and JavaScript.
 - **Site URL:** https://irannegasht.ir
 - **First commit:** 4 December 2026
 
-Iran Negasht has no backend: search, quizzes, local progress, the optional local
-profile, the name tool, the pattern studio, the gallery filters, and the Haft-Sin
-table all run in the browser. The contact and feedback buttons open the visitor's
-email application; they do not submit data to a server. The profile passphrase is
+Iran Negasht has no backend in this submission: search, quizzes, local progress,
+the optional local profile, the name tool, the pattern studio, the gallery
+filters, and the Haft-Sin table all run in the browser. The contact form
+validates in the browser and opens the visitor's email application with a
+prepared message; it does not submit data to a server. The profile passphrase is
 salted and hashed with PBKDF2-SHA-256 (600,000 iterations) in the browser and is
 never stored in plain text.
 
+The browser code is ready for an optional server (`VITE_API_BASE`, see
+`.env.example` and `docs/backend-contract.md`); until a server exists the static
+fallback remains active. **New here? Start with [`INSTALL.md`](INSTALL.md)** for
+the step-by-step guide with screenshots.
+
 ## Run locally
+
+Requires Node.js 20 or newer (tested with Node 26.15.0 and npm 11.21.3). Run
+locally:
 
 ```powershell
 npm install
+npm test
 npm run dev
 ```
 
-Open the local address printed by Vite. Live Server alone cannot run the source
-tree because JSX and module imports need Vite's transforms. To preview a static
-deployment, use `npm run build` and serve the generated `dist/` folder with any
-static web server.
+Open the local address printed by Vite. `npm test` runs the 34 unit tests.
+Live Server alone cannot run the source tree because JSX and module imports
+need Vite's transforms. To preview a static deployment, use `npm run build` and
+serve the generated `dist/` folder with any static web server.
 
 ## Project layout
 
-- `src/` — React app, shared components, page components, and page registry
+- `src/` — React app: shell, pages, shared components, page registry, shared
+  validation/API helpers (`src/lib/`), local profile, and status bus
 - `css/` — shared design system and page-specific styles
+- `js/` — framework-free logic and unit tests (`*.test.js`, 34 tests)
 - `js/data/` — site, culture, quizzes, news, Haft-Sin, Shahnameh, recipes,
   instruments, ceremonies, alphabet, and Today-in-History content
 - `img/` — optimized WebP photos and downloadable artwork
+- `media/` — licensed audio clips, captioned video clips, posters, captions
 - `pages/` — HTML entry points for the individual routes
 - `public/` — favicon, RSS, sitemap, robots, the self-hosted font, the install
   manifest, and the offline fallback page
-- `docs/` — audio credit table, verification evidence, judges' map, and demo script
-- `tools/` — RSS, sitemap, captions, downloads, and service-worker generation
+- `docs/` — installation screenshots, architecture, code style, code tour,
+  backend contract, future plan, AI usage report, film script, defence notes,
+  verification evidence, judges' map, and audio credits
+- `tools/` — RSS, sitemap, captions, search index, downloads, service-worker
+  generation, data refresh scripts, and the submission packager
+
+Top-level guides: `INSTALL.md` (install/run/deploy with screenshots),
+`THIRD-PARTY.md` (libraries, data, and media licences), and `docs/judges.md`
+(where each rubric item can be found).
 
 Map records are bundled in `js/data/map-places.json` for offline access and are
 sourced from Wikidata and OpenStreetMap. To refresh that dataset, run
@@ -180,12 +200,30 @@ The heritage map is fully local: it loads bundled boundaries instead of tiles.
 
 Run `npm test` to check the poet-quiz scoring, Jalali calendar conversion, ceremony
 dates, learning progress, the daily question, audio credits, local-profile
-hashing, search spelling variants, and the offline precache rules. Site photographs
-are converted to WebP for display; total local downloads stay well below 5 GB.
+hashing, search spelling variants, form validation rules, and the offline
+precache rules (34 tests). Site photographs are converted to WebP for display;
+total local downloads stay well below 5 GB.
 
 Verification evidence is recorded in [`docs/verification.md`](docs/verification.md).
 Reviewers can start from the rubric map in [`docs/judges.md`](docs/judges.md) or
-the three-minute walkthrough in [`docs/demo.md`](docs/demo.md).
+the three-minute walkthrough in [`docs/demo.md`](docs/demo.md). For the fuller
+deliverables see:
+
+- [`INSTALL.md`](INSTALL.md) — complete install guide with real screenshots
+- [`docs/architecture.md`](docs/architecture.md) — how the site is built
+- [`docs/code-style.md`](docs/code-style.md) — naming, comments, validation, tests
+- [`docs/code-tour.md`](docs/code-tour.md) — important code explained
+- [`docs/backend-contract.md`](docs/backend-contract.md) — planned server API,
+  error codes, database schema, and seed notes
+- [`docs/future-plan.md`](docs/future-plan.md) — development and
+  commercialisation plan (Persian)
+- [`docs/ai-usage.md`](docs/ai-usage.md) — AI tools usage report (Persian)
+- [`docs/video-script.md`](docs/video-script.md) — film timing, narration,
+  encoding, and checks (Persian)
+- [`docs/defense.md`](docs/defense.md) — interview preparation (Persian)
+- [`docs/packaging.md`](docs/packaging.md) and [`docs/form-1.md`](docs/form-1.md)
+  — submission ZIP structure and Form 1 notes
+- [`THIRD-PARTY.md`](THIRD-PARTY.md) — libraries, data sources, and licences
 
 ---
 
@@ -203,34 +241,49 @@ the three-minute walkthrough in [`docs/demo.md`](docs/demo.md).
 - **نشانی سایت:** https://irannegasht.ir
 - **نخستین commit:** ۴ دسامبر ۲۰۲۶
 
-ایران نگاشت سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ محلی اختیاری، ابزار
-نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر اجرا می‌شوند. دکمه‌های
-تماس و بازخورد برنامهٔ ایمیل بازدیدکننده را باز می‌کنند و چیزی به سرور نمی‌فرستند.
-گذرواژهٔ نمایه با نمک و PBKDF2-SHA-256 (۶۰۰٬۰۰۰ دور) در مرورگر درهم‌سازی می‌شود و
-به‌صورت ساده ذخیره نمی‌شود.
+ایران نگاشت در این نسخه سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ محلی
+اختیاری، ابزار نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر اجرا
+می‌شوند. فرم تماس ابتدا در مرورگر اعتبارسنجی می‌شود و سپس برنامهٔ ایمیل بازدیدکننده
+را با پیامی آماده باز می‌کند؛ چیزی به سرور فرستاده نمی‌شود. کد آمادهٔ اتصال به سرور
+آینده (`VITE_API_BASE`؛ `.env.example` و `docs/backend-contract.md`) در پروژه هست،
+اما تا زمانی که سروری راه‌اندازی نشود، همان حالت ایستا فعال است. راهنمای گام‌به‌گام
+نصب با تصویر در [`INSTALL.md`](INSTALL.md) آمده است. گذرواژهٔ نمایه با نمک و
+PBKDF2-SHA-256 (۶۰۰٬۰۰۰ دور) در مرورگر درهم‌سازی می‌شود و به‌صورت ساده ذخیره
+نمی‌شود.
 
 ## اجرای محلی
 
 ```powershell
 npm install
+npm test
 npm run dev
 ```
 
-نشانی محلی‌ای را که Vite نمایش می‌دهد باز کنید. Live Server به‌تنهایی نمی‌تواند
-کد منبع را اجرا کند، چون JSX و importها به پردازش Vite نیاز دارند. برای پیش‌نمایش
-نسخهٔ ایستا، `npm run build` را اجرا و پوشهٔ `dist/` را با یک وب‌سرور ایستا نمایش دهید.
+نشانی محلی‌ای را که Vite نمایش می‌دهد باز کنید (Node.js نسخهٔ ۲۰ یا بالاتر لازم
+است؛ آزموده‌شده با Node 26.15.0). Live Server به‌تنهایی نمی‌تواند کد منبع را اجرا
+کند، چون JSX و importها به پردازش Vite نیاز دارند. برای پیش‌نمایش نسخهٔ ایستا،
+`npm run build` را اجرا و پوشهٔ `dist/` را با یک وب‌سرور ایستا نمایش دهید.
 
 ## ساختار پروژه
 
-- `src/` — برنامه و اجزای React، صفحه‌ها و فهرست مسیرها
+- `src/` — برنامهٔ React: پوسته، صفحه‌ها، اجزای مشترک، فهرست مسیرها، منطق مشترک
+  اعتبارسنجی و API (`src/lib/`) و نمایهٔ محلی
 - `css/` — نظام طراحی مشترک و سبک‌های اختصاصی صفحه‌ها
+- `js/` — منطق بدون وابستگی به React و آزمون‌های واحد (`*.test.js`، ۳۴ آزمون)
 - `js/data/` — داده‌های مکان‌ها، فرهنگ، آزمون‌ها، تازه‌ها، هفت‌سین، دستورها،
   سازها، آیین‌ها، الفبا و داستان‌های شاهنامه
 - `img/` — عکس‌های WebP بهینه‌شده و تصویرهای قابل بارگیری
+- `media/` — قطعه‌های صوتی دارای مجوز، ویدیوهای زیرنویس‌دار، پوسترها و زیرنویس‌ها
 - `pages/` — ورودی‌های HTML صفحه‌ها
-- `public/` — نشان سایت، RSS، نقشهٔ سایت، robots و قلم محلی
-- `docs/` — جدول اعتبار صداها، سند شواهد بررسی، نقشهٔ داوری و متن نمایش سه‌دقیقه‌ای
-- `tools/` — ساخت خوراک RSS و نقشهٔ سایت
+- `public/` — نشان سایت، RSS، نقشهٔ سایت، robots، قلم محلی، مانیفست و صفحهٔ آفلاین
+- `docs/` — تصاویر نصب، معماری، سبک کد، بررسی کد، قرارداد سرور، طرح توسعه، گزارش
+  هوش مصنوعی، متن فیلم، راهنمای دفاع، شواهد بررسی، نقشهٔ داوری و اعتبار صداها
+- `tools/` — ساخت خوراک RSS، نقشهٔ سایت، زیرنویس‌ها، شاخص جست‌وجو، بارگیری‌ها،
+  سرویس‌ورکر، به‌روزرسانی داده‌ها و بسته‌بندی ارسال
+
+راهنماهای اصلی: [`INSTALL.md`](INSTALL.md) (نصب، اجرا و انتشار با تصویر)،
+[`THIRD-PARTY.md`](THIRD-PARTY.md) (کتابخانه‌ها، داده‌ها و مجوزها) و
+[`docs/judges.md`](docs/judges.md) (محل هر معیار داوری).
 
 رکوردهای نقشه برای استفادهٔ محلی در `js/data/map-places.json` قرار دارند و از
 ویکی‌داده و OpenStreetMap گرفته شده‌اند. برای به‌روزرسانی داده‌ها، دستور

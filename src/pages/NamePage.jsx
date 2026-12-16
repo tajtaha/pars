@@ -1,3 +1,6 @@
+/**
+ * Persian name lettering studio: SVG letterforms, size and border controls, and PNG export.
+ */
 import React, { useEffect, useRef, useState } from "react";
 import "../../css/name.css";
 import PageHero from "../components/PageHero.jsx";
@@ -77,6 +80,9 @@ function starPath(context, cx, cy, outer, inner, points) {
   context.closePath();
 }
 
+// Best-effort Latin → Persian spelling for names that are not in the curated
+// table. It is a transparent approximation shown to the visitor as a preview,
+// not a claim of a person's official Persian spelling.
 function transliterateToPersian(value) {
   function transliterateWord(word) {
     const lower = word.toLowerCase();
@@ -116,6 +122,8 @@ function transliterateToPersian(value) {
   return normalized.replace(/[a-z]+(?:['’][a-z]+)*/gi, transliterateWord);
 }
 
+// Draw at 2× pixel density (1600×900) so the downloaded PNG stays sharp on
+// phones and in print. Everything is read from the local font and palette.
 function drawNameCard(canvas, name, settings, words) {
   const width = 800;
   const height = 450;

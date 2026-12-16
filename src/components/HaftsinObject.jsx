@@ -1,3 +1,6 @@
+/**
+ * One draggable Haft-Sin object and its explanation.
+ */
 import React, { useId } from "react";
 
 export default function HaftsinObject({ id }) {

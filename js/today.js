@@ -1,3 +1,6 @@
+/**
+ * Jalali/Gregorian conversion helpers used by Today and Ceremonies.
+ */
 import { todayHistoryEntries, todayFallbackFacts } from "./data/today.js";
 
 export function getJalaliDateParts(date) {

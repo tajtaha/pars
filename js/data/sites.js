@@ -1,3 +1,6 @@
+/**
+ * Heritage site records used by the timeline and map.
+ */
 export const sites = [
   {
     id: "persepolis",

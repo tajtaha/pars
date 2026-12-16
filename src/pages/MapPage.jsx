@@ -1,3 +1,6 @@
+/**
+ * Interactive map of Iran: bundled Natural Earth boundaries, sourced place records, filters, and an accessible list fallback. Leaflet loads only on this route.
+ */
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -83,8 +86,13 @@ export default function MapPage({ language }) {
   const [category, setCategory] = useState("all");
   const [selectedId, setSelectedId] = useState(null);
   const [mapReady, setMapReady] = useState(false);
+  // Two sources meet here: curated heritage records (with bilingual copy) and
+  // generated place records. Both carry coordinates, so one list can drive the
+  // markers, the accessible list, and the deep links.
   const allSites = useMemo(() => [...sites, ...mapPlaces], []);
 
+  // Filters are additive; a site must match the era, the category, and the
+  // name search. Filtering never mutates the source records.
   const filteredSites = useMemo(() => {
     const query = search.trim().toLocaleLowerCase(language);
     return allSites.filter((site) => {
@@ -97,6 +105,9 @@ export default function MapPage({ language }) {
   const selectedSite = allSites.find((site) => site.id === selectedId && filteredSites.some((visible) => visible.id === site.id));
   const photoUrl = (path) => localImages[`../../img/${path.split("/").pop()}`] || path;
 
+  // Create Leaflet once per language. The map is wrapped in try/catch because a
+  // blocked script or a missing container must leave the accessible list usable
+  // instead of taking down the page.
   useEffect(() => {
     if (!mapElement.current) return undefined;
     let map;

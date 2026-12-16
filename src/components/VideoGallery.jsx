@@ -1,3 +1,6 @@
+/**
+ * Video stills with captions, transcripts, and credits.
+ */
 import React from "react";
 import { videos } from "../data/videos.js";
 import { videoTranscripts } from "../data/videoTranscripts.js";

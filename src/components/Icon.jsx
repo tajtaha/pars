@@ -1,3 +1,6 @@
+/**
+ * Inline SVG icon set. Icons are drawn here so the site needs no icon font or external request.
+ */
 import React from "react";
 
 // Inline SVG icon set. Icons inherit currentColor and are hidden from assistive

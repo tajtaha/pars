@@ -1,3 +1,6 @@
+/**
+ * Shahnameh scene text and branching choices (the large content file).
+ */
 export const shahnamehStories = [
   {
     id: "rostam-sohrab",

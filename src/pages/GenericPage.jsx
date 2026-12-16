@@ -1,3 +1,6 @@
+/**
+ * Shared content pages (about, contact, credits, FAQ, privacy) plus the validated contact form used when no API is configured.
+ */
 import React, { useEffect, useState } from "react";
 import { sites } from "../../js/data/sites.js";
 import { hafezEntries } from "../../js/data/hafez.js";
@@ -13,6 +16,8 @@ import { learningPaths } from "../data/learningPaths.js";
 import { recipePhotos } from "../data/recipePhotos.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
 import { videos } from "../data/videos.js";
+import { NAME_MAX, MESSAGE_MAX, firstErrorField, normalizeEmail, validateContact } from "../lib/validation.js";
+import { isApiConfigured, submitContact } from "../lib/api.js";
 
 const timelinePhotoCredits = [
   { fa: "کاخ تَچَرَه، تخت‌جمشید", en: "Tachara Palace, Persepolis", credit: "Laurens R. Krol · CC BY 4.0", source: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg" },
@@ -273,6 +278,140 @@ function AboutContent({ language }) {
 
 function ContactContent({ language }) {
   const isEnglish = language === "en";
+  const apiReady = isApiConfigured();
+  const labels = isEnglish
+    ? {
+      name: "Your name", email: "Your email", message: "Message",
+      messageHint: "At least 10 and at most 3,000 characters.",
+      submit: "Open email app", submitApi: "Send message", sending: "Sending…",
+      sent: "Your message was saved on the server. Thank you!",
+      mailto: "Your email app was opened with a prepared message. If nothing happened, use this link:",
+      openMail: "Open the email app",
+      failure: "The message could not be sent. Please try again.",
+      invalid: "Some fields need attention. Check the messages beside each field.",
+      network: "The server could not be reached. You can send the same message by email:",
+      rate: "Too many messages were sent from this device. Try again in a few minutes.",
+      server: "The server could not save the message. Try again later or send email.",
+      fields: {
+        "name-required": "Enter your name.",
+        "name-short": "Use at least 2 characters for the name.",
+        "name-long": "Keep the name under 80 characters.",
+        "email-required": "Enter your email address.",
+        "email-invalid": "That email address is not valid. Example: name@example.com",
+        "email-long": "That email address is too long.",
+        "message-required": "Write a message.",
+        "message-short": "The message needs at least 10 characters.",
+        "message-long": "Keep the message under 3,000 characters."
+      }
+    }
+    : {
+      name: "نام شما", email: "ایمیل شما", message: "پیام",
+      messageHint: "دست‌کم ۱۰ و حداکثر ۳۰۰۰ نویسه.",
+      submit: "بازکردن برنامهٔ ایمیل", submitApi: "ارسال پیام", sending: "در حال ارسال…",
+      sent: "پیام شما در سرور ذخیره شد. سپاس!",
+      mailto: "برنامهٔ ایمیل با پیامی آماده باز شد. اگر باز نشد، از این پیوند استفاده کنید:",
+      openMail: "باز کردن برنامهٔ ایمیل",
+      failure: "پیام ارسال نشد. لطفاً دوباره تلاش کنید.",
+      invalid: "بعضی کادرها به اصلاح نیاز دارند؛ پیام کنار هر کادر را ببینید.",
+      network: "به سرور دسترسی نبود. می‌توانید همین پیام را با ایمیل بفرستید:",
+      rate: "از این دستگاه پیام‌های زیادی فرستاده شده است. چند دقیقه بعد دوباره تلاش کنید.",
+      server: "سرور نتوانست پیام را ذخیره کند. بعداً تلاش کنید یا ایمیل بزنید.",
+      fields: {
+        "name-required": "نام را بنویسید.",
+        "name-short": "نام دست‌کم ۲ نویسه باشد.",
+        "name-long": "نام حداکثر ۸۰ نویسه باشد.",
+        "email-required": "نشانی ایمیل را بنویسید.",
+        "email-invalid": "نشانی ایمیل معتبر نیست؛ نمونه: name@example.com",
+        "email-long": "نشانی ایمیل بیش از حد بلند است.",
+        "message-required": "متن پیام را بنویسید.",
+        "message-short": "پیام دست‌کم ۱۰ نویسه باشد.",
+        "message-long": "پیام حداکثر ۳۰۰۰ نویسه باشد."
+      }
+    };
+
+  const [values, setValues] = useState({ name: "", email: "", message: "" });
+  const [errors, setErrors] = useState({});
+  const [phase, setPhase] = useState("idle");
+  const [failureText, setFailureText] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
+
+  function updateField(field, value) {
+    setValues((previous) => ({ ...previous, [field]: value }));
+    setErrors((previous) => (previous[field] ? { ...previous, [field]: null } : previous));
+    if (phase !== "idle") {
+      setPhase("idle");
+      setFailureText("");
+    }
+  }
+
+  function checkField(field) {
+    const result = validateContact(values);
+    setErrors((previous) => ({ ...previous, [field]: result[field] }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    const result = validateContact(values);
+    setErrors(result);
+    const firstInvalid = firstErrorField(result);
+    if (firstInvalid) {
+      document.getElementById(`contact-${firstInvalid}`)?.focus();
+      setFailureText(labels.invalid);
+      setPhase("invalid");
+      return;
+    }
+
+    const payload = {
+      name: values.name.trim(),
+      email: normalizeEmail(values.email),
+      message: values.message.trim(),
+      locale: language
+    };
+
+    if (apiReady) {
+      setPhase("sending");
+      setFailureText("");
+      try {
+        await submitContact(payload);
+        setValues({ name: "", email: "", message: "" });
+        setFailureText("");
+        setPhase("sent");
+      } catch (error) {
+        if (error?.fields) setErrors(error.fields);
+        if (error?.code === "offline" || error?.code === "timeout") {
+          setPhase("network");
+          setFailureText(labels.network);
+        } else if (error?.code === "rate-limited") {
+          setPhase("rate");
+          setFailureText(labels.rate);
+        } else if (error?.code === "server") {
+          setPhase("error");
+          setFailureText(labels.server);
+        } else if (error?.code === "invalid") {
+          setPhase("invalid");
+          setFailureText(labels.invalid);
+        } else {
+          setPhase("error");
+          setFailureText(labels.failure);
+        }
+      }
+      return;
+    }
+
+    // Static build: a validated message is handed to the visitor's mail app.
+    const href = `mailto:tajprogram710@gmail.com?subject=${encodeURIComponent(
+      isEnglish ? "Iran Negasht website message" : "پیام وب‌سایت ایران نگاشت"
+    )}&body=${encodeURIComponent(
+      `${isEnglish ? "Name" : "نام"}: ${payload.name}\n${isEnglish ? "Email" : "ایمیل"}: ${payload.email}\n\n${payload.message}`
+    )}`;
+    setMailtoHref(href);
+    setFailureText("");
+    setPhase("mailto");
+    window.location.href = href;
+  }
+
+  const errorText = (field) => (errors[field] ? labels.fields[errors[field]] : "");
+
   return (
     <>
       <section className="page-card contact-details">
@@ -297,13 +436,85 @@ function ContactContent({ language }) {
       </section>
 
       <section className="page-card">
-        <h2>{isEnglish ? "Prepare an email" : "آماده‌سازی ایمیل"}</h2>
-        <p>{isEnglish ? "This form opens your email application with a prepared message; it does not submit data to a server. You can also write directly to the address above." : "این فرم برنامهٔ ایمیل شما را با پیامی آماده باز می‌کند و اطلاعاتی به سرور نمی‌فرستد. می‌توانید مستقیم هم به نشانی بالا بنویسید."}</p>
-        <form className="contact-form" action="mailto:tajprogram710@gmail.com?subject=Iran%20Negasht%20website%20message" method="post" encType="text/plain">
-          <label htmlFor="contact-name">{isEnglish ? "Your name" : "نام شما"}<input id="contact-name" name="Name" autoComplete="name" required maxLength="100" /></label>
-          <label htmlFor="contact-email">{isEnglish ? "Your email" : "ایمیل شما"}<input id="contact-email" name="Email" type="email" autoComplete="email" required maxLength="254" /></label>
-          <label htmlFor="contact-message">{isEnglish ? "Message" : "پیام"}<textarea id="contact-message" name="Message" rows="5" required maxLength="3000" /></label>
-          <button className="button button-gold" type="submit">{isEnglish ? "Open email app" : "بازکردن برنامهٔ ایمیل"}</button>
+        <h2>{isEnglish ? "Prepare a message" : "آماده‌سازی پیام"}</h2>
+        <p>
+          {apiReady
+            ? (isEnglish
+              ? "The message is checked here and then saved on the project server. Only the name, email, message, and interface language are stored; nothing else is collected."
+              : "پیام نخست در همین صفحه بررسی و سپس در سرور پروژه ذخیره می‌شود. فقط نام، ایمیل، متن پیام و زبان رابط ذخیره می‌شوند و دادهٔ دیگری گردآوری نمی‌شود.")
+            : (isEnglish
+              ? "This form checks your message first, then opens your email application with it ready to send. Nothing is sent to a server. You can also write directly to the address above."
+              : "این فرم نخست پیام را بررسی می‌کند و سپس آن را در برنامهٔ ایمیل شما آمادهٔ ارسال می‌کند. اطلاعاتی به سرور فرستاده نمی‌شود. می‌توانید مستقیم هم به نشانی بالا بنویسید.")}
+        </p>
+        <form className="contact-form" noValidate onSubmit={handleSubmit}>
+          <label htmlFor="contact-name">
+            {labels.name}
+            <input
+              id="contact-name"
+              name="Name"
+              autoComplete="name"
+              maxLength={NAME_MAX}
+              required
+              value={values.name}
+              onChange={(event) => updateField("name", event.target.value)}
+              onBlur={() => checkField("name")}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "contact-name-error" : undefined}
+            />
+            {errors.name ? <span className="field-error" id="contact-name-error" role="alert">{errorText("name")}</span> : null}
+          </label>
+          <label htmlFor="contact-email">
+            {labels.email}
+            <input
+              id="contact-email"
+              name="Email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={254}
+              required
+              value={values.email}
+              onChange={(event) => updateField("email", event.target.value)}
+              onBlur={() => checkField("email")}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "contact-email-error" : undefined}
+            />
+            {errors.email ? <span className="field-error" id="contact-email-error" role="alert">{errorText("email")}</span> : null}
+          </label>
+          <label htmlFor="contact-message">
+            {labels.message}
+            <textarea
+              id="contact-message"
+              name="Message"
+              rows="5"
+              maxLength={MESSAGE_MAX}
+              required
+              value={values.message}
+              onChange={(event) => updateField("message", event.target.value)}
+              onBlur={() => checkField("message")}
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={`contact-message-hint${errors.message ? " contact-message-error" : ""}`}
+            />
+            <small className="field-hint" id="contact-message-hint">{labels.messageHint}</small>
+            {errors.message ? <span className="field-error" id="contact-message-error" role="alert">{errorText("message")}</span> : null}
+          </label>
+          <button className="button button-gold" type="submit" disabled={phase === "sending"}>
+            {phase === "sending" ? labels.sending : apiReady ? labels.submitApi : labels.submit}
+          </button>
+          <p
+            className={`form-status${["invalid", "error", "network", "rate"].includes(phase) ? " is-error" : ""}`}
+            role={["invalid", "error", "network", "rate"].includes(phase) ? "alert" : "status"}
+            aria-live={["invalid", "error", "network", "rate"].includes(phase) ? "assertive" : "polite"}
+          >
+            {phase === "sent" ? labels.sent : null}
+            {phase === "mailto" ? (
+              <>
+                {labels.mailto}{" "}
+                <a href={mailtoHref}>{labels.openMail}</a>
+              </>
+            ) : null}
+            {failureText || null}
+          </p>
         </form>
       </section>
     </>

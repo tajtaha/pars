@@ -1,3 +1,6 @@
+/**
+ * Optional local profile: PBKDF2 passphrase, update-note preference, data export/deletion, and local statistics.
+ */
 import React, { useEffect, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import SiteStats from "../components/SiteStats.jsx";
@@ -14,6 +17,7 @@ import {
   updateProfile
 } from "../data/localProfile.js";
 import "../../css/community.css";
+import { EMAIL_MAX, NAME_MAX, validateEmail, validateName } from "../lib/validation.js";
 
 const labels = {
   fa: {
@@ -67,6 +71,11 @@ const labels = {
     status: "وضعیت",
     errors: {
       "name-required": "نام نمایشی باید دست‌کم دو نویسه باشد.",
+      "name-short": "نام نمایشی باید دست‌کم دو نویسه باشد.",
+      "name-long": "نام نمایشی حداکثر ۸۰ نویسه باشد.",
+      "email-invalid": "نشانی ایمیل معتبر نیست؛ نمونه: name@example.com",
+      "email-long": "نشانی ایمیل بیش از حد بلند است.",
+      "passphrase-required": "گذرواژه را بنویسید.",
       "passphrase-too-short": "گذرواژه باید دست‌کم شش نویسه باشد.",
       "profile-exists": "روی این دستگاه نمایه‌ای وجود دارد؛ از ورود استفاده کن.",
       "profile-missing": "نمایه‌ای روی این دستگاه پیدا نشد.",
@@ -126,6 +135,11 @@ const labels = {
     status: "Status",
     errors: {
       "name-required": "The display name must be at least two characters.",
+      "name-short": "The display name must be at least two characters.",
+      "name-long": "Keep the display name under 80 characters.",
+      "email-invalid": "That email address is not valid. Example: name@example.com",
+      "email-long": "That email address is too long.",
+      "passphrase-required": "Enter your passphrase.",
       "passphrase-too-short": "The passphrase must be at least six characters.",
       "profile-exists": "A profile already exists on this device; use sign in.",
       "profile-missing": "No profile was found on this device.",
@@ -151,6 +165,7 @@ export default function AccountPage({ language }) {
   const [subscribed, setSubscribed] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [statsKey, setStatsKey] = useState(0);
@@ -167,8 +182,43 @@ export default function AccountPage({ language }) {
     }
   }, []);
 
+  const fieldIds = { name: "account-name", email: "account-email", passphrase: "account-pass" };
+
+  function clearFieldError(field) {
+    setFieldErrors((previous) => (previous[field] ? { ...previous, [field]: null } : previous));
+  }
+
+  /**
+   * Checks the visible profile form with the shared rules. Returns the first
+   * invalid field so the caller can move focus to it, or null when all is well.
+   */
+  function validateAccountFields({ checkPassphrase = false } = {}) {
+    const next = {
+      name: validateName(name),
+      email: validateEmail(email, { required: false }),
+      passphrase: checkPassphrase
+        ? (!passphrase ? "passphrase-required" : passphrase.length < 6 ? "passphrase-too-short" : null)
+        : null
+    };
+    setFieldErrors(next);
+    const first = Object.keys(next).find((field) => next[field]);
+    if (first) document.getElementById(fieldIds[first])?.focus();
+    return first;
+  }
+
+  function validatePassphrase() {
+    const code = !passphrase ? "passphrase-required" : passphrase.length < 6 ? "passphrase-too-short" : null;
+    setFieldErrors({ passphrase: code });
+    if (code) {
+      document.getElementById("account-pass")?.focus();
+      return false;
+    }
+    return true;
+  }
+
   async function handleCreate(event) {
     event.preventDefault();
+    if (validateAccountFields({ checkPassphrase: true })) return;
     setBusy(true);
     setError("");
     setMessage("");
@@ -191,6 +241,7 @@ export default function AccountPage({ language }) {
       setError(text.noProfile);
       return;
     }
+    if (!validatePassphrase()) return;
     setBusy(true);
     setError("");
     setMessage("");
@@ -212,6 +263,7 @@ export default function AccountPage({ language }) {
 
   function saveProfile(event) {
     event.preventDefault();
+    if (validateAccountFields()) return;
     setError("");
     try {
       const updated = updateProfile({ name, email });
@@ -299,10 +351,50 @@ export default function AccountPage({ language }) {
                   <>
                     <h2 id="account-card-title">{text.createTitle}</h2>
                     <p>{text.createNote}</p>
-                    <form className="account-form" onSubmit={handleCreate}>
-                      <label htmlFor="account-name">{text.name}<input id="account-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="nickname" required minLength={2} maxLength={80} /></label>
-                      <label htmlFor="account-email">{text.email}<input id="account-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" maxLength={254} /></label>
-                      <label htmlFor="account-pass">{text.passphrase}<input id="account-pass" type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} autoComplete="new-password" required minLength={6} /></label>
+                    <form className="account-form" noValidate onSubmit={handleCreate}>
+                      <label htmlFor="account-name">
+                        {text.name}
+                        <input
+                          id="account-name"
+                          value={name}
+                          onChange={(event) => { setName(event.target.value); clearFieldError("name"); }}
+                          autoComplete="nickname"
+                          required
+                          maxLength={NAME_MAX}
+                          aria-invalid={Boolean(fieldErrors.name)}
+                          aria-describedby={fieldErrors.name ? "account-name-error" : undefined}
+                        />
+                        {fieldErrors.name ? <span className="field-error" id="account-name-error" role="alert">{text.errors[fieldErrors.name]}</span> : null}
+                      </label>
+                      <label htmlFor="account-email">
+                        {text.email}
+                        <input
+                          id="account-email"
+                          type="email"
+                          value={email}
+                          onChange={(event) => { setEmail(event.target.value); clearFieldError("email"); }}
+                          autoComplete="email"
+                          maxLength={EMAIL_MAX}
+                          aria-invalid={Boolean(fieldErrors.email)}
+                          aria-describedby={fieldErrors.email ? "account-email-error" : undefined}
+                        />
+                        {fieldErrors.email ? <span className="field-error" id="account-email-error" role="alert">{text.errors[fieldErrors.email]}</span> : null}
+                      </label>
+                      <label htmlFor="account-pass">
+                        {text.passphrase}
+                        <input
+                          id="account-pass"
+                          type="password"
+                          value={passphrase}
+                          onChange={(event) => { setPassphrase(event.target.value); clearFieldError("passphrase"); }}
+                          autoComplete="new-password"
+                          required
+                          minLength={6}
+                          aria-invalid={Boolean(fieldErrors.passphrase)}
+                          aria-describedby={fieldErrors.passphrase ? "account-pass-error" : undefined}
+                        />
+                        {fieldErrors.passphrase ? <span className="field-error" id="account-pass-error" role="alert">{text.errors[fieldErrors.passphrase]}</span> : null}
+                      </label>
                       <label className="account-check"><input type="checkbox" checked={subscribed} onChange={(event) => setSubscribed(event.target.checked)} />{text.subscribed}</label>
                       <button className="button button-gold" type="submit" disabled={busy}>{busy ? text.creating : text.create}</button>
                     </form>
@@ -316,8 +408,22 @@ export default function AccountPage({ language }) {
                 <h2 id="account-card-title">{text.signInTitle}</h2>
                 <p>{text.signedInAs(profile.name)}</p>
                 <p>{text.signInNote}</p>
-                <form className="account-form" onSubmit={handleSignIn}>
-                  <label htmlFor="account-pass">{text.passphrase}<input id="account-pass" type="password" value={passphrase} onChange={(event) => setPassphrase(event.target.value)} autoComplete="current-password" required minLength={6} /></label>
+                <form className="account-form" noValidate onSubmit={handleSignIn}>
+                  <label htmlFor="account-pass">
+                    {text.passphrase}
+                    <input
+                      id="account-pass"
+                      type="password"
+                      value={passphrase}
+                      onChange={(event) => { setPassphrase(event.target.value); clearFieldError("passphrase"); }}
+                      autoComplete="current-password"
+                      required
+                      minLength={6}
+                      aria-invalid={Boolean(fieldErrors.passphrase)}
+                      aria-describedby={fieldErrors.passphrase ? "account-pass-error" : undefined}
+                    />
+                    {fieldErrors.passphrase ? <span className="field-error" id="account-pass-error" role="alert">{text.errors[fieldErrors.passphrase]}</span> : null}
+                  </label>
                   <button className="button button-gold" type="submit" disabled={busy}>{busy ? text.signingIn : text.signIn}</button>
                 </form>
                 <div className="account-reset">
@@ -339,9 +445,35 @@ export default function AccountPage({ language }) {
                 <h2 id="account-card-title">{text.account}</h2>
                 <p><strong>{text.signedInAs(profile.name)}</strong></p>
                 <p>{text.signedInNote}</p>
-                <form className="account-form" onSubmit={saveProfile}>
-                  <label htmlFor="account-name">{text.name}<input id="account-name" value={name} onChange={(event) => setName(event.target.value)} autoComplete="nickname" required minLength={2} maxLength={80} /></label>
-                  <label htmlFor="account-email">{text.email}<input id="account-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" maxLength={254} /></label>
+                <form className="account-form" noValidate onSubmit={saveProfile}>
+                  <label htmlFor="account-name">
+                    {text.name}
+                    <input
+                      id="account-name"
+                      value={name}
+                      onChange={(event) => { setName(event.target.value); clearFieldError("name"); }}
+                      autoComplete="nickname"
+                      required
+                      maxLength={NAME_MAX}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      aria-describedby={fieldErrors.name ? "account-name-error" : undefined}
+                    />
+                    {fieldErrors.name ? <span className="field-error" id="account-name-error" role="alert">{text.errors[fieldErrors.name]}</span> : null}
+                  </label>
+                  <label htmlFor="account-email">
+                    {text.email}
+                    <input
+                      id="account-email"
+                      type="email"
+                      value={email}
+                      onChange={(event) => { setEmail(event.target.value); clearFieldError("email"); }}
+                      autoComplete="email"
+                      maxLength={EMAIL_MAX}
+                      aria-invalid={Boolean(fieldErrors.email)}
+                      aria-describedby={fieldErrors.email ? "account-email-error" : undefined}
+                    />
+                    {fieldErrors.email ? <span className="field-error" id="account-email-error" role="alert">{text.errors[fieldErrors.email]}</span> : null}
+                  </label>
                   <button className="button button-gold" type="submit">{text.save}</button>
                 </form>
 

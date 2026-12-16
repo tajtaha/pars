@@ -1,3 +1,6 @@
+/**
+ * localStorage helpers with legacy-key migration and quota/security fallbacks.
+ */
 export function readStorageWithLegacy(key, legacyKey) {
   try {
     const current = window.localStorage.getItem(key);

@@ -11,7 +11,7 @@ of formal certification.
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Unit tests | `npm test` | 30 passed, 0 failed |
+| Unit tests | `npm test` | 34 passed, 0 failed (10 test files) |
 | Production build | `npm run build` | Completed; RSS, sitemap, captions, search index, downloads, and `dist/sw.js` regenerated |
 | Instrument audio files | `ffprobe` + browser `loadedmetadata` | All 11 files report a duration under `ffprobe`; the ney clip was forced to decode in the browser (`readyState 4`) |
 | Learning paths | `js/learningpaths.test.js` | Every path step resolves to a registered page; ids are unique; both languages are complete |
@@ -19,14 +19,44 @@ of formal certification.
 | Daily challenge | `js/daily.test.js` | The question is stable per date, rotates across the bank, and options are a full permutation |
 | Search folding | `js/search.test.js` | Persian and Arabic letter forms unify, diacritics and apostrophes fold, spelling variants share one token, and a Persian query reaches an English entry |
 | Offline precache | `js/serviceworker.test.js` | Pages, code, the font, and small images are precached; photographs, audio, video, and downloads are excluded; the worker waits to activate |
+| Form validation | `js/validation.test.js` | Name, email, and message bounds, whitespace trimming, normalized email, stable error codes, and bilingual message keys |
 
-The thirty unit tests cover Jalali conversion round-trips and invalid dates, ceremony
+The thirty-four unit tests cover Jalali conversion round-trips and invalid dates, ceremony
 dates and all-day calendar entries, poet-quiz weighting, deterministic tie-breaking,
 reachability of every poet through at least one answer path, PBKDF2 profile creation,
 legacy salted SHA-256 profile upgrade, local audio files and their credits, the
 dotar's no-recording note, learning-path targets and copy, local learning progress,
-the deterministic daily question, search spelling variants, and the service-worker
-precache rules.
+the deterministic daily question, search spelling variants, form validation rules,
+and the service-worker precache rules.
+
+## Validation, error handling, and API fallback
+
+Checked in the browser against the production preview on 16 December 2026:
+
+- **Contact form:** pressing the submit button on an empty form (Persian and English)
+  showed three inline messages (“Name…”, “Email…”, “Message…”) linked with
+  `aria-describedby`, marked the fields `aria-invalid="true"`, announced the summary
+  with `role="alert"`, and moved focus to the name field. A partly filled form kept
+  valid fields unmarked. The text area accepts 10–3,000 characters, the name 2–80.
+- **Static fallback:** with no `VITE_API_BASE` set, a valid form opened a prepared
+  `mailto:` link and displayed the honest note that the email app was opened and
+  nothing was sent to a server. There is no fake success message.
+- **Profile form:** empty/invalid local-profile fields show inline bilingual messages
+  and focus moves to the first invalid field. The existing PBKDF2 profile flows were
+  rechecked.
+- **Render errors:** a temporary crashing component was wrapped by `ErrorBoundary`;
+  the bilingual fallback appeared with Reload, Home, and email actions (the temporary
+  crash was removed afterwards).
+- **Global errors:** `Promise.reject(new Error("demo"))` in the console produced the
+  dismissible bilingual status notice; the same happens for uncaught `error` events.
+- **Offline/update statuses:** the saved-pages notice appeared after the service
+  worker activated, the update chip appeared when a new worker was waiting and only
+  reloaded after the visitor accepted it, and the offline page rendered correctly in
+  both languages.
+- **Code comments:** every source file now starts with a header comment (enforced by
+  the file-header pass); the core modules (`search.js`, `App.jsx`, validation/API,
+  map, quiz, pattern studio, local profile, etc.) carry section comments explaining
+  the non-obvious parts. Documentation: `docs/code-style.md`, `docs/code-tour.md`.
 
 ## Lighthouse
 

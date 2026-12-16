@@ -49,10 +49,10 @@ leaving the browser.”
   server and reload: the page and the map still open. This is the one moment that
   proves the offline claim rather than describing it. If it was not prepared,
   mention it and show `offline.html` instead.
-- Mention the build and tests: “Thirty unit tests cover the calendar, quizzes,
-  audio credits, learning progress, profile hashing, search spelling variants, and
-  the offline precache; the build regenerates the RSS feed, sitemap, captions,
-  search index, downloads, and the service worker.”
+- Mention the build and tests: “Thirty-four unit tests cover the calendar, quizzes,
+  audio credits, learning progress, profile hashing, search spelling variants, form
+  validation, and the offline precache; the build regenerates the RSS feed, sitemap,
+  captions, search index, downloads, and the service worker.”
 
 ## 2:45–3:00 — Close
 
@@ -70,9 +70,11 @@ Paths (tick one step) → Credits. End on the tagline.
 **“Is the content accurate?”** Every feature links to its source; the credits page
 lists 100+ items. The project states where a gap exists instead of filling it.
 
-**“Why no comments or newsletter?”** They need a server. The contact form opens
-the visitor's mail app and the feedback form saves locally; both are labelled as
-such.
+**“Why no comments or newsletter?”** They need a server. The contact form
+validates in the browser (inline messages, focus on the first error) and then opens
+the visitor's mail app with a prepared message; the feedback form saves locally.
+Both are labelled as such. The server contract and a ready client are in
+`docs/backend-contract.md` and `src/lib/api.js`.
 
 **“What happens to my data?”** Nothing leaves the browser. Preferences, quiz
 scores, path progress, and the optional local profile live in local storage; the

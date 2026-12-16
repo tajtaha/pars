@@ -1,6 +1,10 @@
+/**
+ * Fixed status chips for the install prompt, a ready update, offline mode, and transient site-wide notices.
+ */
 import React, { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import { PWA_UPDATE_EVENT, clearInstallPrompt, onInstallPrompt, readInstallPrompt } from "../pwa.js";
+import { STATUS_EVENT } from "../status.js";
 
 const DISMISS_KEY = "irannegasht-install-dismissed";
 
@@ -25,7 +29,9 @@ export default function AppStatus({ language }) {
   const [installEvent, setInstallEvent] = useState(() => (isStandalone() ? null : readInstallPrompt()));
   const [dismissed, setDismissed] = useState(readDismissed);
   const [waitingWorker, setWaitingWorker] = useState(null);
+  const [notice, setNotice] = useState(null);
   const reloadRequested = useRef(false);
+  const noticeTimer = useRef(0);
 
   useEffect(() => {
     const onOnline = () => setOffline(false);
@@ -45,6 +51,29 @@ export default function AppStatus({ language }) {
     window.addEventListener(PWA_UPDATE_EVENT, onUpdate);
     return () => window.removeEventListener(PWA_UPDATE_EVENT, onUpdate);
   }, []);
+
+  // Transient notices ("saved", "the server could not be reached") share this
+  // stack so they never cover the page content for long.
+  useEffect(() => {
+    const onStatus = (event) => {
+      const detail = event.detail || {};
+      window.clearTimeout(noticeTimer.current);
+      setNotice(detail);
+      if (detail.timeout !== 0) {
+        noticeTimer.current = window.setTimeout(() => setNotice(null), detail.timeout || 6000);
+      }
+    };
+    window.addEventListener(STATUS_EVENT, onStatus);
+    return () => {
+      window.removeEventListener(STATUS_EVENT, onStatus);
+      window.clearTimeout(noticeTimer.current);
+    };
+  }, []);
+
+  function dismissNotice() {
+    window.clearTimeout(noticeTimer.current);
+    setNotice(null);
+  }
 
   useEffect(() => {
     const container = navigator.serviceWorker;
@@ -90,10 +119,24 @@ export default function AppStatus({ language }) {
   }
 
   const showInstall = Boolean(installEvent) && !dismissed && !isStandalone();
-  if (!offline && !waitingWorker && !showInstall) return null;
+  if (!offline && !waitingWorker && !showInstall && !notice) return null;
 
   return (
     <div className="app-status">
+      {notice ? (
+        <div
+          className={`app-status-item${notice.tone === "error" ? " is-error" : " is-notice"}`}
+          role={notice.tone === "error" ? "alert" : "status"}
+          aria-live={notice.tone === "error" ? "assertive" : "polite"}
+        >
+          <Icon name={notice.tone === "error" ? "info" : "check"} size={18} />
+          <span>{isEnglish ? notice.en : notice.fa}</span>
+          <button type="button" className="app-status-dismiss" onClick={dismissNotice}>
+            {isEnglish ? "Dismiss" : "بستن"}
+          </button>
+        </div>
+      ) : null}
+
       {offline ? (
         <p className="app-status-item is-offline" role="status">
           <Icon name="info" size={18} />

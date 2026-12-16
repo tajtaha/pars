@@ -1,3 +1,6 @@
+/**
+ * Generated width/height map for local images, used to reserve layout space and avoid shifts.
+ */
 const dimensions = {
   "architecture-dolatabad.webp": [1280, 880],
   "architecture-yazd-windcatcher.webp": [1280, 960],

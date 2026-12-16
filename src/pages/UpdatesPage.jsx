@@ -1,3 +1,6 @@
+/**
+ * Dated changelog rendered from src/data/siteUpdates.js.
+ */
 import React from "react";
 import PageHero from "../components/PageHero.jsx";
 import { pageHref, pageTitle, pages } from "../data/pages.js";

@@ -1,3 +1,6 @@
+/**
+ * Persian alphabet content: letters, names, and examples.
+ */
 const entries = [
   {
     id: "alef", letter: "ا", name: { fa: "الف", en: "Alef" },

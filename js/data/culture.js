@@ -1,3 +1,6 @@
+/**
+ * Culture topics and sourced summaries.
+ */
 export const cultureTopics = [
   {
     id: "poetry",

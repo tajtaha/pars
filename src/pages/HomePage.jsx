@@ -1,3 +1,6 @@
+/**
+ * Home page: hero, era timeline, daily card, and entry points to every section. Content is composed from data modules so Persian and English stay in step.
+ */
 import React, { useEffect, useState } from "react";
 import { pages, pageHref, pageTitle } from "../data/pages.js";
 import { getImageDimensions } from "../data/imageDimensions.js";

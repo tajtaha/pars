@@ -1,3 +1,6 @@
+/**
+ * Persian alphabet explorer with letter forms, names, and examples.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import { getPersianSpeechVoice, readLearnedLetters, saveLearnedLetters, createAlphabetTest } from "../../js/alphabet.js";
@@ -89,6 +92,9 @@ export default function AlphabetPage({ language }) {
     };
   }, []);
 
+  // Speech synthesis: voices can arrive after first paint (voiceschanged), so
+  // we read them once, listen for the event, and keep the cleanup that cancels
+  // any queued utterance when the page unmounts.
   function speak(value) {
     if (!voice || !("speechSynthesis" in window)) return;
     window.speechSynthesis.cancel();

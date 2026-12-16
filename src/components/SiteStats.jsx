@@ -1,3 +1,6 @@
+/**
+ * Local visit statistics with a reset control. Nothing leaves the browser.
+ */
 import React, { useEffect, useMemo, useState } from "react";
 import { sites } from "../../js/data/sites.js";
 import { recipes } from "../../js/data/recipes.js";

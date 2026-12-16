@@ -1,3 +1,6 @@
+/**
+ * Poet-quiz scoring, weighting, and tie-breaking.
+ */
 import { poetProfiles, poetQuizQuestions } from "./data/poetquiz.js";
 
 // Adjust each option's weights in poetquiz.js to tune the match.
