@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "installable-offline-search-variants",
+    date: "2026-12-16",
+    title: {
+      fa: "نصب روی دستگاه، خواندن آفلاین، و جست‌وجوی هوشمندتر",
+      en: "Installable app, offline reading, and smarter search"
+    },
+    summary: {
+      fa: "ایران نگاشت حالا روی دستگاه نصب می‌شود و پس از یک بازدید آنلاین، صفحه‌ها، فونت، زیرنویس‌ها و نقشهٔ همراه سایت بدون اینترنت باز می‌شوند. عکس‌ها، صدا و ویدیو فقط وقتی باز شوند در حافظهٔ آفلاین می‌مانند و صفحهٔ «آفلاین» برای نشانی‌های ذخیره‌نشده راهنما نشان می‌دهد. جست‌وجوی سربرگ شکل‌های مختلف نوشتن را می‌شناسد: «حافظ»، «Hafez» و «Hafiz» به یک نتیجه می‌رسند و «تخت جمشید» با «Persepolis» یا «اصفهان» با «Esfahan» یکی می‌شوند. نسخهٔ تازه هرگز خودبه‌خود روی صفحهٔ باز شما نمی‌آید و فقط با پذیرش شما بارگذاری می‌شود.",
+      en: "Iran Negasht can now be installed on a device and, after one online visit, its pages, font, captions, and bundled map open without a connection. Photographs, audio, and video are kept only once they have been opened, and a bilingual offline page covers addresses that were never cached. The header search now folds Persian and Arabic letter forms and common spellings, so Hafiz, Hāfez, and حافظ reach the same entries and Takht-e Jamshid matches Persepolis. A new version never takes over an open tab by itself: the page reloads only when you accept it."
+    },
+    links: ["paths", "map", "instruments", "account", "guide", "updates"]
+  },
+  {
     id: "learning-paths-daily-reading-pass",
     date: "2026-12-15",
     title: {

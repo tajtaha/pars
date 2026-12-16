@@ -40,9 +40,10 @@ static web server.
   instruments, ceremonies, alphabet, and Today-in-History content
 - `img/` — optimized WebP photos and downloadable artwork
 - `pages/` — HTML entry points for the individual routes
-- `public/` — favicon, RSS, sitemap, robots, and the self-hosted font
+- `public/` — favicon, RSS, sitemap, robots, the self-hosted font, the install
+  manifest, and the offline fallback page
 - `docs/` — audio credit table, verification evidence, judges' map, and demo script
-- `tools/` — RSS and sitemap generation
+- `tools/` — RSS, sitemap, captions, downloads, and service-worker generation
 
 Map records are bundled in `js/data/map-places.json` for offline access and are
 sourced from Wikidata and OpenStreetMap. To refresh that dataset, run
@@ -67,11 +68,21 @@ contents of `dist/` at the configured URL. If deploying below a path prefix,
 include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
 `404.html`.
 
+The build ends with `postbuild`, which writes `dist/sw.js`: a service worker whose
+precache list is read from the finished build, so hashed filenames never go stale.
+The worker resolves every URL against its own scope, so a path-prefix deployment
+keeps working. Serve `sw.js` with `Cache-Control: no-cache` (see
+`public/_headers`) so new builds are noticed, and use HTTPS: browsers only enable
+service workers on secure origins and `localhost`.
+
 ## Features and competition areas
 
 - **Heritage and history:** scroll-led timeline, bilingual local heritage
   records, a Leaflet map with bundled offline Natural Earth boundaries, filters,
   search, and an accessible place list
+- **Search and discovery:** one header search across pages and content that folds
+  Persian and Arabic letter forms, ignores diacritics and apostrophes, and treats
+  `Hafiz`, `Hāfez`, and `حافظ` (or `Esfahan` and `اصفهان`) as the same name
 - **Culture and creativity:** Hafez reading, Persian name lettering, procedural
   pattern studio, interactive Haft-Sin table builder, Persian alphabet, instrument
   explorer with 11 licensed recordings and labelled related-instrument clips, and
@@ -96,6 +107,10 @@ include that prefix in `IRAN_NEGASHT_SITE_URL` and verify the host's fallback to
   export and deletion, an accent-colour palette, and local visit statistics
 - **Learning and support:** six source-linked learning paths for teachers and
   families, a guided site tour, and printable collections
+- **Installable and offline:** a web app manifest with four shortcuts and a service
+  worker generated at build time. Every page, the variable font, the captions, and
+  the bundled map stay available after one visit; photographs, audio, and video are
+  cached only as they are opened, and a bilingual `offline.html` covers uncached URLs
 - **Information and access:** About, Contact, FAQ, guided site tour, privacy,
   editorial standards, credits, sitemap, 404 page, theme/language/text-size
   controls, sharing, and local page feedback
@@ -164,9 +179,9 @@ quiz, cuisine, and one culture detail page at both desktop and mobile sizes.
 The heritage map is fully local: it loads bundled boundaries instead of tiles.
 
 Run `npm test` to check the poet-quiz scoring, Jalali calendar conversion, ceremony
-dates, learning progress, the daily question, audio credits, and local-profile
-hashing. Site photographs are converted to WebP for display;
-total local downloads stay well below 5 GB.
+dates, learning progress, the daily question, audio credits, local-profile
+hashing, search spelling variants, and the offline precache rules. Site photographs
+are converted to WebP for display; total local downloads stay well below 5 GB.
 
 Verification evidence is recorded in [`docs/verification.md`](docs/verification.md).
 Reviewers can start from the rubric map in [`docs/judges.md`](docs/judges.md) or

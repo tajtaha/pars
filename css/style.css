@@ -85,6 +85,11 @@ body[lang="en"] .brand-copy, body[lang="en"] .search-wrap { direction: ltr; }
 .search-result { display: block; padding: 9px 12px; border-radius: 5px; }
 .search-result:hover { background: var(--paper-2); }
 .search-empty { padding: 10px; color: var(--ink-soft); }
+.search-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.search-suggestions > span { font-size: .8rem; }
+.search-suggestion { min-height: 40px; padding: 6px 14px; color: var(--gold-ink); background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; font-size: .84rem; cursor: pointer; }
+.search-suggestion:hover { background: rgba(181, 138, 58, .16); }
+.search-suggestion:focus-visible { outline: 3px solid #6f4705; outline-offset: 2px; }
 .search-group-label { display: block; padding: 5px 2px 3px; color: var(--ink-soft); font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .header-search-dropdown .search-option em { margin-inline-end: 4px; color: var(--gold-ink); font-style: normal; font-weight: 700; }
 .header-search-dropdown .search-option span { max-width: 100%; }

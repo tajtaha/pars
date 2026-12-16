@@ -10,7 +10,7 @@ size, accent, theme, print, and account controls on every page.
 | # | Rubric row | Pts | Where to look | What to try |
 | --- | --- | --- | --- | --- |
 | 1 | Site identity | 8 | Home, About (`pages/about.html`), footer, page source | Name, emblem, tagline, domain in canonical/Open Graph tags, project goals and audience on About |
-| 2 | Features | 8 | Header; `pages/gallery.html`, `ceremonies.html`, `today.html`, `downloads.html`, `sitemap.html` | Search a word, switch FA/EN, change text size and accent, print a page, open the calendar feed |
+| 2 | Features | 8 | Header; `pages/gallery.html`, `ceremonies.html`, `today.html`, `downloads.html`, `sitemap.html` | Search a word (try `Hafiz`, `تخت جمشید`, or `Esfahan` for spelling variants), switch FA/EN, change text size and accent, print a page, install the app from the address bar, open the calendar feed |
 | 3 | Navigation | 5 | Nav bar (five groups), breadcrumbs, footer columns | Open every group; use the sitemap page; follow a deep link such as `pages/shahnameh.html` |
 | 4 | Implementation | 3 | Repository `src/`, `js/`, `css/`, `tools/` | React + Vite, hand-written components, generated RSS/sitemap/search index; no page builder |
 | 5 | Multimedia | 3 | `pages/instruments.html`, `pages/culture.html`, home video gallery | Play a clip, read its credit, open the captions, resize for WebP photos |
@@ -27,7 +27,7 @@ size, accent, theme, print, and account controls on every page.
 | 16 | References | 3 | `pages/credits.html`, `docs/audio-credits.md` | 100+ entries with creator, licence, and source link; in-text source links |
 | 17 | Values | 2 | Culture, festivals, Shahnameh pages | Respectful, non-political framing of living traditions |
 | 18 | News | 3 | `pages/news.html`, `feed.xml`, `pages/today.html`, `pages/ceremonies.html` | Dated features, RSS, daily history, and ceremony countdowns |
-| 19 | Standards | 5 | Page source; `npm test`; `npm run build` | Semantic landmarks, meta/OG/JSON-LD, sitemap, robots, generated captions, tests |
+| 19 | Standards | 5 | Page source; `npm test`; `npm run build` | Semantic landmarks, meta/OG/JSON-LD, sitemap, robots, generated captions, installable manifest, offline service worker, tests |
 | 20 | Educational message | 10 | `pages/paths.html` → any path | Read the goal, follow the ordered steps, finish the check; return and tick the steps |
 
 ## The teaching method in one line
@@ -46,13 +46,17 @@ the browser only, so a classroom can use one device without accounts.
   instead of using a mislabelled file.
 - Every photograph and recording is credited with its licence and source. Where a
   related instrument is used, the card names the actual instrument.
+- Offline mode precaches pages, code, and the font, not the gallery or the
+  recordings. Media opened before going offline stays available; the rest needs a
+  connection. Comments, accounts, and leaderboards are not claimed because they
+  would need the server.
 
 ## Reproduce the checks
 
 ```powershell
 npm install
-npm test          # 19 unit tests
-npm run build     # regenerates RSS, sitemap, captions, search index, downloads
+npm test          # 30 unit tests
+npm run build     # regenerates feeds, captions, search index, downloads, and dist/sw.js
 npm run preview -- --port 4173
 ```
 

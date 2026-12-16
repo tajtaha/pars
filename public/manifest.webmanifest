@@ -1,0 +1,47 @@
+{
+  "id": "./",
+  "name": "Iran Negasht — ایران نگاشت",
+  "short_name": "Iran Negasht",
+  "description": "Stories of Iran, a bridge to the world: sourced guides to Iranian culture, history, music, poetry, and food.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f5ef",
+  "theme_color": "#092d2d",
+  "categories": ["education", "books", "travel"],
+  "icons": [
+    { "src": "brand/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "brand/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Map of Iran",
+      "short_name": "Map",
+      "url": "pages/map.html",
+      "description": "Historic places on a bundled, offline basemap."
+    },
+    {
+      "name": "Learning Paths",
+      "short_name": "Paths",
+      "url": "pages/paths.html",
+      "description": "Six short paths with steps that stay in your browser."
+    },
+    {
+      "name": "Instrument Explorer",
+      "short_name": "Instruments",
+      "url": "pages/instruments.html",
+      "description": "Compare Iranian instruments and hear licensed recordings."
+    },
+    {
+      "name": "Today in History",
+      "short_name": "Today",
+      "url": "pages/today.html",
+      "description": "Persian and Gregorian dates with sourced entries."
+    }
+  ]
+}

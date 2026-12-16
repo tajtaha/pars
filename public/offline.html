@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>آفلاین | ایران نگاشت</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px;
+      background: #f7f5ef;
+      color: #232323;
+      font: 17px/1.9 Tahoma, "Segoe UI", sans-serif;
+    }
+    main { width: min(620px, 100%); padding: clamp(24px, 5vw, 46px); background: #fffdf8; border: 1px solid #ddd4c3; border-radius: 12px; }
+    .brand { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; color: #805711; font-weight: 800; letter-spacing: -.01em; }
+    .brand span:last-child { color: #3f5b59; font-size: .8rem; font-weight: 600; letter-spacing: 0; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.5rem, 5vw, 2rem); color: #092d2d; }
+    p { margin: 0 0 14px; color: #3f5b59; }
+    h2 { margin: 26px 0 10px; font-size: 1.02rem; color: #092d2d; }
+    ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    a { color: #6f4705; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .pages a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 14px; background: #f7f5ef; border: 1px solid #e4dccb; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .pages a span:last-child { color: #3f5b59; font-weight: 500; font-size: .85rem; }
+    .pages a:hover { background: #f4eddd; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    button { min-height: 44px; padding: 10px 18px; color: #fff; background: #092d2d; border: 0; border-radius: 8px; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #0f3f3f; }
+    .note { margin-top: 20px; padding-top: 16px; border-top: 1px solid #e4dccb; font-size: .86rem; }
+    .en { direction: ltr; text-align: left; margin-top: 30px; padding-top: 22px; border-top: 1px solid #e4dccb; }
+    .en p { font-family: "Segoe UI", Tahoma, sans-serif; }
+    :focus-visible { outline: 3px solid #6f4705; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="brand"><span>ایران نگاشت</span><span>Iran Negasht</span></p>
+    <h1>در حال حاضر آفلاین هستید</h1>
+    <p>صفحه‌هایی که پیش‌تر در این مرورگر باز کرده‌اید از حافظهٔ آفلاین باز می‌شوند. جست‌وجو، پرسش روزانه و نقشه هم بدون اینترنت کار می‌کنند، چون همهٔ داده‌ها همراه سایت ذخیره شده‌اند.</p>
+
+    <h2>صفحه‌های در دسترس</h2>
+    <ul class="pages">
+      <li><a href="./index.html"><span>خانه</span><span>Home</span></a></li>
+      <li><a href="pages/map.html"><span>نقشهٔ ایران</span><span>Map</span></a></li>
+      <li><a href="pages/paths.html"><span>مسیرهای یادگیری</span><span>Learning paths</span></a></li>
+      <li><a href="pages/today.html"><span>امروز در تاریخ</span><span>Today in history</span></a></li>
+      <li><a href="pages/instruments.html"><span>کاوش سازها</span><span>Instruments</span></a></li>
+      <li><a href="pages/hafez.html"><span>فال حافظ</span><span>Fal-e Hafez</span></a></li>
+      <li><a href="pages/quiz.html"><span>آزمون</span><span>Quiz</span></a></li>
+    </ul>
+
+    <div class="actions">
+      <button type="button" onclick="location.reload()">تلاش دوباره</button>
+    </div>
+
+    <p class="note">تصویرها و صداهایی که هنوز باز نکرده‌اید تا زمانی که دوباره آنلاین شوید در دسترس نیستند. آمار بازدید و پیشرفت مسیرها فقط در همین مرورگر ذخیره می‌شوند.</p>
+
+    <section class="en" lang="en">
+      <h2>You're offline</h2>
+      <p>Pages you have already opened are served from the offline cache. Search, the daily challenge, and the map still work because their data ships with the site.</p>
+      <p class="note">Photos and recordings you have not opened yet need a connection. Visit counts and path progress stay in this browser.</p>
+    </section>
+  </main>
+</body>
+</html>

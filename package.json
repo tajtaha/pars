@@ -13,6 +13,7 @@
     "test": "node --test",
     "prebuild": "node tools/generate-captions.js && node tools/generate-rss.js && node tools/generate-sitemap.js && node tools/generate-search-index.js && node tools/generate-downloads.js",
     "build": "vite build",
+    "postbuild": "node tools/generate-service-worker.js",
     "preview": "vite preview"
   },
   "dependencies": {

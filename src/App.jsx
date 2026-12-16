@@ -3,11 +3,13 @@ import { ConfigProvider, Select, theme as antdTheme } from "antd";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
 import PageFeedback from "./components/PageFeedback.jsx";
+import AppStatus from "./components/AppStatus.jsx";
 import { notFoundPage, pages } from "./data/pages.js";
 import { getSeasonForDate } from "../js/seasonal.js";
 import { readStorageWithLegacy } from "../js/storage.js";
 import { recipes } from "../js/data/recipes.js";
 import "../css/seasonal.css";
+import "../css/pwa.css";
 
 const GenericPage = lazy(() => import("./pages/GenericPage.jsx"));
 const HomePage = lazy(() => import("./pages/HomePage.jsx"));
@@ -232,6 +234,7 @@ export default function App({ pageId: initialPageId }) {
         <Suspense fallback={<p className="route-loading" role="status">{isEnglish ? "Loading page…" : "در حال بارگذاری صفحه…"}</p>}>{content}</Suspense>
         <PageFeedback language={language} pageId={resolvedPageId} />
       </main>
+      <AppStatus language={language} />
       <SiteFooter language={language} pageId={resolvedPageId} />
     </ConfigProvider>
   );

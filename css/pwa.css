@@ -1,0 +1,66 @@
+/* Fixed status chips for the install prompt, a ready update, and offline mode. */
+.app-status {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline-start: 18px;
+  z-index: 95;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100vw - 36px));
+}
+.app-status-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  font-size: .84rem;
+  line-height: 1.6;
+}
+.app-status-item > span { flex: 1 1 150px; }
+.app-status-item .icon { flex: 0 0 auto; color: var(--gold-ink); }
+.app-status-item.is-offline { border-inline-start-color: #a83f39; }
+.app-status-item.is-offline .icon { color: #a83f39; }
+.app-status-action {
+  min-height: 44px;
+  padding: 6px 14px;
+  color: #fff;
+  background: var(--deep);
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.app-status-action:hover { background: #0f3f3f; }
+.app-status-dismiss {
+  min-height: 44px;
+  padding: 6px 8px;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.app-status-action:focus-visible,
+.app-status-dismiss:focus-visible { outline: 3px solid #6f4705; outline-offset: 2px; }
+body.dark-mode .app-status-action { color: #092d2d; background: #f3ead9; }
+
+/* Above the back-to-top button on phones, where both cannot share the corner. */
+@media (max-width: 560px) {
+  .app-status { inset-block-end: 78px; }
+}
+
+@media print {
+  .app-status { display: none !important; }
+}

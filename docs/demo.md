@@ -45,9 +45,14 @@ leaving the browser.”
 - Open **Credits & References**: creator, licence, and source for every image,
   video, and recording.
 - Show the print button on any article page.
-- Mention the build and tests: “Nineteen unit tests cover the calendar, quizzes,
-  audio credits, learning progress, and profile hashing; the build regenerates the
-  RSS feed, sitemap, captions, search index, and downloads.”
+- If the browser offered the install chip in a previous visit, stop the preview
+  server and reload: the page and the map still open. This is the one moment that
+  proves the offline claim rather than describing it. If it was not prepared,
+  mention it and show `offline.html` instead.
+- Mention the build and tests: “Thirty unit tests cover the calendar, quizzes,
+  audio credits, learning progress, profile hashing, search spelling variants, and
+  the offline precache; the build regenerates the RSS feed, sitemap, captions,
+  search index, downloads, and the service worker.”
 
 ## 2:45–3:00 — Close
 
@@ -76,3 +81,8 @@ passphrase is hashed with PBKDF2-SHA-256 and never sent.
 **“Does it work on a phone?”** The layout is responsive and was checked at 360 px
 in Chromium; the verification document records that physical iOS/Safari testing
 was not available for this pass.
+
+**“Does it work offline?”** Yes, after one visit: pages, the font, captions, and the
+bundled map are precached, and the service worker is generated from the finished
+build. Photographs, audio, and video are cached only once opened, because they are
+far larger than the rest of the site.

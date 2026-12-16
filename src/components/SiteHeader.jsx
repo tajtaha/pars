@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AutoComplete, Button, Drawer, Dropdown, Menu, Popover, Slider, Tooltip } from "antd";
 import { pageHref, pageTitle, pages } from "../data/pages.js";
+import { normalizeSearch } from "../../js/search.js";
 import brandMark from "../../img/brand/emblem.png";
 import Icon from "./Icon.jsx";
 
@@ -35,18 +36,6 @@ const typeNames = {
     hafez: "Hafez", haftsin: "Haft-Sin", video: "Video"
   }
 };
-
-function normalizeSearch(value) {
-  return String(value ?? "")
-    .toLocaleLowerCase()
-    .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
-    .replace(/[\u064A\u0649]/g, "ی")
-    .replace(/\u0643/g, "ک")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/\u200c/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 let searchIndexPromise = null;
 function loadSearchIndex() {
@@ -95,6 +84,10 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const pagesGroupLabel = isEnglish ? "Pages" : "صفحه‌ها";
   const contentGroupLabel = isEnglish ? "Content" : "درون مطالب";
   const loadingLabel = isEnglish ? "Loading content search…" : "در حال بارگذاری جست‌وجوی محتوا…";
+  const suggestionLabel = isEnglish ? "Try" : "امتحان کنید";
+  const searchSuggestions = isEnglish
+    ? ["Hafez", "Persepolis", "Nowruz", "Isfahan"]
+    : ["حافظ", "تخت جمشید", "نوروز", "اصفهان"];
   const menuLabel = isEnglish ? "Menu" : "فهرست";
   const now = new Date();
   const jalaliDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-persian" : "fa-IR-u-ca-persian", {
@@ -299,7 +292,27 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             onKeyDown={onSearchKeyDown}
             onFocus={ensureIndex}
             filterOption={false}
-            notFoundContent={query.trim() ? <span className="search-empty">{indexStatus === "loading" ? loadingLabel : emptyLabel}</span> : null}
+            notFoundContent={query.trim() ? (
+              <div className="search-empty">
+                <span>{indexStatus === "loading" ? loadingLabel : emptyLabel}</span>
+                {indexStatus !== "loading" ? (
+                  <div className="search-suggestions">
+                    <span>{suggestionLabel}</span>
+                    {searchSuggestions.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        className="search-suggestion"
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => setQuery(term)}
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
             popupMatchSelectWidth
             classNames={{ popup: { root: "header-search-dropdown" } }}
             placeholder={searchText}
