@@ -120,7 +120,9 @@
 .account-check input { width: 18px; min-height: 18px; accent-color: var(--turquoise); }
 .account-form .button { justify-self: start; }
 .account-subscription, .account-data { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
-.account-subscription h3, .account-data h3 { margin: 0 0 8px; font-size: 1rem; }
+.account-subscription h3, .account-data h3, .account-server-subscription h4 { margin: 0 0 8px; font-size: 1rem; }
+.account-server-subscription { margin-top: 16px; padding: 14px; background: var(--paper-2); border-radius: 7px; }
+.account-server-subscription .account-form { margin: 12px 0 0; }
 .account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 15px; margin: 10px 0; }
 .account-actions .button { min-height: 38px; padding: 6px 12px; font-size: .82rem; }
 .account-actions a { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; }

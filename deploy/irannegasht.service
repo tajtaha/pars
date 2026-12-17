@@ -1,0 +1,25 @@
+# /etc/systemd/system/irannegasht.service
+# Adjust User/Group/WorkingDirectory/ExecStart if the project is not at
+# /opt/irannegasht or Python is installed under another name (for example
+# python3.11).
+[Unit]
+Description=Iran Negasht website and JSON API (Python stdlib + SQLite)
+After=network.target
+
+[Service]
+Type=simple
+User=irannegasht
+Group=irannegasht
+WorkingDirectory=/opt/irannegasht
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/irannegasht/server/run.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/irannegasht/server/data
+
+[Install]
+WantedBy=multi-user.target

@@ -18,6 +18,7 @@ import {
 } from "../data/localProfile.js";
 import "../../css/community.css";
 import { EMAIL_MAX, NAME_MAX, validateEmail, validateName } from "../lib/validation.js";
+import { isApiConfigured, subscribeEmail } from "../lib/api.js";
 
 const labels = {
   fa: {
@@ -52,7 +53,18 @@ const labels = {
     subscriptionOff: "در این دستگاه مشترک یادداشت‌های به‌روزرسانی نیستی.",
     subscribe: "عضویت",
     unsubscribe: "لغو عضویت",
-    subscriptionNote: "عضویت یک تنظیم محلی است؛ ایران نگاشت سرور ایمیل ندارد. برای دریافت ایمیل، از پیوند «درخواست ایمیل» استفاده کن یا خوراک RSS را دنبال کن.",
+    subscriptionNote: "این کلید فقط یک تنظیم محلی در همین دستگاه است؛ ایران نگاشت سرور ایمیل خودکار ندارد. برای دریافت ایمیل، از پیوند «درخواست عضویت با ایمیل» استفاده کن یا خوراک RSS را دنبال کن.",
+    serverSubscribeTitle: "ثبت درخواست عضویت در سرور",
+    serverSubscribeNote: "اگر ایمیلت را در این فرم ثبت کنی، فقط ایمیل، زبان رابط و زمان درخواست با وضعیت «در انتظار تأیید» در پایگاه‌دادهٔ سرور ذخیره می‌شود. ایران نگاشت هنوز سرویس ارسال ایمیل خودکار ندارد؛ برای تأیید، لغو یا حذف درخواست با ایمیل پروژه تماس بگیر.",
+    serverSubscribe: "ثبت درخواست عضویت",
+    serverSubscribing: "در حال ثبت…",
+    serverPending: "درخواست عضویت ثبت شد و در انتظار تأیید است.",
+    serverDuplicate: "این ایمیل از پیش در فهرست درخواست‌های عضویت ثبت شده است.",
+    serverInvalid: "نشانی ایمیل معتبر نیست؛ نمونه: name@example.com",
+    serverRate: "درخواست‌های پیاپی زیاد بود. کمی بعد دوباره تلاش کن.",
+    serverOffline: "ارتباط با سرور برقرار نشد. دوباره تلاش کن یا درخواست را با ایمیل بفرست.",
+    serverError: "ثبت درخواست ممکن نشد. کمی بعد دوباره تلاش کن یا با ایمیل پیام بده.",
+    serverMailto: "ارسال درخواست با ایمیل",
     emailSubscribe: "درخواست عضویت با ایمیل",
     emailUnsubscribe: "درخواست لغو عضویت با ایمیل",
     rss: "دنبال‌کردن با RSS",
@@ -66,13 +78,14 @@ const labels = {
     cancel: "انصراف",
     deleted: "نمایه و داده‌های محلی پاک شدند.",
     privacy: "حریم خصوصی",
-    privacyText: "نمایه، گذرواژهٔ درهم‌سازی‌شده، عضویت، بازخورد و آمار بازدید فقط در فضای ذخیره‌سازی همین مرورگر می‌مانند. هیچ درخواستی به سرور ایران نگاشت فرستاده نمی‌شود. با پاک‌کردن داده‌های سایت در مرورگر یا دکمهٔ بالا، همه حذف می‌شوند.",
+    privacyText: "نمایه، گذرواژهٔ درهم‌سازی‌شده، عضویت، بازخورد و آمار بازدید فقط در فضای ذخیره‌سازی همین مرورگر می‌مانند. جزئیاتی که خودت در فرم تماس یا فرم عضویت سرور بفرستی در پایگاه‌دادهٔ سرور پروژه ذخیره می‌شوند. با پاک‌کردن داده‌های سایت در مرورگر یا دکمهٔ بالا، داده‌های محلی حذف می‌شوند.",
     privacyLink: "جزئیات حریم خصوصی",
     status: "وضعیت",
     errors: {
       "name-required": "نام نمایشی باید دست‌کم دو نویسه باشد.",
       "name-short": "نام نمایشی باید دست‌کم دو نویسه باشد.",
       "name-long": "نام نمایشی حداکثر ۸۰ نویسه باشد.",
+      "email-required": "نشانی ایمیل را بنویسید.",
       "email-invalid": "نشانی ایمیل معتبر نیست؛ نمونه: name@example.com",
       "email-long": "نشانی ایمیل بیش از حد بلند است.",
       "passphrase-required": "گذرواژه را بنویسید.",
@@ -116,7 +129,18 @@ const labels = {
     subscriptionOff: "You are not subscribed to update notes on this device.",
     subscribe: "Subscribe",
     unsubscribe: "Unsubscribe",
-    subscriptionNote: "This subscription is a local setting; Iran Negasht has no email server. To receive email, use the email request link or follow the RSS feed.",
+    subscriptionNote: "This switch is only a local setting on this device; Iran Negasht has no automated email service. To receive email, use the email subscription request link or follow the RSS feed.",
+    serverSubscribeTitle: "Request an email subscription on the server",
+    serverSubscribeNote: "If you submit your email here, only the email, interface language, and request time are stored in the project server database with the status “pending”. Iran Negasht does not have an automated email service yet; contact the project by email to confirm, cancel, or remove a request.",
+    serverSubscribe: "Submit subscription request",
+    serverSubscribing: "Submitting…",
+    serverPending: "Subscription request recorded and awaiting confirmation.",
+    serverDuplicate: "That email is already on the subscription request list.",
+    serverInvalid: "That email address is not valid. Example: name@example.com",
+    serverRate: "Too many requests in a row. Please try again a little later.",
+    serverOffline: "Could not reach the server. Try again or send the request by email.",
+    serverError: "The request could not be recorded. Try again later or contact the project by email.",
+    serverMailto: "Send the request by email",
     emailSubscribe: "Request email subscription",
     emailUnsubscribe: "Request email unsubscribe",
     rss: "Follow with RSS",
@@ -130,13 +154,14 @@ const labels = {
     cancel: "Cancel",
     deleted: "Profile and local data deleted.",
     privacy: "Privacy",
-    privacyText: "The profile, hashed passphrase, subscription, feedback, and visit statistics stay in this browser's storage. No request is sent to an Iran Negasht server. Clearing this site's browser data or using the button above removes everything.",
+    privacyText: "The profile, hashed passphrase, subscription, feedback, and visit statistics stay in this browser's storage. Details you explicitly submit in the server contact or subscription forms are stored in the project server database. Clearing this site's browser data or using the button above removes local data.",
     privacyLink: "Privacy details",
     status: "Status",
     errors: {
       "name-required": "The display name must be at least two characters.",
       "name-short": "The display name must be at least two characters.",
       "name-long": "Keep the display name under 80 characters.",
+      "email-required": "Enter your email address.",
       "email-invalid": "That email address is not valid. Example: name@example.com",
       "email-long": "That email address is too long.",
       "passphrase-required": "Enter your passphrase.",
@@ -156,6 +181,7 @@ function errorLabel(text, error) {
 
 export default function AccountPage({ language }) {
   const text = labels[language];
+  const apiReady = isApiConfigured();
   const [profile, setProfile] = useState(null);
   const [signedIn, setSignedIn] = useState(false);
   const [mode, setMode] = useState("create");
@@ -169,6 +195,11 @@ export default function AccountPage({ language }) {
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [statsKey, setStatsKey] = useState(0);
+  const [serverEmail, setServerEmail] = useState("");
+  const [subscribeBusy, setSubscribeBusy] = useState(false);
+  const [subscribeMessage, setSubscribeMessage] = useState("");
+  const [subscribeError, setSubscribeError] = useState("");
+  const [subscribeFieldError, setSubscribeFieldError] = useState(null);
 
   useEffect(() => {
     const stored = readProfile();
@@ -179,6 +210,7 @@ export default function AccountPage({ language }) {
       setName(stored.name);
       setEmail(stored.email || "");
       setSubscribed(Boolean(stored.subscribed));
+      setServerEmail(stored.email || "");
     }
   }, []);
 
@@ -310,6 +342,43 @@ export default function AccountPage({ language }) {
     link.download = "irannegasht-local-data.json";
     link.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  async function handleServerSubscribe(event) {
+    event.preventDefault();
+    const code = validateEmail(serverEmail);
+    if (code) {
+      setSubscribeFieldError(code);
+      setSubscribeMessage("");
+      setSubscribeError("");
+      document.getElementById("account-subscribe-email")?.focus();
+      return;
+    }
+    setSubscribeFieldError(null);
+    setSubscribeBusy(true);
+    setSubscribeError("");
+    setSubscribeMessage("");
+    try {
+      await subscribeEmail({ email: serverEmail, locale: language });
+      setSubscribeMessage(text.serverPending);
+      setServerEmail("");
+    } catch (caught) {
+      if (caught?.fields?.email) {
+        setSubscribeFieldError(caught.fields.email);
+      } else if (caught?.code === "invalid") {
+        setSubscribeFieldError("email-invalid");
+      } else if (caught?.code === "duplicate") {
+        setSubscribeError(text.serverDuplicate);
+      } else if (caught?.code === "rate-limited") {
+        setSubscribeError(text.serverRate);
+      } else if (caught?.code === "offline" || caught?.code === "timeout") {
+        setSubscribeError(text.serverOffline);
+      } else {
+        setSubscribeError(text.serverError);
+      }
+    } finally {
+      setSubscribeBusy(false);
+    }
   }
 
   const mailSubject = {
@@ -489,6 +558,49 @@ export default function AccountPage({ language }) {
                     </a>
                     <a href="../feed.xml" type="application/rss+xml"><Icon name="rss" size={15} />{text.rss}</a>
                   </div>
+                  {apiReady && (
+                    <div className="account-server-subscription">
+                      <h4>{text.serverSubscribeTitle}</h4>
+                      <p>{text.serverSubscribeNote}</p>
+                      <form className="account-form" noValidate onSubmit={handleServerSubscribe}>
+                        <label htmlFor="account-subscribe-email">
+                          {text.email}
+                          <input
+                            id="account-subscribe-email"
+                            type="email"
+                            value={serverEmail}
+                            onChange={(event) => {
+                              setServerEmail(event.target.value);
+                              if (subscribeFieldError) setSubscribeFieldError(null);
+                            }}
+                            autoComplete="email"
+                            required
+                            maxLength={EMAIL_MAX}
+                            aria-invalid={Boolean(subscribeFieldError)}
+                            aria-describedby={subscribeFieldError ? "account-subscribe-email-error" : undefined}
+                          />
+                          {subscribeFieldError ? (
+                            <span className="field-error" id="account-subscribe-email-error" role="alert">
+                              {text.errors[subscribeFieldError] || text.serverInvalid}
+                            </span>
+                          ) : null}
+                        </label>
+                        <div className="account-actions">
+                          <button className="button button-gold" type="submit" disabled={subscribeBusy}>
+                            {subscribeBusy ? text.serverSubscribing : text.serverSubscribe}
+                          </button>
+                          <a href={mailto(mailSubject[language], mailBody[language])}>
+                            <Icon name="mail" size={15} />{text.serverMailto}
+                          </a>
+                        </div>
+                      </form>
+                      {(subscribeMessage || subscribeError) && (
+                        <p className={`account-status${subscribeError ? " is-error" : ""}`} role="status" aria-live="polite">
+                          {subscribeError || subscribeMessage}
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="account-data">

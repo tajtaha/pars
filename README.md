@@ -13,18 +13,24 @@ CSS, and JavaScript.
 - **Site URL:** https://irannegasht.ir
 - **First commit:** 4 December 2026
 
-Iran Negasht has no backend in this submission: search, quizzes, local progress,
-the optional local profile, the name tool, the pattern studio, the gallery
-filters, and the Haft-Sin table all run in the browser. The contact form
-validates in the browser and opens the visitor's email application with a
-prepared message; it does not submit data to a server. The profile passphrase is
-salted and hashed with PBKDF2-SHA-256 (600,000 iterations) in the browser and is
-never stored in plain text.
-
-The browser code is ready for an optional server (`VITE_API_BASE`, see
-`.env.example` and `docs/backend-contract.md`); until a server exists the static
-fallback remains active. **New here? Start with [`INSTALL.md`](INSTALL.md)** for
-the step-by-step guide with screenshots.
+Iran Negasht includes both the installable web application and its small
+**Python 3 standard-library + SQLite server** (`server/`). Search, quizzes,
+local progress, the optional local profile, the name tool, the pattern studio,
+the gallery filters, and the Haft-Sin table all run in the browser. In the
+production build (`.env.production` sets `VITE_API_BASE=same-origin`), the
+contact form and the update-notes request form in My Iran Negasht post JSON to
+`/api/contact` and `/api/subscribe`; the server validates the same rules again
+and stores rows in SQLite (`server/data/irannegasht.db`). With an empty
+`VITE_API_BASE`, the same source builds a purely static site where the contact
+form opens the visitor's email app with a prepared message and sends nothing.
+The profile passphrase is salted and hashed with PBKDF2-SHA-256 (600,000
+iterations) in the browser and is never stored in plain text; the server keeps
+only a salted/keyed hash of visitor IPs for rate limiting. Server features:
+SQLite schema + seed script, admin CLI, 28 backend tests, and beginner
+deployment files in `deploy/` (see [`docs/backend-contract.md`](docs/backend-contract.md),
+[`server/README.md`](server/README.md), and [`deploy/README.md`](deploy/README.md)).
+**New here? Start with [`INSTALL.md`](INSTALL.md)** for the step-by-step guide
+with screenshots.
 
 ## Run locally
 
@@ -37,10 +43,25 @@ npm test
 npm run dev
 ```
 
-Open the local address printed by Vite. `npm test` runs the 34 unit tests.
-Live Server alone cannot run the source tree because JSX and module imports
-need Vite's transforms. To preview a static deployment, use `npm run build` and
-serve the generated `dist/` folder with any static web server.
+Open the local address printed by Vite. `npm test` runs the 34 frontend unit
+tests. Live Server alone cannot run the source tree because JSX and module
+imports need Vite's transforms. To preview a static deployment, use
+`npm run build` and serve the generated `dist/` folder with any static web
+server.
+
+To run the full production build with the Python API and SQLite database
+(no Node.js needed on the server side):
+
+```powershell
+python -m unittest discover -s server/tests -v
+python server/run.py
+```
+
+Open `http://127.0.0.1:8000/`; `/api/health` reports the database state. The
+database is created/seeded with `python server/seed.py` (already included at
+`server/data/irannegasht.db`). Server settings live in `server/.env` (copy
+`server/config.example.env`); deployment for the school VPS is in
+[`deploy/README.md`](deploy/README.md).
 
 ## Project layout
 
@@ -58,6 +79,11 @@ serve the generated `dist/` folder with any static web server.
 - `docs/` — installation screenshots, architecture, code style, code tour,
   backend contract, future plan, AI usage report, film script, defence notes,
   verification evidence, judges' map, and audio credits
+- `server/` — Python 3 stdlib server (`run.py`, `app.py`, `db.py`,
+  `validation.py`), SQLite `schema.sql`, `seed.py`, `admin.py`, seeded database
+  `data/irannegasht.db`, 28 backend tests, and server README
+- `deploy/` — Nginx configs (HTTP-only and HTTPS), systemd service unit, and a
+  beginner deployment guide in English and Persian
 - `tools/` — RSS, sitemap, captions, search index, downloads, service-worker
   generation, data refresh scripts, and the submission packager
 
@@ -182,14 +208,17 @@ service workers on secure origins and `localhost`.
 - There is no online account system, server analytics, public comment feed, or
   shared visitor counter. The optional My Iran Negasht profile, its hashed
   passphrase, language/theme/accent/text-size choices, quiz progress, page
-  feedback, update-note preference, and local visit counts stay in this browser.
-  Map boundaries ship with the site and make no tile requests; the name tool may
-  load calligraphy fonts from Google Fonts, and Hafez readings may request public
-  text from Ganjoor.
-- Security headers are provided in `public/_headers` for hosts that support
-  Netlify/Cloudflare-style header files, and `public/.well-known/security.txt`
-  gives a contact for security reports. Set the same headers at the host when the
-  host ignores `_headers`.
+  feedback, local update-note switch, and local visit counts stay in this
+  browser. In server mode, an explicitly submitted contact message (name,
+  email, message, locale, time, salted IP hash) or update-notes request (email,
+  locale, status, request time) is stored in the project SQLite database; no
+  automated newsletter email is sent yet. Map boundaries ship with the site and
+  make no tile requests; the name tool may load calligraphy fonts from Google
+  Fonts, and Hafez readings may request public text from Ganjoor.
+- Security headers are sent by the Python server (`server/app.py`) and Nginx for
+  the deployed server; `public/_headers` provides the same headers for static
+  hosts that support Netlify/Cloudflare-style header files, and
+  `public/.well-known/security.txt` gives a contact for security reports.
 
 ## Lighthouse
 
@@ -213,8 +242,10 @@ deliverables see:
 - [`docs/architecture.md`](docs/architecture.md) — how the site is built
 - [`docs/code-style.md`](docs/code-style.md) — naming, comments, validation, tests
 - [`docs/code-tour.md`](docs/code-tour.md) — important code explained
-- [`docs/backend-contract.md`](docs/backend-contract.md) — planned server API,
-  error codes, database schema, and seed notes
+- [`docs/backend-contract.md`](docs/backend-contract.md) — implemented server
+  API, validation codes, SQLite schema, seed script, admin CLI
+- [`server/README.md`](server/README.md) — backend technical reference and tests
+- [`deploy/README.md`](deploy/README.md) — server deployment guide (English + Persian)
 - [`docs/future-plan.md`](docs/future-plan.md) — development and
   commercialisation plan (Persian)
 - [`docs/ai-usage.md`](docs/ai-usage.md) — AI tools usage report (Persian)
@@ -241,15 +272,23 @@ deliverables see:
 - **نشانی سایت:** https://irannegasht.ir
 - **نخستین commit:** ۴ دسامبر ۲۰۲۶
 
-ایران نگاشت در این نسخه سرور ندارد: جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ محلی
-اختیاری، ابزار نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر اجرا
-می‌شوند. فرم تماس ابتدا در مرورگر اعتبارسنجی می‌شود و سپس برنامهٔ ایمیل بازدیدکننده
-را با پیامی آماده باز می‌کند؛ چیزی به سرور فرستاده نمی‌شود. کد آمادهٔ اتصال به سرور
-آینده (`VITE_API_BASE`؛ `.env.example` و `docs/backend-contract.md`) در پروژه هست،
-اما تا زمانی که سروری راه‌اندازی نشود، همان حالت ایستا فعال است. راهنمای گام‌به‌گام
-نصب با تصویر در [`INSTALL.md`](INSTALL.md) آمده است. گذرواژهٔ نمایه با نمک و
+ایران نگاشت هم وب‌اپلیکیشن قابل نصب و هم سرور کوچک **Python 3 (کتابخانهٔ استاندارد)
++ SQLite** را در پوشهٔ `server/` شامل می‌شود. جست‌وجو، آزمون‌ها، پیشرفت محلی، نمایهٔ
+محلی اختیاری، ابزار نام، استودیو نقش، صافی‌های گالری و صحنهٔ هفت‌سین همه در مرورگر
+اجرا می‌شوند. در نسخهٔ production (فایل `.env.production` مقدار
+`VITE_API_BASE=same-origin` را تنظیم می‌کند)، فرم تماس و فرم درخواست عضویت در
+«ایران نگاشت من» داده را به‌صورت JSON به `/api/contact` و `/api/subscribe` روی همان
+دامنه می‌فرستند؛ سرور همان قواعد اعتبارسنجی را دوباره بررسی می‌کند و ردیف‌ها را در
+پایگاه‌دادهٔ SQLite (`server/data/irannegasht.db`) ذخیره می‌کند. با خالی‌بودن
+`VITE_API_BASE`، همان کد یک سایت کاملاً ایستا می‌سازد که فرم تماس در آن برنامهٔ ایمیل
+را با پیامی آماده باز می‌کند و چیزی به سرور نمی‌فرستد. گذرواژهٔ نمایه با نمک و
 PBKDF2-SHA-256 (۶۰۰٬۰۰۰ دور) در مرورگر درهم‌سازی می‌شود و به‌صورت ساده ذخیره
-نمی‌شود.
+نمی‌شود؛ سرور فقط هش نمکی/کلیددار نشانی IP را برای محدودکردن نرخ درخواست نگه
+می‌دارد. امکانات سرور: طرح و پایگاه‌دادهٔ SQLite + اسکریپت دادهٔ اولیه، ابزار خط فرمان
+مدیریت، ۲۸ آزمون بک‌اند و فایل‌های راه‌اندازی در `deploy/` (نگاه کنید به
+[`docs/backend-contract.md`](docs/backend-contract.md)،
+[`server/README.md`](server/README.md) و [`deploy/README.md`](deploy/README.md)).
+راهنمای گام‌به‌گام نصب با تصویر در [`INSTALL.md`](INSTALL.md) آمده است.
 
 ## اجرای محلی
 
@@ -261,8 +300,23 @@ npm run dev
 
 نشانی محلی‌ای را که Vite نمایش می‌دهد باز کنید (Node.js نسخهٔ ۲۰ یا بالاتر لازم
 است؛ آزموده‌شده با Node 26.15.0). Live Server به‌تنهایی نمی‌تواند کد منبع را اجرا
+کد فقط برای نسخهٔ ایستا کافی نیست؛ Live Server به‌تنهایی نمی‌تواند کد منبع را اجرا
 کند، چون JSX و importها به پردازش Vite نیاز دارند. برای پیش‌نمایش نسخهٔ ایستا،
 `npm run build` را اجرا و پوشهٔ `dist/` را با یک وب‌سرور ایستا نمایش دهید.
+
+برای اجرای نسخهٔ کامل production همراه با API پایتون و پایگاه‌دادهٔ SQLite (سمت سرور
+به Node.js نیاز نیست):
+
+```powershell
+python -m unittest discover -s server/tests -v
+python server/run.py
+```
+
+سپس `http://127.0.0.1:8000/` را باز کنید؛ `/api/health` وضعیت پایگاه‌داده را گزارش
+می‌دهد. پایگاه‌داده با `python server/seed.py` ساخته/پر می‌شود (فایل آماده در
+`server/data/irannegasht.db` هست). تنظیمات سرور در `server/.env` است (کپی از
+`server/config.example.env`) و راه‌اندازی روی VPS مدرسه در
+[`deploy/README.md`](deploy/README.md) آمده است.
 
 ## ساختار پروژه
 
@@ -276,8 +330,13 @@ npm run dev
 - `media/` — قطعه‌های صوتی دارای مجوز، ویدیوهای زیرنویس‌دار، پوسترها و زیرنویس‌ها
 - `pages/` — ورودی‌های HTML صفحه‌ها
 - `public/` — نشان سایت، RSS، نقشهٔ سایت، robots، قلم محلی، مانیفست و صفحهٔ آفلاین
-- `docs/` — تصاویر نصب، معماری، سبک کد، بررسی کد، قرارداد سرور، طرح توسعه، گزارش
+- `docs/` — تصاویر نصب، معماری، سبک کد، بررسی کد، مستندات سرور/API، طرح توسعه، گزارش
   هوش مصنوعی، متن فیلم، راهنمای دفاع، شواهد بررسی، نقشهٔ داوری و اعتبار صداها
+- `server/` — سرور Python 3 با کتابخانهٔ استاندارد (`run.py`، `app.py`، `db.py`،
+  `validation.py`)، طرح SQLite (`schema.sql`)، `seed.py`، `admin.py`، پایگاه‌دادهٔ
+  آمادهٔ `data/irannegasht.db`، ۲۸ آزمون بک‌اند و راهنمای سرور
+- `deploy/` — پیکربندی‌های Nginx (HTTP و HTTPS)، فایل سرویس systemd و راهنمای
+  گام‌به‌گام راه‌اندازی برای صاحب سرور به فارسی و انگلیسی
 - `tools/` — ساخت خوراک RSS، نقشهٔ سایت، زیرنویس‌ها، شاخص جست‌وجو، بارگیری‌ها،
   سرویس‌ورکر، به‌روزرسانی داده‌ها و بسته‌بندی ارسال
 
@@ -368,14 +427,17 @@ npm run build
   می‌کند.
 - حساب آنلاین، ابزار آمار سروری، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد.
   نمایهٔ اختیاری «ایران نگاشت من»، گذرواژهٔ درهم‌سازی‌شدهٔ آن، زبان، پوسته، رنگ تأکید،
-  اندازهٔ متن، پیشرفت آزمون، بازخورد صفحه، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید
-  محلی فقط در حافظهٔ همین مرورگر می‌مانند. مرزهای نقشه همراه سایت عرضه می‌شوند و
+  اندازهٔ متن، پیشرفت آزمون، بازخورد صفحه، کلید محلی یادداشت‌های به‌روزرسانی و شمار
+  بازدید محلی فقط در حافظهٔ همین مرورگر می‌مانند. در حالت سرور، پیام تماسی که خودت
+  صریحاً می‌فرستی (نام، ایمیل، متن، زبان، زمان و هش نمکی IP) یا درخواست عضویت
+  (ایمیل، زبان، وضعیت و زمان درخواست) در پایگاه‌دادهٔ SQLite پروژه ذخیره می‌شود؛ هنوز
+  خبرنامهٔ ایمیلی خودکار فرستاده نمی‌شود. مرزهای نقشه همراه سایت عرضه می‌شوند و
   درخواستی به سرویس کاشی نمی‌فرستند؛ ابزار نام ممکن است قلم‌های خوش‌نویسی را از
   Google Fonts بارگیری کند و خوانش حافظ ممکن است متن عمومی را از گنجور بخواند.
-- سرصفحه‌های امنیتی در `public/_headers` برای میزبان‌هایی که پروندهٔ سرصفحهٔ
-  Netlify/Cloudflare را می‌خوانند آمده‌اند و `public/.well-known/security.txt`
-  نشانی گزارش امنیتی را می‌دهد. اگر میزبان `_headers` را نادیده می‌گیرد، همین
-  سرصفحه‌ها را در میزبان تنظیم کنید.
+- سرصفحه‌های امنیتی در سرور پایتون (`server/app.py`) و Nginx برای نسخهٔ مستقر ارسال
+  می‌شوند؛ `public/_headers` همین سرصفحه‌ها را برای میزبان‌های ایستای سازگار با
+  Netlify/Cloudflare فراهم می‌کند و `public/.well-known/security.txt` نشانی گزارش
+  امنیتی را می‌دهد.
 
 ## Lighthouse
 

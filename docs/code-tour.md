@@ -65,19 +65,26 @@ This is the best short Persian-language algorithm in the project.
 
 - `validation.js` is pure: each checker trims/normalises and returns a stable
   error code (`email-invalid`, `message-short`, …) or `null`; no DOM, so Node's
-  test runner can test it directly. The same codes are intended for the future
-  server (see `docs/backend-contract.md`).
+  test runner can test it directly. `server/validation.py` mirrors the same
+  codes so browser and server show the same message (`docs/backend-contract.md`).
 - `GenericPage.jsx` calls `validateContact()` on submit, shows inline messages
   in both languages, sets `aria-invalid` and `aria-describedby`, focuses the
   first invalid field, and uses `noValidate` so the browser's own bubbles never
   replace the Persian/English copy.
 - `api.js` reads `VITE_API_BASE`. Empty → the validated message opens a
-  `mailto:` link (the current static deployment). Set → `POST /api/contact`
-  with JSON and a 12-second timeout. `ApiError` carries a small UI code
-  (`offline`, `timeout`, `rate-limited`, `server`, `invalid`, `duplicate`) so
-  the page maps every failure to a friendly sentence.
+  `mailto:` link (static fallback). In the production build `.env.production`
+  sets `same-origin`, so the form posts JSON to `/api/contact` and
+  `AccountPage.jsx` posts update-notes requests to `/api/subscribe`, with a
+  12-second timeout. `ApiError` carries a UI code (`offline`, `timeout`,
+  `rate-limited`, `server`, `invalid`, `duplicate`) and maps every failure to a
+  friendly sentence. On server failure the contact form keeps the typed message
+  and offers a clickable email fallback.
 - `AccountPage.jsx` reuses `validateName`, `validateEmail` and the passphrase
-  check for the local profile form.
+  check for the local profile form, plus a server-mode subscription request form.
+- `server/app.py` re-validates JSON bodies, enforces body-size/content-type
+  limits, rate-limits per hashed IP (`429` + `Retry-After`), stores rows with
+  bound parameters, and serves `dist/` with security headers and 404 fallback;
+  `server/tests/test_api.py` exercises these behaviours.
 
 **Tests:** `js/validation.test.js` covers name/email/message limits, trimming
 and lowercasing, every-field reporting, and `firstErrorField`.
@@ -147,7 +154,9 @@ and lowercasing, every-field reporting, and `firstErrorField`.
   `js/ceremonies.js`, `js/search.js`, `js/localProfile.js`: local state and
   helpers with damaged-storage recovery, date calculations, search folding,
   and hashing.
-- Run all 34 tests with `npm test` (Node's built-in test runner, no browser).
+- **Run all frontend tests** in the project root with `npm test` (34 tests,
+  Node's built-in test runner, no browser). **Run all backend tests** with
+  `python3 -m unittest discover -s server/tests` (28 tests, Python stdlib).
 
 ## 9. Interactive pages worth opening in the demo
 
@@ -161,9 +170,16 @@ and lowercasing, every-field reporting, and `firstErrorField`.
 | Instruments | `src/pages/InstrumentsPage.jsx` | Data-driven cards, compare panel, "listen and guess", 11 audio clips with visible credit/source and labelled related-instrument clips; dotar card explains the missing verified recording. |
 | Learning Paths | `src/pages/PathsPage.jsx` | Six paths with ordered steps persisted locally; anchor deep links handled after mount. |
 
-## 10. Submission scripts
+## 10. Submission scripts and backend
 
-- `tools/package-submission.ps1` builds the site, runs tests, and assembles the
-  submission folder and ZIP (see `docs/packaging.md`).
+- `tools/package-submission.ps1` builds the site, runs frontend tests, and
+  assembles the submission folder and ZIP including `server/` and `deploy/`
+  (see `docs/packaging.md`).
+- `server/run.py` starts the Python 3 stdlib HTTP server + SQLite database that
+  serves `dist/` and `/api/*`; `server/app.py` holds routing/security/static
+  handling, `server/db.py` holds SQL and rate-limit helpers,
+  `server/validation.py` mirrors the browser codes, `server/seed.py` creates and
+  seeds `server/data/irannegasht.db`, and `server/admin.py` lists/exports data.
+  Run backend tests with `python3 -m unittest discover -s server/tests`.
 - One-off `add-*` maintenance helpers are not kept in the repository; generator
   scripts named `generate-*` produce files in `public/` and `src/data/`.

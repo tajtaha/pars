@@ -1,10 +1,14 @@
 # Architecture
 
-Iran Negasht is a **static, installable, bilingual multi-page web application**
-built with React and Vite. There is no server runtime in this submission: every
-page is pre-rendered as an HTML entry point, React hydrates it in the browser,
-and all content and data are bundled or generated at build time. The frontend
-is already shaped for an optional future API (see `docs/backend-contract.md`).
+Iran Negasht is an **installable, bilingual multi-page web application** built
+with React and Vite. Every page is a real HTML entry point hydrated by React in
+the browser, and all content and data are bundled or generated at build time.
+For deployment it also includes a small **Python 3 standard-library server**
+(`server/`) with **SQLite** (`server/data/irannegasht.db`) that serves the
+built `dist/` site and the `/api/contact`, `/api/subscribe`, and `/api/health`
+endpoints (see [`backend-contract.md`](backend-contract.md)). The production
+build uses `VITE_API_BASE=same-origin`; with an empty value the same frontend
+build works as a purely static site using the prepared `mailto:` contact flow.
 
 ## 1. High-level picture
 
@@ -30,6 +34,8 @@ is already shaped for an optional future API (see `docs/backend-contract.md`).
 | `src/main.jsx` | Entry point: records the local visit, installs global error handlers, mounts React inside `ErrorBoundary`, registers the service worker. |
 | `src/App.jsx` | Shell: preferences (language, theme, accent, text size), document head updates, route table with `React.lazy` page imports, Ant Design `ConfigProvider`, `SiteHeader`, `SiteFooter`, `AppStatus`. |
 | `src/pages/` | 25 page modules (one per route; `GenericPage.jsx` covers About, Contact, Credits, FAQ, Privacy, Guide, Sitemap). |
+| `server/` | Python 3 stdlib HTTP server (`run.py`, `app.py`, `db.py`, `validation.py`), SQLite `schema.sql` + seeded `data/irannegasht.db`, `seed.py`, `admin.py`, 28 tests, and `README.md`. |
+| `deploy/` | Nginx configs, systemd unit, and beginner deployment guide (Persian + English) for the school server owner. |
 | `src/components/` | 15 shared components: header, footer, hero, error boundary, status chips, share, feedback, daily challenge, Haft-Sin object, seasonal greeting, icons, related links, stats, today-in-history, video gallery. |
 | `src/lib/` | `validation.js` (shared form rules) and `api.js` (optional server client). |
 | `src/data/` | Page registry, learning paths, local profile and stats, themes/map basemap, image-dimension maps, site updates, videos, transcripts, generated search index. |
@@ -149,15 +155,21 @@ usable default plus a failure flag where the UI should tell the visitor.
   read it (Netlify/Cloudflare Pages); GitHub Pages ignores it, which the
   privacy page states.
 
-## 8. Optional backend boundary
+## 8. Backend boundary and data flow
 
-`src/lib/api.js` reads `VITE_API_BASE` at build time. When empty (the default
-and this submission), the contact form validates in the browser and opens a
-prepared `mailto:` message — nothing is sent to a server. When set, the same
-form posts JSON to `/api/contact` and maps errors; `subscribeEmail()` is ready
-for a future newsletter endpoint. The contract, schema, and seed notes are in
-`docs/backend-contract.md`. Server language for the competition must be Python,
-PHP, or ASP.NET.
+`src/lib/api.js` reads `VITE_API_BASE` at build time. The production build sets
+it to `same-origin`, so the contact form posts JSON to `/api/contact` and the
+update-notes request form in My Iran Negasht posts to `/api/subscribe` on the
+same domain; `server/run.py` serves both `dist/` and the API. With an empty
+value, the site is purely static and the contact form opens a prepared
+`mailto:` message (with a clickable fallback link on failure).
+
+The server validates every field again using the same stable error codes as
+`src/lib/validation.js`, stores rows in SQLite with `CHECK`/`UNIQUE`
+constraints, applies per-hashed-IP rate limits (5 contact and 3 subscribe per
+15 minutes), keeps only a salted/keyed hash of IP addresses, and exposes
+`GET /api/health`. Full details, schema, and admin CLI are in
+[`backend-contract.md`](backend-contract.md) and [`../server/README.md`](../server/README.md).
 
 ## 9. Performance and accessibility choices
 
@@ -174,9 +186,12 @@ PHP, or ASP.NET.
 
 ## 10. Deployment
 
-The build output is the static `dist/` folder. Deploy it on any HTTPS static
-host; set `IRAN_NEGASHT_SITE_URL` before building if the domain or path prefix
-differs from `https://irannegasht.ir`. Configure the host to serve `404.html`
-for unknown paths, serve `sw.js` with `Cache-Control: no-cache`, and, where
-supported, apply the headers in `public/_headers`. See `INSTALL.md` for the
-step-by-step guide.
+The build output is `dist/`. For the full project, run `server/run.py` (Python 3
+stdlib + SQLite) behind Nginx with HTTPS and systemd on the school VPS; complete
+beginner instructions in Persian and English are in
+[`../deploy/README.md`](../deploy/README.md). A purely static `dist/` also works
+on any HTTPS static host; set `IRAN_NEGASHT_SITE_URL` before building if the
+domain or path prefix differs from `https://irannegasht.ir`. Configure the host
+to serve `404.html` for unknown paths, serve `sw.js` with
+`Cache-Control: no-cache`, and, where supported, apply the headers in
+`public/_headers`. See `INSTALL.md` for the step-by-step guide.

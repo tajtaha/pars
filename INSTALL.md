@@ -8,11 +8,16 @@ part works, and shows how to deploy or package it. No programming knowledge
 beyond copying commands is needed. Every command is shown for Windows
 (PowerShell) and macOS/Linux (Terminal); run one line at a time.
 
-> **What you get in this submission:** a complete static website (React + Vite)
-> with no server required. The contact form validates and opens the visitor's
-> email app; nothing is sent to a server. A server-ready API client is already
-> in the code, and the planned server (Python, PHP, or ASP.NET per the
-> competition rules) is described in `docs/backend-contract.md`.
+> **What you get in this submission:** an installable React + Vite website
+> together with a small **Python 3 standard-library + SQLite server** in
+> `server/`. The production build uses `VITE_API_BASE=same-origin`: the contact
+> form posts messages to `/api/contact` and the update-notes form posts to
+> `/api/subscribe`, and both are stored in `server/data/irannegasht.db`. The
+> same source can also build a purely static site (empty `VITE_API_BASE`) where
+> the contact form opens the visitor's email app with a prepared message and
+> sends nothing. Server details: `docs/backend-contract.md` and
+> `server/README.md`; beginner deployment for the school server:
+> `deploy/README.md` (Persian + English).
 
 ---
 
@@ -21,8 +26,9 @@ beyond copying commands is needed. Every command is shown for Windows
 | Item | Requirement |
 | --- | --- |
 | Operating system | Windows 10/11, macOS 12+, or a modern Linux distribution |
-| Node.js | Version 20 LTS or newer (tested with **Node 26.15.0**) |
+| Node.js | Version 20 LTS or newer (tested with **Node 26.15.0**) — for development/building |
 | npm | Comes with Node.js (tested with **11.21.3**) |
+| Python | Version 3.9 or newer (tested with **3.15.3**) — only needed to run the included server; stdlib only, no pip installs |
 | Browser | A current Chrome, Edge, Firefox, or Safari |
 | Disk space | About 300 MB for dependencies and the built site |
 | Internet | Needed once for `npm install`; afterwards the built site works offline |
@@ -74,11 +80,15 @@ This downloads React, Ant Design, Leaflet, and Vite into the local
 
 ```powershell
 npm test
+python -m unittest discover -s server/tests -v
 ```
 
-Expected result: **34 tests passed, 0 failed** (calendars, quizzes, audio
-credits, search folding, validation rules, profile hashing, learning progress,
-and service-worker precache rules). This step does not need a browser.
+Expected result: **34 frontend tests passed, 0 failed** (calendars, quizzes,
+audio credits, search folding, validation rules, profile hashing, learning
+progress, and service-worker precache rules) and **28 backend tests passed**
+(Python server API, SQLite storage, validation codes, rate limits, CORS,
+static serving, seed/config, admin helpers). This step does not need a browser.
+On Linux/macOS use `python3` instead of `python`.
 
 ---
 
@@ -109,8 +119,8 @@ You can now visit the main sections from the header menu:
 | **Instrument Explorer** (`pages/instruments.html`) | Filter by family, press play on a clip, read the credit line under the player, and try the listening game. |
 | **Learning Paths** (`pages/paths.html`) | Read a path's goal, tick a step, and return later — the tick is kept in this browser. |
 | **Quiz** (`pages/quiz.html`) | Answer a topic; an explanation appears after each answer. |
-| **Contact** (`pages/contact.html`) | Submit the empty form to see validation messages, then fill it correctly. |
-| **My Iran Negasht** (`pages/account.html`) | Create an optional device-local profile; data stays in this browser. |
+| **Contact** (`pages/contact.html`) | In dev/static mode, submit the empty form to see validation messages, then fill it correctly. In the built server mode, a valid form stores the message in the SQLite database. |
+| **My Iran Negasht** (`pages/account.html`) | Create an optional device-local profile; in server mode, also submit an update-notes email request (stored with status “pending”). |
 
 ---
 
@@ -127,6 +137,15 @@ Open <http://localhost:4173/>. The build command also regenerates the RSS
 feed, sitemap, robots.txt, captions, search index, downloadable files, and
 `dist/sw.js` (the offline service worker). The finished, deployable site is the
 `dist/` folder.
+
+> `npm run build` reads `.env.production`, which sets
+> `VITE_API_BASE=same-origin`. The built pages therefore call `/api/contact`
+> and `/api/subscribe` on the same origin; under `npm run preview` there is no
+> API, so the contact form shows its friendly “could not reach the server”
+> message plus a clickable email fallback link. To test the connected forms,
+> run the included Python server after building (section 7). For a purely
+> static build with the prepared `mailto:` contact flow, create `.env.local`
+> with an empty `VITE_API_BASE=` and rebuild.
 
 ### 6.1 Verify the main pages
 
@@ -145,8 +164,9 @@ Open **Contact** (`pages/contact.html`) and press the submit button
 (“بازکردن برنامهٔ ایمیل” in Persian, “Open email app” in English) with an empty
 or partly filled form. Each invalid field shows a Persian (or English) message
 beside it, the field is marked invalid for screen readers, and focus moves to
-the first error. Fix all fields and submit: in the static build your email app
-opens with the message prepared.
+the first error. Fix all fields and submit: in the server build (section 7) the
+message is stored and a success message appears; in a static build your email
+app opens with the message prepared.
 
 ![Contact form validation in Persian](docs/images/contact-validation-fa.jpg)
 *Figure 6 — Contact form showing inline validation messages instead of the browser's own bubbles.*
@@ -200,28 +220,61 @@ stored in this browser; “Delete profile and local data” removes everything.
 
 ---
 
-## 7. Optional: connect the future backend
+## 7. Run the included server (full site + API + database)
 
-This submission runs fully without a server. When the backend is implemented
-later (Python, PHP, or ASP.NET — see `docs/backend-contract.md`):
+The server uses only Python 3's standard library and SQLite — there is no pip
+install and no Node.js requirement on the server. The database
+`server/data/irannegasht.db` is already created and seeded with two clearly
+fictitious `example.com` demo rows; recreate it any time with
+`python server/seed.py --reset`.
 
-1. Copy `.env.example` to `.env.local`.
-2. Set `VITE_API_BASE=http://localhost:8000` (your server address, no trailing
-   slash).
-3. Run `npm run build` and `npm run preview -- --port 4173`.
-4. Submit the contact form; the browser now sends JSON to `/api/contact`
-   instead of opening an email app.
+```powershell
+python server/run.py
+```
 
-If `VITE_API_BASE` is empty (the default), nothing is sent to any server. Do
-not enable a server until the database, seed script, privacy-page wording, and
-server tests are ready.
+Open <http://127.0.0.1:8000/> and <http://127.0.0.1:8000/api/health>. The
+Python server serves the built `dist/` site and the API on the same origin, so
+no CORS configuration is needed.
+
+1. Contact page: submit a valid message → green success message; verify it was
+   stored: `python server/admin.py list-messages`.
+2. My Iran Negasht: create/sign in to a local profile, then use the
+   “Submit subscription request” form in the Update notes section → “awaiting
+   confirmation” message; verify: `python server/admin.py list-subscribers`.
+3. Validation: submit empty/short/invalid values → inline errors in Persian or
+   English, same rules as the browser.
+4. Rate limit: submit 6 contact messages quickly from the same address → the
+   6th shows the “too many requests” message. Restarting with a fresh database
+   (`python server/seed.py --reset`) clears test rows and rate-limit events.
+5. Offline/server failure: stop the server and submit → the friendly “could not
+   reach the server” message keeps the typed message and offers an email link.
+6. Duplicate subscription: submit the same email twice → duplicate message.
+
+Configuration lives in `server/.env` (copy `server/config.example.env`):
+`HOST`, `PORT`, `ALLOWED_ORIGIN`, `TRUST_PROXY`, rate-limit settings, and
+`IP_HASH_SECRET`. Admin commands (list/moderate/delete/export) are documented in
+`server/README.md`. For deploying on the school VPS with Nginx, HTTPS, and
+systemd, follow `deploy/README.md`.
 
 ---
 
 ## 8. Deploy the website
 
-The output is a plain static folder (`dist/`), so any HTTPS static host works
-(GitHub Pages, Netlify, Cloudflare Pages, a school server, …).
+### Option A — recommended: school VPS with the Python server
+
+Follow [`deploy/README.md`](deploy/README.md) (beginner steps in Persian and
+English): upload `dist/`, `server/`, `deploy/`, and docs to the VPS; set DNS A
+records to `193.242.125.230`; configure `server/.env`; install the provided
+systemd unit and Nginx config; obtain HTTPS with Certbot; verify
+`https://irannegasht.ir/api/health` and both forms. No Node.js is needed on the
+server.
+
+### Option B — purely static build
+
+The `dist/` folder can also be hosted on any HTTPS static host (GitHub Pages,
+Netlify, Cloudflare Pages, …), but then the contact form uses the prepared
+`mailto:` fallback. Build a static version with `.env.local` containing an
+empty `VITE_API_BASE=` before running `npm run build`.
 
 1. If the final domain differs from `https://irannegasht.ir`, set it before
    building so canonical links, Open Graph, RSS, and the sitemap are correct:
@@ -247,6 +300,12 @@ The output is a plain static folder (`dist/`), so any HTTPS static host works
 | Problem | Fix |
 | --- | --- |
 | `node` or `npm` is not recognised | Install Node.js LTS, then close and reopen the terminal. |
+| `python` or `python3` is not recognised | Install Python 3.9+ (with the standard library) and open a new terminal; on Windows use `python`, on Linux/macOS try `python3`. |
+| Backend tests fail on Windows with a file-in-use error | Close any running `server/run.py` or DB viewer, then re-run `python -m unittest discover -s server/tests -v`. |
+| `http://127.0.0.1:8000/` shows the “dist not found” warning | Run `npm run build` first so `dist/index.html` exists, or pass `--static-dir`. |
+| Contact form says server unreachable under `npm run preview` | Preview has no API. Run `python server/run.py` instead (same `dist/` is served with `/api/*`). |
+| Port 8000 is already in use | Run `python server/run.py --port 8001`, or set `PORT=8001` in `server/.env`. |
+| Server cannot write the database | Make `server/data/` writable by the user running the server; in systemd, check `User=` and `ReadWritePaths`. |
 | `npm install` fails behind a school network | Check the internet/proxy connection and run `npm install` again. |
 | Port 5173 or 4173 is already in use | Stop the other process, or choose another port: `npm run preview -- --port 4174` (use the same port everywhere). |
 | The page is blank when opening a file directly | Run `npm run dev` (or `npm run preview` after building); do not open `index.html` from disk. |
@@ -272,11 +331,14 @@ powershell -ExecutionPolicy Bypass -File tools\package-submission.ps1 `
   -DatabaseDir "C:\path\to\server"
 ```
 
-The script runs the tests and build, copies the source, built site, docs,
-screenshots, and any supplied film/certificate/form/database into a folder
-named with the team leader's national code, and creates a matching `.zip`.
-Items that only the student can provide (film, certificate, national code,
-form) are marked with a warning if missing.
+The script runs the frontend tests and build, copies the source (including
+`server/` and `deploy/`), built site, docs, screenshots, the seeded SQLite
+database with schema/seed scripts (`03_database/`), and any supplied
+film/certificate/form into a folder named with the team leader's national code,
+and creates a matching `.zip`. The database defaults to the project's `server/`
+folder (override with `-DatabaseDir` if needed). Items that only the student can
+provide (film, certificate, national code, form) are marked with a warning if
+missing.
 
 ---
 
@@ -288,7 +350,9 @@ form) are marked with a warning if missing.
 | `docs/architecture.md` | How the site is built and structured |
 | `docs/code-style.md` | Naming, comment, validation, and testing conventions |
 | `docs/code-tour.md` | The important code, file by file (for the film and defence) |
-| `docs/backend-contract.md` | Planned server endpoints, errors, database schema, seed notes |
+| `docs/backend-contract.md` | Implemented server endpoints, error codes, SQLite schema, seed script, admin CLI |
+| `server/README.md` | Backend reference, configuration, tests, and commands |
+| `deploy/README.md` | Beginner server deployment guide (Persian + English) |
 | `docs/verification.md` | What was tested, how, and the results |
 | `docs/judges.md` | Where each judging criterion can be found |
 | `docs/future-plan.md` | Development and commercialisation plan |

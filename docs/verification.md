@@ -1,7 +1,9 @@
 # Verification notes
 
-Last checked: 16 December 2026, against the production build in `dist/` served
-with `npm run preview -- --port 4173`.
+Last checked: 17 December 2026, against the production build in `dist/` served
+with the included Python server (`python server/run.py --port 8000`,
+`http://127.0.0.1:8000/`); the earlier static sweep used
+`npm run preview -- --port 4173`.
 
 This page records what was actually checked, how it was checked, and what remains
 outside the scope of a browser-only student project. It is evidence, not a claim
@@ -56,12 +58,85 @@ Run against the final static build before the server/database phase:
   malformed national code was rejected (exit 2). Temporary test output was
   removed.
 
+## Post-server verification (17 December 2026)
+
+Run against the production build after adding the Python 3 standard-library
+server, SQLite schema/seed/admin tools, same-origin API mode, and deployment
+kit. The database was reset to the seeded demo state before testing
+(`contact_messages = 1`, `subscribers = 1`, `rate_events = 0`).
+
+### Live browser and SQLite checks
+
+Performed in Chromium through the in-app browser against
+`python server/run.py --port 8000` at `http://127.0.0.1:8000/`:
+
+- **Contact validation and storage (Persian):** empty submit showed 3 inline
+  field errors and focused the name field. A valid submission returned HTTP
+  201 and the UI showed **«پیام شما در سرور ذخیره شد. سپاس!»**; direct SQLite
+  inspection confirmed the stored rows in `contact_messages` (test rows ids 2–6
+  added to the seeded id 1).
+- **Contact rate limit:** after 5 accepted contact messages (5 stored rows and
+  5 `rate_events`), the 6th POST returned HTTP 429 and no 6th message was
+  stored. This was an intentional test of the 5-per-15-minute limit.
+- **Subscription form on Account (Persian):** after creating a local profile,
+  the server-backed subscription form appeared. A valid request
+  (`subscriber.test@example.com`) returned HTTP 201 and showed **«درخواست عضویت
+  ثبت شد و در انتظار تأیید است.»**. Repeating the same email returned HTTP 409
+  and showed **«این ایمیل از پیش در فهرست درخواست‌های عضویت ثبت شده است.»**.
+  An invalid address showed **«نشانی ایمیل معتبر نیست؛ نمونه:
+  name@example.com»**. After fixing the missing error key, an empty submit
+  showed **«نشانی ایمیل را بنویسید.»**, focused the field, and set
+  `aria-invalid="true"`.
+- **Server-aware FAQ and privacy pages:** `/pages/faq.html` and
+  `/pages/privacy.html` in both Persian and English described that the contact
+  form sends data to the Iran Negasht server/SQLite in server mode, that
+  subscriptions are stored as pending with no automated newsletter yet, and
+  that only a salted/keyed IP hash is kept. Root `/faq.html` and `/privacy.html`
+  correctly served the built 404 page instead of a route.
+- **Offline/error fallback:** the server was stopped while a valid contact form
+  was filled with test values. Submitting then kept all three field values,
+  showed the error status **«به سرور دسترسی نبود. می‌توانید همین پیام را با ایمیل
+  بفرستید: ارسال همین پیام با ایمیل»** (`form-status is-error`), exposed a
+  populated `mailto:tajprogram710@gmail.com?...` link containing the same
+  name/email/message, showed no inline field errors, and returned the submit
+  button to enabled **«ارسال پیام»**. No fake success message appeared.
+- **Clean reset:** after stopping the server, `python server/seed.py --reset`
+  restored `contact_messages = 1`, `subscribers = 1`, `rate_events = 0`; all
+  test rows were removed before packaging.
+
+### Packaging draft check (17 December 2026)
+
+- `powershell -ExecutionPolicy Bypass -File tools/package-submission.ps1
+  -NationalCode 0012345678 -AllowIncomplete` ran the 34 frontend tests and 28
+  backend tests, rebuilt `dist/` (45 HTML files; `sw.js` with 145 precache
+  files, version `a1891e7907a5`), and reported the 3 missing student items
+  (Form 1, film, certificate) while creating the draft ZIP.
+- Draft output: `submission/0012345678.zip` (136.1 MB draft, 787 entries).
+  Top-level entries were `01_source/`, `02_built-site/`, `03_database/`,
+  `04_docs/`, and `README-for-judges.txt`; `00_form1/`, `05_film/`, and
+  `06_certificate/` were correctly absent because those items were not supplied.
+- `README-for-judges.txt` listed the contents, the supplied database/server
+  item, the 3 missing student items, build mode (`VITE_API_BASE=same-origin`),
+  backend/deploy commands, and test counts.
+- `01_source/` contained `package.json`, `server/`, `deploy/`, and
+  `.env.production`, and excluded `.git`, `node_modules`, `dist`, `submission`,
+  `.env`, `.ip_salt`, `__pycache__`, `*.pyc`, `*.db-wal`/`*.db-shm`,
+  `StillMissing.txt`, and the unused raw brand exploration PNGs.
+- `03_database/` contained the Python server, schema, seed/admin scripts, and
+  `data/irannegasht.db`; the packaged database had exactly the clean demo rows
+  (`contact_messages = 1`, `subscribers = 1`, `rate_events = 0`).
+- `04_docs/` contained `INSTALL.md`, `README.md`, `THIRD-PARTY.md`, `docs/`
+  (including all 8 `docs/images` screenshots) and `deploy/README.md`.
+- The temporary `submission/` folder was removed after inspecting the draft so
+  only the source of truth remains in the working tree.
+
 ## Automated checks
 
 | Check | Command | Result |
 | --- | --- | --- |
 | Unit tests | `npm test` | 34 passed, 0 failed (10 test files) |
-| Production build | `npm run build` | Completed; RSS, sitemap, captions, search index, downloads, and `dist/sw.js` regenerated |
+| Backend tests | `python -m unittest discover -s server/tests -q` | 28 passed (`Ran 28 tests ... OK`) |
+| Production build | `npm run build` | Completed; RSS, sitemap, captions, search index, downloads, and `dist/sw.js` (145 files) regenerated |
 | Instrument audio files | `ffprobe` + browser `loadedmetadata` | All 11 files report a duration under `ffprobe`; the ney clip was forced to decode in the browser (`readyState 4`) |
 | Learning paths | `js/learningpaths.test.js` | Every path step resolves to a registered page; ids are unique; both languages are complete |
 | Learning progress | `js/learningprogress.test.js` | Toggle, counts, badges, reset, and damaged-storage fallback |
@@ -78,9 +153,18 @@ dotar's no-recording note, learning-path targets and copy, local learning progre
 the deterministic daily question, search spelling variants, form validation rules,
 and the service-worker precache rules.
 
-## Validation, error handling, and API fallback
+The 28 backend tests in `server/tests/test_api.py` cover health and security
+headers, contact success/storage/normalisation, shared validation error codes and
+locale fallback, unknown-field rejection, body size and content-type limits,
+subscriptions and duplicates, rate limiting with `Retry-After`, static files and
+404s, `Range`/`HEAD`, method/unknown-route handling, admin helpers, CORS, the seed
+script reset/idempotency, and environment configuration.
 
-Checked in the browser against the production preview on 16 December 2026:
+## Validation, error handling, and API modes
+
+The pre-server static browser checks on 16 December covered the same validation
+and error UI with no `VITE_API_BASE`; server-mode checks are recorded in the
+17 December section above:
 
 - **Contact form:** pressing the submit button on an empty form (Persian and English)
   showed three inline messages (“Name…”, “Email…”, “Message…”) linked with
@@ -89,7 +173,8 @@ Checked in the browser against the production preview on 16 December 2026:
   valid fields unmarked. The text area accepts 10–3,000 characters, the name 2–80.
 - **Static fallback:** with no `VITE_API_BASE` set, a valid form opened a prepared
   `mailto:` link and displayed the honest note that the email app was opened and
-  nothing was sent to a server. There is no fake success message.
+  nothing was sent to a server. The production build (`.env.production`) instead
+  posts JSON to same-origin `/api/contact` and `/api/subscribe`.
 - **Profile form:** empty/invalid local-profile fields show inline bilingual messages
   and focus moves to the first invalid field. The existing PBKDF2 profile flows were
   rechecked.
@@ -224,9 +309,17 @@ spelling is mapped to two different canonical tokens.
   unlicensed or mislabelled file.
 - The ney-anban excerpt is CC BY-NC-SA 3.0. It is suitable for this non-commercial
   student site but must be replaced if the site becomes commercial.
-- GitHub Pages does not apply `public/_headers`. Active security headers, real
-  authentication, server-side subscriptions, and site-wide analytics remain
-  deferred until a server is added.
+- The live domain is not configured yet: DNS, VPS, Nginx, and HTTPS deployment on
+  `irannegasht.ir` / `193.242.125.230` must be performed by the school server owner
+  using `deploy/README.md`. This verification was run locally on
+  `http://127.0.0.1:8000/`.
+- Active security headers are applied by the included Python server and the Nginx
+  configs in `deploy/`. Static-only hosting does not automatically apply
+  `public/_headers`; choose a host that honors them or use the included server.
+- No automated newsletter sender, double opt-in, unsubscribe flow, or web admin
+  panel exists yet. Subscriptions are stored as `pending` and managed through the
+  command-line `server/admin.py`; contact messages also have no automatic email
+  notification.
 - Offline support needs one online visit first, and media is not downloaded with
   the app: a clip or photograph plays offline only after it has been opened once.
   Service workers also require HTTPS or `localhost`, so the feature activates on
@@ -240,14 +333,24 @@ spelling is mapped to two different canonical tokens.
 ```powershell
 npm install
 npm test
+python -m unittest discover -s server/tests -v
 npm run build
-npm run preview -- --port 4173
+python server/seed.py --reset
+python server/run.py --port 8000
 ```
 
-Then open `http://localhost:4173/pages/instruments.html` and inspect the cards,
+Then open `http://127.0.0.1:8000/pages/instruments.html` and inspect the cards,
 credits, related-instrument labels, and the dotar note. The audio credit table is
-in [`docs/audio-credits.md`](audio-credits.md).
+in [`docs/audio-credits.md`](audio-credits.md). To inspect stored test data run
+`python server/admin.py list-messages` or `list-subscribers`; reset with
+`python server/seed.py --reset`.
+
+For a static-only preview (contact falls back to `mailto:`), build with an empty
+`VITE_API_BASE` in `.env.local` and run `npm run preview -- --port 4173`.
 
 To repeat the offline check: open any page once, wait for the service worker to
-finish installing, stop the preview server, and reload. `dist/sw.js` is generated
-by the `postbuild` script; open it to see the exact precache list and version.
+finish installing, stop the server, and reload (or submit the contact form to see
+the preserved values and `mailto:` fallback). `dist/sw.js` is generated by the
+`postbuild` script; open it to see the exact precache list and version. To repeat
+the packaging draft check, run `tools/package-submission.ps1` with
+`-AllowIncomplete` and remove `submission/` afterwards.

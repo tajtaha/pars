@@ -44,7 +44,9 @@ const relatedSites = [
   { fa: "Natural Earth", en: "Natural Earth", href: "https://www.naturalearthdata.com/", note: { fa: "مرزهای عمومی نقشه", en: "Public-domain map boundaries" } }
 ];
 
-const faqEntries = [
+function getFaqEntries() {
+  const apiReady = isApiConfigured();
+  return [
   {
     question: ["آیا متن‌های تاریخی سایت بر پایهٔ منبع نوشته شده‌اند؟", "Are the historical texts based on sources?"],
     answer: ["هر بخش به منبع یا منابع خود پیوند می‌دهد؛ با این حال ایران نگاشت یک پروژهٔ دانش‌آموزی است و برای پژوهش جدی باید به منابع اصلی مراجعه کنید.", "Each section links to its source or sources. Iran Negasht is nevertheless a school project; for serious research, consult the primary references."]
@@ -79,7 +81,25 @@ const faqEntries = [
   },
   {
     question: ["آیا فرم تماس پیام را به سرور می‌فرستد؟", "Does the contact form send data to a server?"],
-    answer: ["خیر. فرم فقط برنامهٔ ایمیل دستگاه را با پیام آماده باز می‌کند و چیزی به سرور ایران نگاشت ارسال نمی‌کند.", "No. The form only opens your device's email app with a prepared message; it does not send anything to an Iran Negasht server."]
+    answer: [
+      apiReady
+        ? "بله. پس از بررسی ورودی در مرورگر، نام، نشانی ایمیل، متن پیام و زبان رابط به سرور ایران نگاشت فرستاده و در پایگاه‌دادهٔ SQLite ذخیره می‌شوند. برای جلوگیری از ارسال پیاپی، هش نمکی نشانی IP هم برای مدتی کوتاه نگه داشته می‌شود؛ خود نشانی IP در پایگاه‌داده ذخیره نمی‌شود. پیام‌ها فقط برای پاسخ‌گویی و بررسی نگه‌داری می‌شوند و با درخواست ایمیلی حذف می‌شوند."
+        : "خیر. فرم فقط برنامهٔ ایمیل دستگاه را با پیام آماده باز می‌کند و چیزی به سرور ایران نگاشت ارسال نمی‌کند.",
+      apiReady
+        ? "Yes. After the browser check passes, your name, email address, message, and interface language are sent to the Iran Negasht server and stored in its SQLite database. A salted hash of your IP address is also kept briefly to stop repeated submissions; the raw IP address is not stored in the database. Messages are kept only to reply and review, and are deleted on email request."
+        : "No. The form only opens your device's email app with a prepared message; it does not send anything to an Iran Negasht server."
+    ]
+  },
+  {
+    question: ["فرم عضویت در یادداشت‌های به‌روزرسانی چه می‌کند؟", "What does the update-notes subscription form do?"],
+    answer: [
+      apiReady
+        ? "اگر ایمیلت را در «ایران نگاشت من» ثبت کنی، فقط همان ایمیل، زبان رابط و زمان درخواست در پایگاه‌دادهٔ سرور ذخیره می‌شود و وضعیت آن «در انتظار تأیید» است. ایران نگاشت هنوز سرویس ارسال ایمیل خودکار ندارد؛ برای فعال‌سازی یا حذف درخواست با ایمیل پروژه تماس بگیر. عضویت محلی و نمایهٔ اختیاری همچنان فقط در مرورگر می‌مانند."
+        : "در نسخهٔ ایستا عضویت فقط یک تنظیم محلی در همین مرورگر است و چیزی به سرور فرستاده نمی‌شود. برای درخواست ایمیلی از پیوند «درخواست عضویت با ایمیل» در همان صفحه استفاده کن یا خوراک RSS را دنبال کن.",
+      apiReady
+        ? "If you enter an email in My Iran Negasht, only that email, interface language, and request time are stored in the project server database with the status “pending”. Iran Negasht does not have an automated email service yet; contact the project by email to confirm or remove a request. The local subscription setting and optional profile still stay in your browser only."
+        : "In the static build the subscription is only a local browser setting and nothing is sent to a server. Use the “Request email subscription” link on that page, or follow the RSS feed instead."
+    ]
   },
   {
     question: ["آیا حساب کاربری آنلاین دارید؟", "Is there an online account?"],
@@ -89,7 +109,8 @@ const faqEntries = [
     question: ["آمار بازدید از کجا می‌آید؟", "Where do the visit statistics come from?"],
     answer: ["شمار بازدید فقط روی همین دستگاه و در حافظهٔ مرورگر ثبت می‌شود. ایران نگاشت ابزار آمار سروری، کوکی تبلیغاتی یا شمارندهٔ مشترک ندارد.", "The visit count is recorded only on this device in browser storage. Iran Negasht has no server analytics, advertising cookies, or shared visitor counter."]
   }
-];
+  ];
+}
 
 function CreditList({ language }) {
   const entries = [
@@ -287,6 +308,7 @@ function ContactContent({ language }) {
       sent: "Your message was saved on the server. Thank you!",
       mailto: "Your email app was opened with a prepared message. If nothing happened, use this link:",
       openMail: "Open the email app",
+      sendByEmail: "Send by email instead",
       failure: "The message could not be sent. Please try again.",
       invalid: "Some fields need attention. Check the messages beside each field.",
       network: "The server could not be reached. You can send the same message by email:",
@@ -311,6 +333,7 @@ function ContactContent({ language }) {
       sent: "پیام شما در سرور ذخیره شد. سپاس!",
       mailto: "برنامهٔ ایمیل با پیامی آماده باز شد. اگر باز نشد، از این پیوند استفاده کنید:",
       openMail: "باز کردن برنامهٔ ایمیل",
+      sendByEmail: "ارسال همین پیام با ایمیل",
       failure: "پیام ارسال نشد. لطفاً دوباره تلاش کنید.",
       invalid: "بعضی کادرها به اصلاح نیاز دارند؛ پیام کنار هر کادر را ببینید.",
       network: "به سرور دسترسی نبود. می‌توانید همین پیام را با ایمیل بفرستید:",
@@ -368,6 +391,14 @@ function ContactContent({ language }) {
       locale: language
     };
 
+    // A prepared email fallback is used both for the static build and when
+    // the server is unreachable, so the visitor never loses the typed message.
+    const buildMailtoHref = () => `mailto:tajprogram710@gmail.com?subject=${encodeURIComponent(
+      isEnglish ? "Iran Negasht website message" : "پیام وب‌سایت ایران نگاشت"
+    )}&body=${encodeURIComponent(
+      `${isEnglish ? "Name" : "نام"}: ${payload.name}\n${isEnglish ? "Email" : "ایمیل"}: ${payload.email}\n\n${payload.message}`
+    )}`;
+
     if (apiReady) {
       setPhase("sending");
       setFailureText("");
@@ -375,9 +406,15 @@ function ContactContent({ language }) {
         await submitContact(payload);
         setValues({ name: "", email: "", message: "" });
         setFailureText("");
+        setMailtoHref("");
         setPhase("sent");
       } catch (error) {
-        if (error?.fields) setErrors(error.fields);
+        if (error?.fields) {
+          setErrors(error.fields);
+          const first = Object.keys(error.fields).find((field) => error.fields[field]);
+          if (first) document.getElementById(`contact-${first}`)?.focus();
+        }
+        setMailtoHref(buildMailtoHref());
         if (error?.code === "offline" || error?.code === "timeout") {
           setPhase("network");
           setFailureText(labels.network);
@@ -389,7 +426,7 @@ function ContactContent({ language }) {
           setFailureText(labels.server);
         } else if (error?.code === "invalid") {
           setPhase("invalid");
-          setFailureText(labels.invalid);
+          setFailureText(error?.fields ? labels.invalid : labels.failure);
         } else {
           setPhase("error");
           setFailureText(labels.failure);
@@ -399,11 +436,7 @@ function ContactContent({ language }) {
     }
 
     // Static build: a validated message is handed to the visitor's mail app.
-    const href = `mailto:tajprogram710@gmail.com?subject=${encodeURIComponent(
-      isEnglish ? "Iran Negasht website message" : "پیام وب‌سایت ایران نگاشت"
-    )}&body=${encodeURIComponent(
-      `${isEnglish ? "Name" : "نام"}: ${payload.name}\n${isEnglish ? "Email" : "ایمیل"}: ${payload.email}\n\n${payload.message}`
-    )}`;
+    const href = buildMailtoHref();
     setMailtoHref(href);
     setFailureText("");
     setPhase("mailto");
@@ -514,6 +547,12 @@ function ContactContent({ language }) {
               </>
             ) : null}
             {failureText || null}
+            {["error", "network", "rate"].includes(phase) && mailtoHref ? (
+              <>
+                {" "}
+                <a href={mailtoHref}>{labels.sendByEmail}</a>
+              </>
+            ) : null}
           </p>
         </form>
       </section>
@@ -577,7 +616,7 @@ export default function GenericPage({ page, language, pageId }) {
   } else if (pageId === "faq") {
     content = (
       <section className="page-card faq-list">
-        {faqEntries.map((entry) => (
+        {getFaqEntries().map((entry) => (
           <details key={entry.question[0]}>
             <summary>{entry.question[isEnglish ? 1 : 0]}</summary>
             <p>{entry.answer[isEnglish ? 1 : 0]}</p>
@@ -635,8 +674,16 @@ export default function GenericPage({ page, language, pageId }) {
     content = (
       <section className="page-card privacy-copy">
         <h2>{isEnglish ? "Stored on this device" : "ذخیره‌شده روی همین دستگاه"}</h2>
-        <p>{isEnglish ? "Iran Negasht stores the selected language, theme, accent colour, text size, quiz progress, quiz scores, optional page-feedback rating/comment, an optional local profile, its update-note preference, and local page-view counts in this browser. A profile passphrase is salted and hashed with PBKDF2-SHA-256 in this browser; the passphrase itself is never stored. This information is not sent to an Iran Negasht server and can be removed from My Iran Negasht or by clearing this site's browser data." : "ایران نگاشت زبان، پوسته، رنگ تأکید، اندازهٔ متن، پیشرفت و امتیاز آزمون، امتیاز یا دیدگاه اختیاری هر صفحه، نمایهٔ محلی اختیاری، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید صفحه‌ها را در همین مرورگر نگه می‌دارد. گذرواژهٔ نمایه با نمک و PBKDF2-SHA-256 در همین مرورگر درهم‌سازی می‌شود و خود گذرواژه ذخیره نمی‌شود. این اطلاعات به سرور ایران نگاشت فرستاده نمی‌شوند و از صفحهٔ «ایران نگاشت من» یا با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
-        <p>{isEnglish ? "The local profile is not an online account, and there is no server-side analytics, advertising cookie, public comment feed, or shared visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies. Emails and feedback are sent only when you choose to open your email application." : "نمایهٔ محلی حساب آنلاین نیست و ابزار آمار سروری، کوکی تبلیغاتی، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند. ایمیل و بازخورد فقط زمانی فرستاده می‌شوند که خودت برنامهٔ ایمیل را باز کنی."}</p>
+        <p>{isEnglish ? "Iran Negasht stores the selected language, theme, accent colour, text size, quiz progress, quiz scores, optional page-feedback rating/comment, an optional local profile, its update-note preference, and local page-view counts in this browser. A profile passphrase is salted and hashed with PBKDF2-SHA-256 in this browser; the passphrase itself is never stored. This information can be removed from My Iran Negasht or by clearing this site's browser data." : "ایران نگاشت زبان، پوسته، رنگ تأکید، اندازهٔ متن، پیشرفت و امتیاز آزمون، امتیاز یا دیدگاه اختیاری هر صفحه، نمایهٔ محلی اختیاری، ترجیح یادداشت‌های به‌روزرسانی و شمار بازدید صفحه‌ها را در همین مرورگر نگه می‌دارد. گذرواژهٔ نمایه با نمک و PBKDF2-SHA-256 در همین مرورگر درهم‌سازی می‌شود و خود گذرواژه ذخیره نمی‌شود. این داده‌های محلی به سرور ایران نگاشت فرستاده نمی‌شوند و از صفحهٔ «ایران نگاشت من» یا با پاک‌کردن داده‌های سایت از مرورگر حذف می‌شوند."}</p>
+        <p>{isEnglish ? "The local profile is not an online account, and there is no server-side analytics, advertising cookie, public comment feed, or shared visitor counter. The heritage map uses bundled Natural Earth boundaries and makes no tile-server requests. The name tool loads calligraphy fonts from Google Fonts, and Hafez readings request public text from Ganjoor. Those services may receive routine connection data under their own privacy policies. Local feedback, ratings, and profile settings stay in the browser; only a contact message or update-notes email you explicitly submit is sent to the project server." : "نمایهٔ محلی حساب آنلاین نیست و ابزار آمار سروری، کوکی تبلیغاتی، دیدگاه عمومی یا شمارندهٔ بازدید مشترک وجود ندارد. نقشهٔ میراث از مرزهای محلی Natural Earth استفاده می‌کند و درخواستی به سرویس کاشی نمی‌فرستد. ابزار نام قلم‌های خوش‌نویسی را از Google Fonts بارگیری می‌کند و خوانش حافظ متن عمومی را از گنجور می‌خواند. این سرویس‌ها ممکن است طبق سیاست خود داده‌های معمول اتصال را دریافت کنند. بازخورد، امتیاز و تنظیم‌های نمایه در مرورگر می‌مانند؛ فقط پیام تماس یا ایمیل عضویت که خودت صریحاً می‌فرستی به سرور پروژه فرستاده می‌شود."}</p>
+        {isApiConfigured() ? (
+          <>
+            <h2>{isEnglish ? "Stored on the project server" : "ذخیره‌شده در سرور پروژه"}</h2>
+            <p>{isEnglish ? "Contact form: after the browser check passes, the name, email address, message, interface language, status, and submission time are stored in a SQLite database on the project server. A salted SHA-256 hash of the IP address is kept briefly for rate limiting; the raw IP address is not stored in that database. Messages are used only to reply and review, and are deleted on email request." : "فرم تماس: پس از بررسی در مرورگر، نام، نشانی ایمیل، متن پیام، زبان رابط، وضعیت و زمان ارسال در پایگاه‌دادهٔ SQLite روی سرور پروژه ذخیره می‌شوند. برای محدودکردن ارسال‌های پیاپی، هش نمکی SHA-256 نشانی IP برای مدتی کوتاه نگه داشته می‌شود؛ خود نشانی IP در آن پایگاه‌داده ذخیره نمی‌شود. پیام‌ها فقط برای پاسخ‌گویی و بررسی استفاده می‌شوند و با درخواست ایمیلی حذف می‌شوند."}</p>
+            <p>{isEnglish ? "Update-notes form: the submitted email, interface language, request status (pending, confirmed, or unsubscribed), and request/confirmation time are stored in the same database. Iran Negasht does not have an automated email service yet, so no automatic newsletter is sent. To confirm or delete a subscription request, email the project." : "فرم یادداشت‌های به‌روزرسانی: ایمیل ثبت‌شده، زبان رابط، وضعیت درخواست (در انتظار، تأییدشده یا لغوشده) و زمان درخواست/تأیید در همان پایگاه‌داده ذخیره می‌شوند. ایران نگاشت هنوز سرویس ارسال ایمیل خودکار ندارد، پس خبرنامهٔ خودکار فرستاده نمی‌شود. برای تأیید یا حذف درخواست عضویت به ایمیل پروژه پیام بده."}</p>
+            <p>{isEnglish ? "Operations: the site is hosted on a server provided by the school. Standard technical access logs kept by the hosting operator may include request times and IP addresses. No third-party analytics or advertising cookies are used. Deleting the local profile clears only this browser; to request deletion of a stored message or subscription, email tajprogram710@gmail.com." : "بهره‌برداری: سایت روی سروری که مدرسه در اختیار گذاشته میزبانی می‌شود. گزارش‌های دسترسی فنی معمول که میزبان نگه می‌دارد ممکن است زمان درخواست و نشانی IP را داشته باشد. هیچ ابزار آمارگیری شخص ثالث یا کوکی تبلیغاتی استفاده نمی‌شود. حذف نمایه فقط همین مرورگر را پاک می‌کند؛ برای حذف پیام یا عضویت ذخیره‌شده به tajprogram710@gmail.com ایمیل بزن."}</p>
+          </>
+        ) : null}
       </section>
     );
   } else if (pageId === "sitemap") {

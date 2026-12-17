@@ -1,14 +1,20 @@
 /**
- * Thin API client for the optional server.
+ * Thin API client for the Iran Negasht server.
  *
- * The site is fully usable as a static build. When `VITE_API_BASE` is set, the
- * contact form posts to the server instead of opening the visitor's mail app.
- * Keeping every request here means the backend can be added later without
- * touching page components again, and every failure is translated into a small
- * set of codes the UI already knows how to explain in Persian and English.
+ * When `VITE_API_BASE` is set the contact form and the update-notes form post
+ * JSON to `/api/contact` and `/api/subscribe`; with an empty value the site is
+ * a static build and only opens prepared email links. The production build
+ * sets `VITE_API_BASE=same-origin` so requests go to the same domain's API
+ * through server/run.py. Every failure is translated into a small set of
+ * stable codes that the UI explains in Persian and English.
  */
 
-const API_BASE = String(import.meta.env?.VITE_API_BASE || "").replace(/\/+$/, "");
+const RAW_API_BASE = String(import.meta.env?.VITE_API_BASE ?? "").trim();
+const SAME_ORIGIN_VALUES = new Set(["same-origin", "/", "."]);
+const API_ENABLED = RAW_API_BASE !== "";
+// An empty base with API_ENABLED=true makes fetch() use a relative URL such
+// as `/api/contact`, i.e. the same origin that served the page.
+const API_BASE = SAME_ORIGIN_VALUES.has(RAW_API_BASE) ? "" : RAW_API_BASE.replace(/\/+$/, "");
 const DEFAULT_TIMEOUT = 12000;
 
 export class ApiError extends Error {
@@ -22,7 +28,7 @@ export class ApiError extends Error {
 }
 
 export function isApiConfigured() {
-  return Boolean(API_BASE);
+  return API_ENABLED;
 }
 
 function codeForStatus(status) {
@@ -34,7 +40,7 @@ function codeForStatus(status) {
 }
 
 async function post(path, body, { timeout = DEFAULT_TIMEOUT } = {}) {
-  if (!API_BASE) throw new ApiError("no-server");
+  if (!API_ENABLED) throw new ApiError("no-server");
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
 

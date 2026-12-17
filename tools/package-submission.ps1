@@ -4,19 +4,23 @@
   Builds Iran Negasht and packages the competition submission ZIP.
 
 .DESCRIPTION
-  Runs the unit tests and production build, stages the source, built site,
-  documentation and any supplied student items (form 1, film, certificate,
-  database) in a folder named with the team leader's national code, then
-  creates <NationalCode>.zip. Refuses to create a package when required
-  items are missing unless -AllowIncomplete is given (draft only).
+  Runs the frontend tests and production build, runs the Python backend tests
+  when Python is available, stages the source, built site (server mode), Python
+  server/database (defaulting to the project's server folder), deploy kit,
+  documentation and any supplied student items (form 1, film, certificate) in a
+  folder named with the team leader's national code, then creates
+  <NationalCode>.zip. Refuses to create a package when required items are
+  missing unless -AllowIncomplete is given (draft only).
 
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File tools\package-submission.ps1 `
     -NationalCode 0012345678 `
     -Film D:\competition\irannegasht-film.mp4 `
     -Certificate D:\competition\certificate.jpg `
-    -Form1 D:\competition\form1.pdf `
-    -DatabaseDir C:\path\to\server
+    -Form1 D:\competition\form1.pdf
+#   -DatabaseDir defaults to the project's server/ folder (Python API, SQLite
+#   schema, seed script, seeded database, admin CLI, tests); override only if
+#   the server/database is kept elsewhere.
 #>
 [CmdletBinding()]
 param(
@@ -26,7 +30,7 @@ param(
   [string]$Film = "",
   [string]$Certificate = "",
   [string]$Form1 = "",
-  [string]$DatabaseDir = "",
+  [string]$DatabaseDir = "",  # optional; defaults to the project's server/ folder
   [string]$OutputRoot = "",
 
   [switch]$AllowIncomplete,
@@ -79,6 +83,11 @@ $filmPath = Resolve-ProvidedPath $Film "-Film"
 $certificatePath = Resolve-ProvidedPath $Certificate "-Certificate"
 $form1Path = Resolve-ProvidedPath $Form1 "-Form1"
 $databasePath = Resolve-ProvidedPath $DatabaseDir "-DatabaseDir"
+if (-not $databasePath) {
+  $defaultDatabase = Join-Path $projectRoot "server"
+  if (Test-Path -LiteralPath $defaultDatabase) { $databasePath = $defaultDatabase }
+}
+$deploySource = Join-Path $projectRoot "deploy"
 
 if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
   $outRoot = Join-Path $projectRoot "submission"
@@ -93,7 +102,7 @@ $missing = @()
 if (-not $form1Path) { $missing += "Form 1 (use -Form1)" }
 if (-not $filmPath) { $missing += "Film MP4 (use -Film)" }
 if (-not $certificatePath) { $missing += "Association membership certificate (use -Certificate)" }
-if (-not $databasePath) { $missing += "Database folder with seed script (use -DatabaseDir)" }
+if (-not $databasePath) { $missing += "Server/database folder (server/ was not found; use -DatabaseDir)" }
 
 if ($missing.Count -gt 0) {
   Write-Host ""
@@ -136,6 +145,18 @@ if (-not $SkipBuild) {
   } finally {
     Pop-Location
   }
+
+  $pythonCommand = Get-Command "python.exe" -ErrorAction SilentlyContinue
+  if (-not $pythonCommand) { $pythonCommand = Get-Command "python" -ErrorAction SilentlyContinue }
+  if ($pythonCommand) {
+    Write-Host ""
+    Write-Host "Running backend tests (Python unittest)..." -ForegroundColor Cyan
+    & $pythonCommand.Source -m unittest discover -s (Join-Path $projectRoot "server\tests") -q
+    if ($LASTEXITCODE -ne 0) { throw "Python backend tests failed. Package not created." }
+  } else {
+    Write-Host ""
+    Write-Host "WARNING: Python was not found; backend tests were not run. The server/ files are still packaged." -ForegroundColor Yellow
+  }
 }
 
 $distPath = Join-Path $projectRoot "dist"
@@ -158,14 +179,15 @@ Write-Host "Staging files in $stage" -ForegroundColor Cyan
 
 # 1. Source code (without dependencies, builds, version control, or the output folder).
 $sourceTarget = Join-Path $stage "01_source"
-$excludeDirs = @(".git", "node_modules", "dist", "submission")
+$excludeDirs = @(".git", "node_modules", "dist", "submission", "__pycache__", ".venv", "venv", ".pytest_cache")
 $rootFull = (Resolve-Path -LiteralPath $projectRoot).Path.TrimEnd("\") + "\"
 $outFull = [System.IO.Path]::GetFullPath($outRoot)
 if ($outFull.StartsWith($rootFull, [System.StringComparison]::OrdinalIgnoreCase)) {
   $relativeOut = $outFull.Substring($rootFull.Length).TrimEnd("\")
   if ($relativeOut -and ($excludeDirs -notcontains $relativeOut)) { $excludeDirs += $relativeOut }
 }
-$sourceArgs = @($projectRoot, $sourceTarget, "/E", "/XD") + $excludeDirs + @("/XF", ".env.local", "*.log", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:2", "/W:1")
+# Keep internal handoff notes and unused raw brand explorations out of 01_source.
+$sourceArgs = @($projectRoot, $sourceTarget, "/E", "/XD") + $excludeDirs + @("/XF", ".env.local", ".env", ".env.production.local", ".ip_salt", "*.pyc", "*.db-wal", "*.db-shm", "*.log", "StillMissing.txt", "*removalai_preview*.png", "Ancient Persian Gateway and PARS Emblem*.png", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:2", "/W:1")
 Invoke-Robocopy -Arguments $sourceArgs -Label "source code"
 
 # 2. Built site.
@@ -180,6 +202,9 @@ $topDocs = @("INSTALL.md", "README.md", "THIRD-PARTY.md", ".env.example")
 foreach ($name in $topDocs) {
   $file = Join-Path $projectRoot $name
   if (Test-Path -LiteralPath $file) { Copy-Item -LiteralPath $file -Destination (Join-Path $docsTarget $name) -Force }
+}
+if (Test-Path -LiteralPath $deploySource) {
+  Invoke-Robocopy -Arguments @($deploySource, (Join-Path $docsTarget "deploy"), "/E", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:2", "/W:1") -Label "deploy kit"
 }
 
 # 4. Optional student-supplied items.
@@ -205,13 +230,13 @@ if ($certificatePath) {
 if ($databasePath) {
   $dbTarget = Join-Path $stage "03_database"
   if ((Get-Item -LiteralPath $databasePath).PSIsContainer) {
-    $dbArgs = @($databasePath, $dbTarget, "/E", "/XD", ".git", "node_modules", "__pycache__", ".venv", "venv", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:2", "/W:1")
+    $dbArgs = @($databasePath, $dbTarget, "/E", "/XD", ".git", "node_modules", "__pycache__", ".venv", "venv", ".pytest_cache", "/XF", ".env", ".ip_salt", "*.pyc", "*.db-wal", "*.db-shm", "/NFL", "/NDL", "/NJH", "/NJS", "/NP", "/R:2", "/W:1")
     Invoke-Robocopy -Arguments $dbArgs -Label "database folder"
   } else {
     New-Item -ItemType Directory -Path $dbTarget | Out-Null
     Copy-Item -LiteralPath $databasePath -Destination $dbTarget -Force
   }
-  $included += ("Database folder: " + (Split-Path -Leaf $databasePath))
+  $included += ("Database/server folder: " + (Split-Path -Leaf $databasePath))
 }
 
 # 5. Judge-facing index.
@@ -225,15 +250,16 @@ $lines += "Team leader national code (ZIP name): $code"
 $lines += ""
 $lines += "CONTENTS"
 $lines += "  00_form1/       Completed official Form 1 (student item)"
-$lines += "  01_source/      Complete source code (run 'npm install' then 'npm run dev')"
-$lines += "  02_built-site/  Ready-to-serve static build (contents of dist/)"
-$lines += "  03_database/    Database file and seed/creation script (server phase)"
-$lines += "  04_docs/        INSTALL.md, README.md, THIRD-PARTY.md, .env.example and docs/"
+$lines += "  01_source/      Complete source code (frontend + server/ + deploy/; npm install, npm run dev)"
+$lines += "  02_built-site/  Built production site (contents of dist/, server mode: API on same origin)"
+$lines += "  03_database/    Python 3 stdlib server + SQLite schema, seed script, seeded DB, admin CLI, 28 tests"
+$lines += "  04_docs/        INSTALL.md, README.md, THIRD-PARTY.md, docs/ and deploy/ (Nginx + systemd + guide)"
 $lines += "  05_film/        Final film (MP4 / H.264, 1280x720, 25 fps, 10-15 min, 60-90 MB)"
 $lines += "  06_certificate/ School association membership certificate"
 $lines += ""
 $lines += "WHERE TO START"
 $lines += "  Read 04_docs/INSTALL.md for step-by-step installation with screenshots."
+$lines += "  Read 04_docs/deploy/README.md (English + Persian) to deploy on the VPS."
 $lines += "  Read 04_docs/docs/judges.md for where each judging item can be found."
 $lines += "  Read 04_docs/docs/verification.md for the checks that were run."
 $lines += "  Read 04_docs/docs/ai-usage.md for the AI usage report."
@@ -248,10 +274,16 @@ if ($missing.Count -eq 0) { $lines += "  None." }
 foreach ($line in $missing) { $lines += "  - $line" }
 $lines += ""
 $lines += "TECHNICAL NOTES"
-$lines += "  - Static site built with React + Vite; no server is required to run 02_built-site."
-$lines += "  - Contact form validates in the browser and opens the visitor's email app."
-$lines += "  - Server contract (Python / PHP / ASP.NET + database) is in 04_docs/docs/backend-contract.md."
-$lines += "  - Tests: npm test (34 unit tests). Build: npm run build (also writes dist/sw.js)."
+$lines += "  - Frontend: React + Vite bilingual multi-page site (34 unit tests via npm test)."
+$lines += "  - Backend: Python 3 standard library + SQLite (no pip packages); server/run.py"
+$lines += "    serves 02_built-site/ and /api/contact, /api/subscribe, /api/health."
+$lines += "  - Database: SQLite file 03_database/data/irannegasht.db, schema.sql, seed.py"
+$lines += "    (recreate with: python3 server/seed.py --reset; demo rows are fictitious)."
+$lines += "  - Production build (.env.production) sets VITE_API_BASE=same-origin; forms"
+$lines += "    post JSON to the same domain. Privacy copy is updated for both modes."
+$lines += "  - Backend tests: python3 -m unittest discover -s server/tests (28 tests)."
+$lines += "  - Deploy kit: 04_docs/deploy/ (Nginx HTTP/HTTPS configs, systemd unit, guide)."
+$lines += "  - Admin CLI: python3 server/admin.py list-messages | list-subscribers | export."
 $lines += "  - License and source notes: 04_docs/THIRD-PARTY.md and 04_docs/docs/audio-credits.md."
 $readmePath = Join-Path $stage "README-for-judges.txt"
 Set-Content -LiteralPath $readmePath -Value $lines -Encoding ASCII

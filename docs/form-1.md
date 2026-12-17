@@ -51,10 +51,12 @@
 > را صادقانه می‌نویسیم. کنترل خطا در سه لایه (مرز خطای React، پیام‌های سراسری
 > دوزبانه و نوار وضعیت) و اعتبارسنجی مشترک فرم‌ها با پیام‌های فارسی/انگلیسی
 > پیاده شده است. سایت با سرویس‌ورکر تولیدشده در زمان ساخت، نصب‌شدنی و پس از
-> یک بازدید آنلاین آفلاین است. نسخهٔ فعلی کاملاً ایستا است؛ فرم تماس پیام آماده
-> را در برنامهٔ ایمیل باز می‌کند و قرارداد سرور آینده (Python/PHP/ASP.NET +
-> پایگاه داده) همراه کلاینت آمادهٔ آن در مستندات پروژه آمده است. کد پروژه با
-> ۳۴ آزمون واحد، ساخت واقعی و بررسی مرورگر در دو زبان آزموده شده است.
+> یک بازدید آنلاین آفلاین است. علاوه بر آن، یک سرور سبک با Python 3 (کتابخانهٔ
+> استاندارد) و پایگاه‌دادهٔ SQLite در پروژه هست که سایت ساخته‌شده را سرو می‌کند و
+> پیام‌های فرم تماس و درخواست‌های عضویت را با اعتبارسنجی یکسان با مرورگر،
+> محدودیت نرخ و ذخیره‌سازی امن در پایگاه‌داده نگه می‌دارد؛ در حالت ایستا فرم تماس
+> پیام آماده را در برنامهٔ ایمیل باز می‌کند. کد پروژه با ۳۴ آزمون واحد فرانت‌اند
+> و ۲۸ آزمون بک‌اند، ساخت واقعی و بررسی مرورگر در دو زبان آزموده شده است.
 
 ### متن پیشنهادی (English — only if the form asks for an English summary)
 
@@ -85,10 +87,14 @@
 > layers (React error boundary, bilingual global notices, and a status bar),
 > forms share one validation module with Persian/English messages, and a
 > build-time service worker makes the site installable and readable offline
-> after one online visit. The current version is fully static; the contact form
-> opens a prepared email. A server contract (Python/PHP/ASP.NET and a database)
-> with a ready client is included in the documentation. The code is checked by
-> 34 unit tests, a real production build, and browser checks in both languages.
+> after one online visit. The project also includes a small Python 3
+> standard-library server with a SQLite database that serves the built site and
+> handles `/api/contact`, `/api/subscribe`, and `/api/health`: contact messages
+> and pending update-notes requests are re-validated with the same error codes
+> as the browser, rate-limited per hashed IP, and stored safely; in a static
+> deployment the contact form falls back to a prepared email. The code is
+> checked by 34 frontend unit tests, 28 backend tests, a real production build,
+> and browser checks in both languages.
 
 ## ۳. نکته‌های پرکردن فرم
 
@@ -97,9 +103,10 @@
 - در بخش «نام اثر» همان نام فارسی و انگلیسی را بنویسید: «ایران نگاشت / Iran
   Negasht».
 - اگر فرم جای دیگری برای «تکنولوژی‌های استفاده‌شده» یا «زبان برنامه‌نویسی» دارد:
-  در سمت کاربر HTML، CSS و JavaScript (با چارچوب React و ابزار ساخت Vite)؛
-  در آیندهٔ سرور: Python/PHP/ASP.NET طبق شیوه‌نامه. صادقانه بنویسید که بخش
-  سرور/پایگاه داده در این نسخه پیاده نشده و طرح آن پیوست است.
+  در سمت کاربر HTML، CSS و JavaScript (با چارچوب React و ابزار ساخت Vite)؛ در
+  سمت سرور **Python 3 (کتابخانهٔ استاندارد)** با پایگاه‌دادهٔ **SQLite** (طبق
+  شیوه‌نامه). اگر نسخهٔ ایستا را اجرا می‌کنید، صادقانه بنویسید که آن نسخه بدون
+  سرور کار می‌کند و فرم تماس فقط برنامهٔ ایمیل را باز می‌کند.
 - اگر پرسیده شد «آیا از هوش مصنوعی استفاده شده؟»: بله، با جزئیات در
   `docs/ai-usage.md`؛ آن را پیوست کنید و خلاصه‌ای صادقانه بنویسید.
 - فرم را کامل امضا کنید و در صورت نیاز مهر مدرسه/پژوهش‌سرا بگیرید. تصویر یا

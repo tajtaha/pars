@@ -1,4 +1,15 @@
 node_modules/
 dist/
+server/.env
+server/data/.ip_salt
+server/data/*.db-wal
+server/data/*.db-shm
+__pycache__/
+*.pyc
 tools/map/*.geojson
 tools/map/*.html
+
+# Local handoff checklist and unused raw brand explorations (not part of the site)
+/StillMissing.txt
+/img/brand/*removalai_preview*.png
+/img/brand/Ancient Persian Gateway and PARS Emblem*.png
