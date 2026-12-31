@@ -1,0 +1,28 @@
+# Render Blueprint — free API server for the split deployment.
+#
+# The frontend (static `dist/`) lives on Cloudflare Pages; this service runs
+# the Python 3 + SQLite API and answers /api/contact, /api/subscribe and
+# /api/health. The full walkthrough is in deploy/free-hosting.md.
+#
+# Free plan limits: the service sleeps after ~15 minutes without traffic and
+# its disk is reset when it restarts, so rows stored in SQLite are demo data,
+# not a permanent archive. The school VPS (deploy/README.md) is the permanent home.
+services:
+  - type: web
+    name: irannegasht-api
+    runtime: python
+    plan: free
+    buildCommand: "echo 'Python standard library only - no build step'"
+    startCommand: "python server/run.py --host 0.0.0.0"
+    healthCheckPath: /api/health
+    envVars:
+      # Render terminates HTTPS in front of the service, so honour X-Forwarded-Proto.
+      - key: TRUST_PROXY
+        value: "1"
+      # The Pages address that is allowed to call the API cross-origin.
+      # Set it in the Render dashboard after the Pages project exists.
+      - key: ALLOWED_ORIGIN
+        sync: false
+      # Secret used for hashing visitor IPs (rate limiting only).
+      - key: IP_HASH_SECRET
+        generateValue: true
