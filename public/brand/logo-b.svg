@@ -1,18 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Iran Negasht logo concept B">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Iran Negasht mark: garden arch and cypresses">
   <defs>
-    <linearGradient id="goldB" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f4d28c"/><stop offset="1" stop-color="#b7852c"/>
+    <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f5dca8"/><stop offset="1" stop-color="#c8943a"/>
     </linearGradient>
+    <radialGradient id="bgB" cx=".5" cy=".2" r="1">
+      <stop offset="0" stop-color="#154f4e"/><stop offset="1" stop-color="#062525"/>
+    </radialGradient>
   </defs>
-  <g transform="translate(120 120)">
-    <circle r="100" fill="#0b3232"/>
-    <circle r="100" fill="none" stroke="url(#goldB)" stroke-width="4"/>
-    <circle r="86" fill="none" stroke="#2c6b69" stroke-width="2" stroke-dasharray="4 7"/>
-    <path d="M-58 60 V-2 C-58 -32 -32 -56 0 -76 C32 -56 58 -32 58 -2 V60 Z" fill="#0f4240" stroke="url(#goldB)" stroke-width="5"/>
-    <path d="M-34 60 V10 C-34 -10 -18 -26 0 -36 C18 -26 34 -10 34 10 V60" fill="none" stroke="#efc477" stroke-width="3"/>
-    <path d="M-16 60 V20 C-16 6 -8 -4 0 -9 C8 -4 16 6 16 20 V60" fill="none" stroke="#d7a64c" stroke-width="2.5"/>
-    <path d="M0 -76 V-94 M-12 -88 H12" stroke="url(#goldB)" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-82 60 H82" stroke="url(#goldB)" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="0" cy="84" r="3.5" fill="#efc477"/>
+  <circle cx="60" cy="60" r="58" fill="url(#bgB)"/>
+  <circle cx="60" cy="60" r="56.5" fill="none" stroke="url(#gb)" stroke-width="1.6"/>
+  <circle cx="60" cy="60" r="51" fill="none" stroke="#efc477" stroke-opacity=".25" stroke-width=".8" stroke-dasharray="1.5 4"/>
+  <g>
+    <circle cx="60" cy="30" r="7" fill="none" stroke="url(#gb)" stroke-width="1.4"/>
+    <circle cx="60" cy="30" r="3" fill="url(#gb)"/>
+    <g stroke="url(#gb)" stroke-width="1.2" stroke-opacity=".55" stroke-linecap="round">
+      <path d="M60 15 V10"/><path d="M43 21 L38 17"/><path d="M77 21 L82 17"/>
+      <path d="M35 34 L30 32"/><path d="M85 34 L90 32"/>
+    </g>
+    <path d="M60 39 C47 49 36 59 36 76 L36 88 H84 V76 C84 59 73 49 60 39 Z" fill="none" stroke="url(#gb)" stroke-width="1.7"/>
+    <path d="M60 47 C51 55 43 63 43 76 V84 H77 V76 C77 63 69 55 60 47 Z" fill="none" stroke="#efc477" stroke-opacity=".55" stroke-width=".8"/>
+    <path d="M28 88 H92" stroke="url(#gb)" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M42 88 C39 79 39 70 44 60 C49 70 49 79 46 88 Z" fill="#2f7d78" stroke="#efc477" stroke-opacity=".7" stroke-width=".7"/>
+    <path d="M74 88 C71 79 71 70 76 60 C81 70 81 79 78 88 Z" fill="#2f7d78" stroke="#efc477" stroke-opacity=".7" stroke-width=".7"/>
+    <path d="M60 88 C57 79 57 71 60 64 C63 71 63 79 60 88 Z" fill="url(#gb)" opacity=".85"/>
   </g>
 </svg>

@@ -1,18 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Iran Negasht logo concept A">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Iran Negasht mark: tile rosette and arch">
   <defs>
-    <linearGradient id="goldA" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#efc477"/><stop offset="0.55" stop-color="#d7a64c"/><stop offset="1" stop-color="#9c6d1d"/>
+    <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3d79d"/><stop offset=".5" stop-color="#d7a64c"/><stop offset="1" stop-color="#a7741f"/>
     </linearGradient>
+    <radialGradient id="bgA" cx=".35" cy=".25" r=".9">
+      <stop offset="0" stop-color="#165957"/><stop offset="1" stop-color="#062626"/>
+    </radialGradient>
   </defs>
-  <g transform="translate(120 120)">
-    <rect x="-86" y="-86" width="172" height="172" rx="18" transform="rotate(45)" fill="none" stroke="url(#goldA)" stroke-width="6"/>
-    <rect x="-86" y="-86" width="172" height="172" rx="18" fill="none" stroke="url(#goldA)" stroke-width="6"/>
-    <circle cx="0" cy="0" r="68" fill="#0b3232"/>
-    <path d="M-44 46 V-6 C-44 -36 -22 -58 0 -70 C22 -58 44 -36 44 -6 V46 Z" fill="none" stroke="#efc477" stroke-width="5"/>
-    <path d="M-27 46 V4 C-27 -15 -14 -31 0 -38 C14 -31 27 -15 27 4 V46" fill="none" stroke="#d7a64c" stroke-width="3.5"/>
-    <path d="M0 -70 V-84" stroke="#efc477" stroke-width="5" stroke-linecap="round"/>
-    <path d="M-9 -78 H9" stroke="#efc477" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="0" cy="12" r="6" fill="#efc477"/>
-    <path d="M-18 14 Q0 28 18 14" fill="none" stroke="#efc477" stroke-width="3"/>
+  <circle cx="60" cy="60" r="58" fill="url(#bgA)"/>
+  <circle cx="60" cy="60" r="56.5" fill="none" stroke="url(#ga)" stroke-width="1.6"/>
+  <circle cx="60" cy="60" r="51.5" fill="none" stroke="#efc477" stroke-opacity=".35" stroke-width=".8"/>
+  <g transform="translate(60 60)" fill="none" stroke="url(#ga)">
+    <rect x="-38" y="-38" width="76" height="76" rx="4" stroke-opacity=".28" stroke-width=".8"/>
+    <rect x="-38" y="-38" width="76" height="76" rx="4" transform="rotate(45)" stroke-opacity=".28" stroke-width=".8"/>
+    <rect x="-28" y="-28" width="56" height="56" rx="3" transform="rotate(22.5)" stroke-opacity=".45" stroke-width=".8"/>
+  </g>
+  <g transform="translate(0 2)">
+    <path d="M60 33 C69 42 77 51 77 64 V82 H43 V64 C43 51 51 42 60 33 Z" fill="#082b2b" stroke="url(#ga)" stroke-width="1.5"/>
+    <path d="M60 40 C66 47 71 53 71 63 V77 H49 V63 C49 53 54 47 60 40 Z" fill="none" stroke="#efc477" stroke-opacity=".7" stroke-width=".8"/>
+    <path d="M60 33 V25" stroke="url(#ga)" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="60" cy="23.5" r="1.8" fill="url(#ga)"/>
+    <circle cx="60" cy="64" r="4.6" fill="url(#ga)"/>
+    <path d="M53 87 H67" stroke="url(#ga)" stroke-width="1.4" stroke-linecap="round"/>
+    <g fill="#efc477">
+      <circle cx="60" cy="7.5" r="1"/><circle cx="60" cy="112.5" r="1"/>
+      <circle cx="7.5" cy="60" r="1"/><circle cx="112.5" cy="60" r="1"/>
+    </g>
   </g>
 </svg>
