@@ -72,3 +72,10 @@
 .poem-draw-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
 .poem-draw-actions button { min-height: 42px; padding: 8px 15px; color: var(--deep); background: var(--gold-light); border: 0; border-radius: 5px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
 .poem-draw-actions button[aria-pressed="true"] { background: var(--surface); border: 1px solid var(--line); }
+
+.culture-listen { margin: 22px 0; }
+.listen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.listen-card { padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.listen-card h3 { margin: 0 0 6px; font-size: .96rem; }
+.listen-card audio { width: 100%; }
+.listen-card small { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .72rem; }

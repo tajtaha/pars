@@ -4,12 +4,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Tabs } from "antd";
 import { cultureTopics } from "../../js/data/culture.js";
+import { instruments } from "../../js/data/instruments.js";
 import PageHero from "../components/PageHero.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";
 import { videos } from "../data/videos.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/culture.css";
+
+const localAudio = import.meta.glob("../../media/audio/*.mp3", {
+  eager: true,
+  import: "default",
+  query: "?url"
+});
 
 const localImages = import.meta.glob(
   ["../../img/**/*.{webp,jpg,jpeg,png,svg}", "!../../img/brand/**"],
@@ -32,7 +39,8 @@ const labels = {
     facts: "دانستنی‌های کلیدی", factNote: "این نکته‌ها برای مرور سریع موضوع‌اند و جای منابع تفصیلی را نمی‌گیرند.", source: "متن کامل و منبع",
     contents: "در این صفحه", relatedTitle: "بیشتر در فرهنگ و هنر",
     verseTitle: "بیتِ روز", verseIntro: "یک بیت تصادفی از شاعران این صفحه ببین و ترجمه را خودت رد یا نشان کن.",
-    verseNext: "بیت دیگر", verseShow: "نمایش ترجمه", verseHide: "پنهان کردن ترجمه", verseFrom: "از"
+    verseNext: "بیت دیگر", verseShow: "نمایش ترجمه", verseHide: "پنهان کردن ترجمه", verseFrom: "از",
+    listenTitle: "گوش دادن به سازها", listenIntro: "نمونه‌های صوتی دارای مجوز از سازهای ایرانی؛ هر بار یک نمونه پخش می‌شود.", listenCredit: "اعتبار"
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
@@ -45,7 +53,8 @@ const labels = {
     facts: "Key facts", factNote: "These points are a quick review and do not replace the detailed references.", source: "Full text and source",
     contents: "On this page", relatedTitle: "More in Culture & Arts",
     verseTitle: "Verse of the day", verseIntro: "See a random verse from the poets on this page and reveal its translation when you want.",
-    verseNext: "Another verse", verseShow: "Show translation", verseHide: "Hide translation", verseFrom: "from"
+    verseNext: "Another verse", verseShow: "Show translation", verseHide: "Hide translation", verseFrom: "from",
+    listenTitle: "Listen to the instruments", listenIntro: "Licensed recordings of Iranian instruments; one clip plays at a time.", listenCredit: "Credit"
   }
 };
 
@@ -56,6 +65,28 @@ function imageUrl(file) {
 // A small poetry interaction: draw a random verse from the topic's poems and
 // let the reader reveal or hide the English translation. The draw avoids
 // repeating the same verse twice in a row.
+function ListeningStrip({ language, text }) {
+  const recordings = instruments.filter((item) => item.audioPath);
+  const playing = useRef(null);
+  useEffect(() => () => playing.current?.pause(), []);
+  return (
+    <div className="listen-grid">
+      {recordings.map((instrument) => (
+        <article className="listen-card" key={instrument.id}>
+          <h3>{instrument.name[language]}</h3>
+          <audio controls preload="none" src={localAudio[`../../media/audio/${instrument.audioPath}`] || `../media/audio/${instrument.audioPath}`} onPlay={(event) => {
+            if (playing.current && playing.current !== event.currentTarget) { playing.current.pause(); playing.current.currentTime = 0; }
+            playing.current = event.currentTarget;
+          }} />
+          {instrument.credits?.audio && (
+            <small>{text.listenCredit}: <a href={instrument.credits.audio.source} target="_blank" rel="noreferrer">{instrument.credits.audio.credit}</a></small>
+          )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
 function RandomVerse({ poems, language, text }) {
   const isEnglish = language === "en";
   const [pick, setPick] = useState(null);
@@ -208,6 +239,13 @@ export default function CulturePage({ language, pageId }) {
                   </article>
                 ))}
               </div>
+            </section>
+          )}
+          {topic.id === "music" && (
+            <section className="culture-listen" aria-labelledby="culture-listen-title">
+              <h2 id="culture-listen-title">{text.listenTitle}</h2>
+              <p className="culture-image-note">{text.listenIntro}</p>
+              <ListeningStrip language={language} text={text} />
             </section>
           )}
           {topic.poems?.length > 0 && (
