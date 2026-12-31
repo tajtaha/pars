@@ -15,12 +15,10 @@
   <g fill="none" stroke="#efc477" stroke-opacity=".13">
     <circle cx="32" cy="32" r="25"/>
     <path d="M32 7.2 49.8 32 32 56.8 14.2 32Z"/>
-    <path d="M14.2 32 H49.8 M32 7.2 V56.8"/>
   </g>
   <path d="M18.6 51.2 32 26.4 45.4 51.2Z" fill="url(#nmountain)"/>
   <path d="M32 26.4 32 51.2 18.6 51.2Z" fill="#8e7e5d" opacity=".4"/>
   <path d="M32 26.4 36.4 35.6 34.3 34.2 32.9 36.7 31.2 34.8 29.7 36.6 28.1 34.2 26 35.8Z" fill="#fbf6ea"/>
-  <path d="M32 5 33.05 7.95 36 9 33.05 10.05 32 13 30.95 10.05 28 9 30.95 7.95Z" fill="url(#ngold)"/>
   <rect x="26.6" y="10.4" width="10.8" height="4.2" rx="1" fill="#f2e6cb"/>
   <rect x="28.3" y="11.5" width="7.4" height="1" rx=".5" fill="#d7a64c" opacity=".8"/>
   <rect x="9.3" y="15.2" width="45.4" height="5.2" rx="1.2" fill="#f2e6cb"/>
