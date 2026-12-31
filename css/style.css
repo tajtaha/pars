@@ -957,3 +957,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 @media (prefers-reduced-motion: reduce) { .reveal-item { opacity: 1; transform: none; transition: none; } }
 .postcards-grid > .postcard-wrap:nth-child(even) { margin-top: 34px; }
 @media (max-width: 900px) { .postcards-grid > .postcard-wrap:nth-child(even) { margin-top: 0; } }
+
+/* Trust strip: credibility cues near the bottom of the home page. */
+.trust-strip { padding-top: 8px; padding-bottom: 12px; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.trust-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); display: grid; gap: 6px; }
+.trust-card h3 { margin: 0; font-size: 1rem; }
+.trust-card p { margin: 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.9; }
+.trust-card a { color: var(--gold-ink); font-size: .82rem; }
+@media (max-width: 860px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .trust-grid { grid-template-columns: 1fr; } }

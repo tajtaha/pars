@@ -11,6 +11,7 @@ import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
 import DailyChallenge from "../components/DailyChallenge.jsx";
 import IranScrollMap from "../components/IranScrollMap.jsx";
 import SaveButton from "../components/SaveButton.jsx";
+import TrustStrip from "../components/TrustStrip.jsx";
 import Icon from "../components/Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import { eras as eraData, eraHref } from "../data/eras.js";
@@ -291,6 +292,7 @@ export default function HomePage({ language, season = "spring" }) {
           ))}
         </div>
       </section>
+      <TrustStrip language={language} />
       <section className="closing section-wrap">
         <p className="section-kicker">{isEnglish ? "The story continues" : "روایت ادامه دارد"}</p>
         <h2>{isEnglish ? <>Which path will <em>you choose?</em></> : <>کدام مسیر را <em>انتخاب می‌کنی؟</em></>}</h2>

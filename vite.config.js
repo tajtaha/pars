@@ -38,29 +38,52 @@ function htmlMetadata() {
       const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || "";
       const structuredData = {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        name: "Iran Negasht",
-        alternateName: "ایران نگاشت",
-        url: canonicalBase,
-        inLanguage: ["fa", "en"],
-        description: description,
-        author: {
-          "@type": "Person",
-          name: "Taha Farzaneh",
-          alternateName: "tajtaha",
-          url: "https://github.com/tajtaha"
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "Iran Negasht",
-          email: "tajprogram710@gmail.com",
-          logo: {
-            "@type": "ImageObject",
-            url: `${canonicalBase}/brand/icon-512.png`,
-            width: 512,
-            height: 512
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": `${canonicalBase}/#website`,
+            name: "Iran Negasht",
+            alternateName: "ایران نگاشت",
+            url: canonicalBase,
+            inLanguage: ["fa", "en"],
+            description: description,
+            author: {
+              "@type": "Person",
+              name: "Taha Farzaneh",
+              alternateName: "tajtaha",
+              url: "https://github.com/tajtaha"
+            },
+            publisher: {
+              "@type": "Organization",
+              "@id": `${canonicalBase}/#organization`,
+              name: "Iran Negasht",
+              email: "tajprogram710@gmail.com",
+              logo: {
+                "@type": "ImageObject",
+                url: `${canonicalBase}/brand/icon-512.png`,
+                width: 512,
+                height: 512
+              }
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": canonical,
+            url: canonical,
+            name: title,
+            description: description,
+            inLanguage: sourcePath.includes("pages/") ? "fa" : "fa",
+            isPartOf: { "@id": `${canonicalBase}/#website` },
+            about: { "@id": `${canonicalBase}/#organization` }
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Iran Negasht", item: `${canonicalBase}/` },
+              ...(canonicalRoute !== "/" ? [{ "@type": "ListItem", position: 2, name: title, item: canonical }] : [])
+            ]
           }
-        }
+        ]
       };
       const tags = [
         `<link rel="icon" type="image/svg+xml" href="${assetPrefix}favicon.svg">`,

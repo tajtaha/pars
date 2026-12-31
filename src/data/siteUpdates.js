@@ -3,6 +3,19 @@
 // truthful instead of showing a hard-coded date.
 export const siteUpdates = [
   {
+    id: "collections-map-teacher-daily",
+    date: "2026-12-31",
+    title: {
+      fa: "مجموعه‌ها، نقشهٔ تعاملی، حالت معلم و آیین روز",
+      en: "Collections, scroll map, Teacher Mode, and Daily Ritual"
+    },
+    summary: {
+      fa: "مجموعه‌های دست‌چین‌شده (یک روز در اصفهان، شاهنامه در هفت نگاره، نوروز در هفت قاب)، نقشهٔ تعاملی ایران روی صفحهٔ اصلی، حالت معلم برای ساخت برگهٔ تمرین چاپی، آیین روز با زنجیرهٔ شخصی، ذخیره‌کردن مطالب در مجموعهٔ من، جست‌وجو با سابقهٔ اخیر و نسخهٔ تازهٔ نشان سایت اضافه شد.",
+      en: "Curated collections (One day in Isfahan, Shahnameh in seven paintings, Nowruz in seven frames), an interactive scroll-through map of Iran on the home page, Teacher Mode for printable worksheets, the Daily Ritual with a personal streak, saving items to My Collection, recent searches, and a refreshed site mark were added."
+    },
+    links: ["collections", "teacher", "daily-ritual", "saved", "map", "updates"]
+  },
+  {
     id: "form-validation-error-handling-docs-package",
     date: "2026-12-16",
     title: {
