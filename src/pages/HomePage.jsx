@@ -9,6 +9,7 @@ import TodayInHistory from "../components/TodayInHistory.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
 import DailyChallenge from "../components/DailyChallenge.jsx";
+import IranScrollMap from "../components/IranScrollMap.jsx";
 import Icon from "../components/Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import { eras as eraData, eraHref } from "../data/eras.js";
@@ -263,6 +264,7 @@ export default function HomePage({ language, season = "spring" }) {
           ))}
         </div>
       </section>
+      <IranScrollMap language={language} />
       <section className="postcards section-wrap" aria-labelledby="postcards-title">
         <div className="postcards-head">
           <p className="section-kicker">{isEnglish ? "Postcards from Iran" : "کارت‌پستال‌هایی از ایران"}</p>
