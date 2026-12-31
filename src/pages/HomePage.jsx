@@ -263,6 +263,28 @@ export default function HomePage({ language, season = "spring" }) {
           ))}
         </div>
       </section>
+      <section className="postcards section-wrap" aria-labelledby="postcards-title">
+        <div className="postcards-head">
+          <p className="section-kicker">{isEnglish ? "Postcards from Iran" : "کارت‌پستال‌هایی از ایران"}</p>
+          <h2 id="postcards-title">{isEnglish ? <>Four windows onto <em>a living land</em></> : <>چهار پنجره به <em>سرزمینی زنده</em></>}</h2>
+        </div>
+        <div className="postcards-grid">
+          {[
+            { image: "persepolis.webp", fa: "ستون‌هایی که هنوز ایستاده‌اند", en: "Columns still standing", noteFa: "تخت جمشید، شیراز", noteEn: "Persepolis, near Shiraz", href: "map.html?site=persepolis" },
+            { image: "naqsh-e-jahan.webp", fa: "نصف جهان، زیر آفتاب عصر", en: "Half the world, in afternoon light", noteFa: "میدان نقش جهان، اصفهان", noteEn: "Naqsh-e Jahan Square, Isfahan", href: "map.html?site=naqsh-e-jahan" },
+            { image: "taq-kasra.webp", fa: "طاقی که آسمان را قاب گرفت", en: "An arch that framed the sky", noteFa: "طاق کسری، تیسفون", noteEn: "Taq Kasra, Ctesiphon", href: "map.html?site=taq-kasra" },
+            { image: "golestan-palace.webp", fa: "آینه‌کاری و خاطرهٔ قاجار", en: "Mirrorwork and Qajar memory", noteFa: "کاخ گلستان، تهران", noteEn: "Golestan Palace, Tehran", href: "map.html?site=golestan" }
+          ].map((card) => (
+            <a className="postcard" href={pageHref(pages.find((page) => page.id === "map"), "home").replace("map.html", card.href)} key={card.image}>
+              <img {...getImageDimensions(card.image)} src={asset(card.image)} alt={isEnglish ? card.en : card.fa} loading="lazy" decoding="async" />
+              <span className="postcard-body">
+                <strong>{isEnglish ? card.en : card.fa}</strong>
+                <small>{isEnglish ? card.noteEn : card.noteFa}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="closing section-wrap">
         <p className="section-kicker">{isEnglish ? "The story continues" : "روایت ادامه دارد"}</p>
         <h2>{isEnglish ? <>Which path will <em>you choose?</em></> : <>کدام مسیر را <em>انتخاب می‌کنی؟</em></>}</h2>
