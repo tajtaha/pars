@@ -153,5 +153,92 @@ export const newsPosts = [
     imageCredit: "Laurens R. Krol · CC BY 4.0",
     imageSource: "https://commons.wikimedia.org/wiki/File:2018-09-21_Iran,_Persepolis,_Tachara_(from_the_southeast).jpg",
     sources: [{ label: "UNESCO · Persepolis", url: "https://whc.unesco.org/en/list/114/" }]
+  },
+{
+    id: "persian-gardens",
+    date: "2026-12-12T09:00:00Z",
+    category: "heritage",
+    title: { fa: "باغ ایرانی؛ میراث جهانی", en: "The Persian garden: a World Heritage legacy" },
+    summary: {
+      fa: "باغ ایرانی با آب، دیوار، سایه و کوشک شناخته می‌شود و یونسکو آن را در فهرست میراث جهانی ثبت کرده است.",
+      en: "The Persian garden is defined by water, walls, shade, and pavilions, and is inscribed on UNESCO's World Heritage List."
+    },
+    body: {
+      fa: [
+        "باغ ایرانی در دوره‌های گوناگون و در اقلیم‌های متفاوت شکل گرفته است. آب از راه جوی‌ها و حوض‌ها در محور باغ جریان می‌یابد، دیوار پیرامون آن فضا را جدا می‌کند و کوشک و درختان سایه‌ساز بخش‌های اصلی را می‌سازند [1].",
+        "یونسکو مجموعه‌ای از باغ‌های تاریخی ایران را زیر عنوان «باغ ایرانی» در فهرست میراث جهانی جای داده است. تنوع این باغ‌ها نشان می‌دهد که الگوی واحد، با توجه به اقلیم و آب محل تغییر می‌کرده است [1].",
+        "از جمله نمونه‌های شناخته‌شده، باغ دولت‌آباد یزد با بادگیر بلند آن است. باغ‌ها امروز نیز بخشی از زندگی شهری‌اند و حفاظت از آب و پوشش گیاهی آن‌ها اهمیت دارد [1]."
+      ],
+      en: [
+        "The Persian garden developed across different periods and climates. Water runs through channels and pools along the garden's axis, enclosing walls separate the space, and pavilions and shade-giving trees form its main elements [1].",
+        "UNESCO has inscribed a group of historic Iranian gardens as the Persian Garden World Heritage site. Their variety shows how a shared idea was adapted to local climate and water availability [1].",
+        "Among well-known examples is Dowlatabad Garden in Yazd, with its tall windcatcher. These gardens remain part of urban life, and conserving their water and vegetation is an ongoing concern [1]."
+      ]
+    },
+    citations: [[1], [1], [1]],
+    author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
+    image: "architecture-dolatabad.webp",
+    imageAlt: { fa: "کوشک باغ دولت‌آباد یزد", en: "The pavilion of Dowlatabad Garden in Yazd" },
+    imageCredit: "Bernard Gagnon · CC BY-SA 4.0",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Dolat_Abad_Garden_-_Pavilion_01.jpg",
+    sources: [{ label: "UNESCO · The Persian Garden", url: "https://whc.unesco.org/en/list/1372/" }]
+  },
+  {
+    id: "romi-masnavi",
+    date: "2026-12-14T09:00:00Z",
+    category: "literature",
+    title: { fa: "مولانا و مثنوی معنوی", en: "Rumi and the Masnavi" },
+    summary: {
+      fa: "مثنوی معنوی، اثر شناخته‌شدهٔ مولانا جلال‌الدین رومی، از مهم‌ترین منظومه‌های تعلیمی زبان فارسی است.",
+      en: "The Masnavi of Jalal al-Din Rumi is one of the most influential didactic poems in Persian literature."
+    },
+    body: {
+      fa: [
+        "مثنوی معنوی منظومه‌ای بلند در قالب مثنوی است که هر بیت آن قافیه‌ای مستقل دارد. مولانا جلال‌الدین رومی این اثر را در قرن هفتم هجری سرود و در آن از حکایت‌ها، تمثیل‌ها و آیات برای بیان آموزه‌های اخلاقی و عرفانی بهره گرفت [1].",
+        "این منظومه در سنت تصوف و ادب فارسی جایگاه مهمی دارد و نسخه‌ها و شرح‌های فراوانی بر آن نوشته شده است. پژوهشگران آن را از جنبه‌های زبانی، روایی و تاریخی بررسی می‌کنند [1].",
+        "خواندن متن کهن نیازمند توجه به نسخه و تصحیح است؛ متن کامل و نسخه‌های معتبر از راه کتابخانه‌ها و پایگاه‌های ادبی در دسترس است [1]."
+      ],
+      en: [
+        "The Masnavi is a long poem in the masnavi form, in which each couplet has its own rhyme. Jalal al-Din Rumi composed it in the seventh century AH, using stories, parables, and Quranic references to convey ethical and mystical teachings [1].",
+        "The work holds an important place in Sufi tradition and Persian literature, and numerous manuscripts and commentaries have been written on it. Scholars study it from linguistic, narrative, and historical angles [1].",
+        "Reading a classical text requires attention to its edition and recension; complete texts and reliable editions are available through libraries and literary databases [1]."
+      ]
+    },
+    citations: [[1], [1], [1]],
+    author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
+    image: "poet-rumi.webp",
+    imageAlt: { fa: "نگارهٔ مولانا", en: "A portrait of Rumi" },
+    imageCredit: "Public domain · Hossein Behzad",
+    imageSource: "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg",
+    sources: [{ label: "Encyclopaedia Iranica · Rumi", url: "https://iranicaonline.org/articles/rumi-jalal-al-din" }]
+  },
+  {
+    id: "khatam-shiraz",
+    date: "2026-12-16T09:00:00Z",
+    category: "heritage",
+    title: { fa: "خاتم‌کاری؛ هنر قطعات کوچک", en: "Khatam: the art of tiny pieces" },
+    summary: {
+      fa: "خاتم‌کاری با کنار هم نشاندن قطعات ریز چوب، استخوان و فلز نقش‌های هندسی می‌سازد و به شیراز و اصفهان پیوند دارد.",
+      en: "Khatam marquetry assembles tiny pieces of wood, bone, and metal into geometric patterns and is associated with Shiraz and Isfahan."
+    },
+    body: {
+      fa: [
+        "خاتم‌کاری هنری است که در آن نوارهای نازک چوب، استخوان و فلز به شکل مثلث و چندضلعی بریده و در کنار هم چیده می‌شوند تا نقش‌های هندسی ساخته شود [1].",
+        "این قطعات پس از چسباندن و صاف‌کردن، روی سطح اشیایی مانند جعبه، صفحهٔ شطرنج، قلمدان و ظروف تزئینی به کار می‌روند. دقت در اندازه و چیدمان، بخش اصلی کار هنرمند است [1].",
+        "اصفهان و شیراز از مراکز شناختهٔ این هنرند و کارگاه‌ها آن را نسل به نسل منتقل می‌کنند. امروز نیز خاتم در محصولات تزئینی و کاربردی ادامه دارد [1]."
+      ],
+      en: [
+        "Khatam is the craft of cutting thin strips of wood, bone, and metal into triangles and polygons and fitting them together into geometric patterns [1].",
+        "Once glued and smoothed, the assembled pieces are applied to objects such as boxes, chessboards, pen cases, and decorative vessels. Precision in measurement and arrangement is central to the craft [1].",
+        "Isfahan and Shiraz are well-known centres, and workshops pass the skill down through generations. Today khatam continues in both decorative and functional objects [1]."
+      ]
+    },
+    citations: [[1], [1], [1]],
+    author: { fa: "تحریریهٔ ایران نگاشت", en: "Iran Negasht editorial" },
+    image: "craft-khatam.webp",
+    imageAlt: { fa: "نمونهٔ خاتم‌کاری", en: "A piece of khatam marquetry" },
+    imageCredit: "MRG90 · CC BY-SA 4.0",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Khatam_Kari.JPG",
+    sources: [{ label: "Encyclopaedia Iranica · Khatam", url: "https://iranicaonline.org/articles/khatam-kari" }]
   }
 ];

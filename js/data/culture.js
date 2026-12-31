@@ -157,7 +157,9 @@ export const cultureTopics = [
       { image: "poet-ferdowsi.webp", alt: { fa: "خیال‌نگارهٔ فردوسی", en: "Imaginary portrait of Ferdowsi" }, caption: { fa: "خیال‌نگارهٔ فردوسی، برگرفته از نسخهٔ خواران‌نامه (۱۴۷۶–۱۴۸۶).", en: "An imaginary portrait of Ferdowsi from a Khavarannama folio (1476–1486)." }, credit: "Public domain · Metropolitan Museum of Art", source: "https://commons.wikimedia.org/wiki/File:Imaginary_depiction_of_the_poet_Firdausi._Folio_from_a_Khavarannama_(The_Book_of_the_East)_of_ibn_Husam_al-Din,_1476-1486_(cropped).jpg" },
       { image: "poet-hafez.webp", alt: { fa: "نگارهٔ حافظ اثر آنسلم فویرباخ", en: "Hafez painted by Anselm Feuerbach" }, caption: { fa: "«حافظ در کنار میخانه»، اثر آنسلم فویرباخ.", en: "\"Hafis vor der Schenke\" by Anselm Feuerbach." }, credit: "Public domain · Anselm Feuerbach", source: "https://commons.wikimedia.org/wiki/File:Anselm_Feuerbach_Hafis_vor_der_Schenke_(cropped).jpg" },
       { image: "poet-saadi.webp", alt: { fa: "نگارهٔ سعدی در باغ", en: "Saadi in the orchard" }, caption: { fa: "سعدی در باغ، نگاره‌ای از نسخهٔ گلستان (۱۴۲۷).", en: "Saadi in the orchard, from a 1427 Golestan manuscript." }, credit: "Public domain · Chester Beatty", source: "https://commons.wikimedia.org/wiki/File:The_poet_Sa%60di_(detail)_with_his_friends_in_the_orchard_at_night,_from_Prince_Baysunghur%27s_Rose_Garden_(Gulistan)_by_Sa%60di.jpg" },
-      { image: "poet-rumi.webp", alt: { fa: "نگارهٔ مولانا اثر حسین بهزاد", en: "Portrait of Rumi by Hossein Behzad" }, caption: { fa: "نگارهٔ مولانا، اثر حسین بهزاد.", en: "A portrait of Rumi by Hossein Behzad." }, credit: "Public domain · Hossein Behzad", source: "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg" }
+      { image: "poet-rumi.webp", alt: { fa: "نگارهٔ مولانا اثر حسین بهزاد", en: "Portrait of Rumi by Hossein Behzad" }, caption: { fa: "نگارهٔ مولانا، اثر حسین بهزاد.", en: "A portrait of Rumi by Hossein Behzad." }, credit: "Public domain · Hossein Behzad", source: "https://commons.wikimedia.org/wiki/File:%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%A7%D8%AB%D8%B1_%D8%AD%D8%B3%DB%8C%D9%86_%D8%A8%D9%87%D8%B2%D8%A7%D8%AF_(cropped).jpg" },
+      { image: "shahnameh/extra-jamshid.webp", alt: { fa: "نگارهٔ جمشید از شاهنامهٔ شاه تهماسب", en: "Jamshid from the Shahnameh of Shah Tahmasp" }, caption: { fa: "جمشید، نگاره‌ای از شاهنامهٔ شاه تهماسب.", en: "Jamshid, an illustration from the Shahnameh of Shah Tahmasp." }, credit: "Public domain · Shahnameh of Shah Tahmasp", source: "https://commons.wikimedia.org/wiki/File:Jamshid_(The_Shahnama_of_Shah_Tahmasp).png" },
+      { image: "shahnameh/extra-zal-rudabeh.webp", alt: { fa: "نگارهٔ زال و رودابه", en: "Zal and Rudabeh" }, caption: { fa: "زال و رودابه، اثر منلاس میشل سیمونیدی.", en: "Zal and Rudabeh by Menelas Michel Simonidy." }, credit: "Public domain · Menelas Michel Simonidy", source: "https://commons.wikimedia.org/wiki/File:Zal_et_Roudabeh.jpg" },
     ],
     references: [
       { label: "Encyclopaedia Iranica · Ferdowsi", url: "https://iranicaonline.org/articles/ferdowsi/" },
@@ -240,6 +242,27 @@ export const cultureTopics = [
         text: {
           fa: "از میانهٔ دههٔ ۱۳۳۰ خورشیدی، برنامهٔ رادیویی «گل‌ها» با همکاری داوود پیرنیا، شاعران، آهنگسازان و نوازندگان شکل گرفت و مجموعه‌ای از اجراهای موسیقی ایرانی را در آرشیو رادیو ثبت کرد. این آرشیو امروز یکی از منابع شناخت اجراهای سدهٔ گذشته است [5].",
           en: "From the mid-1950s the radio programme Golha, developed with Davoud Pirnia alongside poets, composers, and performers, recorded a large body of Iranian music for the radio archive. That archive is now an important source for performance practice in the twentieth century [5]."
+        }
+      },
+      {
+        title: { fa: "دستگاه‌های اصلی", en: "The principal dastgahs" },
+        text: {
+          fa: "دستگاه‌های شناخته‌شدهٔ موسیقی ایرانی شامل شور، ماهور، همایون، سه‌گاه، چهارگاه و نوا هستند و آوازهایی مانند ابوعطا، بیات ترک، افشاری و دشتی از شور منشعب می‌شوند. هر داستگاه حال‌وهوای خود را دارد و اجرای آن می‌تواند از درآمد آغاز و به اوج برسد [2].",
+          en: "Well-known Iranian dastgahs include Shur, Mahur, Homayun, Segah, Chahargah, and Nava, while avazes such as Abu Ata, Bayat-e Tork, Afshari, and Dashti derive from Shur. Each dastgah has its own mood, and a performance can rise from its opening to a climax [2]."
+        }
+      },
+      {
+        title: { fa: "سازهای بادی و کوبه‌ای نواحی", en: "Regional winds and percussion" },
+        text: {
+          fa: "نی، سرنا، کمانچه و دایره در مناطق مختلف با نام‌ها و اندازه‌های گوناگون ساخته می‌شوند. در موسیقی کردی و بختیاری، کمانچه و سرنا نقش ویژه‌ای دارند و در مراسم عروسی و جشن‌ها نواخته می‌شوند [3].",
+          en: "Ney, sorna, kamancheh, and dayereh are made in different regions with varied names and sizes. In Kurdish and Bakhtiari music, kamancheh and sorna have special roles and are played at weddings and celebrations [3]."
+        }
+      },
+      {
+        title: { fa: "ضبط و صفحه‌های گرامافون", en: "Recording and gramophone records" },
+        text: {
+          fa: "از اواخر دورهٔ قاجار، ضبط صفحه‌های گرامافون در ایران آغاز شد و اجرای خوانندگان و نوازندگان به‌صورت صفحه‌های ۷۸ دور منتشر می‌شد. این ضبط‌ها بخش مهمی از حافظهٔ صوتی موسیقی ایران‌اند [5].",
+          en: "From the late Qajar period, gramophone recording began in Iran, and performances by singers and players were released on 78 rpm records. These recordings are an important part of the sound memory of Iranian music [5]."
         }
       }
     ],
@@ -335,6 +358,20 @@ export const cultureTopics = [
         text: {
           fa: "در بخش خوراک، دستورهای خانگی با مواد، مراحل، زمان آماده‌سازی و منطقه ارائه شده‌اند. مقدارها تقریبی‌اند و برای چهار نفر نوشته شده‌اند؛ می‌توانید تعداد نفرات را در صفحهٔ هر دستور تغییر دهید.",
           en: "The cuisine section presents home-style recipes with ingredients, steps, preparation time, and region. Quantities are approximate and written for four servings; you can change the serving count on each recipe page."
+        }
+      },
+      {
+        title: { fa: "صبحانه و چای", en: "Breakfast and tea" },
+        text: {
+          fa: "در بسیاری از خانه‌های ایرانی چای، نان تازه، پنیر، گردو، مربا و سبزی خوردن بخشی از صبحانه‌اند. چای معمولاً در سماور یا قوری دم می‌شود و همراهی آن با قند و شیرینی در مهمانی‌ها رایج است [2].",
+          en: "In many Iranian homes, tea, fresh bread, cheese, walnuts, jam, and fresh herbs are part of breakfast. Tea is usually brewed in a samovar or teapot, and serving it with sugar lumps and sweets is common at gatherings [2]."
+        }
+      },
+      {
+        title: { fa: "برنج و روش پخت", en: "Rice and cooking methods" },
+        text: {
+          fa: "در پلو، برنج ابتدا در آب جوش پخته و سپس با روغن، زعفران و لایه‌ای از ته‌دیگ دم می‌شود. ته‌دیگ می‌تواند نان، سیب‌زمینی یا برنج باشد و بخشی از هویت آشپزی خانگی به شمار می‌رود [2].",
+          en: "In polo, rice is first boiled and then steamed with oil, saffron, and a crust at the bottom of the pot. The tahdig can be bread, potato, or rice, and is part of the character of home cooking [2]."
         }
       }
     ],
@@ -447,6 +484,27 @@ export const cultureTopics = [
         text: {
           fa: "معماری معاصر ایران میان سنت و مدرنیته حرکت کرده است. برج آزادی تهران با ترکیب فرم‌های هندسی و یادمانی، و بناهای عمومی و مسکونی دهه‌های بعد، نمونه‌هایی از این گفت‌وگو هستند [10].",
           en: "Contemporary Iranian architecture has moved between tradition and modernity. Tehran's Azadi Tower, combining geometric and monumental forms, and later public and residential buildings are examples of this dialogue [10]."
+        }
+      },
+      {
+        title: { fa: "بادگیر و یخچال", en: "Windcatchers and ice houses" },
+        text: {
+          fa: "بادگیرها برای هدایت هوای خنک به خانه‌ها و خنک‌کردن آب و انبارها به کار می‌رفته‌اند و در شهرهای کویری مانند یزد و کاشان از نشانه‌های معماری‌اند. یخچال‌های سنتی نیز با دیوارهای قطور و گنبد، یخ زمستانی را تا ماه‌های گرم نگه می‌داشتند [5].",
+          en: "Windcatchers directed cool air into houses and cooled water and storage spaces, and are a hallmark of desert cities such as Yazd and Kashan. Traditional ice houses, with thick walls and domes, kept winter ice into the hot months [5]."
+        }
+      },
+      {
+        title: { fa: "باغ ایرانی و مدیریت آب", en: "The Persian garden and water management" },
+        text: {
+          fa: "باغ ایرانی با محور آب، حوض، جوی‌ها و درختان سایه‌ساز ساخته می‌شود و اقلیم و منابع آب محل را بازتاب می‌دهد. مجموعه‌ای از باغ‌های تاریخی ایران در فهرست میراث جهانی یونسکو ثبت شده است [6].",
+          en: "The Persian garden is built around an axis of water, pools, channels, and shade-giving trees, reflecting local climate and water resources. A group of historic Iranian gardens is inscribed on UNESCO's World Heritage List [6]."
+        }
+      },
+      {
+        title: { fa: "پل و سازه‌های آبی", en: "Bridges and water structures" },
+        text: {
+          fa: "پل‌های تاریخی ایران مانند پل‌های اصفهان تنها گذرگاه نبودند، بلکه سازه‌ای برای تنظیم آب و محل گردهمایی نیز به شمار می‌رفتند. قنات‌ها نیز آب را از دامنهٔ کوه‌ها به دشت‌ها می‌رساندند و در فهرست میراث ناملموس یونسکو ثبت شده‌اند [7].",
+          en: "Historic Iranian bridges such as those of Isfahan were not only crossings but also structures for regulating water and gathering places. Qanats carried water from mountain slopes to the plains and are inscribed by UNESCO as intangible heritage [7]."
         }
       }
     ],
@@ -563,6 +621,20 @@ export const cultureTopics = [
         text: {
           fa: "آیین‌ها در بستر جوامع زنده‌اند و ممکن است در طول زمان تغییر کنند. برای روایت دقیق، صدای برگزارکنندگان و منابع معتبر را کنار هم بیاورید و از تعمیم یک تجربه به همهٔ مردم پرهیز کنید [1][4].",
           en: "Traditions live within communities and may change over time. A careful account should combine community voices with reliable references and avoid generalizing one experience to everyone [1][4]."
+        }
+      },
+      {
+        title: { fa: "جشن‌ها و مهمانی", en: "Festivals and hospitality" },
+        text: {
+          fa: "در همهٔ این مناسبت‌ها، مهمان‌نوازی و خوراک نقش محوری دارند. سفرهٔ رنگین، شیرینی و آجیل، دیدوبازدید و هدیه‌دادن به کودکان از عناصر مشترک‌اند، اما جزئیات در شهرها و خانواده‌ها تفاوت دارد [1][2].",
+          en: "Hospitality and food play a central role in all these occasions. A colourful table, sweets and nuts, visits, and gifts for children are shared elements, though details differ among cities and families [1][2]."
+        }
+      },
+      {
+        title: { fa: "جشن‌ها در جهان", en: "Festivals beyond Iran" },
+        text: {
+          fa: "نوروز در کشورها و جوامعی فراتر از ایران نیز گرامی داشته می‌شود و پروندهٔ یونسکو چندین کشور را دربر می‌گیرد. این گستره نشان می‌دهد که آیین‌های تقویمی می‌توانند در طول تاریخ با زبان‌ها و فرهنگ‌های محلی درآمیزند [1].",
+          en: "Nowruz is also observed in countries and communities beyond Iran, and the UNESCO file covers several countries. This reach shows how calendar traditions can blend with local languages and cultures over time [1]."
         }
       }
     ],
@@ -688,6 +760,27 @@ export const cultureTopics = [
           fa: "در معرفی هر هنر، نام ابزار، مواد و نقش‌ها را با منبع معتبر و نظر هنرمندان محلی بررسی کنید؛ یک طرح واحد نمایندهٔ همهٔ بافندگان یا هنرمندان نیست [1][2].",
           en: "When describing tools, materials, and motifs, consult reliable sources and local practitioners; no single design represents every weaver or craftsperson [1][2]."
         }
+      },
+      {
+        title: { fa: "نمد مالی و چرم‌دوزی", en: "Felt-making and leatherwork" },
+        text: {
+          fa: "نمد با کوبیدن پشم آغشته به آب و صابون ساخته می‌شود و در ساخت کلاه، زیرانداز و پوشش‌های سنتی کاربرد دارد. چرم‌دوزی نیز در تولید کیف، کفش و جلد کتاب سنتی ایران جایگاه مهمی داشته است [12].",
+          en: "Felt is made by pressing wool with water and soap and is used for hats, floor coverings, and traditional garments. Leatherwork has also been important in producing bags, shoes, and bookbindings in Iran [12]."
+        }
+      },
+      {
+        title: { fa: "قلمکار و چاپ سنتی", en: "Qalamkar and block printing" },
+        text: {
+          fa: "قلمکار نوعی پارچهٔ چاپی است که با قالب‌های چوبی یا قلم‌زنی و رنگ‌های طبیعی نقش‌اندازی می‌شود. این هنر در اصفهان و دیگر شهرها برای سفره، پرده و لباس به کار می‌رود [13].",
+          en: "Qalamkar is a printed textile patterned with wooden blocks or hand-drawn designs and natural dyes. It is used in Isfahan and other cities for tablecloths, curtains, and clothing [13]."
+        }
+      },
+      {
+        title: { fa: "حصیربافی و سبدبافی", en: "Basketry and mat weaving" },
+        text: {
+          fa: "حصیربافی و سبدبافی با الیاف گیاهی مانند نی، گز و برگ خرما انجام می‌شود و در مناطق شمالی و جنوبی ایران رواج دارد. شکل و نقش محصولات با گیاهان محل پیوند دارد [14].",
+          en: "Basketry and mat weaving use plant fibres such as reed, tamarisk, and palm leaves and are practised in northern and southern Iran. The shapes and patterns of the products are tied to local plants [14]."
+        }
       }
     ],
     facts: [
@@ -723,7 +816,10 @@ export const cultureTopics = [
       { label: "Encyclopaedia Iranica · Enamelling", url: "https://iranicaonline.org/articles/mina-kari" },
       { label: "Encyclopaedia Iranica · Calligraphy", url: "https://iranicaonline.org/articles/calligraphy" },
       { label: "Encyclopaedia Iranica · Textiles", url: "https://iranicaonline.org/articles/textiles" },
-      { label: "Encyclopaedia Iranica · Glass", url: "https://iranicaonline.org/articles/glass" }
+      { label: "Encyclopaedia Iranica · Glass", url: "https://iranicaonline.org/articles/glass" },
+      { label: "Encyclopaedia Iranica · Felt", url: "https://iranicaonline.org/articles/nemad" },
+      { label: "Encyclopaedia Iranica · Qalamkar", url: "https://iranicaonline.org/articles/qalamkar" },
+      { label: "Encyclopaedia Iranica · Basketry", url: "https://iranicaonline.org/articles/basketry" }
     ]
   }
 ];

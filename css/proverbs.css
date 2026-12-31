@@ -1,0 +1,17 @@
+.proverbs-main { margin: 0 auto; max-width: 900px; }
+.proverbs-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; justify-content: space-between; margin-bottom: 1.25rem; }
+.proverbs-toolbar label { display: grid; gap: .35rem; flex: 1 1 260px; }
+.proverbs-toolbar input { padding: .55rem .75rem; border-radius: 8px; border: 1px solid var(--border, #ddd4c3); background: var(--surface, #fffdf8); color: inherit; font: inherit; }
+.proverbs-count { color: var(--muted, #5d5a52); font-size: .9rem; }
+.proverbs-list { list-style: none; padding: 0; display: grid; gap: 1rem; }
+.proverb-card { border: 1px solid var(--border, #ddd4c3); border-radius: 12px; padding: 1rem 1.15rem; background: var(--surface, #fffdf8); }
+.proverb-card blockquote { margin: 0 0 .4rem; font-size: 1.12rem; font-weight: 700; }
+.proverb-literal { margin: 0 0 .4rem; color: var(--muted, #5d5a52); }
+.proverb-meaning { margin: 0 0 .6rem; }
+.proverb-card button, .proverbs-quiz button { padding: .4rem .85rem; border-radius: 8px; border: 1px solid var(--border, #ddd4c3); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.proverbs-quiz { margin-top: 2.5rem; padding: 1.25rem; border: 1px solid var(--border, #ddd4c3); border-radius: 12px; }
+.proverbs-options { display: grid; gap: .5rem; margin: .75rem 0; }
+.proverbs-options button { text-align: start; }
+.proverbs-options .is-correct { border-color: #2e7d32; }
+.proverbs-options .is-wrong { border-color: #c62828; }
+.proverbs-score { color: var(--muted, #5d5a52); font-size: .9rem; }

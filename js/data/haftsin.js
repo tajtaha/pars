@@ -73,5 +73,14 @@ export const haftsinItems = [
     id: "poetry", name: { fa: "دیوان حافظ", en: "Book of poetry" },
     meaning: { fa: "دیوان حافظ از کتاب‌هایی است که بر سفرهٔ نوروز می‌گذارند.", en: "A Divan of Hafez is among the books placed on some Nowruz tables." },
     isS: false, source: encyclopedia
+  },
+  {
+    id: "rosewater", name: { fa: "گلاب", en: "Rosewater" }, meaning: { fa: "گلاب از عطرهای سنتی سفرهٔ نوروزی است و در برخی سفره‌ها کنار آیینه و سبزه گذاشته می‌شود.", en: "Rosewater is a traditional fragrance on the Nowruz table and is placed beside the mirror and sprouts on some tables." }, isS: false, source: encyclopedia
+  },
+  {
+    id: "bitter-orange", name: { fa: "نارنج", en: "Bitter orange" }, meaning: { fa: "نارنج یا میوه‌های تازهٔ فصل در برخی سفره‌ها کنار سبزه و سنبل قرار می‌گیرند.", en: "Bitter orange or other seasonal fruit are placed beside the sprouts and hyacinth on some tables." }, isS: false, source: encyclopedia
+  },
+  {
+    id: "spreads", name: { fa: "شیرینی و آجیل", en: "Sweets and nuts" }, meaning: { fa: "شیرینی‌های سنتی، آجیل و خرما بر تنوع سفرهٔ نوروز می‌افزایند و در دیدوبازدید به مهمان تعارف می‌شوند.", en: "Traditional sweets, nuts, and dates add variety to the Nowruz table and are offered to guests during visits." }, isS: false, source: encyclopedia
   }
 ];

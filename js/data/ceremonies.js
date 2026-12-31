@@ -172,6 +172,21 @@ export const ceremonyKnowledge = [
     source: { label: "Encyclopaedia Iranica · Chaharshanbe Suri", url: "https://www.iranicaonline.org/articles/cahar-samba-suri" }
   },
   {
+    id: "table",
+    title: { fa: "سفره و خوراک آیین‌ها", en: "Tables and festival foods" },
+    paragraphs: {
+      fa: [
+        "خوراک در آیین‌های ایرانی جایگاه مهمی دارد: سفرهٔ هفت‌سین در نوروز، آجیل و میوه در شب یلدا و آش و شیرینی در گردهمایی‌های خانوادگی. اقلام هر سفره می‌تواند در شهرها و خانواده‌ها متفاوت باشد.",
+        "ثبت یک آیین به معنای یکسان‌بودن دستور همهٔ خوراک‌ها نیست. خانواده‌ها دستورهای خود را با ذائقه و مواد محلی تغییر می‌دهند."
+      ],
+      en: [
+        "Food has an important place in Iranian traditions: the Haft-Sin table at Nowruz, nuts and fruit on Yalda night, and ash soups and sweets at family gatherings. The items on each table can differ among cities and households.",
+        "Inscribing a tradition does not mean all its recipes are identical. Families adapt their recipes to taste and local ingredients."
+      ]
+    },
+    source: { label: "Encyclopaedia Iranica · Haft-Sin", url: "https://www.iranicaonline.org/articles/haft-sin/" }
+  },
+  {
     id: "living",
     title: { fa: "آیین‌های زنده", en: "Living traditions" },
     paragraphs: {
