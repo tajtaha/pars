@@ -686,7 +686,11 @@ export const cultureTopics = [
       { fa: "قالی‌بافی فارس و قالی‌بافی کاشان هرکدام پرونده جداگانه‌ای در فهرست میراث ناملموس یونسکو دارند.", en: "Carpet weaving in Fars and in Kashan have separate entries on UNESCO's Intangible Cultural Heritage list." },
       { fa: "خاتم از قطعات بسیار ریز چوب و استخوان ساخته می‌شود که در کنار هم نقش هندسی می‌سازند.", en: "Khatam is made from very small pieces of wood and bone assembled into geometric patterns." },
       { fa: "نگارگری ایرانی با نسخه‌های مصور شاهنامه و خمسه پیوند نزدیک دارد.", en: "Persian miniature painting is closely linked to illustrated manuscripts of the Shahnameh and Khamsa." },
-      { fa: "میناکاری با پخت لعاب رنگی روی فلز انجام می‌شود و به صبر و دقت فراوان نیاز دارد.", en: "Enamelling involves firing coloured glaze on metal and requires great patience and precision." }
+      { fa: "میناکاری با پخت لعاب رنگی روی فلز انجام می‌شود و به صبر و دقت فراوان نیاز دارد.", en: "Enamelling involves firing coloured glaze on metal and requires great patience and precision." },
+      { fa: "قالی اردبیل از قالی‌های شناخته‌شدهٔ دورهٔ صفوی است و اکنون در موزهٔ ویکتوریا و آلبرت لندن نگهداری می‌شود.", en: "The Ardabil Carpet is a celebrated Safavid carpet, now kept at the Victoria and Albert Museum in London." },
+      { fa: "خوشنویسی در ایران با خط‌های نستعلیق، شکسته و ثلث شناخته می‌شود و از هنرهای پایهٔ تذهیب و نگارگری است.", en: "Persian calligraphy is known for nastaliq, shekasteh, and thuluth scripts and underpins illumination and miniature painting." },
+      { fa: "گلیم و گبه در زندگی عشایری و روستایی بافته می‌شوند و نقش و رنگ آن‌ها میان ایل‌ها و مناطق متفاوت است.", en: "Kilim and gabbeh are woven in nomadic and rural life, with patterns and colours that differ between tribes and regions." },
+      { fa: "کاشی‌کاری هفت‌رنگ و لعاب‌دار از نشانه‌های معماری ایرانی است و در بناهایی مانند مسجد شیخ لطف‌الله دیده می‌شود.", en: "Glazed and haft-rangi tilework is a hallmark of Iranian architecture, seen in buildings such as the Sheikh Lotfollah Mosque." }
     ],
     didYouKnow: {
       fa: "قالی‌بافی فارس و قالی‌بافی کاشان هرکدام پرونده جداگانه‌ای در فهرست میراث ناملموس یونسکو دارند.",
