@@ -67,6 +67,28 @@ function writePreference(key, value) {
   }
 }
 
+
+// Floating "back to top" control; appears only after the reader has scrolled
+// past one screen, works with the keyboard, and moves focus to the main landmark.
+function BackToTop({ language }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    function onScroll() { setVisible(window.scrollY > 700); }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!visible) return null;
+  return (
+    <button type="button" className="back-to-top" onClick={() => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("main-content")?.focus?.();
+    }} aria-label={language === "en" ? "Back to top" : "بازگشت به بالای صفحه"}>
+      <span aria-hidden="true">↑</span>
+    </button>
+  );
+}
+
 export default function App({ pageId: initialPageId }) {
   const pageId = aliases[initialPageId] || initialPageId;
   const [language, setLanguage] = useState(() => readPreference("irannegasht-language", "fa"));
@@ -248,6 +270,7 @@ export default function App({ pageId: initialPageId }) {
       </main>
       <AppStatus language={language} />
       <SiteFooter language={language} pageId={resolvedPageId} />
+      <BackToTop language={language} />
     </ConfigProvider>
   );
 }

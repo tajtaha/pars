@@ -342,7 +342,9 @@ export const cultureTopics = [
       { fa: "زعفران یکی از گران‌بهاترین ادویه‌های جهان است و در ایران به‌صورت رشته‌ای برداشت می‌شود.", en: "Saffron is one of the world's most valuable spices and is harvested as threads in Iran." },
       { fa: "برنج ایرانی در استان‌های شمالی کشور کشت می‌شود و در پلوهای مناسبتی جایگاه ویژه دارد.", en: "Iranian rice is grown in the northern provinces and has a special place in festive rice dishes." },
       { fa: "سبزی خشک و تازه در خورش‌ها و آش‌ها نقش اصلی دارد و ترکیب آن از خانواده‌ای به خانوادهٔ دیگر فرق می‌کند.", en: "Fresh and dried herbs are central to stews and soups, and their mix varies from household to household." },
-      { fa: "نان سنگک روی بستر سنگریزه پخته می‌شود و از نان‌های شناختهٔ ایران است.", en: "Sangak bread is baked on a bed of pebbles and is one of Iran's well-known breads." }
+      { fa: "نان سنگک روی بستر سنگریزه پخته می‌شود و از نان‌های شناختهٔ ایران است.", en: "Sangak bread is baked on a bed of pebbles and is one of Iran's well-known breads." },
+      { "fa": "سفرهٔ نوروزی و خوراک‌های شب یلدا در کنار خوراک روزمره بخشی از حافظهٔ آشپزی خانواده‌های ایرانی است.", "en": "Nowruz dishes and Yalda-night foods sit alongside daily cooking in the culinary memory of Iranian families." },
+      { "fa": "انار، گردو، زعفران، گلاب و سبزی‌های تازه از پرکاربردترین درآموخته‌های آشپزی ایرانی‌اند.", "en": "Pomegranate, walnut, saffron, rosewater, and fresh herbs are among the most widely used ingredients in Iranian cooking." }
     ],
     didYouKnow: {
       fa: "یک نام خوراک ممکن است در شهرها و خانواده‌های مختلف به دستورهای متفاوتی اشاره کند؛ منبع محلی به فهم این تفاوت کمک می‌کند.",
@@ -452,7 +454,10 @@ export const cultureTopics = [
       { fa: "تخت جمشید در سال ۱۹۷۹ در فهرست میراث جهانی یونسکو ثبت شد.", en: "Persepolis was inscribed on UNESCO's World Heritage List in 1979." },
       { fa: "مسجد جامع اصفهان نمایشگاهی از تحول معماری ایرانی در طول قرن‌هاست.", en: "The Jameh Mosque of Isfahan is a showcase of Iranian architectural change over centuries." },
       { fa: "بادگیرها با جریان هوا و اختلاف دما کار می‌کنند و در معماری کویری ایران اهمیت دارند.", en: "Windcatchers work with airflow and temperature differences and are important in Iran's desert architecture." },
-      { fa: "قنات‌ها بدون پمپ و با نیروی گرانش آب را در مسیرهای طولانی منتقل می‌کنند.", en: "Qanats move water over long distances by gravity, without pumps." }
+      { fa: "قنات‌ها بدون پمپ و با نیروی گرانش آب را در مسیرهای طولانی منتقل می‌کنند.", en: "Qanats move water over long distances by gravity, without pumps." },
+      { "fa": "فرش‌بندی و گچ‌بری، آینه‌کاری و مقرنس از تزئینات شاخص بناهای ایرانی دوره‌های صفوی و قاجارند.", "en": "Stucco panels, mirror work, and muqarnas are characteristic decorations of Safavid and Qajar buildings in Iran." },
+      { "fa": "باغ ایرانی با چهارباغ، آب و درخت نمادی از بهشت و نظم است و باغ‌های ایرانی در فهرست میراث جهانی ثبت شده‌اند.", "en": "The Persian garden, with its quadripartite plan, water, and trees, evokes paradise and order and is inscribed on the World Heritage List." },
+      { "fa": "پل‌های تاریخی مانند پل خواجو و سی‌وسه‌پل اصفهان هم راه عبور و هم سازه‌ای برای تنظیم آب زاینده‌رود بودند.", "en": "Historic bridges such as Khaju and Si-o-se-pol in Isfahan served both as crossings and as water-regulation structures on the Zayandeh River." }
     ],
     didYouKnow: {
       fa: "مسجد جامع اصفهان به‌دلیل معماری و لایه‌های تاریخی‌اش در فهرست میراث جهانی ثبت شده است.",
@@ -565,7 +570,10 @@ export const cultureTopics = [
       { fa: "پرونده نوروز در یونسکو چندین کشور و جامعه را دربر می‌گیرد و به یک کشور محدود نیست.", en: "UNESCO's Nowruz file is multinational and is not limited to one country." },
       { fa: "یلدا نزدیک انقلاب زمستانی برگزار می‌شود و به بلندترین شب سال پیوند دارد.", en: "Yalda is held near the winter solstice and is associated with the longest night of the year." },
       { fa: "هفت‌سین سفره‌ای نمادین است و اقلام آن در خانواده‌ها و شهرها می‌تواند متفاوت باشد.", en: "The Haft-Sin is a symbolic table, and its items can differ among families and cities." },
-      { fa: "چهارشنبه‌سوری پیش از نوروز و سیزده‌بدر پس از آن برگزار می‌شود.", en: "Chaharshanbe Suri is held before Nowruz, and Sizdah Bedar after it." }
+      { fa: "چهارشنبه‌سوری پیش از نوروز و سیزده‌بدر پس از آن برگزار می‌شود.", en: "Chaharshanbe Suri is held before Nowruz, and Sizdah Bedar after it." },
+      { "fa": "مهرگان جشنی پاییزی در بزرگداشت مهر و آغاز فصل کشت است و در برخی مناطق ایران برگزار می‌شود.", "en": "Mehregan is an autumn festival honouring Mithra and the start of the cultivation season, still marked in parts of Iran." },
+      { "fa": "سپندارمذگان یا اسفندگان جشنی در میان بعضی خانواده‌ها به روز پنجم اسفند و بزرگداشت زمین و زنان پیوند دارد.", "en": "Sepandarmazgan, observed by some families around 5 Esfand, is linked to the earth and to the celebration of women." },
+      { "fa": "تیرگان جشنی تابستانی در پیوند با تیشتر، ایزد باران، است و در برخی شهرها با آیین‌های شاد و آب برگزار می‌شود.", "en": "Tirgan is a summer festival linked to Tishtar, the deity of rain, and is celebrated in several cities with water and merriment." }
     ],
     didYouKnow: {
       fa: "پرونده نوروز در یونسکو چندین کشور و جامعه را دربر می‌گیرد و به یک کشور محدود نیست.",
