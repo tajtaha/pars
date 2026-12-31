@@ -8,6 +8,7 @@ import RelatedLinks from "../components/RelatedLinks.jsx";
 import { readShahnamehProgress, saveShahnamehProgress } from "../../js/shahnameh.js";
 import { shahnamehCatalog, shahnamehStories } from "../../js/data/shahnameh.js";
 import { shahnamehPhotos } from "../data/shahnamehPhotos.js";
+import { shahnamehExtras } from "../data/shahnamehExtras.js";
 import "../../css/shahnameh.css";
 
 const words = {
@@ -425,6 +426,15 @@ export default function ShahnamehPage({ language }) {
                   <span>{text.artwork}</span>
                   <strong>{storyPhoto.title[language]}</strong>
                   <a href={storyPhoto.source} target="_blank" rel="noreferrer">{storyPhoto.credit} · {storyPhoto.license} ↗</a>
+                </figcaption>
+              </figure>
+            )}
+            {shahnamehExtras[story.id] && (
+              <figure className="shahnameh-story-banner shahnameh-story-extra">
+                <img src={shahnamehExtras[story.id].src} alt={`${text.artwork}: ${story.title[language]}`} loading="lazy" decoding="async" />
+                <figcaption>
+                  <span>{text.artwork}</span>
+                  <a href={shahnamehExtras[story.id].source} target="_blank" rel="noreferrer">{shahnamehExtras[story.id].credit} ↗</a>
                 </figcaption>
               </figure>
             )}

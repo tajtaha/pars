@@ -168,3 +168,5 @@
   .shahnameh-choice { transition: none; }
   .art-road-glow, .art-stars, .art-spark, .art-banner-cloth { animation: none; }
 }
+
+.shahnameh-story-extra { margin-top: 12px; }
