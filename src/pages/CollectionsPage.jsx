@@ -3,6 +3,7 @@
  */
 import React from "react";
 import PageHero from "../components/PageHero.jsx";
+import SaveButton from "../components/SaveButton.jsx";
 import { collections } from "../data/collections.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import "../../css/collections.css";
@@ -27,6 +28,7 @@ export default function CollectionsPage({ language }) {
             <ol className="collection-stops">
               {collection.stops.map((stop, index) => (
                 <li className="collection-stop" key={stop.href + stop.title[language]}>
+                  <SaveButton item={{ id: `collection:${collection.id}:${stop.title.en}`, title: stop.title[language], note: collection.title[language], href: stop.href }} language={language} />
                   <a className="collection-stop-image" href={stop.href}>
                     <img {...getImageDimensions(stop.image.split("/").pop())} src={localImages[`../../img/${stop.image}`] || `../img/${stop.image}`} alt={stop.title[language]} loading="lazy" decoding="async" />
                   </a>

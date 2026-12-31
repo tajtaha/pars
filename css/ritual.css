@@ -1,0 +1,16 @@
+.ritual-main { max-width: 860px; margin: 0 auto; display: grid; gap: 18px; }
+.ritual-streak { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.ritual-streak div { display: grid; margin-inline-end: 10px; }
+.ritual-streak strong { font-size: 1.5rem; line-height: 1.2; }
+.ritual-streak span { color: var(--ink-soft); font-size: .78rem; }
+.ritual-streak button, .ritual-card button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.ritual-streak button:disabled { opacity: .55; cursor: default; }
+.ritual-card { padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); display: grid; gap: 10px; }
+.ritual-card p { margin: 0; line-height: 2; }
+.ritual-card a { color: var(--gold-ink); font-size: .82rem; }
+.ritual-verse blockquote { margin: 0; padding-inline-start: 14px; border-inline-start: 3px solid var(--gold); font-size: 1.18rem; line-height: 2.1; }
+.ritual-question { font-weight: 700; }
+.ritual-options { display: grid; gap: 8px; }
+.ritual-options button { text-align: start; }
+.ritual-options .is-correct { border-color: #2e7d32; }
+.ritual-options .is-wrong { border-color: #c62828; }

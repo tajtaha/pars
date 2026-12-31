@@ -94,6 +94,22 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   const searchSuggestions = isEnglish
     ? ["Hafez", "Persepolis", "Nowruz", "Isfahan"]
     : ["حافظ", "تخت جمشید", "نوروز", "اصفهان"];
+  const RECENTS_KEY = "irannegasht:searches:v1";
+  const [recentQueries, setRecentQueries] = useState([]);
+  const [searchFocused, setSearchFocused] = useState(false);
+  useEffect(() => {
+    try { const stored = JSON.parse(window.localStorage.getItem(RECENTS_KEY) || "[]"); if (Array.isArray(stored)) setRecentQueries(stored); } catch { /* ignore */ }
+  }, []);
+  function rememberSearch(term) {
+    const clean = String(term || "").trim();
+    if (!clean) return;
+    setRecentQueries((current) => {
+      const next = [clean, ...current.filter((item) => item !== clean)].slice(0, 5);
+      try { window.localStorage.setItem(RECENTS_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  }
+  const recentLabel = isEnglish ? "Recent searches" : "جست‌وجوهای اخیر";
   const menuLabel = isEnglish ? "Menu" : "فهرست";
   const now = new Date();
   const jalaliDate = new Intl.DateTimeFormat(isEnglish ? "en-US-u-ca-persian" : "fa-IR-u-ca-persian", {
@@ -184,8 +200,14 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
         })
       });
     }
+    if (!query.trim() && recentQueries.length) {
+      groups.unshift({
+        label: <span className="search-group-label">{recentLabel}</span>,
+        options: recentQueries.map((term) => ({ value: `recent:${term}`, label: <span className="search-option"><strong>{term}</strong></span> }))
+      });
+    }
     return groups;
-  }, [contentMatches, contentGroupLabel, isEnglish, language, matches, pagesGroupLabel]);
+  }, [contentMatches, contentGroupLabel, isEnglish, language, matches, pagesGroupLabel, query, recentQueries, recentLabel]);
 
   function ensureIndex() {
     if (indexRequested.current) return;
@@ -218,6 +240,13 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   }
 
   function onSearchSelect(value) {
+    if (value.startsWith("recent:")) {
+      const term = value.slice(7);
+      setQuery(term);
+      ensureIndex();
+      return;
+    }
+    rememberSearch(query);
     if (value.startsWith("page:")) {
       goToPage(value.slice(5));
       return;
@@ -267,6 +296,7 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
   function onSearchKeyDown(event) {
     if (event.key !== "Enter") return;
     event.preventDefault();
+    rememberSearch(query);
     if (matches[0]) goToPage(matches[0].id);
     else if (contentMatches[0]) openSearchHref(contentMatches[0].href);
   }
@@ -300,7 +330,9 @@ export default function SiteHeader({ language, setLanguage, theme, toggleTheme, 
             onSearch={(value) => setQuery(value)}
             onSelect={onSearchSelect}
             onKeyDown={onSearchKeyDown}
-            onFocus={ensureIndex}
+            onFocus={() => { setSearchFocused(true); ensureIndex(); }}
+            onBlur={() => window.setTimeout(() => setSearchFocused(false), 120)}
+            open={searchFocused && searchOptions.length > 0}
             filterOption={false}
             notFoundContent={query.trim() ? (
               <div className="search-empty">

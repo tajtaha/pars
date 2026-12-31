@@ -21,6 +21,9 @@ const HafezPage = lazy(() => import("./pages/HafezPage.jsx"));
 const NamePage = lazy(() => import("./pages/NamePage.jsx"));
 const ProverbsPage = lazy(() => import("./pages/ProverbsPage.jsx"));
 const CollectionsPage = lazy(() => import("./pages/CollectionsPage.jsx"));
+const SavedPage = lazy(() => import("./pages/SavedPage.jsx"));
+const TeacherPage = lazy(() => import("./pages/TeacherPage.jsx"));
+const DailyRitualPage = lazy(() => import("./pages/DailyRitualPage.jsx"));
 const PatternPage = lazy(() => import("./pages/PatternPage.jsx"));
 const HaftsinPage = lazy(() => import("./pages/HaftsinPage.jsx"));
 const QuizPage = lazy(() => import("./pages/QuizPage.jsx"));
@@ -209,6 +212,23 @@ export default function App({ pageId: initialPageId }) {
     return () => { cancelled = true; };
   }, [pageId, isEnglish]);
 
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return undefined;
+    const selector = ".postcard-wrap, .fact-card, .era-link-card, .collection-stop, .proverb-card, .ritual-card, .saved-card, .feature-links a, .paths-teaser-grid a";
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add("is-revealed"); observer.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    const attach = () => document.querySelectorAll(selector).forEach((node) => { if (!node.classList.contains("is-revealed")) { node.classList.add("reveal-item"); observer.observe(node); } });
+    attach();
+    const timer = window.setTimeout(attach, 400);
+    const mutation = new MutationObserver(attach);
+    mutation.observe(document.getElementById("main-content") || document.body, { childList: true, subtree: true });
+    return () => { observer.disconnect(); mutation.disconnect(); window.clearTimeout(timer); };
+  }, [pageId]);
+
   function toggleTheme() {
     setTheme((current) => current === "dark" ? "light" : "dark");
   }
@@ -241,6 +261,9 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "proverbs") content = <ProverbsPage language={language} />;
   else if (pageId === "collections") content = <CollectionsPage language={language} />;
+  else if (pageId === "saved") content = <SavedPage language={language} />;
+  else if (pageId === "teacher") content = <TeacherPage language={language} />;
+  else if (pageId === "daily-ritual") content = <DailyRitualPage language={language} />;
   else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={notFoundPage} language={language} pageId="not-found" />;

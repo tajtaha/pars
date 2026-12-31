@@ -10,6 +10,7 @@ import VideoGallery from "../components/VideoGallery.jsx";
 import SeasonalGreeting from "../components/SeasonalGreeting.jsx";
 import DailyChallenge from "../components/DailyChallenge.jsx";
 import IranScrollMap from "../components/IranScrollMap.jsx";
+import SaveButton from "../components/SaveButton.jsx";
 import Icon from "../components/Icon.jsx";
 import { todayFallbackFacts } from "../../js/data/today.js";
 import { eras as eraData, eraHref } from "../data/eras.js";
@@ -277,13 +278,16 @@ export default function HomePage({ language, season = "spring" }) {
             { image: "taq-kasra.webp", fa: "طاقی که آسمان را قاب گرفت", en: "An arch that framed the sky", noteFa: "طاق کسری، تیسفون", noteEn: "Taq Kasra, Ctesiphon", href: "map.html?site=taq-kasra" },
             { image: "golestan-palace.webp", fa: "آینه‌کاری و خاطرهٔ قاجار", en: "Mirrorwork and Qajar memory", noteFa: "کاخ گلستان، تهران", noteEn: "Golestan Palace, Tehran", href: "map.html?site=golestan" }
           ].map((card) => (
-            <a className="postcard" href={pageHref(pages.find((page) => page.id === "map"), "home").replace("map.html", card.href)} key={card.image}>
-              <img {...getImageDimensions(card.image)} src={asset(card.image)} alt={isEnglish ? card.en : card.fa} loading="lazy" decoding="async" />
-              <span className="postcard-body">
-                <strong>{isEnglish ? card.en : card.fa}</strong>
-                <small>{isEnglish ? card.noteEn : card.noteFa}</small>
-              </span>
-            </a>
+            <div className="postcard-wrap" key={card.image}>
+              <a className="postcard" href={pageHref(pages.find((page) => page.id === "map"), "home").replace("map.html", card.href)}>
+                <img {...getImageDimensions(card.image)} src={asset(card.image)} alt={isEnglish ? card.en : card.fa} loading="lazy" decoding="async" />
+                <span className="postcard-body">
+                  <strong>{isEnglish ? card.en : card.fa}</strong>
+                  <small>{isEnglish ? card.noteEn : card.noteFa}</small>
+                </span>
+              </a>
+              <SaveButton item={{ id: `postcard:${card.image}`, title: isEnglish ? card.en : card.fa, note: isEnglish ? card.noteEn : card.noteFa, href: `../pages/${card.href}` }} language={language} />
+            </div>
           ))}
         </div>
       </section>

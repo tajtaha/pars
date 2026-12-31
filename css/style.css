@@ -948,3 +948,12 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   #main-content > * { animation: none; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+.postcard-wrap { position: relative; }
+.postcard-wrap .postcard { height: 100%; }
+.collection-stop { position: relative; }
+/* Reveal-on-scroll for cards and list items; disabled under reduced motion. */
+.reveal-item { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+.reveal-item.is-revealed { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-item { opacity: 1; transform: none; transition: none; } }
+.postcards-grid > .postcard-wrap:nth-child(even) { margin-top: 34px; }
+@media (max-width: 900px) { .postcards-grid > .postcard-wrap:nth-child(even) { margin-top: 0; } }
