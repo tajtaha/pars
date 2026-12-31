@@ -1,17 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Iran Negasht — Achaemenid gate and mountain</title>
-  <rect x="1" y="1" width="62" height="62" rx="13" fill="#123d3b"/>
-  <rect x="1.25" y="1.25" width="61.5" height="61.5" rx="12.75" fill="none" stroke="#efe4cd" stroke-opacity=".22" stroke-width="2.5"/>
-  <path d="M21.8 52 32 25.6 42.6 52Z" fill="#b7a98c"/>
-  <path d="M32 25.6 36.7 37.4 34.3 36 33.1 38.6 31.9 36.5 30.4 38.2 29 36 27.5 37.1Z" fill="#f7f5ef"/>
-  <rect x="9.5" y="51.4" width="45" height="2.6" rx="1.3" fill="#efe4cd"/>
-  <rect x="11.5" y="15.4" width="41" height="5.4" rx="1" fill="#efe4cd"/>
-  <rect x="27" y="10.6" width="10" height="5" rx="0.8" fill="#efe4cd"/>
-  <rect x="11.5" y="19.4" width="41" height="1.4" fill="#efc477"/>
-  <rect x="17" y="24.2" width="5.4" height="23.6" fill="#e2d4b6"/>
-  <rect x="41.6" y="24.2" width="5.4" height="23.6" fill="#e2d4b6"/>
-  <rect x="13.5" y="20.6" width="12" height="3.8" rx="0.9" fill="#efe4cd"/>
-  <rect x="38.5" y="20.6" width="12" height="3.8" rx="0.9" fill="#efe4cd"/>
-  <rect x="13.5" y="47" width="12" height="5" rx="1" fill="#efe4cd"/>
-  <rect x="38.5" y="47" width="12" height="5" rx="1" fill="#efe4cd"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Iran Negasht — Achaemenid gate and mountain">
+  <defs>
+    <linearGradient id="nbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#185854"/><stop offset=".55" stop-color="#0e3b3a"/><stop offset="1" stop-color="#072827"/>
+    </linearGradient>
+    <linearGradient id="ngold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4d698"/><stop offset=".55" stop-color="#d7a64c"/><stop offset="1" stop-color="#a7741f"/>
+    </linearGradient>
+    <linearGradient id="nmountain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8c8a4"/><stop offset="1" stop-color="#a89773"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14" fill="url(#nbg)"/>
+  <rect x="1.6" y="1.6" width="60.8" height="60.8" rx="13.2" fill="none" stroke="#efc477" stroke-opacity=".32" stroke-width="1.1"/>
+  <g fill="none" stroke="#efc477" stroke-opacity=".13">
+    <circle cx="32" cy="32" r="25"/>
+    <path d="M32 7.2 49.8 32 32 56.8 14.2 32Z"/>
+    <path d="M14.2 32 H49.8 M32 7.2 V56.8"/>
+  </g>
+  <path d="M18.6 51.2 32 26.4 45.4 51.2Z" fill="url(#nmountain)"/>
+  <path d="M32 26.4 32 51.2 18.6 51.2Z" fill="#8e7e5d" opacity=".4"/>
+  <path d="M32 26.4 36.4 35.6 34.3 34.2 32.9 36.7 31.2 34.8 29.7 36.6 28.1 34.2 26 35.8Z" fill="#fbf6ea"/>
+  <path d="M32 5 33.05 7.95 36 9 33.05 10.05 32 13 30.95 10.05 28 9 30.95 7.95Z" fill="url(#ngold)"/>
+  <rect x="26.6" y="10.4" width="10.8" height="4.2" rx="1" fill="#f2e6cb"/>
+  <rect x="28.3" y="11.5" width="7.4" height="1" rx=".5" fill="#d7a64c" opacity=".8"/>
+  <rect x="9.3" y="15.2" width="45.4" height="5.2" rx="1.2" fill="#f2e6cb"/>
+  <rect x="10.4" y="19.35" width="43.2" height=".85" rx=".4" fill="#d7a64c" opacity=".9"/>
+  <g fill="#f2e6cb">
+    <rect x="12.4" y="20.7" width="11.2" height="3.4" rx=".9"/>
+    <rect x="40.4" y="20.7" width="11.2" height="3.4" rx=".9"/>
+    <rect x="12.8" y="47.8" width="10.4" height="3.1" rx=".8"/>
+    <rect x="40.8" y="47.8" width="10.4" height="3.1" rx=".8"/>
+    <rect x="8.6" y="51.1" width="46.8" height="2.4" rx="1.2"/>
+  </g>
+  <g fill="#ecdfc4">
+    <rect x="15.3" y="23.7" width="5.4" height="24.2"/>
+    <rect x="43.3" y="23.7" width="5.4" height="24.2"/>
+  </g>
+  <g stroke="#c9b88f" stroke-width=".45" stroke-linecap="round" opacity=".85">
+    <path d="M16.9 25.3 V46.2 M18 25.3 V46.2 M19.1 25.3 V46.2"/>
+    <path d="M44.9 25.3 V46.2 M46 25.3 V46.2 M47.1 25.3 V46.2"/>
+  </g>
+  <g fill="#d7a64c">
+    <circle cx="14.6" cy="22.4" r=".7"/><circle cx="21.4" cy="22.4" r=".7"/>
+    <circle cx="42.6" cy="22.4" r=".7"/><circle cx="49.4" cy="22.4" r=".7"/>
+    <circle cx="32" cy="55.4" r=".75"/>
+  </g>
 </svg>
