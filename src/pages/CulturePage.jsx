@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Tabs } from "antd";
 import { cultureTopics } from "../../js/data/culture.js";
 import { instruments } from "../../js/data/instruments.js";
+import { extraRecordings } from "../data/recordings.js";
 import PageHero from "../components/PageHero.jsx";
 import VideoGallery from "../components/VideoGallery.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";
@@ -40,7 +41,8 @@ const labels = {
     contents: "در این صفحه", relatedTitle: "بیشتر در فرهنگ و هنر",
     verseTitle: "بیتِ روز", verseIntro: "یک بیت تصادفی از شاعران این صفحه ببین و ترجمه را خودت رد یا نشان کن.",
     verseNext: "بیت دیگر", verseShow: "نمایش ترجمه", verseHide: "پنهان کردن ترجمه", verseFrom: "از",
-    listenTitle: "گوش دادن به سازها", listenIntro: "نمونه‌های صوتی دارای مجوز از سازهای ایرانی؛ هر بار یک نمونه پخش می‌شود.", listenCredit: "اعتبار"
+    listenTitle: "گوش دادن به سازها", listenIntro: "نمونه‌های صوتی دارای مجوز از سازهای ایرانی؛ هر بار یک نمونه پخش می‌شود.", listenCredit: "اعتبار",
+    extraTitle: "اتاق شنیدن", extraIntro: "دو اجرای دیگر از موسیقی ایرانی با مجوز بازنشر."
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
@@ -54,7 +56,8 @@ const labels = {
     contents: "On this page", relatedTitle: "More in Culture & Arts",
     verseTitle: "Verse of the day", verseIntro: "See a random verse from the poets on this page and reveal its translation when you want.",
     verseNext: "Another verse", verseShow: "Show translation", verseHide: "Hide translation", verseFrom: "from",
-    listenTitle: "Listen to the instruments", listenIntro: "Licensed recordings of Iranian instruments; one clip plays at a time.", listenCredit: "Credit"
+    listenTitle: "Listen to the instruments", listenIntro: "Licensed recordings of Iranian instruments; one clip plays at a time.", listenCredit: "Credit",
+    extraTitle: "Listening room", extraIntro: "Two further licensed performances of Iranian music."
   }
 };
 
@@ -81,6 +84,26 @@ function ListeningStrip({ language, text }) {
           {instrument.credits?.audio && (
             <small>{text.listenCredit}: <a href={instrument.credits.audio.source} target="_blank" rel="noreferrer">{instrument.credits.audio.credit}</a></small>
           )}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+function ExtraRecordings({ language, text }) {
+  const playing = useRef(null);
+  useEffect(() => () => playing.current?.pause(), []);
+  return (
+    <div className="listen-grid">
+      {extraRecordings.map((item) => (
+        <article className="listen-card" key={item.id}>
+          <h3>{item.title[language]}</h3>
+          <p>{item.note[language]}</p>
+          <audio controls preload="none" src={localAudio[`../../media/audio/${item.file}`] || `../media/audio/${item.file}`} onPlay={(event) => {
+            if (playing.current && playing.current !== event.currentTarget) { playing.current.pause(); playing.current.currentTime = 0; }
+            playing.current = event.currentTarget;
+          }} />
+          <small>{text.listenCredit}: <a href={item.source} target="_blank" rel="noreferrer">{item.credit}</a></small>
         </article>
       ))}
     </div>
@@ -246,6 +269,9 @@ export default function CulturePage({ language, pageId }) {
               <h2 id="culture-listen-title">{text.listenTitle}</h2>
               <p className="culture-image-note">{text.listenIntro}</p>
               <ListeningStrip language={language} text={text} />
+              <h2>{text.extraTitle}</h2>
+              <p className="culture-image-note">{text.extraIntro}</p>
+              <ExtraRecordings language={language} text={text} />
             </section>
           )}
           {topic.poems?.length > 0 && (

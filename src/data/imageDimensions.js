@@ -3,6 +3,8 @@
  */
 const dimensions = {
   "architecture-dolatabad.webp": [1280, 880],
+  "gayumars-court.webp": [690, 1000],
+  "khaju-bridge.webp": [960, 640],
   "architecture-yazd-windcatcher.webp": [1280, 960],
   "azadi-tower.webp": [1280, 774],
   "craft-ardabil-carpet.webp": [1280, 668],
