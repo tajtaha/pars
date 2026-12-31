@@ -59,3 +59,14 @@
   .news-filters { grid-template-columns: 1fr; }
   .news-filters label:not(:first-child) { margin-top: 5px; }
 }
+
+.news-external { margin-top: 26px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; }
+.news-external h2 { margin: 0 0 6px; font-size: 1.1rem; }
+.news-external-intro { margin: 0 0 12px; color: var(--ink-soft); font-size: .83rem; line-height: 1.9; }
+.news-external-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+.news-external-list li { padding: 10px 12px; background: var(--paper-2); border-radius: 5px; }
+.news-external-list a { display: block; font-size: .93rem; line-height: 1.85; }
+.news-external-list a:hover { color: var(--gold-ink); }
+.news-external-meta { display: block; margin-top: 3px; color: var(--ink-soft); font-size: .74rem; }
+.news-external-updated { margin: 12px 0 0; color: var(--ink-soft); font-size: .74rem; }
+.news-external-empty { margin: 0; color: var(--ink-soft); font-size: .82rem; }

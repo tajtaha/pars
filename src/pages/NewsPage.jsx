@@ -27,7 +27,10 @@ const labels = {
     contactAuthor: "تماس با تحریریه دربارهٔ این نوشته", share: "اشتراک‌گذاری این نوشته",
     missing: "این نوشته پیدا نشد یا شناسه آن معتبر نیست.", read: "خواندن نوشته",
     latest: "تازه‌ترین نوشته‌ها", more: "همه نوشته‌ها", imageNote: "عکس از ویکی‌مدیا کامانز؛ پیوند نویسنده و مجوز:",
-    categories: { traditions: "آیین‌ها", literature: "ادبیات", heritage: "میراث" }
+    categories: { traditions: "آیین‌ها", literature: "ادبیات", heritage: "میراث" },
+    externalTitle: "از رسانه‌های دیگر", externalIntro: "تازه‌ترین تیترهای فرهنگ و میراث از خبرگزاری‌های ایرانی؛ هر تیتر به گزارش اصلی همان رسانه پیوند دارد و متن آن در این سایت بازنشر نمی‌شود.",
+    externalUpdated: "آخرین به‌روزرسانی", externalSource: "منبع", externalOpen: "خواندن در منبع اصلی",
+    externalEmpty: "در این لحظه تیتری از رسانه‌ها در دسترس نیست."
   },
   en: {
     title: "News & stories", intro: "Sourced features on Iranian culture and heritage, with references.",
@@ -40,7 +43,10 @@ const labels = {
     contactAuthor: "Contact the editorial team about this article", share: "Share this article",
     missing: "This article could not be found or has an invalid id.", read: "Read story",
     latest: "Latest stories", more: "All stories", imageNote: "Photograph from Wikimedia Commons; author and licence:",
-    categories: { traditions: "Traditions", literature: "Literature", heritage: "Heritage" }
+    categories: { traditions: "Traditions", literature: "Literature", heritage: "Heritage" },
+    externalTitle: "From other outlets", externalIntro: "Recent culture and heritage headlines from Iranian news agencies; each headline links to the original report and its text is not republished here.",
+    externalUpdated: "Last updated", externalSource: "Source", externalOpen: "Read at the source",
+    externalEmpty: "No headlines from other outlets are available right now."
   }
 };
 
@@ -93,6 +99,16 @@ export default function NewsPage({ language, pageId }) {
   const article = newsPosts.find((post) => post.id === articleId);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
+  const [external, setExternal] = useState(null);
+  useEffect(() => {
+    if (isArticle) return undefined;
+    let alive = true;
+    fetch("../data/external-headlines.json", { headers: { Accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => { if (alive && data?.items?.length) setExternal(data); })
+      .catch(() => { if (alive) setExternal(null); });
+    return () => { alive = false; };
+  }, [isArticle]);
   const filtered = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase(language);
     return [...newsPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).filter((post) => {
@@ -201,6 +217,26 @@ export default function NewsPage({ language, pageId }) {
             ))}
           </div>
           : <p className="news-empty" role="status">{text.empty}</p>}
+        <section className="news-external" aria-labelledby="news-external-title">
+          <h2 id="news-external-title">{text.externalTitle}</h2>
+          <p className="news-external-intro">{text.externalIntro}</p>
+          {external?.items?.length
+            ? <>
+              <ul className="news-external-list">
+                {external.items.map((item) => (
+                  <li key={item.link}>
+                    <a href={item.link} target="_blank" rel="noreferrer noopener">{item.title}</a>
+                    <span className="news-external-meta">
+                      {text.externalSource}: {item.source?.[language] || item.source?.en}
+                      {item.publishedAt ? ` · ${formatDate(item.publishedAt, language)}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="news-external-updated">{text.externalUpdated}: {formatDate(external.updatedAt, language)}</p>
+            </>
+            : <p className="news-external-empty" role="status">{text.externalEmpty}</p>}
+        </section>
       </section>
     </>
   );

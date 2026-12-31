@@ -1,7 +1,7 @@
 /**
  * Instrument explorer with licensed recordings, credit lines, related-instrument labels, and the documented dotar gap.
  */
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import PageHero from "../components/PageHero.jsx";
 import RelatedLinks from "../components/RelatedLinks.jsx";
 import { instrumentKnowledge, instruments } from "../../js/data/instruments.js";
@@ -90,6 +90,19 @@ export default function InstrumentsPage({ language }) {
   const [gameInstrument, setGameInstrument] = useState(null);
   const [guess, setGuess] = useState("");
   const [feedback, setFeedback] = useState("");
+  // One clip at a time: starting a clip pauses whichever clip was playing.
+  const playingAudio = useRef(null);
+  useEffect(() => () => {
+    playingAudio.current?.pause();
+  }, []);
+  function handleAudioPlay(event) {
+    const element = event.currentTarget;
+    if (playingAudio.current && playingAudio.current !== element) {
+      playingAudio.current.pause();
+      playingAudio.current.currentTime = 0;
+    }
+    playingAudio.current = element;
+  }
   // Filtering and comparison derive from the bundled records; the quiz helper
   // and audio count are computed from the same list so new instruments need no edits.
   const filtered = instruments.filter((item) => family === "all" || item.family === family);
@@ -159,7 +172,7 @@ export default function InstrumentsPage({ language }) {
               <h3>{text.description}</h3><p>{instrument.description[language]}</p>
               {instrument.audioPath
                 ? <div className="instrument-audio">
-                  <audio controls preload="none" src={audioUrl(instrument.audioPath)}>{text.missingAudio}</audio>
+                  <audio controls preload="none" src={audioUrl(instrument.audioPath)} onPlay={handleAudioPlay}>{text.missingAudio}</audio>
                   {instrument.credits.audio && (
                     <small className="instrument-audio-credit">
                       <strong>{text.audio}:</strong>{" "}

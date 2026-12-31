@@ -5,6 +5,7 @@ import { cultureTopics } from "../../js/data/culture.js";
 import { newsPosts } from "../../js/data/news.js";
 import { recipes } from "../../js/data/recipes.js";
 import { sites } from "../../js/data/sites.js";
+import mapPlaces from "../../js/data/map-places.json";
 import { eras } from "./eras.js";
 import { recipePhotos } from "./recipePhotos.js";
 import { shahnamehPhotos } from "./shahnamehPhotos.js";
@@ -59,6 +60,22 @@ function collect() {
         credit: image.credit,
         source: image.source,
         href: `map.html?site=${encodeURIComponent(site.id)}`
+      });
+    }
+  }
+
+  for (const place of mapPlaces) {
+    for (const image of place.images || []) {
+      add({
+        id: `${place.id}-${image.src}`,
+        group: "heritage",
+        title: place.name,
+        caption: image.alt,
+        alt: image.alt,
+        src: imageUrl(image.src),
+        credit: image.credit,
+        source: image.source,
+        href: `map.html?site=${encodeURIComponent(place.id)}`
       });
     }
   }

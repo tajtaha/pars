@@ -316,6 +316,150 @@ export const todayHistoryEntries = {
     "تاریخ معاصر", "Modern history",
     "دانشنامهٔ بریتانیکا · محمد مصدق", "Encyclopaedia Britannica · Mohammad Mosaddegh",
     "https://www.britannica.com/biography/Mohammad-Mosaddegh"
+  ),
+  "1-3": entry(
+    1, 3,
+    "در ۳ فروردین ۱۳۷۷ (۲۳ مارس ۱۹۹۸)، فیلم «بچه‌های آسمان» ساختهٔ مجید مجیدی نامزد جایزهٔ اسکار بهترین فیلم غیرانگلیسی‌زبان شد.",
+    "On 3 Farvardin 1377 (23 March 1998), Majid Majidi's film Children of Heaven was nominated for the Academy Award for Best Foreign Language Film.",
+    "۱۳۷۷", "1998",
+    "سینما", "Cinema",
+    "ویکی‌پدیا · هفتادمین دورهٔ جوایز اسکار", "Wikipedia · 70th Academy Awards",
+    "https://en.wikipedia.org/wiki/70th_Academy_Awards"
+  ),
+  "1-16": entry(
+    1, 16,
+    "پروین اعتصامی، شاعر و پدیدآورندهٔ «دیوان پروین»، در ۱۶ فروردین ۱۳۲۰ (۵ آوریل ۱۹۴۱) درگذشت.",
+    "Parvin E'tesami, poet and author of Divan-e Parvin, died on 16 Farvardin 1320 (5 April 1941).",
+    "۱۳۲۰", "1941",
+    "ادبیات", "Literature",
+    "دانشنامهٔ ایرانیکا · پروین اعتصامی", "Encyclopaedia Iranica · Parvin E'tesami",
+    "https://www.iranicaonline.org/articles/etesami-parvin"
+  ),
+  "2-12": entry(
+    2, 12,
+    "در ۱۲ اردیبهشت ۱۳۵۸ (۲ مه ۱۹۷۹)، مرتضی مطهری، استاد فلسفه و از اندیشمندان معاصر، ترور شد؛ این روز در ایران «روز معلم» نامیده می‌شود.",
+    "On 12 Ordibehesht 1358 (2 May 1979), Morteza Motahhari, a philosophy professor and contemporary thinker, was assassinated; the day is observed as Teacher's Day in Iran.",
+    "۱۳۵۸", "1979",
+    "مناسبت ملی", "National observance",
+    "ویکی‌پدیا · مرتضی مطهری", "Wikipedia · Morteza Motahhari",
+    "https://en.wikipedia.org/wiki/Morteza_Motahhari"
+  ),
+  "4-10": entry(
+    4, 10,
+    "در ۱۰ تیر ۱۳۹۱ (۳۰ ژوئن ۲۰۱۲)، گنبد قابوس، برج آرامگاهی آجری از سدهٔ چهارم قمری، در فهرست میراث جهانی یونسکو ثبت شد.",
+    "On 10 Tir 1391 (30 June 2012), Gonbad-e Qabus, a brick tomb tower from the 4th century AH, was inscribed on UNESCO's World Heritage List.",
+    "۱۳۹۱", "2012",
+    "میراث جهانی", "World heritage",
+    "یونسکو · گنبد قابوس", "UNESCO · Gonbad-e Qabus",
+    "https://whc.unesco.org/en/list/1398/"
+  ),
+  "4-12": entry(
+    4, 12,
+    "در ۱۲ تیر ۱۳۸۲ (۳ ژوئیهٔ ۲۰۰۳)، محوطهٔ تخت سلیمان در آذربایجان غربی در فهرست میراث جهانی یونسکو ثبت شد.",
+    "On 12 Tir 1382 (3 July 2003), the archaeological site of Takht-e Soleyman in West Azerbaijan was inscribed on UNESCO's World Heritage List.",
+    "۱۳۸۲", "2003",
+    "میراث جهانی", "World heritage",
+    "یونسکو · تخت سلیمان", "UNESCO · Takht-e Soleyman",
+    "https://whc.unesco.org/en/list/1077/"
+  ),
+  "4-21": entry(
+    4, 21,
+    "در ۲۱ تیر ۱۳۸۳ (۱۱ ژوئیهٔ ۲۰۰۴)، ارگ بم در فهرست میراث جهانی یونسکو ثبت شد.",
+    "On 21 Tir 1383 (11 July 2004), the Arg-e Bam citadel was inscribed on UNESCO's World Heritage List.",
+    "۱۳۸۳", "2004",
+    "میراث جهانی", "World heritage",
+    "یونسکو · ارگ بم", "UNESCO · Arg-e Bam",
+    "https://whc.unesco.org/en/list/1208/"
+  ),
+  "4-24": entry(
+    4, 24,
+    "در ۲۴ تیر ۱۳۸۴ (۱۵ ژوئیهٔ ۲۰۰۵)، گنبد سلطانیه در استان زنجان در فهرست میراث جهانی یونسکو ثبت شد.",
+    "On 24 Tir 1384 (15 July 2005), the dome of Soltaniyeh in Zanjan Province was inscribed on UNESCO's World Heritage List.",
+    "۱۳۸۴", "2005",
+    "میراث جهانی", "World heritage",
+    "یونسکو · سلطانیه", "UNESCO · Soltaniyeh",
+    "https://whc.unesco.org/en/list/1188/"
+  ),
+  "6-1": entry(
+    6, 1,
+    "یکم شهریور در ایران روز پزشک است و با زادروز ابوعلی سینا، پزشک و فیلسوف و نویسندهٔ کتاب «قانون» در پزشکی، پیوند دارد.",
+    "1 Shahrivar is Physician's Day in Iran, tied to the birthday of Avicenna (Ibn Sina), physician, philosopher, and author of The Canon of Medicine.",
+    "مناسبت ملی", "National observance",
+    "پزشکی و فلسفه", "Medicine and philosophy",
+    "ویکی‌پدیا · ابوعلی سینا", "Wikipedia · Avicenna",
+    "https://en.wikipedia.org/wiki/Avicenna"
+  ),
+  "6-4": entry(
+    6, 4,
+    "مهدی اخوان ثالث، شاعر «زمستان»، در ۴ شهریور ۱۳۶۹ (۲۶ اوت ۱۹۹۰) درگذشت.",
+    "Mehdi Akhavan Sales, the poet of Zemestan (Winter), died on 4 Shahrivar 1369 (26 August 1990).",
+    "۱۳۶۹", "1990",
+    "ادبیات", "Literature",
+    "ویکی‌پدیا · مهدی اخوان ثالث", "Wikipedia · Mehdi Akhavan-Sales",
+    "https://en.wikipedia.org/wiki/Mehdi_Akhavan-Sales"
+  ),
+  "6-5": entry(
+    6, 5,
+    "پنجم شهریور در ایران روز بزرگداشت محمد بن زکریای رازی، پزشک و شیمیدان برجستهٔ دورهٔ اسلامی، است.",
+    "5 Shahrivar is observed in Iran as the commemoration day of Muhammad ibn Zakariya al-Razi, the celebrated physician and alchemist.",
+    "مناسبت ملی", "National observance",
+    "پزشکی و شیمی", "Medicine and chemistry",
+    "ویکی‌پدیا · زکریای رازی", "Wikipedia · Muhammad ibn Zakariya al-Razi",
+    "https://en.wikipedia.org/wiki/Muhammad_ibn_Zakariya_al-Razi"
+  ),
+  "6-8": entry(
+    6, 8,
+    "در ۸ شهریور ۱۳۶۰ (۳۰ اوت ۱۹۸۱)، محمدعلی رجایی، رئیس‌جمهور، و محمدجواد باهنر، نخست‌وزیر، در انفجار دفتر نخست‌وزیری کشته شدند.",
+    "On 8 Shahrivar 1360 (30 August 1981), President Mohammad-Ali Rajai and Prime Minister Mohammad-Javad Bahonar were killed in a bombing at the prime minister's office.",
+    "۱۳۶۰", "1981",
+    "تاریخ معاصر", "Modern history",
+    "ویکی‌پدیا · محمدعلی رجایی", "Wikipedia · Mohammad-Ali Rajai",
+    "https://en.wikipedia.org/wiki/Mohammad-Ali_Rajai"
+  ),
+  "6-26": entry(
+    6, 26,
+    "در ۲۶ شهریور ۱۴۰۲ (۱۷ سپتامبر ۲۰۲۳)، پروندهٔ «کاروانسراهای ایران» با ۵۴ کاروانسرا در فهرست میراث جهانی یونسکو ثبت شد.",
+    "On 26 Shahrivar 1402 (17 September 2023), The Persian Caravanserai, a serial site of 54 caravanserais, was inscribed on UNESCO's World Heritage List.",
+    "۱۴۰۲", "2023",
+    "میراث جهانی", "World heritage",
+    "یونسکو · کاروانسراهای ایران", "UNESCO · The Persian Caravanserai",
+    "https://whc.unesco.org/en/list/1668/"
+  ),
+  "8-8": entry(
+    8, 8,
+    "در ۸ آبان ۱۳۱۳، هزارهٔ فردوسی با کنگرهٔ بین‌المللی در مشهد و تهران گرامی داشته شد؛ این رویداد به شناخت جهانی‌تر شاهنامه کمک کرد.",
+    "On 8 Aban 1313 (30 October 1934), the Ferdowsi Millennium was marked with an international congress in Mashhad and Tehran, raising the Shahnameh's international profile.",
+    "۱۳۱۳", "1934",
+    "تاریخ فرهنگ", "Cultural history",
+    "دانشنامهٔ ایرانیکا · فردوسی", "Encyclopaedia Iranica · Ferdowsi",
+    "https://www.iranicaonline.org/articles/ferdowsi-iii"
+  ),
+  "11-24": entry(
+    11, 24,
+    "فروغ فرخزاد، شاعر «ایمان بیاوریم به آغاز فصل سرد»، در ۲۴ بهمن ۱۳۴۵ (۱۳ فوریهٔ ۱۹۶۷) درگذشت.",
+    "Forugh Farrokhzad, poet of Let Us Believe in the Beginning of the Cold Season, died on 24 Bahman 1345 (13 February 1967).",
+    "۱۳۴۵", "1967",
+    "ادبیات", "Literature",
+    "ویکی‌پدیا · فروغ فرخزاد", "Wikipedia · Forough Farrokhzad",
+    "https://en.wikipedia.org/wiki/Forough_Farrokhzad"
+  ),
+  "12-5": entry(
+    12, 5,
+    "پنجم اسفند در ایران روز مهندس و روز بزرگداشت خواجه نصیرالدین طوسی، ریاضی‌دان، ستاره‌شناس و فیلسوف سدهٔ هفتم قمری، است.",
+    "5 Esfand is Engineer's Day in Iran and the commemoration day of Khwaja Nasir al-Din al-Tusi, the 13th-century mathematician, astronomer and philosopher.",
+    "مناسبت ملی", "National observance",
+    "ریاضیات و علوم", "Mathematics and science",
+    "ویکی‌پدیا · خواجه نصیرالدین طوسی", "Wikipedia · Nasir al-Din al-Tusi",
+    "https://en.wikipedia.org/wiki/Nasir_al-Din_al-Tusi"
+  ),
+  "12-18": entry(
+    12, 18,
+    "سیمین دانشور، نویسندهٔ «سووشون» و از نخستین زنان رمان‌نویس ایران، در ۱۸ اسفند ۱۳۹۰ (۸ مارس ۲۰۱۲) درگذشت.",
+    "Simin Daneshvar, author of Savushun and among Iran's first women novelists, died on 18 Esfand 1390 (8 March 2012).",
+    "۱۳۹۰", "2012",
+    "ادبیات", "Literature",
+    "ویکی‌پدیا · سیمین دانشور", "Wikipedia · Simin Daneshvar",
+    "https://en.wikipedia.org/wiki/Simin_Daneshvar"
   )
 };
 

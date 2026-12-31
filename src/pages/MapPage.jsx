@@ -13,7 +13,7 @@ import { eraHref } from "../data/eras.js";
 import { getImageDimensions } from "../data/imageDimensions.js";
 import { attachBasemap } from "../data/mapBasemap.js";
 
-const localImages = import.meta.glob("../../img/*.webp", {
+const localImages = import.meta.glob("../../img/**/*.webp", {
   eager: true,
   import: "default",
   query: "?url"
@@ -103,7 +103,7 @@ export default function MapPage({ language }) {
     });
   }, [allSites, category, era, language, search]);
   const selectedSite = allSites.find((site) => site.id === selectedId && filteredSites.some((visible) => visible.id === site.id));
-  const photoUrl = (path) => localImages[`../../img/${path.split("/").pop()}`] || path;
+  const photoUrl = (path) => localImages[`../../img/${String(path).replace(/^\.\.\/img\//, "")}`] || path;
 
   // Create Leaflet once per language. The map is wrapped in try/catch because a
   // blocked script or a missing container must leave the accessible list usable

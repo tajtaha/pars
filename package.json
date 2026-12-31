@@ -11,10 +11,11 @@
     "generate:captions": "node tools/generate-captions.js",
     "refresh:map-data": "node tools/download-map-places.js",
     "test": "node --test",
-    "prebuild": "node tools/generate-captions.js && node tools/generate-rss.js && node tools/generate-sitemap.js && node tools/generate-search-index.js && node tools/generate-downloads.js",
+    "prebuild": "(node tools/fetch-external-news.mjs || echo \"\") && node tools/generate-captions.js && node tools/generate-rss.js && node tools/generate-sitemap.js && node tools/generate-search-index.js && node tools/generate-downloads.js",
     "build": "vite build",
     "postbuild": "node tools/generate-service-worker.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "update:news": "node tools/fetch-external-news.mjs"
   },
   "dependencies": {
     "antd": "^6.7.3",

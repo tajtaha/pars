@@ -30,7 +30,9 @@ const labels = {
     references: "منابع", close: "بستن تصویر", previous: "تصویر پیشین", next: "تصویر بعدی",
     poems: "منتخب شعر", poemsNote: "متن‌های کلاسیک در مالکیت عمومی‌اند؛ ترجمه‌های انگلیسی آزاد و برای آشنایی‌اند. برای متن کامل به پیوند گنجور مراجعه کنید.",
     facts: "دانستنی‌های کلیدی", factNote: "این نکته‌ها برای مرور سریع موضوع‌اند و جای منابع تفصیلی را نمی‌گیرند.", source: "متن کامل و منبع",
-    contents: "در این صفحه", relatedTitle: "بیشتر در فرهنگ و هنر"
+    contents: "در این صفحه", relatedTitle: "بیشتر در فرهنگ و هنر",
+    verseTitle: "بیتِ روز", verseIntro: "یک بیت تصادفی از شاعران این صفحه ببین و ترجمه را خودت رد یا نشان کن.",
+    verseNext: "بیت دیگر", verseShow: "نمایش ترجمه", verseHide: "پنهان کردن ترجمه", verseFrom: "از"
   },
   en: {
     title: "Culture & Arts", intro: "Explore poetry, music, architecture, cuisine, festivals, and crafts.",
@@ -41,12 +43,66 @@ const labels = {
     references: "References", close: "Close image", previous: "Previous image", next: "Next image",
     poems: "Selected poems", poemsNote: "The classical texts are in the public domain; the English versions are free translations for orientation. Open the Ganjoor link for the full text.",
     facts: "Key facts", factNote: "These points are a quick review and do not replace the detailed references.", source: "Full text and source",
-    contents: "On this page", relatedTitle: "More in Culture & Arts"
+    contents: "On this page", relatedTitle: "More in Culture & Arts",
+    verseTitle: "Verse of the day", verseIntro: "See a random verse from the poets on this page and reveal its translation when you want.",
+    verseNext: "Another verse", verseShow: "Show translation", verseHide: "Hide translation", verseFrom: "from"
   }
 };
 
 function imageUrl(file) {
   return localImages[`../../img/${file}`] || `../img/${file}`;
+}
+
+// A small poetry interaction: draw a random verse from the topic's poems and
+// let the reader reveal or hide the English translation. The draw avoids
+// repeating the same verse twice in a row.
+function RandomVerse({ poems, language, text }) {
+  const isEnglish = language === "en";
+  const [pick, setPick] = useState(null);
+  const [showTranslation, setShowTranslation] = useState(false);
+
+  function draw() {
+    const total = poems.length;
+    if (!total) return;
+    let next = Math.floor(Math.random() * total);
+    if (pick && total > 1 && next === pick.poemIndex) next = (next + 1) % total;
+    const poem = poems[next];
+    let verseIndex = Math.floor(Math.random() * poem.verses.length);
+    if (pick && next === pick.poemIndex && poem.verses.length > 1 && verseIndex === pick.verseIndex) {
+      verseIndex = (verseIndex + 1) % poem.verses.length;
+    }
+    setPick({ poemIndex: next, verseIndex });
+    setShowTranslation(false);
+  }
+
+  const poem = pick ? poems[pick.poemIndex] : null;
+  const verse = poem ? poem.verses[pick.verseIndex] : null;
+
+  return (
+    <div className="poem-draw" role="group" aria-label={text.verseTitle}>
+      <div className="poem-draw-head">
+        <h3>{text.verseTitle}</h3>
+        <p>{text.verseIntro}</p>
+      </div>
+      {verse && (
+        <figure className="poem-draw-card">
+          <blockquote lang="fa" dir="rtl">{verse.fa}</blockquote>
+          {showTranslation ? (
+            <p className="poem-draw-translation" lang="en" dir="ltr">{verse.en}</p>
+          ) : null}
+          <figcaption>{text.verseFrom} {poem.poet[language]} · {poem.title[language]}</figcaption>
+        </figure>
+      )}
+      <div className="poem-draw-actions">
+        <button type="button" onClick={draw}>{verse ? text.verseNext : text.verseTitle}</button>
+        {verse && (
+          <button type="button" aria-pressed={showTranslation} onClick={() => setShowTranslation((value) => !value)}>
+            {showTranslation ? text.verseHide : text.verseShow}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 }
 
 const relatedTopics = {
@@ -177,6 +233,7 @@ export default function CulturePage({ language, pageId }) {
                   )
                 }))}
               />
+              <RandomVerse poems={topic.poems} language={language} text={text} />
             </section>
           )}
           <section className="culture-gallery" id="culture-gallery" aria-labelledby="culture-gallery-title">

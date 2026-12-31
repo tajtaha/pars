@@ -61,3 +61,14 @@
   .culture-lightbox { grid-template-columns: 36px minmax(0, 1fr) 36px; gap: 5px; padding-inline: 8px; }
   .culture-lightbox-previous, .culture-lightbox-next { width: 34px; height: 34px; font-size: 1.3rem; }
 }
+
+.poem-draw { margin-top: 18px; padding: 18px 20px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 7px; }
+.poem-draw-head h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.poem-draw-head p { margin: 0 0 12px; color: var(--ink-soft); font-size: .82rem; line-height: 1.9; }
+.poem-draw-card { margin: 0; padding: 16px 18px; background: var(--surface); border-radius: 6px; border-inline-start: 3px solid var(--gold-light); }
+.poem-draw-card blockquote { margin: 0; font-size: 1.15rem; line-height: 2.2; }
+.poem-draw-translation { margin: 10px 0 0; color: var(--ink-soft); font-size: .9rem; line-height: 1.9; }
+.poem-draw-card figcaption { margin-top: 10px; color: var(--ink-soft); font-size: .78rem; }
+.poem-draw-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.poem-draw-actions button { min-height: 42px; padding: 8px 15px; color: var(--deep); background: var(--gold-light); border: 0; border-radius: 5px; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; }
+.poem-draw-actions button[aria-pressed="true"] { background: var(--surface); border: 1px solid var(--line); }
