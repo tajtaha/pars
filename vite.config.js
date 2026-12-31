@@ -26,6 +26,14 @@ function htmlMetadata() {
       const canonical = `${canonicalBase}${canonicalRoute}`;
       const isNotFound = sourcePath === "404.html";
       const assetPrefix = sourcePath.includes("/") ? "../" : "./";
+      const pageImage = (() => {
+        if (sourcePath === "index.html") return "og-image.png";
+        if (/news|today|archive|updates/.test(route)) return "og-news.jpg";
+        if (/shahnameh|poetry|hafez|proverbs|literature/.test(route)) return "og-shahnameh.jpg";
+        if (/cuisine|recipe|haftsin|festivals|ceremonies/.test(route)) return "og-food.jpg";
+        if (/architecture|map|gallery|instruments|music|crafts|culture/.test(route)) return "og-architecture.jpg";
+        return "og-culture.jpg";
+      })();
       const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || "Iran Negasht";
       const description = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i)?.[1] || "";
       const structuredData = {
@@ -74,7 +82,7 @@ function htmlMetadata() {
         `<meta property="og:title" content="${title}">`,
         `<meta property="og:description" content="${description}">`,
         `<meta property="og:url" content="${canonical}">`,
-        `<meta property="og:image" content="${canonicalBase}/brand/og-image.png">`,
+        `<meta property="og:image" content="${canonicalBase}/brand/${pageImage}">`,
         `<meta property="og:image:type" content="image/png">`,
         `<meta property="og:image:width" content="1200">`,
         `<meta property="og:image:height" content="630">`,
@@ -84,7 +92,7 @@ function htmlMetadata() {
         `<meta name="twitter:card" content="summary_large_image">`,
         `<meta name="twitter:title" content="${title}">`,
         `<meta name="twitter:description" content="${description}">`,
-        `<meta name="twitter:image" content="${canonicalBase}/brand/og-image.png">`,
+        `<meta name="twitter:image" content="${canonicalBase}/brand/${pageImage}">`,
         ...(isNotFound || aliasRoutes[sourcePath] ? [`<meta name="robots" content="noindex, follow">`] : [])
       ].join("\n  ");
       return html.replace("</head>", `  ${tags}\n</head>`);

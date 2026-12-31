@@ -20,6 +20,7 @@ const MapPage = lazy(() => import("./pages/MapPage.jsx"));
 const HafezPage = lazy(() => import("./pages/HafezPage.jsx"));
 const NamePage = lazy(() => import("./pages/NamePage.jsx"));
 const ProverbsPage = lazy(() => import("./pages/ProverbsPage.jsx"));
+const CollectionsPage = lazy(() => import("./pages/CollectionsPage.jsx"));
 const PatternPage = lazy(() => import("./pages/PatternPage.jsx"));
 const HaftsinPage = lazy(() => import("./pages/HaftsinPage.jsx"));
 const QuizPage = lazy(() => import("./pages/QuizPage.jsx"));
@@ -239,6 +240,7 @@ export default function App({ pageId: initialPageId }) {
   else if (pageId === "era") content = <EraPage language={language} eraId={new URLSearchParams(window.location.search).get("id")} />;
   else if (pageId === "news" || pageId === "news-article") content = <NewsPage language={language} pageId={pageId} />;
   else if (pageId === "proverbs") content = <ProverbsPage language={language} />;
+  else if (pageId === "collections") content = <CollectionsPage language={language} />;
   else if (pageId === "culture" || ["poetry", "music", "architecture", "festivals", "crafts"].includes(pageId)) content = <CulturePage language={language} pageId={pageId} />;
   else if (page) content = <GenericPage page={page} language={language} pageId={pageId} />;
   else content = <GenericPage page={notFoundPage} language={language} pageId="not-found" />;
